@@ -1,7 +1,8 @@
 # Copilot instructions
 
-Read [`AGENTS.md`](../AGENTS.md) first: stack, commands and conventions live there. This file only
-lists what review and completion tools most often get wrong.
+Read [`AGENTS.md`](../AGENTS.md) first: stack, commands and conventions live there
+([`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) has the diagrams). This file only lists what review
+and completion tools most often get wrong.
 
 - **No bundler in production.** The Worker serves the repo's raw source as static assets, so every file
   the site references must exist and be in `PUBLISHED` (`scripts/site-files.mjs`; `pnpm check:refs` checks it).
@@ -18,10 +19,12 @@ lists what review and completion tools most often get wrong.
   `safeUrl()` (both in `modules/utils/html.js`).
 - **Reuse the shared helpers** in `modules/utils/` (`activity.js`, `data.js` `loadJSON()`,
   `while-visible.js`) instead of copying logic. The Worker imports `activity.js` too.
-- **Generated files** (`github-data.json`, `og/default.png`, `posts/`, `projects/`, `404.html`, `feed.xml`,
-  `llms.txt`, the sitemap blog and project blocks, and the `<!-- gen:NAME -->` blocks in `index.html`) come from scripts and CI. Edit the
-  `*-data.json` files or `scripts/templates/` and run `pnpm generate:site`; don't hand-edit the
-  output.
-- **Done means** `pnpm validate` passes (lint, Stylelint, format, unit tests, `check:refs`) and,
-  for UI changes, `pnpm test:e2e`.
+- **Generated files** (`github-data.json`, `og/`, `posts/`, `projects/`, `status/`, `404.html`, `feed.xml`,
+  `llms.txt`, the sitemap blog and project blocks, and the `<!-- gen:NAME -->` blocks in `index.html`) come
+  from scripts and CI. Edit the `*-data.json` files or `scripts/templates/` and run `pnpm generate:site`;
+  don't hand-edit the output.
+- **No bare `innerHTML =`.** Go through `trustedHtml()` in `modules/utils/html.js` (the CSP requires Trusted
+  Types; `tests/e2e/csp-report.spec.js` fails on a report).
+- **Done means** `pnpm validate` passes (lint, Stylelint, format, unit tests, `check:refs`, `check:copy`,
+  Worker dry run) and, for UI changes, `pnpm test:e2e`.
 - Conventional commits: `type(scope): description`. Don't commit or deploy unless asked.

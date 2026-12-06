@@ -1,6 +1,6 @@
 # CLAUDE.md — and3rn3t portfolio
 
-**Read `AGENTS.md` first — it is the single source of truth for stack, commands, and conventions.** This file only holds Claude-specific additions.
+**Read `AGENTS.md` first — it is the single source of truth for stack, commands, and conventions.** `docs/ARCHITECTURE.md` has Mermaid diagrams of the routing, content pipeline, MCP server, crons and deploy. This file only holds Claude-specific additions.
 
 ## Claude-specific notes
 
