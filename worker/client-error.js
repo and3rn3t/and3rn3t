@@ -11,7 +11,7 @@
  * Workers-compatible: no Node built-ins.
  */
 
-import { methodNotAllowed } from './http.js';
+import { methodNotAllowed, readCapped } from './http.js';
 import { recordClientError } from './telemetry.js';
 
 const MAX_BODY_BYTES = 2048;
@@ -97,16 +97,37 @@ export function parseClientError(raw) {
     };
 }
 
-/** The body as text, or null when it says (or turns out) to be larger than `max` bytes. */
-async function readCapped(request, max) {
-    if (Number(request.headers.get('Content-Length')) > max) return null;
-    const text = await request.text();
-    return new TextEncoder().encode(text).byteLength > max ? null : text;
+/** Script paths already looked up in the site's files, true when published. Bounded. */
+const knownScripts = new Map();
+const MAX_KNOWN_SCRIPTS = 256;
+
+/**
+ * Whether a script path that passed the pattern is a file the site publishes. Anyone can post a
+ * report, and the file names reach /status/ (#483), so a made-up name is "unknown". Without the
+ * ASSETS binding (local dev, tests) the pattern alone decides.
+ * @param {string} path
+ * @param {{ ASSETS?: { fetch: Function } }} env
+ */
+export async function isPublishedScript(path, env) {
+    if (!env.ASSETS) return true;
+    if (knownScripts.has(path)) return knownScripts.get(path);
+    let published;
+    try {
+        const response = await env.ASSETS.fetch(
+            new Request(`https://andernet.dev${path}`, { method: 'HEAD' })
+        );
+        published = response.ok;
+    } catch {
+        return false;
+    }
+    if (knownScripts.size >= MAX_KNOWN_SCRIPTS) knownScripts.clear();
+    knownScripts.set(path, published);
+    return published;
 }
 
 /**
  * @param {Request} request
- * @param {{ CSP_LIMITER?: { limit: Function }, METRICS?: object }} env
+ * @param {{ CSP_LIMITER?: { limit: Function }, METRICS?: object, ASSETS?: object }} env
  */
 export async function handleClientError(request, env) {
     if (request.method !== 'POST') {
@@ -123,7 +144,12 @@ export async function handleClientError(request, env) {
     try {
         const raw = await readCapped(request, MAX_BODY_BYTES);
         const report = raw === null ? null : parseClientError(raw);
-        if (report) recordClientError(env, report);
+        if (report) {
+            if (report.file !== 'unknown' && !(await isPublishedScript(report.file, env))) {
+                report.file = 'unknown';
+            }
+            recordClientError(env, report);
+        }
     } catch {
         // Not a report we can read
     }

@@ -21,6 +21,15 @@ function req(method, path) {
 
 // ── /health ───────────────────────────────────────────────────────────────────
 
+test.each(['DELETE', 'POST', 'PUT'])(
+    '%s /health is refused like every other GET route',
+    async method => {
+        const res = await worker.fetch(req(method, '/health'), env);
+        expect(res.status).toBe(405);
+        expect(res.headers.get('Allow')).toBe('GET, OPTIONS');
+    }
+);
+
 test('GET /health returns 200 with ok:true', async () => {
     const res = await worker.fetch(req('GET', '/health'), env);
     const body = await res.json();

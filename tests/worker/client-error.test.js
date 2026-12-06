@@ -99,6 +99,44 @@ describe('the handler', () => {
         expect(JSON.stringify(env.METRICS.writeDataPoint.mock.calls)).not.toContain('undefined');
     });
 
+    it('calls a script the site does not publish "unknown", so a made-up name never reaches /status/ (#483)', async () => {
+        const served = new Set(['/modules/status-page.js']);
+        const ASSETS = {
+            fetch: vi.fn(
+                async request =>
+                    new Response(null, {
+                        status: served.has(new URL(request.url).pathname) ? 200 : 404,
+                    })
+            ),
+        };
+        const env = { METRICS: metrics(), ASSETS };
+        await handleClientError(post(report({ file: '/modules/buy-something-now.js' })), env);
+        await handleClientError(post(report()), env);
+        const files = env.METRICS.writeDataPoint.mock.calls.map(([point]) => point.blobs[2]);
+        expect(files).toEqual(['unknown', '/modules/status-page.js']);
+        expect(ASSETS.fetch.mock.calls[0][0].method).toBe('HEAD');
+    });
+
+    it('stops reading a body with no Content-Length once it is over the cap', async () => {
+        const env = { METRICS: metrics() };
+        let pulled = 0;
+        const body = new ReadableStream({
+            pull(controller) {
+                pulled += 1;
+                controller.enqueue(new TextEncoder().encode('x'.repeat(1024)));
+                if (pulled > 100) controller.close();
+            },
+        });
+        const request = new Request('https://andernet.dev/api/client-error', {
+            method: 'POST',
+            body,
+            duplex: 'half',
+        });
+        expect((await handleClientError(request, env)).status).toBe(204);
+        expect(pulled).toBeLessThan(10);
+        expect(env.METRICS.writeDataPoint).not.toHaveBeenCalled();
+    });
+
     it('answers 204 to anything, and records nothing it cannot read', async () => {
         const env = { METRICS: metrics() };
         for (const body of ['', 'not json', '[]', report({ kind: 'nope' })]) {

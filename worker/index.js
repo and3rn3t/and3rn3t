@@ -191,6 +191,8 @@ function deployedVersion(env) {
 
 /** GET /health: the Worker is up, and which version. */
 function handleHealth(request, env) {
+    const refused = guardGet(request);
+    if (refused) return refused;
     return jsonResponse({ ok: true, version: deployedVersion(env) }, request);
 }
 

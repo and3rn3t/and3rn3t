@@ -4,7 +4,7 @@
  * Node 18+ provides global Request/Response/URL/fetch, so no polyfills needed.
  * KV namespaces are mocked with a simple Map wrapper.
  */
-import { test, expect } from 'vitest';
+import { test, expect, vi } from 'vitest';
 import { handleViewsRequest } from '../../worker/engagement.js';
 import { jsonResponse, corsHeaders } from '../../worker/http.js';
 
@@ -142,4 +142,44 @@ test.each([
     '',
 ])('CORS does not reflect %j', origin => {
     expect(corsFor(origin)).toBe('https://andernet.dev');
+});
+
+// ── /views POST: only the site counts, and not too often (#483) ───────────────
+
+const countFrom = (headers = {}) =>
+    new Request('https://andernet.dev/api/views?page=home', { method: 'POST', headers });
+
+test('POST /views from another site is refused, and not counted', async () => {
+    const env = { VIEWS_KV: makeKV() };
+    const res = await handleViewsRequest(countFrom({ Origin: 'https://evil.example' }), env);
+    expect(res.status).toBe(403);
+    expect(env.VIEWS_KV.store.get('home')).toBeUndefined();
+});
+
+test('POST /views from the site, or with no Origin, counts', async () => {
+    const env = { VIEWS_KV: makeKV() };
+    expect(
+        (await handleViewsRequest(countFrom({ Origin: 'https://andernet.dev' }), env)).status
+    ).toBe(200);
+    expect((await handleViewsRequest(countFrom(), env)).status).toBe(200);
+    expect(env.VIEWS_KV.store.get('home')).toBe('2');
+});
+
+test('POST /views past the limit is a 429, keyed on the address', async () => {
+    const limit = vi.fn(async () => ({ success: false }));
+    const env = { VIEWS_KV: makeKV(), VIEWS_LIMITER: { limit } };
+    const res = await handleViewsRequest(countFrom({ 'CF-Connecting-IP': '198.51.100.7' }), env);
+    expect(res.status).toBe(429);
+    expect(res.headers.get('Retry-After')).toBe('60');
+    expect(limit).toHaveBeenCalledWith({ key: 'views:198.51.100.7' });
+    expect(env.VIEWS_KV.store.get('home')).toBeUndefined();
+});
+
+test('GET /views is not limited', async () => {
+    const limit = vi.fn(async () => ({ success: false }));
+    const env = { VIEWS_KV: makeKV(), VIEWS_LIMITER: { limit } };
+    expect(
+        (await handleViewsRequest(makeRequest('GET', 'https://w.dev/views?page=home'), env)).status
+    ).toBe(200);
+    expect(limit).not.toHaveBeenCalled();
 });
