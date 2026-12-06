@@ -8,6 +8,10 @@ compatibility_date = "2026-10-01"
 # workers_dev stays on: the github.io mirror, local dev and visitors with an older cached copy call
 # the workers.dev address. The _headers file marks that address noindex.
 workers_dev = true
+# Version and preview-alias URLs, one per pull request (#421, preview.yml). Explicit, because they
+# follow workers_dev when this is unset, and #484 turns workers_dev off. A request to one of them
+# cannot write production data (worker/preview.js).
+preview_urls = true
 routes = [
   { pattern = "andernet.dev/*", zone_name = "andernet.dev" },
 ]

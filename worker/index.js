@@ -33,6 +33,7 @@ import { pickEvent, buildActivity } from '../modules/utils/activity.js';
 import { discoveryResponse } from './discovery.js';
 import { handleViewsRequest } from './engagement.js';
 import { BROWSER_CHECK_CRON, runBrowserCheck } from './browser-check.js';
+import { isPreviewHost, previewEnv } from './preview.js';
 import { cacheableJson, guardGet, jsonResponse } from './http.js';
 import { handleClientError } from './client-error.js';
 import { handleCspReport } from './csp-report.js';
@@ -66,9 +67,11 @@ export { Presence } from './presence.js';
 export { Counter } from './counter.js';
 
 export default {
-    async fetch(request, env, ctx) {
+    async fetch(request, productionEnv, ctx) {
         const started = Date.now();
-        const { pathname } = new URL(request.url);
+        const { hostname, pathname } = new URL(request.url);
+        // A pull request's preview version shares the production bindings: it gets inert writers
+        const env = isPreviewHost(hostname) ? previewEnv(productionEnv) : productionEnv;
         const routeName = routeLabel(pathname);
         nameRootSpan(ctx, request.method, routeName);
 

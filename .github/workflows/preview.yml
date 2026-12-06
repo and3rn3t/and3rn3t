@@ -1,0 +1,164 @@
+name: Preview
+
+# A preview of every pull request (#421): the site and the Worker as the pull request would deploy
+# them, uploaded as a Worker version with the alias pr-<n> (uploading does not deploy it, so
+# production is untouched). Then each page is compared with andernet.dev in both themes at three
+# widths, and one sticky comment links the preview and lists what changed.
+#
+# A version shares the production bindings, so worker/preview.js makes every write from a preview
+# host inert. Pull requests from forks get no preview: they have no secrets.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  upload:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    # The deploy token lives in this environment (no branch rule, unlike production) and is given
+    # to the upload step only (the #480 pattern)
+    environment:
+      name: preview
+      url: ${{ steps.upload.outputs.url }}
+    outputs:
+      url: ${{ steps.upload.outputs.url }}
+    steps:
+      - name: Check that the token is set
+        id: secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::No CLOUDFLARE_API_TOKEN in the preview environment: no preview for this pull request"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: steps.secrets.outputs.ready == 'true'
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        if: steps.secrets.outputs.ready == 'true'
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.secrets.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Upload the version
+        id: upload
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          pnpm build:site
+          pnpm exec wrangler versions upload --preview-alias "pr-$PR" --tag "pr-$PR" \
+            --message "Preview of #$PR at ${SHA:0:7}" | tee "$RUNNER_TEMP/upload.log"
+          url=$(grep -oE 'https://pr-[0-9]+-[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/upload.log" | head -1)
+          if [ -z "$url" ]; then
+            echo "::error::The upload printed no preview alias URL"
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+  screenshots:
+    needs: upload
+    if: needs.upload.outputs.url != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Compare each page with andernet.dev
+        env:
+          PREVIEW_URL: ${{ needs.upload.outputs.url }}
+          PREVIEW_OUT: ${{ runner.temp }}/preview
+        run: pnpm exec playwright test -c playwright.preview.config.js
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: preview-screenshots
+          path: ${{ runner.temp }}/preview
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # One comment, updated on every push: found by the marker on its first line
+  comment:
+    needs: [upload, screenshots]
+    # Only when there is a preview, or its upload failed: no comment while the token is not set
+    if: >-
+      always() && github.event.pull_request.head.repo.full_name == github.repository &&
+      (needs.upload.outputs.url != '' || needs.upload.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.screenshots.result == 'success'
+        with:
+          name: preview-screenshots
+          path: ${{ runner.temp }}/preview
+
+      # No install: scripts/preview-comment.mjs imports only Node's own modules
+      - name: Write the comment
+        env:
+          URL: ${{ needs.upload.outputs.url }}
+          SCREENSHOTS: ${{ needs.screenshots.result }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/preview-comment.mjs "$RUNNER_TEMP/preview/results" > "$RUNNER_TEMP/comment.md"
+
+      - name: Post or update the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- preview-deploy -->")) | .id' | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/comment.md" > /dev/null
+          else
+            gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
+          fi

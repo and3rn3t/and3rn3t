@@ -282,6 +282,15 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   only when `inputsSha` (the model plus every text) changes, and with no `WORKERS_AI_TOKEN` it keeps the committed file.
   `generate:site` lists them above the pager; with no file there is no list. Run by hand:
   `CLOUDFLARE_ACCOUNT_ID=… WORKERS_AI_TOKEN=… node scripts/related.mjs`, then `pnpm generate:site`.
+- **Preview versions** (#421; `.github/workflows/preview.yml`, `worker/preview.js`): every same-repo pull request is
+  uploaded as a Worker version with the alias `pr-<n>` (`wrangler versions upload`, not a deploy), using the deploy token
+  from the `preview` environment. `tests/visual/preview.spec.js` (`playwright.preview.config.js`) compares five pages
+  with andernet.dev in both themes at 375, 768 and 1280 px, blocking POSTs, presence and the analytics beacon on both
+  sides, and one sticky comment (`scripts/preview-comment.mjs`) links the preview and lists what changed. **A version
+  shares the production bindings**, so `previewEnv()` gives a request to a preview host inert writers: no data points,
+  view counts read but never added to, read-only KV, no presence room, no webmention receive. A new binding that writes
+  must be made inert there too (`tests/worker/preview.test.js`). `preview_urls = true` stays set when #484 turns
+  `workers_dev` off.
 - **Webmentions** (#457; `worker/webmention.js`, D1 `andernet-webmentions`): `POST /api/webmention` queues a mention, its own cron
   (`WEBMENTION_CRON`, separate from the probe's) checks a few at a time, `GET /api/webmentions` lists the verified and approved ones, and `awaiting`, how many wait. A source is a stranger's
   page, so everything is bounded (#475–#477): the parser (`worker/webmention-parse.js`) is one linear pass with no regular expression over the

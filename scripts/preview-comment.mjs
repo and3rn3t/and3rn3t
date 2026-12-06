@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+/**
+ * The sticky comment for a pull request's preview (#421): its URL and the screenshot comparison's
+ * results (tests/visual/preview.spec.js writes one JSON file per shot). No dependencies, so
+ * preview.yml's comment job runs it without an install.
+ *
+ * Usage (preview.yml): URL=… SCREENSHOTS=success RUN_URL=… SHA=… node scripts/preview-comment.mjs <results dir>
+ */
+
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+export const MARKER = '<!-- preview-deploy -->';
+
+const percent = ratio => `${(ratio * 100).toFixed(ratio < 0.01 ? 2 : 1)}%`;
+
+/**
+ * @param {object} args
+ * @param {string | null} args.url the preview alias URL, or null when the upload was skipped
+ * @param {{ page: string, scheme: string, width: number, ratio: number, sizeChanged: boolean, changed: boolean }[] | null} args.results
+ * @param {string} args.runUrl the workflow run, where the images are an artifact
+ * @param {string} [args.sha]
+ * @returns {string}
+ */
+export function renderPreviewComment({ url, results, runUrl, sha = '' }) {
+  const lines = [MARKER, '### Preview'];
+  if (!url) {
+    lines.push(
+      '',
+      `No preview for this push: the upload was skipped or failed. See [the run](${runUrl}).`
+    );
+    return `${lines.join('\n')}\n`;
+  }
+  lines.push(
+    '',
+    `**${url}**${sha ? ` (\`${sha.slice(0, 7)}\`)` : ''}`,
+    '',
+    'The site and the Worker as this pull request would deploy them, on production data. A preview visit records nothing and counts nothing.'
+  );
+  if (!results) {
+    lines.push('', `The screenshot comparison did not finish. See [the run](${runUrl}).`);
+    return `${lines.join('\n')}\n`;
+  }
+  const changed = results.filter(result => result.changed);
+  lines.push(
+    '',
+    `#### Screenshots against andernet.dev: ${changed.length} of ${results.length} changed`
+  );
+  if (changed.length) {
+    lines.push(
+      '',
+      '| Page | Theme | Width | Changed |',
+      '| --- | --- | --- | --- |',
+      ...changed.map(
+        result =>
+          `| [${result.page}](${url}${result.page}) | ${result.scheme} | ${result.width} | ${result.sizeChanged ? 'height' : percent(result.ratio)} |`
+      ),
+      '',
+      `The before, after and difference images are in the \`preview-screenshots\` artifact of [the run](${runUrl}).`
+    );
+  } else {
+    lines.push('', 'No visible change on the pages compared.');
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+/** The results the spec wrote, in page order; null when there are none. */
+export function readResults(dir) {
+  if (!existsSync(dir)) return null;
+  const files = readdirSync(dir).filter(file => file.endsWith('.json'));
+  if (!files.length) return null;
+  return files
+    .map(file => JSON.parse(readFileSync(join(dir, file), 'utf8')))
+    .sort(
+      (a, b) =>
+        a.page.localeCompare(b.page) || a.scheme.localeCompare(b.scheme) || a.width - b.width
+    );
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const { URL: url, SCREENSHOTS, RUN_URL, SHA } = process.env;
+  const results = SCREENSHOTS === 'success' ? readResults(process.argv[2] ?? '') : null;
+  process.stdout.write(
+    renderPreviewComment({ url: url || null, results, runUrl: RUN_URL ?? '', sha: SHA ?? '' })
+  );
+}
