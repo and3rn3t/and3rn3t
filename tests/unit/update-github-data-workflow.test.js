@@ -30,6 +30,13 @@ describe('update-github-data.yml', () => {
         );
     });
 
+    // The deploy's secrets move into the production environment (#480), which this job does not use,
+    // so a repository secret here would go empty and the post audio would silently stop.
+    it('reads the Cloudflare account id as a variable, not a secret', () => {
+        expect(workflow).toContain('CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}');
+        expect(workflow).not.toContain('secrets.CLOUDFLARE_ACCOUNT_ID');
+    });
+
     it('pins every action to a commit SHA', () => {
         const uses = [...workflow.matchAll(/uses: (\S+)/g)].map(match => match[1]);
         expect(uses.length).toBeGreaterThan(0);

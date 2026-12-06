@@ -145,10 +145,12 @@ jobs:
         run: node scripts/update-radar.mjs
 
       # A generated reading of each post (#456), only for posts whose words changed. Does nothing
-      # until the WORKERS_AI_TOKEN secret exists (a token with Workers AI access only)
+      # until the WORKERS_AI_TOKEN secret exists (a token with Workers AI access only). The account
+      # id is a repository variable, not a secret: the deploy's copy moves into the production
+      # environment (#480), which this job does not use
       - name: Read new or changed posts aloud
         env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           WORKERS_AI_TOKEN: ${{ secrets.WORKERS_AI_TOKEN }}
         run: node scripts/render-post-audio.mjs
 
