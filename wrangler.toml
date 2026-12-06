@@ -54,6 +54,9 @@ run_worker_first = [
 # is ever taken off the zone, empty this again and redeploy.
 [vars]
 CSP_REPORTING_SINCE = "2026-11-13"
+# Webmentions (#457): "on" accepts them at /api/webmention; anything else answers 404 there (the
+# post pages still advertise the endpoint, so switch the <link> off too if this stays off).
+WEBMENTIONS_RECEIVE = "on"
 
 [observability]
 enabled = true
@@ -92,6 +95,14 @@ dataset = "portfolio_metrics"
 # Workers Rate Limiting (approximate, counted per Cloudflare location). The namespace ids are
 # arbitrary integers that only have to be unique on the account; bindings that share one
 # share counters.
+# Webmentions received for the posts (#457, worker/webmention.js). The schema is in migrations/;
+# apply a new one with `wrangler d1 migrations apply andernet-webmentions --remote` before deploying.
+[[d1_databases]]
+binding = "WEBMENTIONS_DB"
+database_name = "andernet-webmentions"
+database_id = "e342dd40-973f-490e-9b82-8d655db6bbff"
+migrations_dir = "migrations"
+
 [[ratelimits]]
 name = "MCP_LIMITER"
 namespace_id = "11301"
@@ -104,6 +115,13 @@ name = "PRESENCE_LIMITER"
 namespace_id = "11303"
   [ratelimits.simple]
   limit = 20
+  period = 60
+
+[[ratelimits]]
+name = "WEBMENTION_LIMITER"
+namespace_id = "11305"
+  [ratelimits.simple]
+  limit = 10
   period = 60
 
 [[ratelimits]]

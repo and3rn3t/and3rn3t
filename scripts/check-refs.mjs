@@ -30,6 +30,8 @@ function addRef(target, from) {
   if (target.startsWith(`${SITE_ORIGIN}/`)) target = target.slice(SITE_ORIGIN.length);
   const clean = target.split(/[?#]/)[0];
   if (!clean || /^(?:[a-z]+:|\/\/|#|\$\{)/i.test(target)) return; // external, data:, anchors, templates
+  // The Worker's own routes (the API, the MCP server) are answered by code, not files
+  if (/^\/(?:api\/|mcp$)/.test(clean)) return;
   const base = clean.startsWith('/') ? ROOT : dirname(join(ROOT, from));
   let path = relative(ROOT, resolve(base, clean.replace(/^\//, '')));
   if (clean.endsWith('/') || path === '') path = join(path, 'index.html');

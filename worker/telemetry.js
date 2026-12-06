@@ -35,6 +35,8 @@ const ROUTES = new Set([
     '/presence',
     '/csp-report',
     '/client-error',
+    '/webmention',
+    '/webmentions',
 ]);
 
 /**

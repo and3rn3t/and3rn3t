@@ -73,6 +73,14 @@ const audioManifestPath = join(ROOT, 'audio', 'posts', 'manifest.json');
 const audioManifest = existsSync(audioManifestPath)
   ? JSON.parse(readFileSync(audioManifestPath, 'utf8'))
   : {};
+// The verified Webmentions (#457), copied daily from the Worker by scripts/update-webmentions.mjs
+const mentionsPath = join(ROOT, 'data', 'webmentions.json');
+const mentionsByTarget = new Map();
+for (const mention of existsSync(mentionsPath)
+  ? JSON.parse(readFileSync(mentionsPath, 'utf8')).mentions
+  : []) {
+  mentionsByTarget.set(mention.target, [...(mentionsByTarget.get(mention.target) ?? []), mention]);
+}
 rmSync(join(ROOT, 'posts'), { recursive: true, force: true });
 posts.forEach((post, index) => {
   const dir = join(ROOT, 'posts', post.slug);
@@ -88,6 +96,7 @@ posts.forEach((post, index) => {
         ? `${SITE}${postCardPath(post.slug)}`
         : undefined,
       audio: audioManifest[post.slug],
+      mentions: mentionsByTarget.get(postUrl(post)) ?? [],
     })
   );
   console.log(`  wrote posts/${post.slug}/index.html`);
