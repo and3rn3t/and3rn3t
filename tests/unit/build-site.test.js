@@ -13,7 +13,7 @@ import {
     publishedFiles,
     WORKERS_DEV,
 } from '../../scripts/build-site.mjs';
-import { buildCsp, inlineHashes, LINK_HEADER } from '../../scripts/zone-headers.mjs';
+import { buildCsp, ENFORCED_CSP, inlineHashes, LINK_HEADER } from '../../scripts/zone-headers.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 
@@ -55,6 +55,12 @@ describe('headersFile', () => {
     it('sends the CSP on every response, as one header, with the hashes of the inline code', () => {
         expect(lines[0]).toBe('/*');
         expect(text).toContain(`  content-security-policy-report-only: ${buildCsp(hashes)}`);
+    });
+
+    it('enforces only frame-ancestors, base-uri and object-src beside it, and X-Frame-Options (#478)', () => {
+        expect(text).toContain(`  content-security-policy: ${ENFORCED_CSP}`);
+        expect(ENFORCED_CSP).toBe("frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
+        expect(text).toContain('  x-frame-options: DENY');
     });
 
     it('fits the 2,000 characters a line that _headers allows', () => {

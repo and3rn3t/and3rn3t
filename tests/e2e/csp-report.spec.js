@@ -7,11 +7,15 @@
 import { join } from 'node:path';
 import { test, expect } from './fixtures.js';
 import { buildCsp, inlineHashes } from '../../scripts/zone-headers.mjs';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { blockedSource, directiveName, parseReports, sinkName } from '../../worker/csp-report.js';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const [{ slug: POST }] = JSON.parse(readFileSync(join(ROOT, 'posts-data.json'), 'utf8')).posts;
+const YEAR = readdirSync(join(ROOT, 'year'))
+    .filter(name => /^\d{4}$/.test(name))
+    .sort()
+    .at(-1);
 const KONAMI = [
     'ArrowUp',
     'ArrowUp',
@@ -56,7 +60,15 @@ test.describe('the report-only policy', () => {
             test.setTimeout(45000);
             const posted = await withPolicy(page);
             await page.addInitScript(value => localStorage.setItem('theme', value), theme);
-            for (const path of ['/status/', '/lab/', `/posts/${POST}/`, '/404.html']) {
+            for (const path of [
+                '/status/',
+                '/lab/',
+                `/year/${YEAR}/`,
+                '/changelog/',
+                '/radar/',
+                `/posts/${POST}/`,
+                '/404.html',
+            ]) {
                 await page.goto(path);
                 await page.waitForTimeout(900);
             }

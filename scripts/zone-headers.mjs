@@ -10,6 +10,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { PUBLISHED } from './site-files.mjs';
 
 export const HOST = 'andernet.dev';
 
@@ -35,7 +36,17 @@ export const SECURITY_HEADERS = {
   // Six months, this host only (no includeSubDomains, no preload): the other subdomains are
   // other apps, and a preload entry cannot be taken back quickly
   'strict-transport-security': 'max-age=15552000',
+  // No page of the site is ever framed (#478). frame-ancestors says the same, but only in the
+  // enforced policy below: the main policy is still report-only (#383)
+  'x-frame-options': 'DENY',
 };
+
+/**
+ * The part of the policy that is enforced now, beside the report-only one (#478): directives that
+ * cannot break a page, because nothing on the site frames itself, sets <base> or uses <object>. A
+ * browser applies both headers. When #383 enforces the whole policy, this header goes.
+ */
+export const ENFORCED_CSP = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
 
 /** Scripts that run (no src, and not a data block such as application/ld+json). */
 const RUNS = /^(module|speculationrules|(text|application)\/javascript)$/i;
@@ -64,22 +75,32 @@ export function inlineBlocks(html) {
 
 export const cspHash = text => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
 
+/** Every .html file under a folder, as paths relative to `root`, sorted. */
+function htmlUnder(root, folder) {
+  const dir = join(root, folder);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .flatMap(entry => {
+      const path = `${folder}/${entry.name}`;
+      if (entry.isDirectory()) return htmlUnder(root, path);
+      return entry.name.endsWith('.html') ? [path] : [];
+    });
+}
+
 /**
- * The pages the site publishes: every .html file at the root (index, 404 and offline; PUBLISHED in
- * scripts/site-files.mjs lists `/*.html`), and every project and post page.
+ * The pages the site publishes: every .html file that PUBLISHED (scripts/site-files.mjs) puts on
+ * the site, so a new kind of page has its inline code hashed by being published (#485): the
+ * `/*.html` files at the root, and every .html file in a published folder.
  */
 export function pageFiles(root) {
   const files = readdirSync(root)
     .filter(name => name.endsWith('.html'))
     .sort();
-  for (const folder of ['projects', 'posts']) {
-    const dir = join(root, folder);
-    if (!existsSync(dir)) continue;
-    for (const name of readdirSync(dir)) files.push(`${folder}/${name}/index.html`);
+  for (const pattern of PUBLISHED) {
+    if (pattern.endsWith('/')) files.push(...htmlUnder(root, pattern.slice(1, -1)));
   }
-  // The status page is one file in its own folder
-  files.push('status/index.html');
-  return files.filter(file => existsSync(join(root, file)));
+  return files;
 }
 
 /**
