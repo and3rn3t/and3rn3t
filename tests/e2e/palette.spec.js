@@ -269,3 +269,21 @@ test('the toast live region is in the page, empty, before any message', async ({
     // The palette has no toast of its own: it uses this one
     await expect(page.locator('#palette-toast')).toHaveCount(0);
 });
+
+// ── Full-content search (#408) ────────────────────────────────────────────────
+
+test('finds a post by a word only in its body', async ({ page }) => {
+    await page.keyboard.press('Control+k');
+    await page.waitForSelector('#global-search-modal[open]');
+    await page.fill('#global-search-input', 'turnstile');
+    const hit = page.locator('.palette-item', { hasText: 'How this site works' });
+    await expect(hit).toBeVisible();
+    await expect(hit.locator('.palette-item-type')).toHaveText('post');
+});
+
+test('finds it while the word is still being typed', async ({ page }) => {
+    await page.keyboard.press('Control+k');
+    await page.waitForSelector('#global-search-modal[open]');
+    await page.fill('#global-search-input', 'turnst');
+    await expect(page.locator('.palette-item', { hasText: 'How this site works' })).toBeVisible();
+});
