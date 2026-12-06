@@ -3,13 +3,20 @@
  * Receiving Webmentions (worker/webmention.js, worker/webmention-parse.js, #457). D1 is played by
  * Node's own SQLite with the real migration, so the SQL the Worker runs is the SQL tested.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
+import { REMOVED_REASON as SCRIPT_REASON, removalSql } from '../../scripts/webmention-remove.mjs';
 import { parseSource, plainText, sameTarget } from '../../worker/webmention-parse.js';
 import {
     BATCH,
+    MAX_ATTEMPTS,
+    MAX_PENDING,
+    MAX_PENDING_PER_SITE,
+    MAX_SOURCE_BYTES,
+    REMOVED_REASON,
+    WEBMENTION_CRON,
     handleWebmention,
     handleWebmentions,
     isBlocked,
@@ -23,7 +30,9 @@ const SOURCE = 'https://blog.example/notes/1';
 /** A D1Database over an in-memory SQLite: prepare(sql).bind(...).run() / .all(). */
 function d1() {
     const db = new DatabaseSync(':memory:');
-    db.exec(readFileSync('migrations/0001_webmentions.sql', 'utf8'));
+    for (const file of readdirSync('migrations').sort()) {
+        db.exec(readFileSync(`migrations/${file}`, 'utf8'));
+    }
     const statement = (sql, args = []) => ({
         bind: (...values) => statement(sql, values),
         run: async () => db.prepare(sql).run(...args),
@@ -36,7 +45,8 @@ function d1() {
     });
     return {
         prepare: sql => statement(sql),
-        rows: () => db.prepare('SELECT * FROM mentions').all(),
+        rows: () => db.prepare('SELECT * FROM mentions ORDER BY id').all(),
+        exec: sql => db.exec(sql),
     };
 }
 
@@ -47,7 +57,12 @@ const post = (body, headers = {}) =>
         headers: { 'Content-Type': 'application/x-www-form-urlencoded', ...headers },
         body: typeof body === 'string' ? body : new URLSearchParams(body),
     });
-const page = html => async () => new Response(html, { headers: { 'Content-Type': 'text/html' } });
+const page = html => async () =>
+    new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+const redirect = location => new Response(null, { status: 301, headers: { Location: location } });
+/** A fetch that never answers: the invocation is stopped while it waits. */
+const hang = () => new Promise(() => {});
+const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 
 describe('validateMention', () => {
     it('takes a post as the target, with or without its trailing slash', () => {
@@ -69,6 +84,28 @@ describe('validateMention', () => {
         const result = validateMention(source, target);
         expect(result.ok).toBe(false);
         expect(result.error).toContain(error);
+    });
+
+    it.each([
+        ['http://203.0.113.5/x', 'not an address'],
+        ['http://[::1]/x', 'not an address'],
+        ['http://2130706433/x', 'not an address'],
+        ['http://localhost/x', 'not an address'],
+        ['https://blog.example:8443/x', 'default port'],
+        ['https://user:pw@blog.example/x', 'user name or password'],
+        ['https://blog.andernet.dev/x', 'another site'],
+        ['https://andernet.dev./x', 'another site'],
+    ])('refuses the source %s', (source, error) => {
+        const result = validateMention(source, POST);
+        expect(result.ok).toBe(false);
+        expect(result.error).toContain(error);
+    });
+
+    it('takes a source on its default port written out', () => {
+        expect(validateMention('https://blog.example:443/x', POST)).toMatchObject({
+            ok: true,
+            source: 'https://blog.example/x',
+        });
     });
 
     it('blocks a listed host and its subdomains', () => {
@@ -124,13 +161,96 @@ describe('POST /webmention', () => {
         );
     });
 
-    it('keeps a verified mention up when it is sent again, and checks it again', async () => {
+    it('keeps a verified mention up when it is sent again, and checks it again, at most once a day', async () => {
         const env = envWith();
-        await handleWebmention(post({ source: SOURCE, target: POST }), env);
-        await processMentions(env, { fetcher: page(`<a href="${POST}">x</a>`) });
+        const day1 = new Date('2026-12-01T00:00:00Z');
+        await handleWebmention(post({ source: SOURCE, target: POST }), env, { now: day1 });
+        await processMentions(env, { fetcher: page(`<a href="${POST}">x</a>`), now: day1 });
         expect(env.WEBMENTIONS_DB.rows()[0].status).toBe('verified');
-        await handleWebmention(post({ source: SOURCE, target: POST }), env);
-        expect(env.WEBMENTIONS_DB.rows()).toMatchObject([{ status: 'verified', checked_at: null }]);
+        // The same hour: nothing changes
+        await handleWebmention(post({ source: SOURCE, target: POST }), env, { now: day1 });
+        expect(env.WEBMENTIONS_DB.rows()[0].checked_at).not.toBeNull();
+        // The next day: due again, still up meanwhile
+        await handleWebmention(post({ source: SOURCE, target: POST }), env, {
+            now: new Date('2026-12-02T01:00:00Z'),
+        });
+        expect(env.WEBMENTIONS_DB.rows()).toMatchObject([
+            { status: 'verified', checked_at: null, attempts: 0 },
+        ]);
+    });
+
+    it('refuses a target that is not a published post, when it can read the list', async () => {
+        const ASSETS = {
+            fetch: async () =>
+                new Response(
+                    JSON.stringify({ posts: [{ slug: 'how-this-site-works', date: '2026-01-01' }] })
+                ),
+        };
+        const env = envWith({ ASSETS });
+        const missing = await handleWebmention(
+            post({ source: SOURCE, target: 'https://andernet.dev/posts/no-such-post/' }),
+            env
+        );
+        expect(missing.status).toBe(400);
+        expect(await missing.text()).toContain('not a post on this site');
+        expect((await handleWebmention(post({ source: SOURCE, target: POST }), env)).status).toBe(
+            202
+        );
+    });
+
+    it(`holds at most ${MAX_PENDING_PER_SITE} waiting from one site`, async () => {
+        const env = envWith();
+        for (let i = 0; i < MAX_PENDING_PER_SITE; i += 1) {
+            const response = await handleWebmention(
+                post({ source: `${SOURCE}?n=${i}`, target: POST }),
+                env
+            );
+            expect(response.status).toBe(202);
+        }
+        const refused = await handleWebmention(
+            post({ source: `${SOURCE}?n=x`, target: POST }),
+            env
+        );
+        expect(refused.status).toBe(429);
+        expect(refused.headers.get('Retry-After')).toBe('3600');
+        // Another site still gets in
+        expect(
+            (await handleWebmention(post({ source: 'https://other.example/a', target: POST }), env))
+                .status
+        ).toBe(202);
+    });
+
+    it(`holds at most ${MAX_PENDING} waiting in all`, async () => {
+        const env = envWith();
+        for (let i = 0; i < MAX_PENDING; i += 1) {
+            await handleWebmention(
+                post({ source: `https://site${i}.example/`, target: POST }),
+                env
+            );
+        }
+        const refused = await handleWebmention(
+            post({ source: 'https://late.example/', target: POST }),
+            env
+        );
+        expect(refused.status).toBe(503);
+        expect(env.WEBMENTIONS_DB.rows()).toHaveLength(MAX_PENDING);
+    });
+
+    it('never takes again a mention that was removed by hand', async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env, {
+            now: new Date('2026-12-01T00:00:00Z'),
+        });
+        env.WEBMENTIONS_DB.exec(removalSql(SOURCE, new Date('2026-12-01T01:00:00Z')));
+        await handleWebmention(post({ source: SOURCE, target: POST }), env, {
+            now: new Date('2026-12-05T00:00:00Z'),
+        });
+        expect(env.WEBMENTIONS_DB.rows()).toMatchObject([
+            { status: 'deleted', reason: REMOVED_REASON },
+        ]);
+        // And the weekly tidy keeps it, so it stays refused
+        await processMentions(env, { fetcher: page(''), now: new Date('2026-12-30T00:00:00Z') });
+        expect(env.WEBMENTIONS_DB.rows()).toHaveLength(1);
     });
 });
 
@@ -188,10 +308,160 @@ describe('processMentions', () => {
     it(`checks at most ${BATCH} a run`, async () => {
         const env = envWith();
         for (let i = 0; i < BATCH + 2; i += 1) {
-            await handleWebmention(post({ source: `${SOURCE}?n=${i}`, target: POST }), env);
+            await handleWebmention(
+                post({ source: `https://blog${i}.example/1`, target: POST }),
+                env
+            );
         }
         expect(await processMentions(env, { fetcher: page(entry) })).toBe(BATCH);
         expect(await processMentions(env, { fetcher: page(entry) })).toBe(2);
+    });
+});
+
+describe('processMentions, bounded (#475, #477)', () => {
+    const linked = `<a href="${POST}">x</a>`;
+
+    it(`gives a mention up after ${MAX_ATTEMPTS} checks that never finished, and checks newer ones first`, async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env, {
+            now: new Date('2026-12-01T00:00:00Z'),
+        });
+        for (let run = 0; run < MAX_ATTEMPTS; run += 1) {
+            // The invocation is stopped while the check waits, as a CPU limit would stop it
+            processMentions(env, { fetcher: hang });
+            await tick();
+        }
+        expect(env.WEBMENTIONS_DB.rows()[0]).toMatchObject({
+            attempts: MAX_ATTEMPTS,
+            status: 'pending',
+        });
+        expect(await processMentions(env, { fetcher: page(linked) })).toBe(0);
+
+        await handleWebmention(post({ source: 'https://other.example/a', target: POST }), env);
+        const fetcher = vi.fn(page(linked));
+        expect(await processMentions(env, { fetcher })).toBe(1);
+        expect(fetcher).toHaveBeenCalledWith('https://other.example/a', expect.anything());
+    });
+
+    it('deletes rejected and given-up rows after a week', async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env, {
+            now: new Date('2026-12-01T00:00:00Z'),
+        });
+        await processMentions(env, {
+            fetcher: page('no link'),
+            now: new Date('2026-12-01T00:05:00Z'),
+        });
+        expect(env.WEBMENTIONS_DB.rows()[0].status).toBe('rejected');
+        await processMentions(env, { fetcher: page(''), now: new Date('2026-12-09T00:00:00Z') });
+        expect(env.WEBMENTIONS_DB.rows()).toEqual([]);
+    });
+
+    it('follows a redirect to another site, checking each address', async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env);
+        const fetcher = vi.fn(async url =>
+            url === SOURCE ? redirect('https://www.blog.example/notes/1') : page(linked)()
+        );
+        await processMentions(env, { fetcher });
+        expect(env.WEBMENTIONS_DB.rows()[0].status).toBe('verified');
+        expect(fetcher.mock.calls.map(([, init]) => init.redirect)).toEqual(['manual', 'manual']);
+    });
+
+    it.each([
+        ['an address', 'http://10.0.0.1/admin', 'not an address'],
+        ['this site', POST, 'another site'],
+        ['a port', 'https://blog.example:8080/', 'default port'],
+    ])(
+        'rejects a source that redirects to %s, without following it',
+        async (_, location, reason) => {
+            const env = envWith();
+            await handleWebmention(post({ source: SOURCE, target: POST }), env);
+            const fetcher = vi.fn(async () => redirect(location));
+            await processMentions(env, { fetcher });
+            expect(fetcher).toHaveBeenCalledTimes(1);
+            expect(env.WEBMENTIONS_DB.rows()[0]).toMatchObject({ status: 'rejected' });
+            expect(env.WEBMENTIONS_DB.rows()[0].reason).toContain(reason);
+        }
+    );
+
+    it('stops after a few redirects', async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env);
+        let n = 0;
+        await processMentions(env, {
+            fetcher: async () => redirect(`https://hop${(n += 1)}.example/`),
+        });
+        expect(env.WEBMENTIONS_DB.rows()[0].reason).toContain('too many times');
+    });
+
+    it('reads only an HTML page', async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env);
+        await processMentions(env, {
+            fetcher: async () =>
+                new Response(linked, { headers: { 'Content-Type': 'application/octet-stream' } }),
+        });
+        expect(env.WEBMENTIONS_DB.rows()[0]).toMatchObject({
+            status: 'rejected',
+            reason: 'The source is not an HTML page.',
+        });
+    });
+});
+
+describe('the blocklist, after the fact (#476)', () => {
+    it("takes a blocked host's verified mentions down at once in the list and at the next run", async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env);
+        await processMentions(env, { fetcher: page(`<a href="${POST}">x</a>`) });
+        const list = async blocklist =>
+            (
+                await (
+                    await handleWebmentions(
+                        new Request('https://andernet.dev/api/webmentions'),
+                        env,
+                        {
+                            blocklist,
+                        }
+                    )
+                ).json()
+            ).mentions;
+        expect(await list([])).toHaveLength(1);
+        expect(await list(['blog.example'])).toEqual([]);
+        await processMentions(env, { fetcher: page(''), blocklist: ['blog.example'] });
+        expect(env.WEBMENTIONS_DB.rows()[0]).toMatchObject({
+            status: 'deleted',
+            reason: 'The source is blocked.',
+        });
+    });
+});
+
+describe('removing one by hand (scripts/webmention-remove.mjs)', () => {
+    it('writes the reason the receiver respects, quoted safely', () => {
+        expect(SCRIPT_REASON).toBe(REMOVED_REASON);
+        const sql = removalSql("https://blog.example/it's#frag", new Date('2026-12-01T00:00:00Z'));
+        expect(sql).toBe(
+            "UPDATE mentions SET status = 'deleted', reason = 'Removed by hand.', checked_at = '2026-12-01T00:00:00.000Z' WHERE source = 'https://blog.example/it''s';"
+        );
+        expect(() => removalSql('javascript:alert(1)')).toThrow('http(s)');
+    });
+});
+
+describe('the cron', () => {
+    it('has its own trigger in wrangler.toml, and runs nothing else', async () => {
+        const toml = readFileSync('wrangler.toml', 'utf8');
+        expect(toml).toMatch(
+            new RegExp(`crons = \\[[^\\]]*"${WEBMENTION_CRON.replace(/[*/]/g, '\\$&')}"`)
+        );
+        const { default: worker } = await import('../../worker/index.js');
+        const fetchSpy = vi.fn(async () => new Response('ok'));
+        vi.stubGlobal('fetch', fetchSpy);
+        const env = envWith({ METRICS: { writeDataPoint: vi.fn() } });
+        await worker.scheduled({ cron: WEBMENTION_CRON }, env, {});
+        // The probe did not run: nothing was fetched and nothing recorded
+        expect(fetchSpy).not.toHaveBeenCalled();
+        expect(env.METRICS.writeDataPoint).not.toHaveBeenCalled();
+        vi.unstubAllGlobals();
     });
 });
 
@@ -249,6 +519,41 @@ describe('parseSource', () => {
         expect(content.length).toBe(280);
         expect(content.endsWith('…')).toBe(true);
         expect(plainText('<b>a</b><<i>i>b</i>')).not.toContain('<i>');
+    });
+
+    it('does not count the page naming itself as canonical', () => {
+        expect(parseSource(`<link rel="canonical" href="${POST}">`, SOURCE, POST).links).toBe(
+            false
+        );
+        expect(parseSource(`<link rel="in-reply-to" href="${POST}">`, SOURCE, POST).links).toBe(
+            true
+        );
+    });
+
+    it('drops the text of scripts, styles and comments, closed or not', () => {
+        expect(plainText('a<script>x()</script>b<style>p{}</style>c<!-- d -->e')).toBe('a b c e');
+        expect(plainText('a<!-- never closed <b>b</b>')).toBe('a');
+        expect(plainText('a<script>never closed')).toBe('a');
+    });
+
+    // Linear time (#475): each of these took seconds at 200 KB with the old regular expressions
+    it.each([
+        ['unclosed comments', n => '<!--'.repeat(n / 4)],
+        ['unclosed tags', n => '<a '.repeat(n / 3)],
+        [
+            'nested brackets in content',
+            n => `<div class="e-content">${'<'.repeat(n / 2)}${'>'.repeat(n / 2)}`,
+        ],
+        ['unclosed scripts in content', n => `<div class="e-content">${'<script '.repeat(n / 8)}`],
+        [
+            'deep nesting',
+            n => `<div class="h-entry"><div class="e-content">${'<div>'.repeat(n / 5)}`,
+        ],
+    ])('reads %s at the size limit quickly', (_, make) => {
+        const html = make(MAX_SOURCE_BYTES);
+        const started = performance.now();
+        parseSource(html, SOURCE, POST);
+        expect(performance.now() - started).toBeLessThan(500);
     });
 
     it('treats a trailing slash and a fragment as the same target', () => {

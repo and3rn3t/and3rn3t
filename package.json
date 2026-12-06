@@ -35,6 +35,7 @@
     "eval:ask": "node scripts/eval-ask.mjs",
     "check:worker-deployed": "node scripts/check-worker-deployed.mjs",
     "zone": "node scripts/cloudflare-zone.mjs",
+    "webmention:remove": "node scripts/webmention-remove.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "lint:css": "stylelint \"**/*.{css,html}\" --report-needless-disables",
