@@ -253,6 +253,59 @@ export const openApi = () => ({
                 responses: { 204: { description: 'Received (or ignored)' } },
             },
         },
+        '/webmention': {
+            post: {
+                operationId: 'receiveWebmention',
+                summary:
+                    'Tell this site that a page elsewhere links to one of its posts (W3C Webmention)',
+                description:
+                    'The Webmention endpoint the posts advertise. The target must be a post (https://andernet.dev/posts/<slug>/) and the source a page on another site. Answers 202 at once; the source is fetched within minutes, and the mention shows under the post only if it links there.',
+                requestBody: {
+                    required: true,
+                    content: {
+                        'application/x-www-form-urlencoded': {
+                            schema: {
+                                type: 'object',
+                                required: ['source', 'target'],
+                                properties: {
+                                    source: { type: 'string', format: 'uri' },
+                                    target: { type: 'string', format: 'uri' },
+                                },
+                            },
+                        },
+                    },
+                },
+                responses: {
+                    202: { description: 'Accepted; it will be checked' },
+                    400: {
+                        description: 'The source or target is not acceptable (the body says why)',
+                    },
+                    429: { description: 'Too many from this address; try again in a minute' },
+                },
+            },
+        },
+        '/webmentions': {
+            get: {
+                operationId: 'listWebmentions',
+                summary: 'The verified Webmentions for the posts, newest first',
+                parameters: [
+                    {
+                        name: 'target',
+                        in: 'query',
+                        required: false,
+                        description: "Only one post's, by its URL",
+                        schema: { type: 'string', format: 'uri' },
+                    },
+                ],
+                responses: {
+                    200: {
+                        description:
+                            '{ target, mentions: [{ target, source, kind, author: { name, url }, content, published, verified }] }',
+                        content: { 'application/json': { schema: { type: 'object' } } },
+                    },
+                },
+            },
+        },
         '/client-error': {
             post: {
                 operationId: 'reportClientError',

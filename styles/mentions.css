@@ -1,0 +1,47 @@
+/*
+ * Webmentions under a post (#457, scripts/templates/mentions.mjs): linked from a post that has
+ * some, and added by modules/webmentions.js when the first arrives.
+ */
+
+@layer sections {
+  .mentions {
+    max-width: var(--measure);
+    margin-top: var(--space-12);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--border);
+  }
+
+  .mentions__title {
+    margin: 0 0 var(--space-4);
+    font-size: var(--font-size-xl);
+  }
+
+  .mentions__list {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .mention__head,
+  .mention__content {
+    margin: 0 0 var(--space-1);
+  }
+
+  .mention__kind,
+  .mention__head time,
+  .mentions__note {
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .mention__source {
+    font-size: var(--font-size-sm);
+  }
+
+  .mentions__note {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}

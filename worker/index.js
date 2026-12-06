@@ -44,6 +44,7 @@ import { readSnapshot, writeSnapshot } from './snapshot.js';
 import { clientKind, log, nameRootSpan, recordRequest, routeLabel } from './telemetry.js';
 import { isRangedPath, serveRanged } from './ranges.js';
 import { claimsSignature, classifySignature } from './web-bot-auth.js';
+import { handleWebmention, handleWebmentions, processMentions } from './webmention.js';
 
 const GITHUB_USERNAME = 'and3rn3t';
 const CACHE_TTL_SECONDS = 300; // 5 min edge cache
@@ -120,7 +121,12 @@ export default {
             return;
         }
         await runProbe(env);
-        await Promise.allSettled([refreshActivity(env), refreshStats(env)]).then(results => {
+        await Promise.allSettled([
+            refreshActivity(env),
+            refreshStats(env),
+            // Webmentions waiting to be checked (webmention.js), a few at a time
+            processMentions(env),
+        ]).then(results => {
             for (const result of results) {
                 if (result.status === 'rejected') {
                     console.warn(
@@ -174,6 +180,8 @@ const ROUTES = new Map([
     ['/csp-report', handleCspReport],
     ['/client-error', handleClientError],
     ['/views', handleViewsRequest],
+    ['/webmention', handleWebmention],
+    ['/webmentions', handleWebmentions],
 ]);
 
 /** The deployed version's tag, else the start of its id, else null (local dev has none). */

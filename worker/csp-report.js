@@ -15,7 +15,7 @@
  * Workers-compatible: no Node built-ins.
  */
 
-import { methodNotAllowed } from './http.js';
+import { methodNotAllowed, readCapped } from './http.js';
 import { SITE_HOST } from './site-data.js';
 import { recordCsp } from './telemetry.js';
 
@@ -157,26 +157,6 @@ export function parseReports(raw) {
         });
     }
     return reports.slice(0, MAX_REPORTS);
-}
-
-/** The body as text, or null if it is larger than `max` bytes (reading stops there). */
-async function readCapped(request, max) {
-    if (Number(request.headers.get('Content-Length')) > max) return null;
-    if (!request.body) return '';
-    const reader = request.body.getReader();
-    const chunks = [];
-    let total = 0;
-    for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        total += value.byteLength;
-        if (total > max) {
-            await reader.cancel();
-            return null;
-        }
-        chunks.push(value);
-    }
-    return new Blob(chunks).text();
 }
 
 /**

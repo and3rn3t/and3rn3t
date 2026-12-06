@@ -153,6 +153,10 @@ jobs:
       - name: Send Webmentions for new or changed posts
         run: node scripts/send-webmentions.mjs
 
+      # Webmentions (#457): the verified ones, from the Worker, to show under the posts
+      - name: Copy the verified Webmentions
+        run: node scripts/update-webmentions.mjs
+
       - name: Pre-render index.html
         run: node scripts/generate-site.mjs
 
@@ -166,7 +170,7 @@ jobs:
           # Everything generate-site.mjs writes from this data, matching the generated-files check
           # in quality.yml (tests/unit/generated-files.test.js keeps the two in step)
           git add github-data.json repo-health.json lighthouse-history.json README.md og/ .github/og-inputs.sha256 \
-            posts projects status lab year changelog data/changelog.json radar data/radar.json audio data/webmentions-sent.json feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
+            posts projects status lab year changelog data/changelog.json radar data/radar.json audio data/webmentions-sent.json data/webmentions.json feed.xml sitemap.xml llms.txt index.html 404.html images/projects \
             modules/wasm/hero-core.wasm
           if git diff --cached --quiet; then
             echo "No changes to GitHub data"
