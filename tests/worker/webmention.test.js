@@ -450,9 +450,8 @@ describe('removing one by hand (scripts/webmention-remove.mjs)', () => {
 describe('the cron', () => {
     it('has its own trigger in wrangler.toml, and runs nothing else', async () => {
         const toml = readFileSync('wrangler.toml', 'utf8');
-        expect(toml).toMatch(
-            new RegExp(`crons = \\[[^\\]]*"${WEBMENTION_CRON.replace(/[*/]/g, '\\$&')}"`)
-        );
+        const crons = JSON.parse(/^crons = (\[.*\])$/m.exec(toml)[1]);
+        expect(crons).toContain(WEBMENTION_CRON);
         const { default: worker } = await import('../../worker/index.js');
         const fetchSpy = vi.fn(async () => new Response('ok'));
         vi.stubGlobal('fetch', fetchSpy);
