@@ -85,7 +85,7 @@ export function findEndpoint({ url, linkHeaders, html }) {
     }
   }
   // Comments hold no endpoint (webmention.rocks test 13); escaped markup is not a tag anyway
-  const markup = html.replace(/<!--[\s\S]*?-->/g, '');
+  const markup = withoutComments(html);
   for (const [, , attributes] of markup.matchAll(/<(link|a)\b([^>]*)>/gi)) {
     const rel = attribute(attributes, 'rel');
     const href = attribute(attributes, 'href');
@@ -95,6 +95,17 @@ export function findEndpoint({ url, linkHeaders, html }) {
     }
   }
   return null;
+}
+
+/** HTML without its comments, removed until none is left (`<!<!-- -->-- -->` leaves no comment). */
+function withoutComments(html) {
+  let text = html;
+  let previous;
+  do {
+    previous = text;
+    text = text.replace(/<!--[\s\S]*?-->/g, '');
+  } while (text !== previous);
+  return text;
 }
 
 async function fetchWithTimeout(url, init = {}) {

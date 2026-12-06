@@ -134,3 +134,11 @@ describe('planSends', () => {
         ]);
     });
 });
+
+describe('comments', () => {
+    it('leaves no endpoint behind from a nested comment', () => {
+        expect(
+            findEndpoint(page({ html: '<!<!-- x -->-- <link rel="webmention" href="/no"> -->' }))
+        ).toBeNull();
+    });
+});
