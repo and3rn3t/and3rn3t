@@ -10,7 +10,8 @@ on:
 # the automation branch half-published.
 #
 # The branch and the pull request are made with DATA_REFRESH_TOKEN (a fine-grained personal access
-# token: this repository only, Contents and Pull requests read/write), not GITHUB_TOKEN. main
+# token: this repository only, Contents and Pull requests read/write), not GITHUB_TOKEN, and only in
+# the last step: it can publish to the site, so nothing else in the job sees it (#481). main
 # requires the checks `verify`, `guard`, `scan` and `E2E result`, and GitHub does not start
 # workflows for anything GITHUB_TOKEN pushes or opens, so with it the PR could never turn green.
 # With the token the PR runs the same checks as any other, GitHub merges it when they pass
@@ -40,11 +41,13 @@ jobs:
             exit 1
           fi
 
+      # With the default token and no credential left behind (#481): the steps below fetch other
+      # people's pages and run installed packages, and DATA_REFRESH_TOKEN can publish to the site, so
+      # it is given to the last step only.
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          # The token for the push: a push made with GITHUB_TOKEN would not start the checks.
-          token: ${{ secrets.DATA_REFRESH_TOKEN }}
+          persist-credentials: false
           # Not the triggering SHA: a run queued behind another one (see `concurrency`) would
           # otherwise start from the commit before that run's merge and conflict with it.
           ref: main
@@ -181,7 +184,12 @@ jobs:
           BRANCH=automation/update-github-data
           git checkout -B "$BRANCH"
           git commit -m "chore: update GitHub data, featured projects, and OG images - $(date -u +"%Y-%m-%d")"
-          git push --force origin "$BRANCH"
+          # The token reaches git for this one push only (#481): the checkout keeps no credential, so
+          # the steps before this one never had it on disk
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$AUTH"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" \
+            push --force origin "$BRANCH"
 
           PR=$(gh pr list --head "$BRANCH" --base main --json number -q '.[0].number')
           if [ -z "$PR" ]; then
