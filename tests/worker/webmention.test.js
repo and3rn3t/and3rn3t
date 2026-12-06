@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it, vi } from 'vitest';
 
+import { WAITING_SQL, approvalSql } from '../../scripts/webmention-approve.mjs';
 import { REMOVED_REASON as SCRIPT_REASON, removalSql } from '../../scripts/webmention-remove.mjs';
 import { parseSource, plainText, sameTarget } from '../../worker/webmention-parse.js';
 import {
@@ -49,6 +50,14 @@ function d1() {
         exec: sql => db.exec(sql),
     };
 }
+
+/** What `pnpm webmention:approve <source>` runs, against the test database. */
+const approve = (env, source, now = new Date()) =>
+    env.WEBMENTIONS_DB.exec(approvalSql(source, now));
+const listAll = async (env, options) =>
+    (
+        await handleWebmentions(new Request('https://andernet.dev/api/webmentions'), env, options)
+    ).json();
 
 const envWith = (extra = {}) => ({ WEBMENTIONS_RECEIVE: 'on', WEBMENTIONS_DB: d1(), ...extra });
 const post = (body, headers = {}) =>
@@ -414,6 +423,7 @@ describe('the blocklist, after the fact (#476)', () => {
         const env = envWith();
         await handleWebmention(post({ source: SOURCE, target: POST }), env);
         await processMentions(env, { fetcher: page(`<a href="${POST}">x</a>`) });
+        approve(env, SOURCE);
         const list = async blocklist =>
             (
                 await (
@@ -472,6 +482,7 @@ describe('GET /webmentions', () => {
         await processMentions(env, {
             fetcher: async url => page(url === SOURCE ? `<a href="${POST}">x</a>` : 'no link')(),
         });
+        approve(env, SOURCE);
         const response = await handleWebmentions(
             new Request(`https://andernet.dev/api/webmentions?target=${encodeURIComponent(POST)}`),
             env
@@ -489,6 +500,96 @@ describe('GET /webmentions', () => {
             await handleWebmentions(new Request('https://andernet.dev/api/webmentions'), env)
         ).json();
         expect(all.mentions).toHaveLength(1);
+    });
+});
+
+describe('approval (#476)', () => {
+    const OTHER = 'https://blog.example/notes/2';
+    const links = page(`<a href="${POST}">x</a>`);
+
+    it("holds a site's first mention until it is approved, and counts it as waiting", async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env);
+        await processMentions(env, { fetcher: links });
+        expect(env.WEBMENTIONS_DB.rows()[0]).toMatchObject({
+            status: 'verified',
+            approved_at: null,
+        });
+        expect(await listAll(env)).toMatchObject({ mentions: [], awaiting: 1 });
+        // The waiting count says how many, never who or what
+        expect(JSON.stringify(await listAll(env))).not.toContain('blog.example');
+
+        approve(env, `${SOURCE}#frag`, new Date('2026-12-07T00:00:00Z'));
+        const after = await listAll(env);
+        expect(after.mentions.map(mention => mention.source)).toEqual([SOURCE]);
+        expect(after.awaiting).toBe(0);
+    });
+
+    it('approves the later mentions of an approved site as they are verified, and no other site', async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env);
+        await processMentions(env, { fetcher: links });
+        approve(env, SOURCE);
+        await handleWebmention(post({ source: OTHER, target: POST }), env);
+        await handleWebmention(post({ source: 'https://blog.example.evil/x', target: POST }), env);
+        await processMentions(env, { fetcher: links });
+        const approved = Object.fromEntries(
+            env.WEBMENTIONS_DB.rows().map(row => [row.source, row.approved_at !== null])
+        );
+        expect(approved).toEqual({
+            [SOURCE]: true,
+            [OTHER]: true,
+            'https://blog.example.evil/x': false,
+        });
+    });
+
+    it('keeps an approval through a weekly recheck', async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env);
+        await processMentions(env, { fetcher: links, now: new Date('2026-12-01T00:00:00Z') });
+        approve(env, SOURCE, new Date('2026-12-01T01:00:00Z'));
+        await processMentions(env, { fetcher: links, now: new Date('2026-12-09T00:00:00Z') });
+        expect(env.WEBMENTIONS_DB.rows()[0].approved_at).toBe('2026-12-01T01:00:00.000Z');
+    });
+
+    it('does not count a blocked host as waiting', async () => {
+        const env = envWith();
+        await handleWebmention(post({ source: SOURCE, target: POST }), env);
+        await processMentions(env, { fetcher: links });
+        expect((await listAll(env, { blocklist: ['blog.example'] })).awaiting).toBe(0);
+    });
+
+    it('the script approves only verified rows from that source, quoted safely, and lists the waiting', () => {
+        expect(
+            approvalSql("https://blog.example/it's#frag", new Date('2026-12-01T00:00:00Z'))
+        ).toBe(
+            "UPDATE mentions SET approved_at = '2026-12-01T00:00:00.000Z' WHERE source = 'https://blog.example/it''s' AND status = 'verified' AND approved_at IS NULL;"
+        );
+        expect(() => approvalSql('javascript:alert(1)')).toThrow('http(s)');
+        expect(WAITING_SQL).toContain("status = 'verified' AND approved_at IS NULL");
+    });
+
+    it('the migration counts the mentions already up as approved', () => {
+        const db = new DatabaseSync(':memory:');
+        const files = readdirSync('migrations').sort();
+        for (const file of files.filter(name => name < '0003')) {
+            db.exec(readFileSync(`migrations/${file}`, 'utf8'));
+        }
+        db.exec(`INSERT INTO mentions (source, target, status, received_at, checked_at) VALUES
+            ('https://a.example/', '${POST}', 'verified', '2026-12-01', '2026-12-02'),
+            ('https://b.example/', '${POST}', 'pending', '2026-12-01', NULL)`);
+        for (const file of files.filter(name => name >= '0003')) {
+            db.exec(readFileSync(`migrations/${file}`, 'utf8'));
+        }
+        expect(
+            db
+                .prepare('SELECT source, approved_at FROM mentions ORDER BY id')
+                .all()
+                .map(row => ({ ...row }))
+        ).toEqual([
+            { source: 'https://a.example/', approved_at: '2026-12-02' },
+            { source: 'https://b.example/', approved_at: null },
+        ]);
     });
 });
 

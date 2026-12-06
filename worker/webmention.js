@@ -10,8 +10,13 @@
  * repost or mention). A verified mention is checked again a week later; a source that stops
  * linking, or is gone, takes its mention down.
  *
- * GET /webmentions (optional ?target=<post URL>) lists the verified mentions, newest first. The
- * daily data workflow copies them into the site, and a post page asks for newer ones.
+ * GET /webmentions (optional ?target=<post URL>) lists the verified and approved mentions, newest
+ * first, and how many verified ones wait for approval. The daily data workflow copies them into the
+ * site, and a post page asks for newer ones.
+ *
+ * Approval (#476): a site's first verified mention waits until `pnpm webmention:approve` (the weekly
+ * digest says how many are waiting). Once a site has an approved mention, its later ones are
+ * approved as they are verified.
  *
  * Bounded everywhere (#475, #476, #477): a source is a site name on the default port with no
  * credentials, and every redirect is checked the same way; only an HTML page is read, and only the
@@ -52,6 +57,12 @@ export const REMOVED_REASON = 'Removed by hand.';
 const USER_AGENT = 'andernet.dev Webmention receiver (+https://andernet.dev/)';
 const POST_PATH = /^\/posts\/[a-z0-9-]+\/$/;
 const HTML_TYPE = /^(?:text\/html|application\/xhtml\+xml)\b/i;
+
+/** "https://blog.example/": what makes two sources the same site, for queue limits and approval. */
+const siteOf = source => {
+    const { protocol, host } = new URL(source);
+    return `${protocol}//${host}/`;
+};
 
 const text = (body, status, request, headers = {}) =>
     new Response(body, {
@@ -163,8 +174,7 @@ async function isPublishedPost(target, env) {
 
 /** How full the queue is: pending mentions in all, and from the source's own site. */
 async function queueFill(db, source) {
-    const { protocol, host } = new URL(source);
-    const prefix = `${protocol}//${host}/`;
+    const prefix = siteOf(source);
     const { results } = await db
         .prepare(
             `SELECT COUNT(*) AS pending, COALESCE(SUM(substr(source, 1, length(?1)) = ?1), 0) AS site
@@ -418,11 +428,17 @@ export async function processMentions(
             .bind(nowIso, mention.id)
             .run();
         const { status, reason, entry } = await checkMention(mention, fetcher);
+        // A verified mention is approved at once if its site already has an approved one (#476)
         const update = entry
             ? db
                   .prepare(
                       `UPDATE mentions SET status = ?1, reason = NULL, checked_at = ?2, kind = ?3,
-                         author_name = ?4, author_url = ?5, content = ?6, published = ?7 WHERE id = ?8`
+                         author_name = ?4, author_url = ?5, content = ?6, published = ?7,
+                         approved_at = COALESCE(approved_at, CASE WHEN EXISTS (
+                           SELECT 1 FROM mentions AS other WHERE other.approved_at IS NOT NULL
+                             AND substr(other.source, 1, length(?9)) = ?9
+                         ) THEN ?2 END)
+                       WHERE id = ?8`
                   )
                   .bind(
                       status,
@@ -432,7 +448,8 @@ export async function processMentions(
                       entry.authorUrl,
                       entry.content,
                       entry.published,
-                      mention.id
+                      mention.id,
+                      siteOf(mention.source)
                   )
             : db
                   .prepare(
@@ -456,7 +473,9 @@ export const publicMention = row => ({
 });
 
 /**
- * GET /webmentions. A blocked host's mentions are left out at once, before the cron takes them down.
+ * GET /webmentions. Only approved mentions are listed, and `awaiting` counts the verified ones that
+ * wait for approval (a number only: what they say is not published until approved). A blocked
+ * host's mentions are left out at once, before the cron takes them down.
  * @param {Request} request
  * @param {{ WEBMENTIONS_DB?: D1Database }} env
  * @param {{ blocklist?: string[] }} [options]
@@ -472,18 +491,24 @@ export async function handleWebmentions(request, env, { blocklist = BLOCKLIST.ho
         target = checked.target;
     }
     if (!env.WEBMENTIONS_DB) return text('Webmentions are not available right now.', 503, request);
+    const listed = "status = 'verified' AND approved_at IS NOT NULL";
     const query = target
         ? env.WEBMENTIONS_DB.prepare(
-              "SELECT * FROM mentions WHERE status = 'verified' AND target = ?1 ORDER BY received_at DESC LIMIT 200"
+              `SELECT * FROM mentions WHERE ${listed} AND target = ?1 ORDER BY received_at DESC LIMIT 200`
           ).bind(target)
         : env.WEBMENTIONS_DB.prepare(
-              "SELECT * FROM mentions WHERE status = 'verified' ORDER BY received_at DESC LIMIT 500"
+              `SELECT * FROM mentions WHERE ${listed} ORDER BY received_at DESC LIMIT 500`
           );
-    const { results } = await query.all();
-    const mentions = results
-        .filter(row => !isBlocked(hostOf(row.source), blocklist))
-        .map(publicMention);
-    const response = cacheableJson({ target, mentions }, 300);
+    const [{ results }, waiting] = await Promise.all([
+        query.all(),
+        env.WEBMENTIONS_DB.prepare(
+            "SELECT source FROM mentions WHERE status = 'verified' AND approved_at IS NULL"
+        ).all(),
+    ]);
+    const visible = row => !isBlocked(hostOf(row.source), blocklist);
+    const mentions = results.filter(visible).map(publicMention);
+    const awaiting = waiting.results.filter(visible).length;
+    const response = cacheableJson({ target, mentions, awaiting }, 300);
     for (const [name, value] of Object.entries(corsHeaders(request))) {
         response.headers.set(name, value);
     }

@@ -1,7 +1,7 @@
 /**
  * The weekly "week in review" issue (#452): one place for the state of the site, so it doesn't
  * take five dashboards. Plain data, no model: the live numbers from /api/stats and /api/edge, and
- * from GitHub the week's deploys, red runs on main, re-run PR checks (a flake signal), the
+ * the number of Webmentions waiting for approval from /api/webmentions, and from GitHub the week's deploys, red runs on main, re-run PR checks (a flake signal), the
  * scheduled checks, open Renovate PRs and the plans' progress.
  *
  * weekly-digest.yml runs it every Monday and opens the issue. Each source that fails is "no data",
@@ -73,6 +73,14 @@ export function renderDigest(data, { now, since }) {
   // The site
   const site = [];
   if (data.edge?.version) site.push(`- Live Worker: \`${data.edge.version}\``);
+  // A site's first Webmention is not listed until it is approved (#476); this is where that is seen
+  if (typeof data.webmentions?.awaiting === 'number') {
+    site.push(
+      data.webmentions.awaiting
+        ? `- Webmentions waiting for approval: **${data.webmentions.awaiting}** (\`pnpm webmention:approve --list\`)`
+        : '- Webmentions waiting for approval: none'
+    );
+  }
   const stats = data.stats;
   if (stats) {
     const uptime = uptimeSince(stats.uptime?.days, sinceDay);
@@ -228,47 +236,50 @@ async function gatherDigest({ token, since }) {
   const created = `created=>=${since.toISOString().slice(0, 10)}`;
   const runs = path => gh(path).then(body => body.workflow_runs);
 
-  const [edge, stats, deploys, redOnMain, prRuns, scheduled, pulls, plans] = await Promise.all([
-    attempt('edge', () => json(`${SITE}/api/edge`)),
-    attempt('stats', () => json(`${SITE}/api/stats`)),
-    attempt('deploys', () =>
-      runs(
-        `repos/${REPO}/actions/workflows/deploy-site.yml/runs?branch=main&${created}&per_page=50`
-      )
-    ),
-    attempt('red runs', () =>
-      runs(`repos/${REPO}/actions/runs?branch=main&status=failure&${created}&per_page=100`)
-    ),
-    attempt('PR runs', () =>
-      runs(`repos/${REPO}/actions/runs?event=pull_request&${created}&per_page=100`)
-    ),
-    attempt('scheduled', () =>
-      Promise.all(
-        SCHEDULED.map(async workflow => ({
-          workflow,
-          run:
-            (
-              await runs(
-                `repos/${REPO}/actions/workflows/${workflow}/runs?status=completed&per_page=1`
-              )
-            )[0] ?? null,
-        }))
-      )
-    ),
-    attempt('pull requests', () => gh(`repos/${REPO}/pulls?state=open&per_page=100`)),
-    attempt('plans', () =>
-      Promise.all(
-        PLANS.map(async number => {
-          const issue = await gh(`repos/${REPO}/issues/${number}`);
-          return { number, title: issue.title, ...progress(issue.body ?? '') };
-        })
-      )
-    ),
-  ]);
+  const [edge, stats, webmentions, deploys, redOnMain, prRuns, scheduled, pulls, plans] =
+    await Promise.all([
+      attempt('edge', () => json(`${SITE}/api/edge`)),
+      attempt('webmentions', () => json(`${SITE}/api/webmentions`)),
+      attempt('stats', () => json(`${SITE}/api/stats`)),
+      attempt('deploys', () =>
+        runs(
+          `repos/${REPO}/actions/workflows/deploy-site.yml/runs?branch=main&${created}&per_page=50`
+        )
+      ),
+      attempt('red runs', () =>
+        runs(`repos/${REPO}/actions/runs?branch=main&status=failure&${created}&per_page=100`)
+      ),
+      attempt('PR runs', () =>
+        runs(`repos/${REPO}/actions/runs?event=pull_request&${created}&per_page=100`)
+      ),
+      attempt('scheduled', () =>
+        Promise.all(
+          SCHEDULED.map(async workflow => ({
+            workflow,
+            run:
+              (
+                await runs(
+                  `repos/${REPO}/actions/workflows/${workflow}/runs?status=completed&per_page=1`
+                )
+              )[0] ?? null,
+          }))
+        )
+      ),
+      attempt('pull requests', () => gh(`repos/${REPO}/pulls?state=open&per_page=100`)),
+      attempt('plans', () =>
+        Promise.all(
+          PLANS.map(async number => {
+            const issue = await gh(`repos/${REPO}/issues/${number}`);
+            return { number, title: issue.title, ...progress(issue.body ?? '') };
+          })
+        )
+      ),
+    ]);
 
   return {
     edge,
     stats,
+    webmentions,
     deploys,
     redOnMain,
     reruns: prRuns?.filter(run => run.run_attempt > 1) ?? null,

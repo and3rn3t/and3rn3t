@@ -61,6 +61,7 @@ describe('renderDigest', () => {
         const body = renderDigest(
             {
                 edge: { version: '17d17a8' },
+                webmentions: { mentions: [], awaiting: 2 },
                 stats: {
                     uptime: { days: [{ day: '2026-12-01', probes: 100, ok: 100 }] },
                     api: { last7d: { p50Ms: 4, p95Ms: 200, errorRate: 0 } },
@@ -95,6 +96,9 @@ describe('renderDigest', () => {
             { now, since }
         );
         expect(body).toContain('- Live Worker: `17d17a8`');
+        expect(body).toContain(
+            '- Webmentions waiting for approval: **2** (`pnpm webmention:approve --list`)'
+        );
         expect(body).toContain('- Uptime: **100%** (100 probes, 0 failed)');
         expect(body).toContain(
             '- MCP: 13 tool calls, 1 error (most: `list_posts` 10, `get_post` 3)'
