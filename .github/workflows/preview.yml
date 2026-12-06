@@ -74,8 +74,10 @@ jobs:
             --message "Preview of #$PR at ${SHA:0:7}" | tee "$RUNNER_TEMP/upload.log"
           url=$(grep -oE 'https://pr-[0-9]+-[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/upload.log" | head -1)
           if [ -z "$url" ]; then
-            echo "::error::The upload printed no preview alias URL"
-            exit 1
+            # Version URLs are a Worker setting that only `wrangler deploy` applies (preview_urls in
+            # wrangler.toml); until a deploy has turned them on, the upload works but has no URL.
+            echo "::warning::Uploaded, but Version URLs are off for the Worker, so there is no preview to check. The next deploy from main turns them on (preview_urls = true)."
+            exit 0
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
 

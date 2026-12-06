@@ -297,7 +297,8 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   shares the production bindings**, so `previewEnv()` gives a request to a preview host inert writers: no data points,
   view counts read but never added to, read-only KV, no presence room, no webmention receive. A new binding that writes
   must be made inert there too (`tests/worker/preview.test.js`); one written only by a cron, like `STATUS_DB`, needs
-  nothing, since a version never runs the crons. `preview_urls = true` stays set when #484 turns
+  nothing, since a version never runs the crons. `preview_urls = true` is applied only by `wrangler deploy`, not by an upload (until a deploy has turned Version URLs on, the job
+  warns and skips the screenshots); it stays set when #484 turns
   `workers_dev` off.
 - **Webmentions** (#457; `worker/webmention.js`, D1 `andernet-webmentions`): `POST /api/webmention` queues a mention, its own cron
   (`WEBMENTION_CRON`, separate from the probe's) checks a few at a time, `GET /api/webmentions` lists the verified and approved ones, and `awaiting`, how many wait. A source is a stranger's
