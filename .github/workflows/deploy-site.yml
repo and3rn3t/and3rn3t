@@ -70,7 +70,7 @@ jobs:
   # cannot ship stale generated files or a broken reference. E2E runs on the PR (e2e.yml).
   verify:
     name: Lint, unit tests, refs, generated files
-    uses: and3rn3t/.github/.github/workflows/reusable-node-verify.yml@8a80886dd713ea6e0677829ab44c04ce6674f7f3 # v1
+    uses: and3rn3t/.github/.github/workflows/reusable-node-verify.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
     with:
       command: pnpm validate && pnpm check:generated
       package-manager: pnpm
@@ -141,7 +141,7 @@ jobs:
     needs: deploy
     permissions:
       contents: read
-    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@8a80886dd713ea6e0677829ab44c04ce6674f7f3 # v1
+    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
     with:
       url: https://andernet.dev
       config-path: .lighthouserc.cjs
@@ -151,7 +151,7 @@ jobs:
     needs: deploy
     permissions:
       contents: read
-    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@8a80886dd713ea6e0677829ab44c04ce6674f7f3 # v1
+    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
     with:
       url: https://andernet.dev
       config-path: .lighthouserc.mobile.cjs
