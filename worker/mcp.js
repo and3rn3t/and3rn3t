@@ -9,6 +9,7 @@
 
 import { McpServer } from '@modelcontextprotocol/server';
 import { createMcpHandler } from 'agents/mcp/server';
+import { SERVER_ICONS, SERVER_VERSION } from './mcp-meta.js';
 import { SITE_ORIGIN } from './site-data.js';
 import { registerPromptsAndResources } from './mcp/prompts-resources.js';
 import { registerExperience, registerProfile } from './mcp/profile.js';
@@ -19,16 +20,9 @@ import { registerSiteChanges } from './mcp/site-changes.js';
 import { registerSiteHealth } from './mcp/site-health.js';
 
 const SERVER_NAME = 'andernet-portfolio';
-// Bump it (minor) whenever a tool is added, removed or changes its schema: clients can keep a server's
-// tool list until its version changes, and a new tool at the same version may never reach them
-// (tests/worker/mcp.test.js pins the two together).
-export const SERVER_VERSION = '1.5.0';
-// The mark a client shows beside the server's name: the green "agent" tile that
-// scripts/brand-mark.mjs draws (`pnpm build:brand`). PNG first, since SVG support is optional.
-export const SERVER_ICONS = [
-    { src: `${SITE_ORIGIN}/icons/agent-512.png`, mimeType: 'image/png', sizes: ['512x512'] },
-    { src: `${SITE_ORIGIN}/icons/agent.svg`, mimeType: 'image/svg+xml', sizes: ['any'] },
-];
+// The version and icons live in worker/mcp-meta.js, which the discovery documents read without
+// loading this module (#413); re-exported here for the tests
+export { SERVER_ICONS, SERVER_VERSION };
 
 /**
  * @param {object} env - the Worker's bindings (SITE_ORIGIN overrides where content is read)

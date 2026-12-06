@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SERVER_VERSION, handleMcp } from '../../worker/mcp.js';
 import { PROMPTS } from '../../worker/mcp-content.js';
+import { PROMPT_NAMES } from '../../worker/mcp-meta.js';
 import { htmlToText, loadJson } from '../../worker/site-data.js';
 
 const FILES = {
@@ -465,6 +466,10 @@ describe('the MCP server', () => {
                 arguments: { role: 'x'.repeat(201) },
             });
             expect(long.message.error).toBeDefined();
+        });
+
+        it('the discovery documents name the same prompts (worker/mcp-meta.js)', () => {
+            expect(PROMPT_NAMES).toEqual(PROMPTS.map(prompt => prompt.name));
         });
 
         it('every tool a prompt names is a tool the server has', async () => {
