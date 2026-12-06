@@ -14,7 +14,7 @@
  *   llms.txt                 - the projects, posts and work history as a Markdown link list,
  *                              for language models and agents (https://llmstxt.org)
  *
- * Inputs: projects-data.json, experience-data.json, posts-data.json and, for which repos are
+ * Inputs: projects-data.json, experience-data.json, posts-data.json, data/related.json (#417) and, for which repos are
  * starred, github-data.json. Live numbers (stars, last push, stats) are NOT baked in: the
  * service worker's build id hashes every *.html file, so a page that changed daily would
  * evict every visitor's cache daily. The browser fills those in (modules/projects.js).
@@ -54,6 +54,7 @@ import { renderChangelogFeed, renderChangelogPage } from './templates/changelog-
 import { renderPodcastFeed } from './templates/podcast.mjs';
 import { renderRadarPage } from './templates/radar-page.mjs';
 import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
+import { relatedLinks } from './templates/related.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -64,6 +65,27 @@ posts.sort((a, b) => b.date.localeCompare(a.date));
 const esc = escapeHtml;
 
 const postUrl = post => `${SITE}/posts/${post.slug}/`;
+
+// ── Related links (data/related.json, written by scripts/related.mjs, #417) ──────────────────
+// Every post and project page by key, so a page's related keys become links; no file, no links
+const relatedFile = join(ROOT, 'data', 'related.json');
+const relatedKeys = existsSync(relatedFile)
+  ? JSON.parse(readFileSync(relatedFile, 'utf8')).related
+  : {};
+const relatedPages = new Map([
+  ...posts.map(post => [
+    `posts/${post.slug}`,
+    { href: `/posts/${post.slug}/`, title: post.title, kind: 'Post', summary: post.summary },
+  ]),
+  ...projectPages(
+    JSON.parse(readFileSync(join(ROOT, 'projects-data.json'), 'utf8')),
+    JSON.parse(readFileSync(join(ROOT, 'github-data.json'), 'utf8'))
+  ).map(view => [
+    `projects/${view.pageSlug}`,
+    { href: view.pageUrl, title: view.displayName, kind: 'Project', summary: view.description },
+  ]),
+]);
+const relatedFor = key => relatedLinks(relatedKeys[key], relatedPages);
 
 const rfc822 = dateStr => new Date(`${dateStr}T00:00:00Z`).toUTCString().replace('GMT', '+0000');
 
@@ -97,6 +119,7 @@ posts.forEach((post, index) => {
         : undefined,
       audio: audioManifest[post.slug],
       mentions: mentionsByTarget.get(postUrl(post)) ?? [],
+      related: relatedFor(`posts/${post.slug}`),
     })
   );
   console.log(`  wrote posts/${post.slug}/index.html`);
@@ -264,6 +287,7 @@ pageViews.forEach((view, index) => {
       prev: pageViews[index - 1] ?? null,
       next: pageViews[index + 1] ?? null,
       image,
+      related: relatedFor(`projects/${view.pageSlug}`),
     })
   );
 });

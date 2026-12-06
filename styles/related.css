@@ -1,0 +1,64 @@
+/*
+ * "Related" at the foot of a post or project page (#417, scripts/templates/related.mjs). Linked
+ * only from a page that has related links.
+ */
+
+@layer sections {
+  .related {
+    margin-top: var(--space-12);
+    padding-top: var(--space-8);
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  .related__title-heading {
+    margin: 0 0 var(--space-4);
+    font-size: var(--font-size-xl);
+  }
+
+  .related__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .related__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .related__link:hover {
+    border-color: var(--accent);
+  }
+
+  .related__title {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .related__link:hover .related__title {
+    color: var(--accent);
+  }
+
+  .related__summary {
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-snug);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .related__link {
+      transition: none;
+    }
+  }
+}
