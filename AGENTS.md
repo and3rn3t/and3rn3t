@@ -36,7 +36,7 @@ Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`,
   `/stats` into `VIEWS_KV` under `snapshot:*`; requests read a snapshot up to 15 minutes old and only build the answer
   themselves when there is none (the Cache API alone was per location and almost always cold). A failed refresh never
   replaces a good snapshot.
-  `MCP_LIMITER`, `PRESENCE_LIMITER` and `CSP_LIMITER` are Rate Limiting bindings (approximate, per location; absent locally)
+  `MCP_LIMITER`, `PRESENCE_LIMITER`, `CSP_LIMITER`, `WEBMENTION_LIMITER` and `VIEWS_LIMITER` (a `POST /views` count, which also refuses another site's `Origin`, #483) are Rate Limiting bindings (approximate, per location; absent locally)
 - Tests: Vitest unit + worker (`tests/unit`, `tests/worker`) and Playwright e2e + axe (`tests/e2e`, served from the raw source like production)
 - Shared browser/Worker helpers live in `modules/utils/` (`html.js` escaping, `activity.js`, `data.js`, `icon.js`, `while-visible.js`); the Worker imports them too
 - CI workflows (`.github/workflows/`):

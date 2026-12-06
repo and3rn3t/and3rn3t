@@ -124,6 +124,15 @@ namespace_id = "11305"
   limit = 10
   period = 60
 
+# The view count (#483): a page counts itself once a visit; more than this from one address is not
+# a visitor
+[[ratelimits]]
+name = "VIEWS_LIMITER"
+namespace_id = "11306"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
 [[ratelimits]]
 name = "CSP_LIMITER"
 namespace_id = "11304"

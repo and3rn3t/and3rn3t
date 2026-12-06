@@ -14,6 +14,7 @@
  */
 
 import { jsonResponse, methodNotAllowed, preflight } from './http.js';
+import { isAllowedOrigin } from './origin.js';
 
 // Only these pages are counted. The slug is never used to create a KV key from user input.
 const KNOWN_PAGES = new Set(['home']);
@@ -34,6 +35,24 @@ export async function handleViewsRequest(request, env) {
 
     if (request.method !== 'POST' && request.method !== 'GET') {
         return methodNotAllowed(request, 'GET, POST, OPTIONS');
+    }
+
+    // A count is the site's own page counting itself (#483): a browser on another site sends its
+    // own Origin, which is refused, and any one address may count only so often
+    if (request.method === 'POST') {
+        const origin = request.headers.get('Origin');
+        if (origin && !isAllowedOrigin(origin)) {
+            return jsonResponse({ error: 'forbidden' }, request, 403);
+        }
+        if (env.VIEWS_LIMITER) {
+            const key = `views:${request.headers.get('CF-Connecting-IP') ?? 'unknown'}`;
+            const { success } = await env.VIEWS_LIMITER.limit({ key });
+            if (!success) {
+                const limited = jsonResponse({ error: 'rate_limited' }, request, 429);
+                limited.headers.set('Retry-After', '60');
+                return limited;
+            }
+        }
     }
 
     // The Durable Object counts atomically. Without its binding (local dev) the old KV path

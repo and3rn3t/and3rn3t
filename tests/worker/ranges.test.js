@@ -54,6 +54,30 @@ describe('serveRanged', () => {
         expect(store.fetch.mock.calls[0][0].headers.get('Range')).toBeNull();
     });
 
+    it('streams the slice when the asset says its size, and stops reading after it (#483)', async () => {
+        let pulled = 0;
+        const chunks = Array.from({ length: 10 }, (_, i) => FILE.slice(i * 10, i * 10 + 10));
+        const store = {
+            fetch: async () =>
+                new Response(
+                    new ReadableStream({
+                        pull(controller) {
+                            const chunk = chunks[pulled];
+                            pulled += 1;
+                            if (chunk) controller.enqueue(chunk);
+                            else controller.close();
+                        },
+                    }),
+                    { headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': '100' } }
+                ),
+        };
+        const response = await serveRanged(get({ Range: 'bytes=15-34' }), store);
+        expect(response.status).toBe(206);
+        expect(response.headers.get('Content-Range')).toBe('bytes 15-34/100');
+        expect([...new Uint8Array(await response.arrayBuffer())]).toEqual([...FILE.slice(15, 35)]);
+        expect(pulled).toBeLessThan(10);
+    });
+
     it('serves the whole file as 200 with Accept-Ranges when no range is asked for', async () => {
         const response = await serveRanged(get(), assets());
         expect(response.status).toBe(200);
