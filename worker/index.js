@@ -34,7 +34,6 @@ import { discoveryResponse } from './discovery.js';
 import { handleViewsRequest } from './engagement.js';
 import { BROWSER_CHECK_CRON, runBrowserCheck } from './browser-check.js';
 import { cacheableJson, guardGet, jsonResponse } from './http.js';
-import { handleMcp } from './mcp.js';
 import { handleClientError } from './client-error.js';
 import { handleCspReport } from './csp-report.js';
 import { handlePresenceRequest } from './presence.js';
@@ -398,6 +397,9 @@ async function serveMcp(request, env, ctx) {
             return limited;
         }
     }
+    // Loaded here, not at the top: the MCP SDK and zod build their schemas when loaded, which was
+    // most of the start-up time of every isolate, including those that never see /mcp (#413)
+    const { handleMcp } = await import('./mcp.js');
     return handleMcp(request, env, ctx, {
         getActivity: () => loadActivity(env),
         getStats: () => loadStats(env),

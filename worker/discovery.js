@@ -15,8 +15,7 @@
  * Workers-compatible: standard fetch/Web Crypto only.
  */
 
-import { SERVER_ICONS, SERVER_VERSION } from './mcp.js';
-import { PROMPTS, postUri, projectUri } from './mcp-content.js';
+import { PROMPT_NAMES, SERVER_ICONS, SERVER_VERSION, postUri, projectUri } from './mcp-meta.js';
 import { SITE_ORIGIN } from './site-data.js';
 
 const SKILL_NAME = 'andernet-portfolio';
@@ -111,7 +110,7 @@ export const serverCard = () => ({
     transport: { type: 'streamable-http', endpoint: `${SITE_ORIGIN}/mcp` },
     authentication: { required: false },
     capabilities: { tools: {}, prompts: {}, resources: {} },
-    prompts: PROMPTS.map(prompt => prompt.name),
+    prompts: PROMPT_NAMES,
     resourceTemplates: [postUri('{slug}'), projectUri('{name}')],
     tools: [
         'get_profile',

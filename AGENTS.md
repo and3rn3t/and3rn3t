@@ -30,6 +30,11 @@ Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`,
     - **Keep in step:** a new or renamed tool, prompt or API path also updates the server card, `SKILL_MD` and the OpenAPI
       document; a prompt or resource change bumps `SERVER_VERSION` (tests pin the lists to it); a new app tool needs its own
       `ui://` resource, an `outputSchema` and `qa-live`'s tool count.
+    - **Loaded only for `/mcp`** (#413): `worker/index.js` imports `mcp.js` inside `serveMcp`, and the discovery documents
+      read `worker/mcp-meta.js` (version, icons, prompt names, resource URIs), so no other request loads the MCP SDK or zod,
+      which build their schemas when loaded (start-up CPU went from about 23 ms to about 9 ms). `SERVER_VERSION` lives there
+      now. `tests/worker/startup-imports.test.js` fails if a static import from `index.js` reaches zod, the SDK, `agents`
+      or puppeteer.
   - **Agent-discovery documents** (`worker/discovery.js`): `/.well-known/api-catalog`, `mcp/server-card.json`,
     `agent-skills/`, `ai-catalog.json` and `/api/openapi.json`. Each needs its own entry in `run_worker_first`;
     `tests/worker/discovery.test.js` fails when a document or `/mcp` is not routed.

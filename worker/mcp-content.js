@@ -7,14 +7,12 @@
  */
 
 import { z } from 'zod';
+import { RESOURCE_SCHEME, postUri, projectUri } from './mcp-meta.js';
 import { SITE_ORIGIN, htmlToText } from './site-data.js';
 
-export const RESOURCE_SCHEME = 'portfolio://';
+// Defined in worker/mcp-meta.js, which the discovery documents read without zod (#413)
+export { RESOURCE_SCHEME, postUri, projectUri };
 export const MARKDOWN = 'text/markdown';
-
-/** The URI of a post or a project as a resource. */
-export const postUri = slug => `${RESOURCE_SCHEME}posts/${slug}`;
-export const projectUri = name => `${RESOURCE_SCHEME}projects/${name}`;
 
 /**
  * Prompts. Each tells the model which tools to use and what to leave unsaid; the arguments are
