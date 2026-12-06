@@ -363,6 +363,11 @@ export const openApi = () => ({
                                     description:
                                         'tool, calls, errors for each MCP tool used in 7 days; empty when none, null when it could not be read',
                                 },
+                                history: {
+                                    type: ['array', 'null'],
+                                    description:
+                                        'day, probes, ok, p95Ms: up to 365 days with probes, oldest first, from the daily roll-up in D1; null when it could not be read',
+                                },
                                 mcpClients: {
                                     type: ['array', 'null'],
                                     description:

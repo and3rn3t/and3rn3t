@@ -105,6 +105,15 @@ database_name = "andernet-webmentions"
 database_id = "e342dd40-973f-490e-9b82-8d655db6bbff"
 migrations_dir = "migrations"
 
+# A year of status history (#418, worker/status-history.js): one row per day, rolled up by the
+# five-minute cron. Apply a new migration with
+# `wrangler d1 migrations apply andernet-status --remote` before deploying.
+[[d1_databases]]
+binding = "STATUS_DB"
+database_name = "andernet-status"
+database_id = "b542a7ca-e6c1-4564-9544-2fb6dada1e3d"
+migrations_dir = "migrations/status"
+
 [[ratelimits]]
 name = "MCP_LIMITER"
 namespace_id = "11301"
