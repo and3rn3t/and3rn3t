@@ -15,7 +15,12 @@ import { DurableObject } from 'cloudflare:workers';
 import { methodNotAllowed } from './http.js';
 import { isAllowedOrigin } from './origin.js';
 
-/** More than this many open pages and new ones are turned away: the object is one thread. */
+/**
+ * More than this many open pages and new ones are turned away: the object is one thread. One
+ * address can fill them in about 25 minutes (PRESENCE_LIMITER counts per minute). Accepted (#483):
+ * the effect is a wrong count and a 503 for presence only, and a per-address cap would need a
+ * hashed address per socket, which this object promises not to keep.
+ */
 export const MAX_SOCKETS = 500;
 const OPEN = 1;
 
