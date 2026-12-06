@@ -10,6 +10,7 @@ import {
     blockedSource,
     directiveName,
     handleCspReport,
+    isPagePath,
     pageOf,
     parseReports,
     sinkName,
@@ -308,6 +309,25 @@ describe('Trusted Types reports', () => {
     });
 });
 
+describe('which paths are pages', () => {
+    it('takes directories and .html files, and nothing under /api/ or /mcp', () => {
+        for (const path of ['/', '/posts/x/', '/status/', '/404.html']) {
+            expect(isPagePath(path)).toBe(true);
+        }
+        for (const path of [
+            '',
+            '/feed.xml',
+            '/posts/podcast.xml',
+            '/api/webmention',
+            '/api/x/',
+            '/mcp',
+            '/llms.txt',
+        ]) {
+            expect(isPagePath(path)).toBe(false);
+        }
+    });
+});
+
 describe('POST /api/csp-report', () => {
     it('records one data point per report: a directive, a host and a path, nothing else', async () => {
         const env = envWithMetrics();
@@ -355,6 +375,23 @@ describe('POST /api/csp-report', () => {
             env
         );
         await handleCspReport(post(legacy({ 'document-uri': 'nonsense' })), env);
+        expect(env.METRICS.writeDataPoint).not.toHaveBeenCalled();
+    });
+
+    it("ignores a report from a feed or an API answer: that is the browser's viewer page (#444)", async () => {
+        const env = envWithMetrics();
+        for (const path of ['/feed.xml', '/posts/podcast.xml', '/api/webmention', '/llms.txt']) {
+            await handleCspReport(
+                post(
+                    legacy({
+                        'document-uri': `https://andernet.dev${path}`,
+                        'blocked-uri': 'inline',
+                        'effective-directive': 'style-src-elem',
+                    })
+                ),
+                env
+            );
+        }
         expect(env.METRICS.writeDataPoint).not.toHaveBeenCalled();
     });
 
