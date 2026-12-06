@@ -89,6 +89,7 @@ pnpm worker:dev        # build:site, then wrangler dev
 pnpm build:site        # dist-site/: the static assets, with _headers
 pnpm build:worker      # build:site, then wrangler deploy --dry-run
 pnpm deploy:worker     # deploy-site.yml runs it on merge; by hand only when asked. Tags the version with the short SHA (/api/edge reports it)
+pnpm webmention:approve --list | <source URL>  # what waits for approval / approve a site's first mention
 pnpm webmention:remove <source URL>  # take one webmention down
 
 # Live-site checks
@@ -254,11 +255,13 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   never sent it (`tests/e2e/webmcp.spec.js` asserts that). The contact tool fills the form and **never submits**, and
   never touches the honeypot field; its limits are tested against the form's own attributes in `index.html`.
 - **Webmentions** (#457; `worker/webmention.js`, D1 `andernet-webmentions`): `POST /api/webmention` queues a mention, its own cron
-  (`WEBMENTION_CRON`, separate from the probe's) checks a few at a time, `GET /api/webmentions` lists the verified ones. A source is a stranger's
+  (`WEBMENTION_CRON`, separate from the probe's) checks a few at a time, `GET /api/webmentions` lists the verified and approved ones, and `awaiting`, how many wait. A source is a stranger's
   page, so everything is bounded (#475–#477): the parser (`worker/webmention-parse.js`) is one linear pass with no regular expression over the
   whole page (a unit test times it at the size limit; keep it that way), a source must be a named site on the default port and every redirect is
   held to the same rule, only HTML is read, a check is counted before it starts and given up after `MAX_ATTEMPTS`, the queue is capped overall
-  and per site. **Take one down:** `pnpm webmention:remove <source URL>` (it stays down when sent again). **Stop a site:** add its host to
+  and per site. **Approval** (#476): a site's first verified mention is not listed until `pnpm webmention:approve <source URL>`
+  (`--list` shows what waits; the weekly digest gives the count); after that the site's later mentions are approved as they are verified.
+  **Take one down:** `pnpm webmention:remove <source URL>` (it stays down when sent again). **Stop a site:** add its host to
   `worker/webmention-blocklist.json` and deploy (its mentions leave the list at once and are taken down at the next run). **Switch it all off:**
   `WEBMENTIONS_RECEIVE` in `wrangler.toml`. **A new migration** in `migrations/` is applied by hand before the Worker that needs it is deployed:
   `pnpm exec wrangler d1 migrations apply andernet-webmentions --remote` (the deploy does not run it; make migrations additive so the live Worker
