@@ -6,7 +6,7 @@
  * Usage: node scripts/update-webmentions.mjs
  */
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,7 +39,12 @@ async function main() {
   }
   const mentions = (body.mentions ?? []).map(keep);
   const next = `${JSON.stringify({ mentions }, null, 2)}\n`;
-  const before = existsSync(MENTIONS_FILE) ? readFileSync(MENTIONS_FILE, 'utf8') : '';
+  let before = '';
+  try {
+    before = readFileSync(MENTIONS_FILE, 'utf8');
+  } catch {
+    // No file yet: it is written below
+  }
   if (next !== before) writeFileSync(MENTIONS_FILE, next);
   console.log(`update-webmentions: ${mentions.length} verified mention(s)`);
 }

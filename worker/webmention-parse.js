@@ -84,6 +84,17 @@ function innerHtml(html, tag) {
     return html.slice(tag.end);
 }
 
+/** HTML without its comments, removed until none is left (`<!<!-- -->-- -->` leaves no comment). */
+function withoutComments(html) {
+    let text = html;
+    let previous;
+    do {
+        previous = text;
+        text = text.replace(/<!--[\s\S]*?-->/g, '');
+    } while (text !== previous);
+    return text;
+}
+
 /** Two addresses are the same target if they differ only in a trailing slash or a fragment. */
 export function sameTarget(a, b) {
     const norm = url => {
@@ -105,7 +116,7 @@ export function sameTarget(a, b) {
  * @returns {{ links: boolean, kind: 'reply' | 'like' | 'repost' | 'mention', authorName: string | null, authorUrl: string | null, content: string | null, published: string | null }}
  */
 export function parseSource(html, source, target) {
-    const markup = html.replace(/<!--[\s\S]*?-->/g, '');
+    const markup = withoutComments(html);
     const all = tags(markup);
     const hrefOf = tag => httpUrl(attribute(tag.attributes, 'href') ?? '', source);
 
