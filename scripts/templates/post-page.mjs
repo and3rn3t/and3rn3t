@@ -17,6 +17,7 @@ import {
 } from './chrome.mjs';
 import { WEBMENTION_ENDPOINT, renderMentions } from './mentions.mjs';
 import { renderListen } from './podcast.mjs';
+import { RELATED_STYLESHEET, renderRelated } from './related.mjs';
 import { longDate, minutes } from './shared.mjs';
 
 /** @param {{ slug: string }} post */
@@ -33,6 +34,7 @@ const pagerLink = (post, label) => post && { href: postPath(post), title: post.t
  * @param {string} [args.image] - the absolute URL of the share card; the default card without one
  * @param {{ seconds: number }} [args.audio] - the post's reading (audio/posts/manifest.json), if any
  * @param {object[]} [args.mentions] - the post's verified Webmentions, newest first (#457)
+ * @param {import('./related.mjs').RelatedLink[]} [args.related] - the nearest pages (#417)
  * @returns {string} a complete HTML document
  */
 export function renderPostPage({
@@ -42,6 +44,7 @@ export function renderPostPage({
   image = `${SITE}/og/default.png`,
   audio,
   mentions = [],
+  related = [],
 }) {
   const path = postPath(post);
   const url = `${SITE}${path}`;
@@ -97,6 +100,7 @@ export function renderPostPage({
     stylesheets: [
       ...(audio ? ['/styles/listen.css'] : []),
       ...(mentions.length ? ['/styles/mentions.css'] : []),
+      ...(related.length ? [RELATED_STYLESHEET] : []),
     ],
   })}
   <body>
@@ -128,7 +132,7 @@ export function renderPostPage({
             }
           </header>${renderListen(post, audio)}
           <div class="prose">${post.content}</div>
-        </article>${renderMentions(post, mentions)}${
+        </article>${renderMentions(post, mentions)}${renderRelated(related)}${
           newer || older
             ? `
 

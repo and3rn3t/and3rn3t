@@ -66,6 +66,11 @@ export const GENERATED = [
       '`scripts/update-webmentions.mjs` (the daily data workflow copies them from the Worker)',
   },
   {
+    test: p => p === 'data/related.json',
+    source:
+      '`scripts/related.mjs` (the daily data workflow runs it; it reads `posts-data.json` and `projects-data.json`)',
+  },
+  {
     test: p => p === 'data/changelog.json',
     source: '`scripts/update-changelog.mjs` (the daily data workflow runs it)',
   },

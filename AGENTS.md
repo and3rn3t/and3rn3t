@@ -264,6 +264,12 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   and registers five tools (search, list and open projects, set the theme, draft a contact message). Other browsers are
   never sent it (`tests/e2e/webmcp.spec.js` asserts that). The contact tool fills the form and **never submits**, and
   never touches the honeypot field; its limits are tested against the form's own attributes in `index.html`.
+- **Related posts and projects** (#417; `scripts/related.mjs`, `scripts/templates/related.mjs`, `styles/related.css`): the daily
+  data workflow embeds every post (title, summary, tags) and project page (name, descriptions, stack) with Workers AI
+  `@cf/baai/bge-base-en-v1.5` in one call and writes the 3 nearest pages of each to `data/related.json`. It calls the model
+  only when `inputsSha` (the model plus every text) changes, and with no `WORKERS_AI_TOKEN` it keeps the committed file.
+  `generate:site` lists them above the pager; with no file there is no list. Run by hand:
+  `CLOUDFLARE_ACCOUNT_ID=… WORKERS_AI_TOKEN=… node scripts/related.mjs`, then `pnpm generate:site`.
 - **Webmentions** (#457; `worker/webmention.js`, D1 `andernet-webmentions`): `POST /api/webmention` queues a mention, its own cron
   (`WEBMENTION_CRON`, separate from the probe's) checks a few at a time, `GET /api/webmentions` lists the verified and approved ones, and `awaiting`, how many wait. A source is a stranger's
   page, so everything is bounded (#475–#477): the parser (`worker/webmention-parse.js`) is one linear pass with no regular expression over the

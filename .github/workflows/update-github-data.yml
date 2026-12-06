@@ -154,6 +154,14 @@ jobs:
           WORKERS_AI_TOKEN: ${{ secrets.WORKERS_AI_TOKEN }}
         run: node scripts/render-post-audio.mjs
 
+      # Related posts and projects (#417): text embeddings, made only when a page's title,
+      # summary, tags or stack changed. Same token and variable as the readings above
+      - name: Find related posts and projects
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WORKERS_AI_TOKEN: ${{ secrets.WORKERS_AI_TOKEN }}
+        run: node scripts/related.mjs
+
       # Webmentions (#457): tell the sites a new or changed post links to, if they take them
       - name: Send Webmentions for new or changed posts
         run: node scripts/send-webmentions.mjs
@@ -175,7 +183,7 @@ jobs:
           # Everything generate-site.mjs writes from this data, matching the generated-files check
           # in quality.yml (tests/unit/generated-files.test.js keeps the two in step)
           git add github-data.json repo-health.json lighthouse-history.json README.md og/ .github/og-inputs.sha256 \
-            posts projects status lab year changelog data/changelog.json radar data/radar.json audio data/webmentions-sent.json data/webmentions.json feed.xml sitemap.xml llms.txt search-index.json index.html 404.html images/projects \
+            posts projects status lab year changelog data/changelog.json radar data/radar.json data/related.json audio data/webmentions-sent.json data/webmentions.json feed.xml sitemap.xml llms.txt search-index.json index.html 404.html images/projects \
             modules/wasm/hero-core.wasm
           if git diff --cached --quiet; then
             echo "No changes to GitHub data"

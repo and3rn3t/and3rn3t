@@ -20,6 +20,7 @@ import {
 } from './chrome.mjs';
 import { renderHealthSlot, renderMedia } from './projects.mjs';
 import { projectCardPath } from '../og-pages.mjs';
+import { RELATED_STYLESHEET, renderRelated } from './related.mjs';
 
 /**
  * The share card: the project's own screenshot crop if one was captured, otherwise the site's.
@@ -44,9 +45,10 @@ const pagerLink = (view, label) => view && { href: view.pageUrl, title: view.dis
  * @param {object | null} args.prev - the previous project's view, if any
  * @param {object | null} args.next - the next project's view, if any
  * @param {string} args.image - the absolute URL of the share card
+ * @param {import('./related.mjs').RelatedLink[]} [args.related] - the nearest pages (#417)
  * @returns {string} a complete HTML document
  */
-export function renderProjectPage({ view, prev, next, image }) {
+export function renderProjectPage({ view, prev, next, image, related = [] }) {
   const path = view.pageUrl;
   const url = `${SITE}${path}`;
   const title = `${view.displayName} | ${AUTHOR}`;
@@ -131,6 +133,7 @@ export function renderProjectPage({ view, prev, next, image }) {
     image,
     type: 'article',
     structuredData,
+    stylesheets: related.length ? [RELATED_STYLESHEET] : [],
   })}
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
@@ -176,7 +179,7 @@ export function renderProjectPage({ view, prev, next, image }) {
               ${facts}
             </dl>${stack}
           </aside>
-        </div>
+        </div>${renderRelated(related)}
 
         <nav class="pager" aria-label="More projects">
           ${renderPagerLink(pagerLink(prev, 'Previous project'), 'prev')}
