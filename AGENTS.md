@@ -282,6 +282,13 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   only when `inputsSha` (the model plus every text) changes, and with no `WORKERS_AI_TOKEN` it keeps the committed file.
   `generate:site` lists them above the pager; with no file there is no list. Run by hand:
   `CLOUDFLARE_ACCOUNT_ID=… WORKERS_AI_TOKEN=… node scripts/related.mjs`, then `pnpm generate:site`.
+- **Status history** (#418; `worker/status-history.js`, D1 `andernet-status`, binding `STATUS_DB`, migrations in
+  `migrations/status/`): each five-minute cron run rolls up at most one UTC day from Analytics Engine into `daily`
+  (probes, ok, API p75/p95, CSP reports, client errors) and `daily_route`: yesterday from 00:15 UTC, otherwise the newest
+  day in the last 89 with no row. That one rule did the first backfill, adds each day and fills a missed one. A day with
+  no data is stored with `probes = 0` and never shown. `/api/stats` → `history` (up to 365 days) feeds the "Past year"
+  calendar on `/status/` (`styles/status-year.css`); the MCP tools get only a summary (`statsForAgents`), since a year
+  of days is about 20 KB. Apply a new migration with `wrangler d1 migrations apply andernet-status --remote` first.
 - **Preview versions** (#421; `.github/workflows/preview.yml`, `worker/preview.js`): every same-repo pull request is
   uploaded as a Worker version with the alias `pr-<n>` (`wrangler versions upload`, not a deploy), using the deploy token
   from the `preview` environment. `tests/visual/preview.spec.js` (`playwright.preview.config.js`) compares five pages
@@ -289,7 +296,8 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   sides, and one sticky comment (`scripts/preview-comment.mjs`) links the preview and lists what changed. **A version
   shares the production bindings**, so `previewEnv()` gives a request to a preview host inert writers: no data points,
   view counts read but never added to, read-only KV, no presence room, no webmention receive. A new binding that writes
-  must be made inert there too (`tests/worker/preview.test.js`). `preview_urls = true` stays set when #484 turns
+  must be made inert there too (`tests/worker/preview.test.js`); one written only by a cron, like `STATUS_DB`, needs
+  nothing, since a version never runs the crons. `preview_urls = true` stays set when #484 turns
   `workers_dev` off.
 - **Webmentions** (#457; `worker/webmention.js`, D1 `andernet-webmentions`): `POST /api/webmention` queues a mention, its own cron
   (`WEBMENTION_CRON`, separate from the probe's) checks a few at a time, `GET /api/webmentions` lists the verified and approved ones, and `awaiting`, how many wait. A source is a stranger's

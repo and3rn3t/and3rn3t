@@ -12,6 +12,7 @@ import {
     registerAppTool,
 } from '@modelcontextprotocol/ext-apps/server';
 import { STATUS_VIEW_HTML } from '../mcp-app-status.js';
+import { statsForAgents } from '../status-history.js';
 import { OUTPUT, appResourceMeta, asData, asError } from './shared.js';
 
 const STATUS_VIEW_URI = 'ui://portfolio/status.html';
@@ -41,13 +42,13 @@ export function registerSiteHealth({ server, deps, registerTool }) {
         {
             title: 'Site health and traffic',
             description:
-                'How andernet.dev and its API are doing: API latency and error rate, uptime history, MCP tool use, real-visitor Web Vitals and verified crawler traffic, cached for five minutes. Aggregates only; any section can be null when there is nothing to report.',
+                'How andernet.dev and its API are doing: API latency and error rate, uptime history (90 days by day, and a summary of up to a year), MCP tool use, real-visitor Web Vitals and verified crawler traffic, cached for five minutes. Aggregates only; any section can be null when there is nothing to report.',
             outputSchema: OUTPUT.stats,
         },
         async () => {
             const result = await deps.getStats();
             if (!result.ok) return asError(`Site stats are not available (${result.error}).`);
-            return asData(result.stats);
+            return asData(statsForAgents(result.stats));
         }
     );
 
@@ -65,7 +66,7 @@ export function registerSiteHealth({ server, deps, registerTool }) {
         async () => {
             const result = await deps.getStats();
             if (!result.ok) return asError(`Site stats are not available (${result.error}).`);
-            return asData(result.stats);
+            return asData(statsForAgents(result.stats));
         }
     );
     registerAppResource(

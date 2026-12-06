@@ -31,7 +31,9 @@ const SOURCE = 'https://blog.example/notes/1';
 /** A D1Database over an in-memory SQLite: prepare(sql).bind(...).run() / .all(). */
 function d1() {
     const db = new DatabaseSync(':memory:');
-    for (const file of readdirSync('migrations').sort()) {
+    for (const file of readdirSync('migrations')
+        .filter(f => f.endsWith('.sql'))
+        .sort()) {
         db.exec(readFileSync(`migrations/${file}`, 'utf8'));
     }
     const statement = (sql, args = []) => ({
@@ -571,7 +573,9 @@ describe('approval (#476)', () => {
 
     it('the migration counts the mentions already up as approved', () => {
         const db = new DatabaseSync(':memory:');
-        const files = readdirSync('migrations').sort();
+        const files = readdirSync('migrations')
+            .filter(f => f.endsWith('.sql'))
+            .sort();
         for (const file of files.filter(name => name < '0003')) {
             db.exec(readFileSync(`migrations/${file}`, 'utf8'));
         }
