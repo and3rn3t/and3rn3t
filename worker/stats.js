@@ -48,6 +48,7 @@ export const QUERIES = {
     totals7d: `SELECT COUNT(*) AS requests, quantileExactWeighted(0.5)(double2, sampleInterval) AS p50, quantileExactWeighted(0.95)(double2, sampleInterval) AS p95 FROM ${DATASET} WHERE blob1 = 'request' AND index1 IN ${API_ROUTES} AND ${window(7)}`,
     errors7d: `SELECT COUNT(*) AS errors FROM ${DATASET} WHERE blob1 = 'request' AND index1 IN ${API_ROUTES} AND double1 >= 500 AND ${window(7)}`,
     tools: `SELECT index1 AS tool, blob2 AS outcome, COUNT(*) AS calls FROM ${DATASET} WHERE blob1 = 'tool' AND ${window(7)} GROUP BY tool, outcome ORDER BY calls DESC LIMIT 20`,
+    mcpClients: `SELECT index1 AS client, COUNT(*) AS sessions FROM ${DATASET} WHERE blob1 = 'mcp-init' AND ${window(7)} GROUP BY client ORDER BY sessions DESC LIMIT 5`,
     clients: `SELECT blob4 AS client, blob5 AS signature, COUNT(*) AS requests FROM ${DATASET} WHERE blob1 = 'request' AND index1 IN ${API_ROUTES} AND ${window(7)} GROUP BY blob4, blob5 LIMIT 20`,
     uptime: `SELECT toDate(timestamp) AS day, blob2 AS outcome, COUNT(*) AS probes FROM ${DATASET} WHERE blob1 = 'probe' AND ${window(90)} GROUP BY day, outcome ORDER BY day LIMIT 400`,
     lastProbe: `SELECT timestamp AS at, blob2 AS outcome FROM ${DATASET} WHERE blob1 = 'probe' AND ${window(90)} ORDER BY timestamp DESC LIMIT 1`,
@@ -128,6 +129,16 @@ export function shapeTools(rows) {
         byTool.set(tool, entry);
     }
     return [...byTool.values()].sort((a, b) => b.calls - a.calls);
+}
+
+/**
+ * MCP sessions started in the last 7 days by client name, most first (#420); null when the query
+ * failed, an empty list when there were none.
+ * @returns {{ client: string, sessions: number }[] | null}
+ */
+export function shapeMcpClients(rows) {
+    if (!rows) return null;
+    return rows.map(row => ({ client: String(row.client), sessions: number(row.sessions) ?? 0 }));
 }
 
 /**
@@ -320,6 +331,7 @@ export async function buildStats(env) {
             last7d: shapeWindow(r.totals7d, r.errors7d),
         },
         mcp: shapeTools(r.tools),
+        mcpClients: shapeMcpClients(r.mcpClients),
         clients: shapeClients(r.clients),
         uptime: shapeUptime(r.uptime, r.lastProbe),
         vitals: shapeVitals({

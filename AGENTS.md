@@ -29,7 +29,14 @@ Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`,
       in the SDK's own host (`AppBridge`) and fails if `APP_CLIENT_URL`'s pin and the installed `ext-apps` differ.
     - **Keep in step:** a new or renamed tool, prompt or API path also updates the server card, `SKILL_MD` and the OpenAPI
       document; a prompt or resource change bumps `SERVER_VERSION` (tests pin the lists to it); a new app tool needs its own
-      `ui://` resource, an `outputSchema` and `qa-live`'s tool count.
+      `ui://` resource, an `outputSchema` and `qa-live`'s tool count. A `SERVER_VERSION` bump also bumps `server.json`
+      (`tests/worker/mcp-registry.test.js` fails otherwise) and is republished with `mcp-publisher publish`.
+    - **MCP Registry** (#420): `server.json` lists the server as `dev.andernet/portfolio` (a remote, `streamable-http`).
+      The namespace is proven by a DNS TXT record on the apex, `v=MCPv1; k=ed25519; p=<public key>`; the private key is
+      Matt's and is never in the repo. Publish: `mcp-publisher login dns --domain andernet.dev` (with `MCP_PRIVATE_KEY`),
+      then `mcp-publisher publish`. Its effect is measured by `/api/stats` → `mcpClients` (sessions by `clientInfo.name`,
+      7 days). No A2A agent card: an A2A card must declare A2A interfaces (JSON-RPC, gRPC or HTTP+JSON), and the site
+      speaks only MCP.
     - **Loaded only for `/mcp`** (#413): `worker/index.js` imports `mcp.js` inside `serveMcp`, and the discovery documents
       read `worker/mcp-meta.js` (version, icons, prompt names, resource URIs), so no other request loads the MCP SDK or zod,
       which build their schemas when loaded (start-up CPU went from about 23 ms to about 9 ms). `SERVER_VERSION` lives there

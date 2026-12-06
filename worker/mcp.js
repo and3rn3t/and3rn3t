@@ -11,6 +11,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 import { createMcpHandler } from 'agents/mcp/server';
 import { SERVER_ICONS, SERVER_VERSION } from './mcp-meta.js';
 import { SITE_ORIGIN } from './site-data.js';
+import { recordMcpInit } from './telemetry.js';
 import { registerPromptsAndResources } from './mcp/prompts-resources.js';
 import { registerExperience, registerProfile } from './mcp/profile.js';
 import { registerPosts } from './mcp/posts.js';
@@ -61,6 +62,26 @@ export function createServer(env, deps) {
  * @param {object} deps - see createServer
  * @returns {Promise<Response>}
  */
-export function handleMcp(request, env, ctx, deps) {
+export async function handleMcp(request, env, ctx, deps) {
+    if (request.method === 'POST') {
+        const client = await initializeClient(request);
+        if (client !== null) recordMcpInit(env, { client });
+    }
     return createMcpHandler(() => createServer(env, deps))(request, env, ctx);
+}
+
+/**
+ * The `clientInfo.name` of an `initialize` request (a single message or one in a batch), or null
+ * when the request is something else. Reads a copy, so the handler still gets the body.
+ * @param {Request} request
+ * @returns {Promise<unknown | null>}
+ */
+export async function initializeClient(request) {
+    const body = await request
+        .clone()
+        .json()
+        .catch(() => null);
+    const messages = Array.isArray(body) ? body : [body];
+    const init = messages.find(message => message?.method === 'initialize');
+    return init ? (init.params?.clientInfo?.name ?? '') : null;
 }
