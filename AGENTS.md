@@ -224,6 +224,16 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   and registers five tools (search, list and open projects, set the theme, draft a contact message). Other browsers are
   never sent it (`tests/e2e/webmcp.spec.js` asserts that). The contact tool fills the form and **never submits**, and
   never touches the honeypot field; its limits are tested against the form's own attributes in `index.html`.
+- **Webmentions** (#457; `worker/webmention.js`, D1 `andernet-webmentions`): `POST /api/webmention` queues a mention, its own cron
+  (`WEBMENTION_CRON`, separate from the probe's) checks a few at a time, `GET /api/webmentions` lists the verified ones. A source is a stranger's
+  page, so everything is bounded (#475–#477): the parser (`worker/webmention-parse.js`) is one linear pass with no regular expression over the
+  whole page (a unit test times it at the size limit; keep it that way), a source must be a named site on the default port and every redirect is
+  held to the same rule, only HTML is read, a check is counted before it starts and given up after `MAX_ATTEMPTS`, the queue is capped overall
+  and per site. **Take one down:** `pnpm webmention:remove <source URL>` (it stays down when sent again). **Stop a site:** add its host to
+  `worker/webmention-blocklist.json` and deploy (its mentions leave the list at once and are taken down at the next run). **Switch it all off:**
+  `WEBMENTIONS_RECEIVE` in `wrangler.toml`. **A new migration** in `migrations/` is applied by hand before the Worker that needs it is deployed:
+  `pnpm exec wrangler d1 migrations apply andernet-webmentions --remote` (the deploy does not run it; make migrations additive so the live Worker
+  keeps working until the new one is up).
 - **Observability and alerts** (Phase 12). The Worker writes one Analytics Engine point per API request and MCP tool
   call to `portfolio_metrics` (layout in `worker/telemetry.js`: a fixed route, status, time and a browser/agent
   guess; no address, no user agent, and presence and CSP-report requests are not recorded), probes the home page every

@@ -44,7 +44,12 @@ import { readSnapshot, writeSnapshot } from './snapshot.js';
 import { clientKind, log, nameRootSpan, recordRequest, routeLabel } from './telemetry.js';
 import { isRangedPath, serveRanged } from './ranges.js';
 import { claimsSignature, classifySignature } from './web-bot-auth.js';
-import { handleWebmention, handleWebmentions, processMentions } from './webmention.js';
+import {
+    WEBMENTION_CRON,
+    handleWebmention,
+    handleWebmentions,
+    processMentions,
+} from './webmention.js';
 
 const GITHUB_USERNAME = 'and3rn3t';
 const CACHE_TTL_SECONDS = 300; // 5 min edge cache
@@ -111,7 +116,7 @@ export default {
         return timed;
     },
 
-    // The cron trigger in wrangler.toml, every five minutes: the uptime probe (probe.js), then
+    // The cron triggers in wrangler.toml. Every five minutes: the uptime probe (probe.js), then
     // the snapshots of the two slow routes (snapshot.js). Each step has its own try, so one that
     // fails does not stop the others, and a failed refresh leaves the last good snapshot in place.
     async scheduled(controller, env, _ctx) {
@@ -120,13 +125,14 @@ export default {
             await runBrowserCheck(env);
             return;
         }
+        // So do the Webmention checks: they fetch and read strangers' pages, and a slow one must
+        // never take the probe or the snapshots down with it (#475)
+        if (controller?.cron === WEBMENTION_CRON) {
+            await processMentions(env);
+            return;
+        }
         await runProbe(env);
-        await Promise.allSettled([
-            refreshActivity(env),
-            refreshStats(env),
-            // Webmentions waiting to be checked (webmention.js), a few at a time
-            processMentions(env),
-        ]).then(results => {
+        await Promise.allSettled([refreshActivity(env), refreshStats(env)]).then(results => {
             for (const result of results) {
                 if (result.status === 'rejected') {
                     console.warn(
