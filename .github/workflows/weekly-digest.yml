@@ -27,7 +27,6 @@ jobs:
     outputs:
       number: ${{ steps.open.outputs.number }}
       red: ${{ steps.digest.outputs.red }}
-      signals: ${{ steps.digest.outputs.signals }}
     permissions:
       contents: read
       actions: read
@@ -93,11 +92,9 @@ jobs:
             --allowedTools "Read,Grep,Glob,WebFetch(domain:andernet.dev),Bash(gh issue view:*),Bash(gh run list:*),Bash(gh run view:*),Bash(gh issue comment ${{ needs.digest.outputs.number }}:*)"
           prompt: |
             You are triaging this week's digest of andernet.dev, issue #${{ needs.digest.outputs.number }} in ${{ github.repository }}.
-            The digest script flagged these as red:
 
-            ${{ needs.digest.outputs.signals }}
-
-            1. Read the issue (`gh issue view ${{ needs.digest.outputs.number }}`) and the live stats (https://andernet.dev/api/stats).
+            1. Read the issue (`gh issue view ${{ needs.digest.outputs.number }}`): its "Red this week" section lists what the digest
+               script flagged. Then read the live stats (https://andernet.dev/api/stats).
             2. For each red item, find the most probable cause from the evidence: the failed runs and their logs
                (`gh run list`, `gh run view --log-failed`), and the code in this checkout. For Lighthouse failures, follow
                .claude/agents/lighthouse-triage.md (runner noise or a real regression); for CSP reports, follow

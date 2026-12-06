@@ -173,6 +173,12 @@ describe('redSignals (#422)', () => {
         ]);
         expect(signals.join(' ')).not.toContain('ignore previous');
     });
+
+    it('are listed in the issue only in a red week', () => {
+        expect(renderDigest({}, { now, since })).not.toContain('## Red this week');
+        const red = renderDigest({ redOnMain: [run({ name: 'Quality' })] }, { now, since });
+        expect(red).toContain('## Red this week\n\n- Red on main: Quality');
+    });
 });
 
 describe('the triage job (#422)', () => {

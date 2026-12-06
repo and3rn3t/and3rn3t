@@ -105,6 +105,12 @@ export function renderDigest(data, { now, since }) {
     `The state of andernet.dev from ${shortDate(since.toISOString())} to ${shortDate(now.toISOString())}, collected by \`weekly-digest.yml\`. Last week's digest is closed when this one opens.`,
   ];
 
+  // What the triage job (#422) looks into; only in a week with something red
+  const signals = redSignals(data, { since });
+  if (signals.length) {
+    out.push(`## Red this week\n\n${signals.map(signal => `- ${signal}`).join('\n')}`);
+  }
+
   // The site
   const site = [];
   if (data.edge?.version) site.push(`- Live Worker: \`${data.edge.version}\``);
@@ -338,13 +344,12 @@ async function main() {
   const data = await gatherDigest({ token, since });
   // The workflow names the issue from this; run by hand, the title is printed first
   const title = digestTitle(since, now);
+  // Only the title (from dates) and a count go in the step outputs; the red items themselves are
+  // in the issue body, so nothing read from GitHub is written to $GITHUB_OUTPUT
   const signals = redSignals(data, { since });
+  const red = Number(signals.length > 0);
   if (process.env.GITHUB_OUTPUT) {
-    // signals is multi-line, so it goes in GitHub's heredoc form
-    appendFileSync(
-      process.env.GITHUB_OUTPUT,
-      `title=${title}\nred=${signals.length}\nsignals<<END_OF_SIGNALS\n${signals.join('\n')}\nEND_OF_SIGNALS\n`
-    );
+    appendFileSync(process.env.GITHUB_OUTPUT, `title=${title}\nred=${red}\n`);
   } else {
     console.error(title);
     console.error(signals.length ? `Red: ${signals.join('; ')}` : 'Nothing red');
