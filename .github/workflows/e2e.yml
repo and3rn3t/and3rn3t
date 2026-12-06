@@ -80,6 +80,7 @@ jobs:
             audio/**
             tests/e2e/**
             scripts/zone-headers.mjs
+            scripts/site-files.mjs
             worker/csp-report.js
             worker/http.js
             worker/mcp-app-status.js

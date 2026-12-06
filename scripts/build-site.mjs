@@ -24,7 +24,13 @@ import {
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PUBLISHED } from './site-files.mjs';
-import { buildCsp, inlineHashes, LINK_HEADER, SECURITY_HEADERS } from './zone-headers.mjs';
+import {
+  buildCsp,
+  ENFORCED_CSP,
+  inlineHashes,
+  LINK_HEADER,
+  SECURITY_HEADERS,
+} from './zone-headers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_DIR = 'dist-site';
@@ -109,6 +115,8 @@ export function headersFile(hashes) {
   // On every response, so the not-found page (served at the missing path) carries it too. A
   // browser applies a CSP only to documents and workers.
   lines.push(`  content-security-policy-report-only: ${buildCsp(hashes)}`);
+  // Enforced beside it: only the directives that cannot break a page (#478)
+  lines.push(`  content-security-policy: ${ENFORCED_CSP}`);
   for (const page of PAGES) lines.push('', page, `  link: ${LINK_HEADER}`);
   lines.push('', `${WORKERS_DEV}/*`, '  x-robots-tag: noindex');
   const tooLong = lines.find(line => line.length > MAX_HEADERS_LINE);

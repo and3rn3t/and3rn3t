@@ -100,6 +100,25 @@ describe('the published pages', () => {
         for (const name of root) expect(files, name).toContain(name);
     });
 
+    // A new kind of page (lab, year, changelog, radar...) is covered by being published (#485)
+    it('covers every .html file in every published folder', () => {
+        for (const page of [
+            'lab/index.html',
+            'radar/index.html',
+            'changelog/index.html',
+            'status/index.html',
+        ]) {
+            expect(files, page).toContain(page);
+        }
+        expect(files.some(file => /^year\/\d{4}\/index\.html$/.test(file))).toBe(true);
+        for (const file of files) expect(file.endsWith('.html'), file).toBe(true);
+        expect(files.some(file => /^(tests|worker|scripts|node_modules)\//.test(file))).toBe(false);
+    });
+
+    it('sends X-Frame-Options with the security headers, so the API is not framed either', () => {
+        expect(SECURITY_HEADERS['x-frame-options']).toBe('DENY');
+    });
+
     it('covers the home page, 404, and every project and post page', () => {
         expect(files).toContain('index.html');
         expect(files).toContain('404.html');
@@ -127,12 +146,16 @@ describe('the published pages', () => {
         for (const text of styles) expect(hashes.styles).toContain(cspHash(text));
     });
 
-    it('has no inline event handlers or style attributes, which a hash cannot allow', () => {
-        for (const file of files) {
-            const html = read(file);
-            expect(html, file).not.toMatch(/\son[a-z]+\s*=\s*["']/);
-            expect(html, file).not.toMatch(/\sstyle\s*=\s*["']/);
-        }
+    it('has no inline event handlers, which a hash cannot allow', () => {
+        for (const file of files) expect(read(file), file).not.toMatch(/\son[a-z]+\s*=\s*["']/);
+    });
+
+    // Style attributes cannot run script, and the policy allows them on purpose (the heatmap, and
+    // since #485 is checked, the year page's bars): a page that has them needs that allowance kept
+    it('has style attributes only while the policy allows them', () => {
+        const withStyle = files.filter(file => /\sstyle\s*=\s*["']/.test(read(file)));
+        expect(withStyle).toContain(files.find(file => file.startsWith('year/')));
+        expect(buildCsp(hashes)).toContain("style-src-attr 'unsafe-inline'");
     });
 });
 
