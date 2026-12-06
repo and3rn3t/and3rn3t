@@ -728,7 +728,7 @@ describe('the MCP server', () => {
             });
         });
 
-        it('records nothing for initialize or tools/list', async () => {
+        it('records only the client name for initialize, and nothing for tools/list (#420)', async () => {
             const { METRICS, options } = withMetrics();
             await rpc(
                 'initialize',
@@ -740,7 +740,11 @@ describe('the MCP server', () => {
                 options
             );
             await rpc('tools/list', undefined, options);
-            expect(METRICS.writeDataPoint).not.toHaveBeenCalled();
+            expect(METRICS.writeDataPoint).toHaveBeenCalledTimes(1);
+            expect(METRICS.writeDataPoint).toHaveBeenCalledWith({
+                indexes: ['t'],
+                blobs: ['mcp-init'],
+            });
         });
     });
 

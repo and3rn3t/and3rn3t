@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.andernet/portfolio",
+  "title": "Matthew Anderson's portfolio",
+  "description": "Read-only tools over Matthew Anderson's portfolio: projects, posts, work history, activity.",
+  "version": "1.5.0",
+  "websiteUrl": "https://andernet.dev/",
+  "repository": {
+    "url": "https://github.com/and3rn3t/and3rn3t",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://andernet.dev/icons/agent-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    { "src": "https://andernet.dev/icons/agent.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://andernet.dev/mcp"
+    }
+  ]
+}
