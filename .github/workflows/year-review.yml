@@ -47,10 +47,11 @@ jobs:
             exit 1
           fi
 
+      # No credential left behind (#481): DATA_REFRESH_TOKEN is for the last step only
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          token: ${{ secrets.DATA_REFRESH_TOKEN }}
+          persist-credentials: false
           ref: main
 
       - name: Setup pnpm
@@ -103,7 +104,12 @@ jobs:
           BRANCH="automation/year-review-${YEAR_DONE:-update}"
           git checkout -B "$BRANCH"
           git commit -m "feat(year): ${YEAR_DONE} in review"
-          git push --force origin "$BRANCH"
+          # The token reaches git for this one push only (#481): the checkout keeps no credential, so
+          # the steps before this one never had it on disk
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$AUTH"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" \
+            push --force origin "$BRANCH"
           PR=$(gh pr list --head "$BRANCH" --base main --json number -q '.[0].number')
           if [ -z "$PR" ]; then
             gh pr create --base main --head "$BRANCH" \

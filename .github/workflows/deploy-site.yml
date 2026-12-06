@@ -79,14 +79,17 @@ jobs:
     needs: verify
     timeout-minutes: 10
     runs-on: ubuntu-latest
+    # The secrets belong in this environment (limited to main), not the repository (#480). They are
+    # given to the two steps that need them, not to the job: checkout, the setup actions and
+    # `pnpm install` run without them.
     environment:
       name: production
       url: https://andernet.dev
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - name: Check that the Cloudflare secrets are set
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set to deploy"
@@ -114,6 +117,9 @@ jobs:
       # Builds dist-site/ (the published files, the stamped service worker, _headers), then
       # uploads the site and the Worker as one version tagged with the commit
       - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: pnpm deploy:worker
 
       - name: Check the live site
