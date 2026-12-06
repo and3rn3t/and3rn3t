@@ -30,12 +30,12 @@ You'll need Node 24.15 or newer (`.nvmrc` pins the exact version) and [pnpm](htt
 ```sh
 pnpm install
 pnpm dev          # local dev server at http://localhost:3000
-pnpm validate     # lint, formatting, unit tests and link checks
+pnpm validate     # lint, formatting, unit tests and reference checks
 pnpm test         # unit tests plus the browser tests
 pnpm worker:dev   # run the Cloudflare Worker locally
 ```
 
-If you change a project, post or job, edit the JSON data files and run `pnpm generate:site`. The pages are generated, so don't edit the HTML by hand. [AGENTS.md](AGENTS.md) has the full set of conventions, and what's planned is in the [issues](https://github.com/and3rn3t/and3rn3t/issues).
+If you change a project, post or job, edit the JSON data files and run `pnpm generate:site`. The pages are generated, so don't edit the HTML by hand. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows how it fits together in diagrams, [AGENTS.md](AGENTS.md) has the full set of conventions, and what's planned is in the [issues](https://github.com/and3rn3t/and3rn3t/issues).
 
 ## Featured projects
 

@@ -21,8 +21,9 @@ started during page parse, not the `load` event):
   `scripts/templates/chrome.mjs`, with the token only.
 - The site token is public by design: it is served in every page. It is allowlisted by exact value
   in `.gitleaks.toml` and `.gitguardian.yaml`, so any other token is still reported.
-- The zone's CSP (`scripts/zone-headers.mjs`) allows `static.cloudflareinsights.com` and
-  `cloudflareinsights.com`; a new analytics host needs adding there too.
+- The CSP (written by `scripts/zone-headers.mjs` into `_headers` at `pnpm build:site`) allows
+  `static.cloudflareinsights.com` and `cloudflareinsights.com`; a new analytics host needs adding there
+  too. `createScriptURL` in `modules/utils/html.js` (Trusted Types) allows the beacon's URL as well.
 
 ## Verify it works
 
