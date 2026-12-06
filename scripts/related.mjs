@@ -14,7 +14,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projectPages } from '../modules/utils/projects.js';
@@ -111,6 +111,16 @@ export async function embed(texts, { account, token }) {
   return vectors;
 }
 
+/** The committed file, or null before the first run. Read, not checked first: no race with the write. */
+function readRelated() {
+  try {
+    return JSON.parse(readFileSync(RELATED_FILE, 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
+
 const readJson = file => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
 
 async function main() {
@@ -120,7 +130,7 @@ async function main() {
     readJson('github-data.json')
   );
   const sha = inputsSha(items);
-  const current = existsSync(RELATED_FILE) ? JSON.parse(readFileSync(RELATED_FILE, 'utf8')) : null;
+  const current = readRelated();
   if (current?.inputsSha === sha) {
     console.log(`related: ${items.length} pages, nothing changed`);
     return;

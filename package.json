@@ -33,6 +33,7 @@
     "check:probe": "node scripts/check-probe.mjs",
     "check:bfcache": "node scripts/check-bfcache.mjs",
     "eval:ask": "node scripts/eval-ask.mjs",
+    "eval:search": "node scripts/eval-search.mjs",
     "check:worker-deployed": "node scripts/check-worker-deployed.mjs",
     "zone": "node scripts/cloudflare-zone.mjs",
     "webmention:approve": "node scripts/webmention-approve.mjs",

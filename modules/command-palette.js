@@ -3,7 +3,7 @@
  *
  * Brings the #global-search-modal <dialog> to life as a full Cmd/Ctrl-K command
  * palette: fuzzy search across projects, posts, skills, sections and quick actions
- * (toggle theme, copy email, download résumé, open socials).
+ * (toggle theme, copy email, download résumé, open socials), then pages by their words.
  *
  * Keyboard: Cmd/Ctrl-K or "/" opens · ↑/↓ navigate · Enter runs · Esc closes.
  * The browser does the rest: showModal() traps focus in the dialog, makes the page
@@ -43,6 +43,8 @@ class CommandPalette {
         this.ask = null;
         this.pinned = null;
         this.note = null;
+        this.search = null; // page search, see loadSearch()
+        this.searchLoading = null;
     }
 
     get isOpen() {
@@ -276,6 +278,21 @@ class CommandPalette {
         globalThis.open(url, '_blank', 'noopener');
     }
 
+    /** The page search (#408), fetched on first open; a failed load is retried on the next. */
+    loadSearch() {
+        this.searchLoading ??= import('./palette-search.js')
+            .then(m => m.loadPageSearch())
+            .then(search => {
+                if (!search) {
+                    this.searchLoading = null;
+                    return;
+                }
+                this.search = search;
+                if (this.isOpen && !this.pinned) this.render();
+            })
+            .catch(() => (this.searchLoading = null));
+    }
+
     toggle() {
         this.isOpen ? this.close() : this.open();
     }
@@ -285,6 +302,7 @@ class CommandPalette {
             return;
         }
         this.modal.showModal();
+        this.loadSearch();
         this.input.value = '';
         this.clearAsk();
         this.activeIndex = 0;
@@ -385,14 +403,21 @@ class CommandPalette {
             it => this.activeCategory === 'all' || it.category === this.activeCategory
         );
 
-        this.filtered = this.pinned
-            ? this.pinned
-            : pool
-                  .map(it => ({ it, s: this.score(query, it) }))
-                  .filter(x => x.s >= 0)
-                  .sort((a, b) => b.s - a.s)
-                  .map(x => x.it)
-                  .slice(0, 30);
+        if (this.pinned) {
+            this.filtered = this.pinned;
+        } else {
+            const matched = pool
+                .map(it => ({ it, s: this.score(query, it) }))
+                .filter(x => x.s >= 0)
+                .sort((a, b) => b.s - a.s)
+                .map(x => x.it)
+                .slice(0, 30);
+            const listed = new Set(matched.map(it => it.id));
+            this.filtered = [
+                ...matched,
+                ...(this.search?.(query, listed, this.activeCategory) ?? []),
+            ];
+        }
 
         this.ask?.decorate(query); // the Ask option above the plain results, and the note
 

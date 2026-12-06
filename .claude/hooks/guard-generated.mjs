@@ -80,6 +80,10 @@ export const GENERATED = [
   },
   { test: p => p === 'feed.xml', source: '`posts-data.json` and `scripts/generate-site.mjs`' },
   { test: p => p === 'llms.txt', source: '`scripts/templates/llms.mjs` and the data files' },
+  {
+    test: p => p === 'search-index.json',
+    source: '`posts-data.json`, `projects-data.json` and `scripts/search-index.mjs`',
+  },
   { test: p => p === '404.html', source: '`scripts/templates/`' },
   {
     test: p => /^images\/projects\/.+-cover-(light|dark)\.svg$/.test(p),

@@ -13,6 +13,7 @@
  *   sitemap.xml              - the "Blog Posts" block is rewritten; the rest is left alone
  *   llms.txt                 - the projects, posts and work history as a Markdown link list,
  *                              for language models and agents (https://llmstxt.org)
+ *   search-index.json        - every post's and project's words, for the palette's search (#408)
  *
  * Inputs: projects-data.json, experience-data.json, posts-data.json, data/related.json (#417) and, for which repos are
  * starred, github-data.json. Live numbers (stars, last push, stats) are NOT baked in: the
@@ -55,6 +56,7 @@ import { renderPodcastFeed } from './templates/podcast.mjs';
 import { renderRadarPage } from './templates/radar-page.mjs';
 import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
 import { relatedLinks } from './templates/related.mjs';
+import { buildSearchIndex } from './search-index.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -352,6 +354,13 @@ const years = reviewYears(ROOT);
     join(ROOT, 'sitemap.xml'),
     `${sitemap.slice(0, from)}${heading}${entries}\n${yearBlock}${sitemap.slice(to)}`
   );
+}
+
+// ── search-index.json (the palette's full-content search, #408) ───────────────────────────────
+{
+  const { entries } = buildSearchIndex({ posts, projects: projectsData.projects });
+  writeFileSync(join(ROOT, 'search-index.json'), `${JSON.stringify({ entries })}\n`);
+  console.log(`  wrote search-index.json (${entries.length} entries)`);
 }
 
 // ── llms.txt (the site, described for language models) ───────────────────────────────────────
