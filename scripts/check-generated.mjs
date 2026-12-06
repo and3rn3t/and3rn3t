@@ -22,6 +22,7 @@ export const GENERATED_PATHS = [
   'feed.xml',
   'sitemap.xml',
   'llms.txt',
+  'search-index.json',
   'index.html',
   '404.html',
   'images',
