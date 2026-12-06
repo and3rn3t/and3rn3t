@@ -19,6 +19,8 @@ import {
     stripCells,
     uptimeTotals,
     verdict,
+    yearCells,
+    yearReadout,
 } from '../../modules/status-page.js';
 import { renderStatusPage } from '../../scripts/templates/status-page.mjs';
 
@@ -617,5 +619,64 @@ describe('the page', () => {
         expect(doc.body.textContent).not.toMatch(
             /visitors? (today|this week)|unique visitors|page views|countries/i
         );
+    });
+});
+
+describe('the past year (#418)', () => {
+    const history = [
+        { day: '2026-08-01', probes: 288, ok: 288, p95Ms: 61.2 },
+        { day: '2026-11-12', probes: 288, ok: 280, p95Ms: 70 },
+    ];
+
+    it('has 365 days ending today, lined up so each column starts on a Monday', () => {
+        const cells = yearCells(history, [], NOW);
+        const days = cells.filter(Boolean);
+        expect(days).toHaveLength(365);
+        expect(days.at(-1).day).toBe('2026-11-13');
+        expect(days[0].day).toBe('2025-11-14');
+        const pad = cells.length - days.length;
+        // 2025-11-14 is a Friday: four empty cells (Mon to Thu) before it
+        expect(pad).toBe(4);
+        expect(cells.find(cell => cell?.day === '2026-08-01')).toMatchObject({ ok: 288 });
+    });
+
+    it('takes the recent days from Analytics Engine over D1, keeping the p95', () => {
+        const cells = yearCells(history, [{ day: '2026-11-12', probes: 290, ok: 290 }], NOW);
+        expect(cells.find(cell => cell?.day === '2026-11-12')).toEqual({
+            day: '2026-11-12',
+            probes: 290,
+            ok: 290,
+            p95Ms: 70,
+        });
+        expect(yearCells(null, undefined, NOW).filter(Boolean)).toHaveLength(365);
+    });
+
+    it('reads a day with its year and its API p95', () => {
+        expect(yearReadout(history[0])).toBe(
+            'Sat, Aug 1, 2026: 288 of 288 checks passed (100%), API p95 61 ms.'
+        );
+        expect(yearReadout({ day: '2026-08-02', probes: 0, ok: 0 })).toBe(
+            'Sun, Aug 2, 2026: no checks recorded.'
+        );
+    });
+
+    it('draws a cell per day on the page, and moves by week and by day with the keys', () => {
+        document.body.innerHTML = renderStatusPage().match(/<body>([\s\S]*)<\/body>/)[1];
+        const root = document.querySelector('[data-status-root]');
+        renderStatus(root, { api: {}, uptime: null, history }, NOW);
+        const grid = root.querySelector('[data-year]');
+        expect(grid.querySelectorAll('.year__day:not(.year__day--pad)')).toHaveLength(365);
+        expect(grid.querySelectorAll('.year__day--partial')).toHaveLength(1);
+        const readout = root.querySelector('[data-year-readout]');
+        expect(readout.textContent).toContain('over the past year (2 days with checks)');
+
+        grid.dispatchEvent(new FocusEvent('focus'));
+        expect(readout.textContent).toContain('Fri, Nov 13, 2026');
+        grid.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp' }));
+        expect(readout.textContent).toContain('Thu, Nov 12, 2026: 280 of 288');
+        grid.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+        expect(readout.textContent).toContain('Thu, Nov 5, 2026');
+        grid.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home' }));
+        expect(readout.textContent).toContain('Nov 14, 2025');
     });
 });

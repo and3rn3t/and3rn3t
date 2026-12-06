@@ -227,6 +227,47 @@ export function dayReadout(cell) {
     return `${formatDay(cell.day)}: ${formatCount(cell.ok)} of ${formatCount(cell.probes)} ${noun} passed (${formatUptime(cell.ok, cell.probes)}).`;
 }
 
+const YEAR_DAYS = 365;
+
+/**
+ * The "Past year" calendar's cells (#418), a column per week from Monday, oldest first, ending
+ * today. The year comes from D1 (`history`); the recent days from Analytics Engine (`uptime.days`)
+ * win where both have a day, since they include today. Leading nulls line the first day up with
+ * its weekday.
+ * @param {{ day: string, probes: number, ok: number, p95Ms?: number | null }[] | null | undefined} history
+ * @param {{ day: string, probes: number, ok: number }[] | null | undefined} recent
+ * @param {Date} now
+ */
+export function yearCells(history, recent, now = new Date()) {
+    const byDay = new Map((history ?? []).map(entry => [entry.day, entry]));
+    for (const entry of recent ?? []) byDay.set(entry.day, { ...byDay.get(entry.day), ...entry });
+    const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    const first = today - (YEAR_DAYS - 1) * DAY_MS;
+    const pad = (new Date(first).getUTCDay() + 6) % 7;
+    return [
+        ...Array.from({ length: pad }, () => null),
+        ...Array.from({ length: YEAR_DAYS }, (_, index) => {
+            const day = new Date(first + index * DAY_MS).toISOString().slice(0, 10);
+            return byDay.get(day) ?? { day, probes: 0, ok: 0 };
+        }),
+    ];
+}
+
+/** One day of the year, with its year (a calendar spans two) and its API p95 when known. */
+export function yearReadout(cell) {
+    if (!cell) return '';
+    const date = new Date(`${cell.day}T00:00:00Z`).toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
+    });
+    if (!cell.probes) return `${date}: no checks recorded.`;
+    const p95 = Number.isFinite(cell.p95Ms) ? `, API p95 ${Math.round(cell.p95Ms)} ms` : '';
+    return `${date}: ${formatCount(cell.ok)} of ${formatCount(cell.probes)} checks passed (${formatUptime(cell.ok, cell.probes)})${p95}.`;
+}
+
 /** @returns {{ rating: 'good' | 'over', fill: number }} fill is 0 to 100, the share of the limit */
 export function rateVital(value, limit) {
     return {
@@ -772,6 +813,65 @@ async function loadLighthouse(root) {
     }
 }
 
+/** The "Past year" calendar and its readout (#418); wires pointer and keys like the strip. */
+function renderYear(root, stats, now) {
+    const grid = $(root, '[data-year]');
+    const readout = $(root, '[data-year-readout]');
+    if (!grid || !readout) return;
+    const cells = yearCells(stats.history, stats.uptime?.days, now);
+    const first = cells.findIndex(Boolean);
+    const measured = cells.filter(cell => cell?.probes);
+    const totals = uptimeTotals(measured);
+    const idle = measured.length
+        ? `${formatUptime(totals.ok, totals.probes)} of ${formatCount(totals.probes)} checks passed over the past year (${measured.length} ${measured.length === 1 ? 'day' : 'days'} with checks).`
+        : 'No checks recorded yet.';
+    readout.textContent = idle;
+
+    grid.replaceChildren(
+        ...cells.map(cell => {
+            const node = el('span', `year__day year__day--${cell ? dayState(cell) : 'pad'}`);
+            node.setAttribute('aria-hidden', 'true');
+            return node;
+        })
+    );
+
+    const nodes = [...grid.children];
+    let active = -1;
+    const clamp = index => Math.min(cells.length - 1, Math.max(first, index));
+    const show = index => {
+        nodes[active]?.classList.remove('is-active');
+        active = index;
+        if (index < 0) {
+            readout.textContent = idle;
+            return;
+        }
+        nodes[index].classList.add('is-active');
+        readout.textContent = yearReadout(cells[index]);
+    };
+    grid.onpointermove = event => {
+        const box = grid.getBoundingClientRect();
+        const columns = Math.ceil(cells.length / 7);
+        const column = Math.floor(((event.clientX - box.left) / box.width) * columns);
+        const row = Math.floor(((event.clientY - box.top) / box.height) * 7);
+        const index = column * 7 + Math.min(6, Math.max(0, row));
+        if (cells[index]) show(index);
+    };
+    grid.onpointerleave = () => {
+        if (document.activeElement !== grid) show(-1);
+    };
+    grid.onfocus = () => show(cells.length - 1);
+    grid.onblur = () => show(-1);
+    grid.onkeydown = event => {
+        const moves = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 };
+        const from = active < 0 ? cells.length - 1 : active;
+        if (event.key in moves) show(clamp(from + moves[event.key]));
+        else if (event.key === 'Home') show(first);
+        else if (event.key === 'End') show(cells.length - 1);
+        else return;
+        event.preventDefault();
+    };
+}
+
 /**
  * Draw everything from one /stats answer.
  * @param {Element} root
@@ -781,6 +881,7 @@ async function loadLighthouse(root) {
 export function renderStatus(root, stats, now = new Date()) {
     renderVerdict(root, stats.uptime, now);
     renderUptime(root, stats.uptime, now);
+    renderYear(root, stats, now);
     renderApi(root, stats.api);
     renderVitals(root, stats.vitals);
     renderEdge(root, stats.edge);

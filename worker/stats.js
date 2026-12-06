@@ -17,6 +17,7 @@
 import { cacheableJson } from './http.js';
 import { readSnapshot, writeSnapshot } from './snapshot.js';
 import { SITE_HOST } from './site-data.js';
+import { history } from './status-history.js';
 
 const DATASET = 'events.analyticsEngine.portfolio_metrics';
 const CACHE_SECONDS = 300;
@@ -322,7 +323,10 @@ export function shapeEdge(rows) {
  */
 export async function buildStats(env) {
     const names = Object.keys(QUERIES);
-    const results = await Promise.all(names.map(name => run(env, name)));
+    const [results, days] = await Promise.all([
+        Promise.all(names.map(name => run(env, name))),
+        history(env),
+    ]);
     const r = Object.fromEntries(names.map((name, index) => [name, results[index]]));
     return {
         generatedAt: new Date().toISOString(),
@@ -345,6 +349,8 @@ export async function buildStats(env) {
         clientErrors: shapeClientErrors(r.clientErrors),
         browserCheck: shapeBrowserCheck(r.browserCheck),
         edge: shapeEdge(r.edge),
+        // A year of days from D1 (#418), oldest first; the 90 days above come from Analytics Engine
+        history: days,
     };
 }
 

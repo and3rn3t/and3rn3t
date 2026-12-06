@@ -21,7 +21,7 @@ export function renderStatusPage() {
     description:
       'Live numbers for andernet.dev: uptime, API speed and errors, how fast it feels to real visitors, and how much of the traffic is crawlers and AI agents.',
     path: '/status/',
-    stylesheets: ['/styles/status.css'],
+    stylesheets: ['/styles/status.css', '/styles/status-year.css'],
   })}
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
@@ -70,6 +70,21 @@ export function renderStatusPage() {
             <summary>View as a table</summary>
             <div data-table="uptime"></div>
           </details>
+
+          <h3 class="year__title" id="year-title">Past year</h3>
+          <div
+            class="year"
+            data-year
+            tabindex="0"
+            role="group"
+            aria-labelledby="year-title"
+            aria-describedby="year-help"
+          ></div>
+          <p class="sr-only" id="year-help">
+            One cell per day, a column per week, oldest on the left. Use the arrow keys: left and right
+            move a week, up and down a day.
+          </p>
+          <p class="uptime__readout" data-year-readout aria-live="polite">&nbsp;</p>
         </section>
 
         <section class="status-section" aria-labelledby="api-title">

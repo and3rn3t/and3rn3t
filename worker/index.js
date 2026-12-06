@@ -33,6 +33,7 @@ import { pickEvent, buildActivity } from '../modules/utils/activity.js';
 import { discoveryResponse } from './discovery.js';
 import { handleViewsRequest } from './engagement.js';
 import { BROWSER_CHECK_CRON, runBrowserCheck } from './browser-check.js';
+import { rollUp } from './status-history.js';
 import { cacheableJson, guardGet, jsonResponse } from './http.js';
 import { handleClientError } from './client-error.js';
 import { handleCspReport } from './csp-report.js';
@@ -131,6 +132,8 @@ export default {
             return;
         }
         await runProbe(env);
+        // One day of status history into D1, if one is due (#418); it never throws
+        await rollUp(env);
         await Promise.allSettled([refreshActivity(env), refreshStats(env)]).then(results => {
             for (const result of results) {
                 if (result.status === 'rejected') {

@@ -282,6 +282,13 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   only when `inputsSha` (the model plus every text) changes, and with no `WORKERS_AI_TOKEN` it keeps the committed file.
   `generate:site` lists them above the pager; with no file there is no list. Run by hand:
   `CLOUDFLARE_ACCOUNT_ID=… WORKERS_AI_TOKEN=… node scripts/related.mjs`, then `pnpm generate:site`.
+- **Status history** (#418; `worker/status-history.js`, D1 `andernet-status`, binding `STATUS_DB`, migrations in
+  `migrations/status/`): each five-minute cron run rolls up at most one UTC day from Analytics Engine into `daily`
+  (probes, ok, API p75/p95, CSP reports, client errors) and `daily_route`: yesterday from 00:15 UTC, otherwise the newest
+  day in the last 89 with no row. That one rule did the first backfill, adds each day and fills a missed one. A day with
+  no data is stored with `probes = 0` and never shown. `/api/stats` → `history` (up to 365 days) feeds the "Past year"
+  calendar on `/status/` (`styles/status-year.css`); the MCP tools get only a summary (`statsForAgents`), since a year
+  of days is about 20 KB. Apply a new migration with `wrangler d1 migrations apply andernet-status --remote` first.
 - **Webmentions** (#457; `worker/webmention.js`, D1 `andernet-webmentions`): `POST /api/webmention` queues a mention, its own cron
   (`WEBMENTION_CRON`, separate from the probe's) checks a few at a time, `GET /api/webmentions` lists the verified and approved ones, and `awaiting`, how many wait. A source is a stranger's
   page, so everything is bounded (#475–#477): the parser (`worker/webmention-parse.js`) is one linear pass with no regular expression over the
