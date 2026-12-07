@@ -5,8 +5,204 @@
   <link href="https://andernet.dev/changelog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://andernet.dev/changelog/" rel="alternate" type="text/html"/>
   <id>https://andernet.dev/changelog/</id>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <author><name>Matthew Anderson</name><uri>https://andernet.dev</uri></author>
+  <entry>
+    <title>Added: Run the WASM field on phones, at any refresh rate</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/515"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/515</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: The busiest CSP reports by directive, blocked source and page kind</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/514"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/514</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Fixed: One claude-code-action pin for claude.yml and the weekly digest</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/513"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/513</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Fixed: The history roll-up's time range, which the Analytics SQL binding refused</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/512"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/512</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Added: Each pull request is a Worker Preview, deleted when it closes</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/511"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/511</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: Add rel=&quot;me&quot; to profile identity links</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/437"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/437</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: A preview of every pull request, with screenshots against the site</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/507"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/507</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: A year of status history in D1, drawn as a &quot;Past year&quot; calendar</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/506"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/506</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: Triage a red weekly digest with one Claude comment</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/505"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/505</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: server.json for the MCP Registry, and sessions by client</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/504"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/504</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Faster: Load the MCP server only for /mcp</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/503"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/503</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="faster"/>
+  </entry>
+  <entry>
+    <title>Added: Related posts and projects from build-time embeddings</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/502"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/502</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: Search posts and projects by their words</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/501"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/501</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: Hold a site's first mention for approval</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/496"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/496</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Fixed: Ask the Worker's own assets for the home page</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/494"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/494</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Fixed: Count only reports from the site's pages</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/493"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/493</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Fixed: Limits on the public write paths</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/489"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/489</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Fixed: Refuse framing now, and hash every published page</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/488"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/488</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Fixed: Bound the receiver's work, sources and queue</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/487"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/487</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Added: Receive Webmentions and show them under posts</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/474"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/474</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: Send Webmentions for the links in new or changed posts</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/473"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/473</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: recent_changes and get_stack tools, from the changelog and the radar</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/472"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/472</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Fixed: Serve byte ranges for the post readings, so Safari plays them</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/471"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/471</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Added: Listen to a post, and a podcast feed of the writing</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/470"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/470</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: A tech radar at /radar/, read from every repo's dependency files</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/469"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/469</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: Lighthouse score trend on /status/</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/468"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/468</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: A weekly &quot;week in review&quot; issue</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/466"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/466</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: A public /changelog/ page and Atom feed from merged PRs</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/465"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/465</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
   <entry>
     <title>Added: A sticky &quot;site diff&quot; comment on every PR</title>
     <link href="https://github.com/and3rn3t/and3rn3t/pull/464"/>
@@ -160,201 +356,5 @@
     <id>https://github.com/and3rn3t/and3rn3t/pull/352</id>
     <updated>2026-11-17T00:00:00Z</updated>
     <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Shared flow field</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/349"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/349</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Count Web Bot Auth signed agents</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/348"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/348</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Prompts and resources</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/347"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/347</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: View as agent</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/345"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/345</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: HDR glow for the GPU hero</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/344"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/344</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Hero of the day, a seed for the flow field</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/343"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/343</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Flag helper and generated /lab/ page</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/342"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/342</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Faster: Show contributions as thousands so the daily OG render can be skipped</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/341"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/341</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="faster"/>
-  </entry>
-  <entry>
-    <title>Added: Build the Worker in validate; tag deploys and report deploy drift</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/339"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/339</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Pulse A logo set for the favicon, PWA icons and MCP server</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/334"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/334</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Phase 14.6: an opt-in WebGPU flow field (?hero=gpu)</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/331"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/331</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Fixed: Bump server version to 1.2.0 for show_status; pin version to tool list</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/327"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/327</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="fixed"/>
-  </entry>
-  <entry>
-    <title>Added: Phase 14.5: prerender project and post pages on hover</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/326"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/326</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Phase 14.3: show_status, the status panel inside Claude</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/325"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/325</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Phase 14.4: atomic page-view counter on a Durable Object</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/324"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/324</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Phase 14.1 and 14.2: cron snapshots and typed MCP results (#318 #319 #320)</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/323"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/323</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Fixed: Tell Claude the project card is already shown to the user</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/317"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/317</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="fixed"/>
-  </entry>
-  <entry>
-    <title>Added: Check that the agent skill agrees with the live tools in the MCP eval</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/315"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/315</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: show_project as an MCP App project card</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/313"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/313</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Fixed: Keep the Worker's own text pronoun-free and enforce it in validate</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/311"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/311</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="fixed"/>
-  </entry>
-  <entry>
-    <title>Added: check:copy flags gendered pronouns in the site's own words</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/310"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/310</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Weekly MCP eval that asks Claude portfolio questions</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/308"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/308</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Answer @claude in issues and pull requests</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/307"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/307</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Add the &quot;Making a Portfolio Agent-Ready&quot; post</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/299"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/299</id>
-    <updated>2026-11-15T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Block hand edits to generated files with a PreToolUse hook</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/302"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/302</id>
-    <updated>2026-11-13T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Open dated follow-up issues with the live numbers</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/300"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/300</id>
-    <updated>2026-11-13T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Add titles and read-only annotations to the MCP tools</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/297"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/297</id>
-    <updated>2026-11-13T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Changed: Docs + content: archive finished roadmap phases, refresh project write-ups and the site post</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/288"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/288</id>
-    <updated>2026-11-13T00:00:00Z</updated>
-    <category term="changed"/>
   </entry>
 </feed>

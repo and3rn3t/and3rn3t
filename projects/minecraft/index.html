@@ -82,6 +82,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/related.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -200,6 +201,33 @@
             <ul class="tag-list"><li class="tag">Python</li><li class="tag">Docker</li><li class="tag">React</li><li class="tag">Bash</li><li class="tag">Raspberry Pi</li></ul>
           </aside>
         </div>
+
+        <section class="related" aria-labelledby="related-title">
+          <h2 class="related__title-heading" id="related-title">Related</h2>
+          <ul class="related__list">
+            <li class="related__item">
+              <a class="related__link" href="/projects/net-traffic/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">NetInsight</span>
+                <span class="related__summary">A home network traffic dashboard: packet capture on a Raspberry Pi 5, with the dashboard served from Cloudflare Pages.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/projects/and3rn3t/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">andernet.dev — This Portfolio</span>
+                <span class="related__summary">The site you&#39;re on: plain ES modules on GitHub Pages, pages pre-rendered from JSON, a WebAssembly particle hero, and a Cloudflare Worker for the live parts.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/projects/homehub/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">HomeHub</span>
+                <span class="related__summary">An iOS-inspired smart home dashboard: Philips Hue control, live Arlo camera streaming, scenes and automations. A React 19 PWA on Cloudflare.</span>
+              </a>
+            </li>
+          </ul>
+        </section>
 
         <nav class="pager" aria-label="More projects">
           <a class="pager__link pager__link--prev" href="/projects/and3rn3t/" rel="prev">

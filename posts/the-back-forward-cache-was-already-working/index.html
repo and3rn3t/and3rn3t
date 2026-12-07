@@ -90,6 +90,7 @@
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
     <link rel="stylesheet" href="/styles/listen.css" />
+    <link rel="stylesheet" href="/styles/related.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -225,6 +226,33 @@
             <a class="link" href="https://indieweb.org/Webmention">Webmention</a> to
             <code>https://andernet.dev/api/webmention</code>; it shows here once it has been checked.
           </p>
+        </section>
+
+        <section class="related" aria-labelledby="related-title">
+          <h2 class="related__title-heading" id="related-title">Related</h2>
+          <ul class="related__list">
+            <li class="related__item">
+              <a class="related__link" href="/posts/asking-the-browsers-own-model-about-this-site/">
+                <span class="eyebrow">Post</span>
+                <span class="related__title">Asking the Browser&#39;s Own Model About This Site</span>
+                <span class="related__summary">An opt-in experiment where Chrome&#39;s built-in model picks which pages of this site answer a question. How it was kept from inventing pages, how it learned to decline, and why automation could not measure it.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/posts/how-this-site-works/">
+                <span class="eyebrow">Post</span>
+                <span class="related__title">How This Site Works: Vanilla JS, WebAssembly, and a Cloudflare Worker</span>
+                <span class="related__summary">A tour of the architecture behind this portfolio: framework-free ES modules, pages pre-rendered from JSON, a WASM particle hero, a token-based design system, and a Cloudflare Worker for the live parts.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/projects/and3rn3t/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">andernet.dev — This Portfolio</span>
+                <span class="related__summary">The site you&#39;re on: plain ES modules on GitHub Pages, pages pre-rendered from JSON, a WebAssembly particle hero, and a Cloudflare Worker for the live parts.</span>
+              </a>
+            </li>
+          </ul>
         </section>
 
         <nav class="pager" aria-label="More posts">

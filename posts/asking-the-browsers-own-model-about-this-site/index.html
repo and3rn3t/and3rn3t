@@ -90,6 +90,7 @@
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
     <link rel="stylesheet" href="/styles/listen.css" />
+    <link rel="stylesheet" href="/styles/related.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -223,6 +224,33 @@
             <a class="link" href="https://indieweb.org/Webmention">Webmention</a> to
             <code>https://andernet.dev/api/webmention</code>; it shows here once it has been checked.
           </p>
+        </section>
+
+        <section class="related" aria-labelledby="related-title">
+          <h2 class="related__title-heading" id="related-title">Related</h2>
+          <ul class="related__list">
+            <li class="related__item">
+              <a class="related__link" href="/posts/making-a-portfolio-agent-ready/">
+                <span class="eyebrow">Post</span>
+                <span class="related__title">Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP</span>
+                <span class="related__summary">What I changed so AI assistants can read and query this site: a generated llms.txt, a clear crawl policy, a read-only MCP server on the Worker, in-page tools, and the traps along the way.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/posts/the-back-forward-cache-was-already-working/">
+                <span class="eyebrow">Post</span>
+                <span class="related__title">The Back/Forward Cache Was Already Working</span>
+                <span class="related__summary">I set out to get this site into the browser&#39;s back/forward cache and found it was already there. What I measured, what has changed in Chrome, and the guard I shipped instead of a fix.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/projects/huggingface/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">HuggingFace Playground</span>
+                <span class="related__summary">Browse Hugging Face datasets and models, compare them, and try the Inference API, in one interface.</span>
+              </a>
+            </li>
+          </ul>
         </section>
 
         <nav class="pager" aria-label="More posts">

@@ -1,6 +1,202 @@
 {
   "entries": [
     {
+      "number": 515,
+      "date": "2026-12-07",
+      "section": "Added",
+      "text": "Run the WASM field on phones, at any refresh rate",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/515"
+    },
+    {
+      "number": 514,
+      "date": "2026-12-07",
+      "section": "Added",
+      "text": "The busiest CSP reports by directive, blocked source and page kind",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/514"
+    },
+    {
+      "number": 513,
+      "date": "2026-12-07",
+      "section": "Fixed",
+      "text": "One claude-code-action pin for claude.yml and the weekly digest",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/513"
+    },
+    {
+      "number": 512,
+      "date": "2026-12-07",
+      "section": "Fixed",
+      "text": "The history roll-up's time range, which the Analytics SQL binding refused",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/512"
+    },
+    {
+      "number": 511,
+      "date": "2026-12-07",
+      "section": "Added",
+      "text": "Each pull request is a Worker Preview, deleted when it closes",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/511"
+    },
+    {
+      "number": 437,
+      "date": "2026-12-07",
+      "section": "Added",
+      "text": "Add rel=\"me\" to profile identity links",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/437"
+    },
+    {
+      "number": 507,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "A preview of every pull request, with screenshots against the site",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/507"
+    },
+    {
+      "number": 506,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "A year of status history in D1, drawn as a \"Past year\" calendar",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/506"
+    },
+    {
+      "number": 505,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Triage a red weekly digest with one Claude comment",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/505"
+    },
+    {
+      "number": 504,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "server.json for the MCP Registry, and sessions by client",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/504"
+    },
+    {
+      "number": 503,
+      "date": "2026-12-06",
+      "section": "Faster",
+      "text": "Load the MCP server only for /mcp",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/503"
+    },
+    {
+      "number": 502,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Related posts and projects from build-time embeddings",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/502"
+    },
+    {
+      "number": 501,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Search posts and projects by their words",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/501"
+    },
+    {
+      "number": 496,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Hold a site's first mention for approval",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/496"
+    },
+    {
+      "number": 494,
+      "date": "2026-12-06",
+      "section": "Fixed",
+      "text": "Ask the Worker's own assets for the home page",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/494"
+    },
+    {
+      "number": 493,
+      "date": "2026-12-06",
+      "section": "Fixed",
+      "text": "Count only reports from the site's pages",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/493"
+    },
+    {
+      "number": 489,
+      "date": "2026-12-06",
+      "section": "Fixed",
+      "text": "Limits on the public write paths",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/489"
+    },
+    {
+      "number": 488,
+      "date": "2026-12-06",
+      "section": "Fixed",
+      "text": "Refuse framing now, and hash every published page",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/488"
+    },
+    {
+      "number": 487,
+      "date": "2026-12-06",
+      "section": "Fixed",
+      "text": "Bound the receiver's work, sources and queue",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/487"
+    },
+    {
+      "number": 474,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Receive Webmentions and show them under posts",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/474"
+    },
+    {
+      "number": 473,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Send Webmentions for the links in new or changed posts",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/473"
+    },
+    {
+      "number": 472,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "recent_changes and get_stack tools, from the changelog and the radar",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/472"
+    },
+    {
+      "number": 471,
+      "date": "2026-12-06",
+      "section": "Fixed",
+      "text": "Serve byte ranges for the post readings, so Safari plays them",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/471"
+    },
+    {
+      "number": 470,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Listen to a post, and a podcast feed of the writing",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/470"
+    },
+    {
+      "number": 469,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "A tech radar at /radar/, read from every repo's dependency files",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/469"
+    },
+    {
+      "number": 468,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "Lighthouse score trend on /status/",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/468"
+    },
+    {
+      "number": 466,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "A weekly \"week in review\" issue",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/466"
+    },
+    {
+      "number": 465,
+      "date": "2026-12-06",
+      "section": "Added",
+      "text": "A public /changelog/ page and Atom feed from merged PRs",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/465"
+    },
+    {
       "number": 464,
       "date": "2026-12-06",
       "section": "Added",

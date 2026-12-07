@@ -82,6 +82,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/related.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -200,6 +201,33 @@
             <ul class="tag-list"><li class="tag">JavaScript</li><li class="tag">WebAssembly</li><li class="tag">Cloudflare Workers</li><li class="tag">GitHub Actions</li><li class="tag">Playwright</li></ul>
           </aside>
         </div>
+
+        <section class="related" aria-labelledby="related-title">
+          <h2 class="related__title-heading" id="related-title">Related</h2>
+          <ul class="related__list">
+            <li class="related__item">
+              <a class="related__link" href="/posts/how-this-site-works/">
+                <span class="eyebrow">Post</span>
+                <span class="related__title">How This Site Works: Vanilla JS, WebAssembly, and a Cloudflare Worker</span>
+                <span class="related__summary">A tour of the architecture behind this portfolio: framework-free ES modules, pages pre-rendered from JSON, a WASM particle hero, a token-based design system, and a Cloudflare Worker for the live parts.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/projects/guess/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">Andernator</span>
+                <span class="related__summary">An Akinator-style guessing game that shows its reasoning: Bayesian scoring over 53,000+ characters, with every question explained.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/posts/making-a-portfolio-agent-ready/">
+                <span class="eyebrow">Post</span>
+                <span class="related__title">Making a Portfolio Agent-Ready: llms.txt, MCP and WebMCP</span>
+                <span class="related__summary">What I changed so AI assistants can read and query this site: a generated llms.txt, a clear crawl policy, a read-only MCP server on the Worker, in-page tools, and the traps along the way.</span>
+              </a>
+            </li>
+          </ul>
+        </section>
 
         <nav class="pager" aria-label="More projects">
           <a class="pager__link pager__link--prev" href="/projects/guess/" rel="prev">

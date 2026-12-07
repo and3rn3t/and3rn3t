@@ -1,0 +1,126 @@
+{
+  "model": "@cf/baai/bge-base-en-v1.5",
+  "inputsSha": "4044a30812f3a74a8e5e5aeb2e4dc53af200b5b2a1139138039f75309858552d",
+  "related": {
+    "posts/drawing-a-project-card-inside-claude": [
+      "projects/and3rn3t",
+      "posts/making-a-portfolio-agent-ready",
+      "projects/apple-music-dj"
+    ],
+    "posts/asking-the-browsers-own-model-about-this-site": [
+      "posts/making-a-portfolio-agent-ready",
+      "posts/the-back-forward-cache-was-already-working",
+      "projects/huggingface"
+    ],
+    "posts/the-back-forward-cache-was-already-working": [
+      "posts/asking-the-browsers-own-model-about-this-site",
+      "posts/how-this-site-works",
+      "projects/and3rn3t"
+    ],
+    "posts/making-a-portfolio-agent-ready": [
+      "posts/how-this-site-works",
+      "projects/and3rn3t",
+      "posts/asking-the-browsers-own-model-about-this-site"
+    ],
+    "posts/how-this-site-works": [
+      "projects/and3rn3t",
+      "posts/making-a-portfolio-agent-ready",
+      "projects/homehub"
+    ],
+    "posts/lidar-gait-analysis-iphone": [
+      "projects/health",
+      "posts/local-first-iot-dashboard",
+      "projects/homehub"
+    ],
+    "posts/local-first-iot-dashboard": [
+      "projects/homehub",
+      "projects/net-traffic",
+      "posts/how-this-site-works"
+    ],
+    "projects/health": [
+      "posts/lidar-gait-analysis-iphone",
+      "projects/weather-app",
+      "projects/homehub"
+    ],
+    "projects/homehub": [
+      "projects/net-traffic",
+      "projects/health",
+      "posts/local-first-iot-dashboard"
+    ],
+    "projects/guess": [
+      "projects/and3rn3t",
+      "projects/huggingface",
+      "projects/hack"
+    ],
+    "projects/and3rn3t": [
+      "posts/how-this-site-works",
+      "projects/guess",
+      "posts/making-a-portfolio-agent-ready"
+    ],
+    "projects/minecraft": [
+      "projects/net-traffic",
+      "projects/and3rn3t",
+      "projects/homehub"
+    ],
+    "projects/weather-app": [
+      "projects/health",
+      "projects/remote",
+      "projects/weather"
+    ],
+    "projects/fastlane": [
+      "projects/guess",
+      "projects/hack",
+      "projects/homehub"
+    ],
+    "projects/apple-music-dj": [
+      "projects/and3rn3t",
+      "projects/remote",
+      "projects/health"
+    ],
+    "projects/net-traffic": [
+      "projects/homehub",
+      "projects/health",
+      "posts/local-first-iot-dashboard"
+    ],
+    "projects/weather": [
+      "projects/weather-app",
+      "projects/couple-connect",
+      "projects/health"
+    ],
+    "projects/couple-connect": [
+      "projects/huggingface",
+      "projects/health",
+      "projects/homehub"
+    ],
+    "projects/network": [
+      "projects/net-traffic",
+      "projects/minecraft",
+      "projects/apple-music-dj"
+    ],
+    "projects/huggingface": [
+      "projects/couple-connect",
+      "posts/how-this-site-works",
+      "projects/guess"
+    ],
+    "projects/hack": [
+      "projects/guess",
+      "projects/minecraft",
+      "projects/fastlane"
+    ],
+    "projects/dbt": [
+      "projects/and3rn3t",
+      "posts/how-this-site-works",
+      "projects/huggingface"
+    ],
+    "projects/catastrophe": [
+      "projects/hack",
+      "projects/fastlane",
+      "projects/homehub"
+    ],
+    "projects/remote": [
+      "projects/weather-app",
+      "projects/homehub",
+      "projects/apple-music-dj"
+    ]
+  }
+}
