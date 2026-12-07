@@ -233,10 +233,14 @@ const POLICY_HOSTS = new Set([
     'formspree.io',
 ]);
 
-/** @param {unknown} blocked @returns {string} a keyword, a sink, a host the policy names, or "other-host" */
+/** @param {unknown} blocked @returns {string} a keyword, a sink, a policy name, a host the policy names, or "other-host" */
 export function publicBlocked(blocked) {
     const value = String(blocked ?? '');
-    if (/^(sink:[a-z-]+|inline|eval|data|blob|about|self|wasm-eval|unknown|other)$/.test(value)) {
+    if (
+        /^(sink:[a-z-]+|policy:[a-z#-]+|inline|eval|data|blob|about|self|wasm-eval|unknown|other)$/.test(
+            value
+        )
+    ) {
         return value;
     }
     return POLICY_HOSTS.has(value) ? value : 'other-host';

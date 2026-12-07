@@ -353,6 +353,8 @@ describe('shaping', () => {
         ['static.cloudflareinsights.com', 'static.cloudflareinsights.com'],
         ['evil.example', 'other-host'],
         ['sink:<b>', 'other-host'],
+        ['policy:goog#html', 'policy:goog#html'],
+        ['policy:<b>', 'other-host'],
         [null, 'other-host'],
     ])('publicBlocked(%j) is %s', (blocked, shown) => {
         expect(publicBlocked(blocked)).toBe(shown);

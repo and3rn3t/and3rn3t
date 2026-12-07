@@ -10,6 +10,7 @@
  * Loads lazily and only when called, so it never affects first paint.
  */
 
+import { trustedScriptUrl } from '../utils/html.js';
 import { whileVisible } from '../utils/while-visible.js';
 import { createField, loadSim } from './hero-field.js';
 
@@ -102,7 +103,9 @@ async function workerDriver(canvas, setup, onGiveUp) {
     }
     let worker;
     try {
-        worker = new Worker(new URL('./hero-worker.js', import.meta.url), { type: 'module' });
+        // The Worker constructor is a Trusted Types sink: a plain URL is reported on every page view (#526)
+        const workerUrl = new URL('./hero-worker.js', import.meta.url).href;
+        worker = new Worker(trustedScriptUrl(workerUrl), { type: 'module' });
     } catch {
         return 'unsupported';
     }
