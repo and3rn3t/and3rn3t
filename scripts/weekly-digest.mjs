@@ -277,11 +277,12 @@ async function gatherDigest({ token, since }) {
   const created = `created=>=${since.toISOString().slice(0, 10)}`;
   const runs = path => gh(path).then(body => body.workflow_runs);
 
+  // In the order of the names: a swap here once read the stats as the Webmentions, and the reverse
   const [edge, stats, webmentions, deploys, redOnMain, prRuns, scheduled, pulls, plans] =
     await Promise.all([
       attempt('edge', () => json(`${SITE}/api/edge`)),
-      attempt('webmentions', () => json(`${SITE}/api/webmentions`)),
       attempt('stats', () => json(`${SITE}/api/stats`)),
+      attempt('webmentions', () => json(`${SITE}/api/webmentions`)),
       attempt('deploys', () =>
         runs(
           `repos/${REPO}/actions/workflows/deploy-site.yml/runs?branch=main&${created}&per_page=50`
