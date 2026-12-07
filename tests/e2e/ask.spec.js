@@ -53,6 +53,9 @@ const withModel = (page, options) =>
 const withoutModel = page => page.addInitScript(() => delete window.LanguageModel);
 
 const openPalette = async page => {
+    // main.js installs the shortcut once the page is up; a key pressed before that is lost, and
+    // the palette never opens (flaky in 4 runs of a week before this wait)
+    await page.waitForFunction(() => globalThis.appState?.isInitialized === true);
     await page.keyboard.press('Control+k');
     await page.locator('#global-search-modal[open]').waitFor();
 };
