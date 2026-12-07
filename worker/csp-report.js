@@ -8,7 +8,8 @@
  * nothing a sender does changes what they see. What is kept is three short strings, a directive,
  * where it was blocked from (a host or a keyword, never a full address) and the page path with
  * no query: no address, no user agent, no query strings. Only reports from the site's pages count,
- * not from a feed or an API answer a browser was shown raw.
+ * not from a feed or an API answer a browser was shown raw, and not those a browser extension's
+ * own code caused.
  *
  * Two formats arrive: the legacy `report-uri` one ({"csp-report": {...}}, application/csp-report)
  * and the Reporting API's ([{ "type": "csp-violation", "body": {...} }]).
@@ -99,6 +100,9 @@ const SINKS = new Map(
         'Window setTimeout',
         'Window setInterval',
         'Window eval',
+        'Worker constructor',
+        'SharedWorker constructor',
+        'ServiceWorkerContainer register',
         'Function',
         'eval',
     ].map(name => [name.toLowerCase(), `sink:${name.toLowerCase().replaceAll(' ', '-')}`])
@@ -112,6 +116,48 @@ export function sinkName(sample) {
 
 /** The marker a browser puts in blocked-uri for a Trusted Types violation. */
 export const TRUSTED_TYPES_SINK = 'trusted-types-sink';
+
+/** The marker for a policy the CSP refused: one not listed, or a listed name made twice. */
+export const TRUSTED_TYPES_POLICY = 'trusted-types-policy';
+
+/**
+ * Policy names worth telling apart: the site's own two (a report naming one means it was made
+ * twice) and the ones common libraries and extensions create. Any other name is page content, so
+ * it is not kept (#526).
+ */
+const POLICIES = new Set([
+    'andernet',
+    'andernet-loader',
+    'default',
+    'dompurify',
+    'goog#html',
+    'lit-html',
+]);
+
+/** @param {unknown} sample @returns {string} "policy:andernet", or "policy:other" */
+export function policyName(sample) {
+    const name = asText(sample).trim().toLowerCase();
+    return POLICIES.has(name) ? `policy:${name}` : 'policy:other';
+}
+
+/** What a report says was blocked: a sink, a policy name, or a host or keyword. */
+export function blockedValue(blockedUrl, sample) {
+    const marker = asText(blockedUrl).trim().toLowerCase();
+    if (marker === TRUSTED_TYPES_SINK) return sinkName(sample);
+    if (marker === TRUSTED_TYPES_POLICY) return policyName(sample);
+    return blockedSource(blockedUrl);
+}
+
+/**
+ * Whether the code that caused a report is a browser extension's. Extensions that run in the page
+ * create their own policies and write strings into sinks; the site cannot change that, and an
+ * enforced policy would only stop the extension, so it is not counted (#526).
+ * @param {unknown} sourceFile
+ * @returns {boolean}
+ */
+export function isExtensionSource(sourceFile) {
+    return /^(chrome|moz|safari-web|safari|ms-browser)-extension:/i.test(asText(sourceFile).trim());
+}
 
 /** @returns {{ host: string, path: string }} the page's host, and its path without query or fragment */
 export function pageOf(documentUrl) {
@@ -140,7 +186,7 @@ export function isPagePath(path) {
 /**
  * The reports in a request body, in either format, at most MAX_REPORTS.
  * @param {string} raw
- * @returns {{ documentUrl: unknown, blockedUrl: unknown, directive: unknown, sample: unknown }[]}
+ * @returns {{ documentUrl: unknown, blockedUrl: unknown, directive: unknown, sample: unknown, sourceFile: unknown }[]}
  */
 export function parseReports(raw) {
     let data;
@@ -153,13 +199,20 @@ export function parseReports(raw) {
     if (Array.isArray(data)) {
         for (const entry of data) {
             if (entry?.type !== 'csp-violation' || !entry.body) continue;
-            const { documentURL, blockedURL, effectiveDirective, violatedDirective, sample } =
-                entry.body;
+            const {
+                documentURL,
+                blockedURL,
+                effectiveDirective,
+                violatedDirective,
+                sample,
+                sourceFile,
+            } = entry.body;
             reports.push({
                 documentUrl: documentURL ?? entry.url,
                 blockedUrl: blockedURL,
                 directive: effectiveDirective ?? violatedDirective,
                 sample,
+                sourceFile,
             });
         }
     } else if (data?.['csp-report']) {
@@ -169,6 +222,7 @@ export function parseReports(raw) {
             blockedUrl: report['blocked-uri'],
             directive: report['effective-directive'] ?? report['violated-directive'],
             sample: report['script-sample'],
+            sourceFile: report['source-file'],
         });
     }
     return reports.slice(0, MAX_REPORTS);
@@ -199,13 +253,11 @@ export async function handleCspReport(request, env) {
             // A report about some other site, or about nothing, is not about this one
             if (host !== SITE_HOST) continue;
             if (!isPagePath(path)) continue;
+            if (isExtensionSource(report.sourceFile)) continue;
             recordCsp(env, {
                 directive: directiveName(report.directive),
-                // A Trusted Types violation has no address: what matters is which sink was reached
-                blocked:
-                    asText(report.blockedUrl).trim().toLowerCase() === TRUSTED_TYPES_SINK
-                        ? sinkName(report.sample)
-                        : blockedSource(report.blockedUrl),
+                // A Trusted Types violation has no address: what matters is the sink or the policy
+                blocked: blockedValue(report.blockedUrl, report.sample),
                 path,
             });
         }

@@ -10,9 +10,11 @@ import {
     blockedSource,
     directiveName,
     handleCspReport,
+    isExtensionSource,
     isPagePath,
     pageOf,
     parseReports,
+    policyName,
     sinkName,
 } from '../../worker/csp-report.js';
 
@@ -301,7 +303,7 @@ describe('Trusted Types reports', () => {
         expect(JSON.stringify(points(env.METRICS))).not.toMatch(/steal|cookie|onerror|img/);
     });
 
-    it('a policy that is not listed is recorded under its directive, with an ordinary blocked source', async () => {
+    it('a policy with an unknown name is recorded under its directive, as policy:other', async () => {
         const env = envWithMetrics();
         await handleCspReport(
             post(
@@ -314,7 +316,89 @@ describe('Trusted Types reports', () => {
         );
         const [point] = points(env.METRICS);
         expect(point.indexes).toEqual(['trusted-types']);
-        expect(point.blobs[1]).toBe('other');
+        expect(point.blobs[1]).toBe('policy:other');
+    });
+
+    it("keeps a known policy name, so one of the site's own made twice shows as itself", async () => {
+        const env = envWithMetrics();
+        await handleCspReport(
+            post(
+                JSON.stringify([
+                    {
+                        type: 'csp-violation',
+                        body: {
+                            documentURL: 'https://andernet.dev/',
+                            blockedURL: 'trusted-types-policy',
+                            effectiveDirective: 'trusted-types',
+                            sample: 'andernet',
+                        },
+                    },
+                ])
+            ),
+            env
+        );
+        expect(points(env.METRICS)[0].blobs[1]).toBe('policy:andernet');
+    });
+
+    it('never keeps a policy name it does not know: that would be page content', () => {
+        expect(sinkName('Worker constructor|https://andernet.dev/x.js')).toBe(
+            'sink:worker-constructor'
+        );
+        expect(policyName('DOMPurify')).toBe('policy:dompurify');
+        expect(policyName('goog#html')).toBe('policy:goog#html');
+        expect(policyName('steal-cookies')).toBe('policy:other');
+        expect(policyName(42)).toBe('policy:other');
+    });
+
+    it('ignores a report a browser extension caused, in either format', async () => {
+        const env = envWithMetrics();
+        await handleCspReport(
+            post(
+                legacy({
+                    'blocked-uri': 'trusted-types-policy',
+                    'effective-directive': 'trusted-types',
+                    'source-file': 'chrome-extension://abcdefghijklmnop/inject.js',
+                })
+            ),
+            env
+        );
+        await handleCspReport(
+            post(
+                JSON.stringify([
+                    {
+                        type: 'csp-violation',
+                        body: {
+                            documentURL: 'https://andernet.dev/',
+                            blockedURL: 'trusted-types-sink',
+                            effectiveDirective: 'require-trusted-types-for',
+                            sample: 'Element innerHTML|<div>',
+                            sourceFile: 'moz-extension://1234/content.js',
+                        },
+                    },
+                ])
+            ),
+            env
+        );
+        expect(points(env.METRICS)).toEqual([]);
+    });
+
+    it("tells extension code apart from the site's own", () => {
+        for (const file of [
+            'chrome-extension://x/a.js',
+            'moz-extension://x/a.js',
+            'safari-web-extension://x/a.js',
+            'safari-extension://x/a.js',
+        ]) {
+            expect(isExtensionSource(file)).toBe(true);
+        }
+        for (const file of [
+            'https://andernet.dev/main.js',
+            '',
+            undefined,
+            'https://chrome-extension.example/',
+        ]) {
+            expect(isExtensionSource(file)).toBe(false);
+        }
     });
 });
 
