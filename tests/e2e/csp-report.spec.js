@@ -101,6 +101,24 @@ test.describe('the report-only policy', () => {
         });
     }
 
+    test.describe('with motion allowed', () => {
+        // The config asks for reduced motion, which keeps the hero still; this is the hero as most
+        // visitors get it, drawn in a worker the page starts (#526)
+        test.use({ reducedMotion: 'no-preference' });
+
+        test('the hero starts its worker without a report', async ({ page }) => {
+            const posted = await withPolicy(page);
+            const requested = [];
+            page.on('request', request => requested.push(new URL(request.url()).pathname));
+            await page.goto('/');
+            await expect
+                .poll(() => requested.some(path => path.endsWith('/hero-worker.js')))
+                .toBe(true);
+            await page.waitForTimeout(800);
+            expect(posted.map(report => report.body)).toEqual([]);
+        });
+    });
+
     test('a string that reaches innerHTML without the policy is reported, and the Worker reads which sink', async ({
         page,
     }) => {
