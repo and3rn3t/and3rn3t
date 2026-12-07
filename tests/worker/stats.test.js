@@ -10,6 +10,9 @@ import { runProbe } from '../../worker/probe.js';
 import {
     MIN_VITALS_SAMPLES,
     QUERIES,
+    pageKind,
+    publicBlocked,
+    shapeCspTop,
     buildStats,
     loadStats,
     shapeBrowserCheck,
@@ -250,7 +253,8 @@ describe('shaping', () => {
     });
 
     it('shapeCsp is a measured zero for no reports, a total with the busiest directives, null on failure', () => {
-        expect(shapeCsp([])).toEqual({ last7d: 0, byDirective: [], since: null });
+        expect(shapeCsp([])).toEqual({ last7d: 0, byDirective: [], top: null, since: null });
+        expect(shapeCsp([], null, []).top).toEqual([]);
         expect(
             shapeCsp(
                 [
@@ -265,6 +269,7 @@ describe('shaping', () => {
                 { directive: 'img-src', count: 4 },
                 { directive: 'script-src-elem', count: 9 },
             ],
+            top: null,
             since: '2026-11-13',
         });
         expect(shapeCsp(null)).toBeNull();
@@ -277,6 +282,80 @@ describe('shaping', () => {
         const csp = shapeCsp(twelve);
         expect(csp.last7d).toBe(12);
         expect(csp.byDirective).toHaveLength(5);
+    });
+
+    // A report is a stranger's JSON: only fixed names reach the public breakdown
+    it('shapeCspTop folds paths into page kinds and unknown hosts into other-host, busiest first', () => {
+        const top = shapeCspTop([
+            { directive: 'script-src-elem', blocked: 'inline', path: '/', n: 27 },
+            { directive: 'script-src-elem', blocked: 'inline', path: '/posts/a-post/', n: 8 },
+            { directive: 'script-src-elem', blocked: 'inline', path: '/posts/another/', n: 3 },
+            { directive: 'style-src-elem', blocked: 'inline', path: '/posts/podcast.xml', n: 6 },
+            { directive: 'img-src', blocked: 'buy-pills.example', path: '/buy-pills-now', n: 50 },
+            {
+                directive: 'require-trusted-types-for',
+                blocked: 'sink:element-innerhtml',
+                path: '/status/',
+                n: '4',
+            },
+            {
+                directive: 'connect-src',
+                blocked: 'api.github.com',
+                path: '/projects/health/',
+                n: 1,
+            },
+            { directive: 'script-src', blocked: 'eval', path: '/x', n: 0 },
+        ]);
+        expect(top).toEqual([
+            { directive: 'img-src', blocked: 'other-host', page: 'other', count: 50 },
+            { directive: 'script-src-elem', blocked: 'inline', page: 'home', count: 27 },
+            { directive: 'script-src-elem', blocked: 'inline', page: 'post', count: 11 },
+            { directive: 'style-src-elem', blocked: 'inline', page: 'feed', count: 6 },
+            {
+                directive: 'require-trusted-types-for',
+                blocked: 'sink:element-innerhtml',
+                page: 'status',
+                count: 4,
+            },
+            { directive: 'connect-src', blocked: 'api.github.com', page: 'project', count: 1 },
+        ]);
+        expect(shapeCspTop(null)).toBeNull();
+        expect(
+            shapeCspTop(
+                Array.from({ length: 20 }, (_, i) => ({
+                    directive: `d${i}`,
+                    blocked: 'inline',
+                    path: '/',
+                    n: 1,
+                }))
+            )
+        ).toHaveLength(8);
+    });
+
+    it.each([
+        ['/', 'home'],
+        ['/posts/', 'posts'],
+        ['/projects/', 'projects'],
+        ['/feed.xml', 'feed'],
+        ['/lab/', 'lab'],
+        ['/api/webmention', 'api'],
+        ["/'", 'other'],
+        ['/<script>', 'other'],
+        ['', 'other'],
+        [undefined, 'other'],
+    ])('pageKind(%j) is %s', (path, kind) => {
+        expect(pageKind(path)).toBe(kind);
+    });
+
+    it.each([
+        ['sink:htmlscriptelement-src', 'sink:htmlscriptelement-src'],
+        ['inline', 'inline'],
+        ['static.cloudflareinsights.com', 'static.cloudflareinsights.com'],
+        ['evil.example', 'other-host'],
+        ['sink:<b>', 'other-host'],
+        [null, 'other-host'],
+    ])('publicBlocked(%j) is %s', (blocked, shown) => {
+        expect(publicBlocked(blocked)).toBe(shown);
     });
 
     it('the csp query does not cut the list short of every directive the parser accepts', () => {

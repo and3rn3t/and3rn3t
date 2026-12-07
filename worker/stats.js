@@ -59,6 +59,7 @@ export const QUERIES = {
     vitalsTtfb: vitalQuery('timeToFirstByteUs'),
     crawlers: `SELECT verifiedBotCategory AS category, COUNT(*) AS requests FROM events.httpRequests WHERE clientRequestHttpHost = '${SITE_HOST}' AND verifiedBotCategory != '' AND ${window(7)} GROUP BY category ORDER BY requests DESC LIMIT 10`,
     csp: `SELECT index1 AS directive, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'csp' AND ${window(7)} GROUP BY directive ORDER BY n DESC LIMIT 30`,
+    cspTop: `SELECT index1 AS directive, blob2 AS blocked, blob3 AS path, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'csp' AND ${window(7)} GROUP BY index1, blob2, blob3 ORDER BY n DESC LIMIT 200`,
     clientErrors: `SELECT index1 AS name, blob3 AS file, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'client-error' AND ${window(7)} GROUP BY name, file ORDER BY n DESC LIMIT 30`,
     browserCheck: `SELECT timestamp AS at, index1 AS page, blob2 AS outcome, blob3 AS bfcache, double1 AS csp, double2 AS errors, double3 AS lcp, double4 AS cls FROM ${DATASET} WHERE blob1 = 'browser' AND ${window(7)} ORDER BY timestamp DESC LIMIT 12`,
     edge: `SELECT CASE WHEN originResponseStatus = 0 THEN 'edge' ELSE 'origin' END AS served, COUNT(*) AS requests FROM events.httpRequests WHERE clientRequestHttpHost = '${SITE_HOST}' AND clientRequestPath NOT LIKE '/api/%' AND clientRequestPath NOT LIKE '/mcp%' AND requestSource = 'eyeball' AND ${window(1)} GROUP BY served LIMIT 5`,
@@ -220,15 +221,92 @@ export function shapeCrawlers(rows) {
 }
 
 /**
- * How many reports of "this would have been blocked" in 7 days, and by which directive. A query
- * that worked and found none is a measured 0; one that failed is null. `since` is the day
- * reporting was switched on (the CSP_REPORTING_SINCE setting), or null while it has not been:
- * the page must not guess it, since a zero before reporting existed proves nothing.
- *
- * The query returns every directive (there are fewer than 30), because the total is their sum.
- * @returns {{ last7d: number, byDirective: { directive: string, count: number }[], since: string | null } | null}
+ * Hosts the policy names, shown by name in the breakdown. Anyone can send a report, so any other
+ * host is "other-host": a public page must not print a name a stranger chose.
  */
-export function shapeCsp(rows, since) {
+const POLICY_HOSTS = new Set([
+    'andernet.dev',
+    'static.cloudflareinsights.com',
+    'cloudflareinsights.com',
+    'api.github.com',
+    'and3rn3t-portfolio.andernet.workers.dev',
+    'formspree.io',
+]);
+
+/** @param {unknown} blocked @returns {string} a keyword, a sink, a host the policy names, or "other-host" */
+export function publicBlocked(blocked) {
+    const value = String(blocked ?? '');
+    if (/^(sink:[a-z-]+|inline|eval|data|blob|about|self|wasm-eval|unknown|other)$/.test(value)) {
+        return value;
+    }
+    return POLICY_HOSTS.has(value) ? value : 'other-host';
+}
+
+/** Sections of the site whose name is the first part of the path. */
+const SECTIONS = new Set([
+    'status',
+    'lab',
+    'year',
+    'changelog',
+    'radar',
+    'posts',
+    'projects',
+    'api',
+]);
+
+/**
+ * The kind of page a report came from, not its path: the path is whatever the visitor (or a
+ * stranger's report) asked for, so only a fixed set of names is ever published.
+ * @param {unknown} path @returns {string} home, post, project, feed, a section name, or other
+ */
+export function pageKind(path) {
+    const value = String(path ?? '');
+    if (value === '/' || value === '/index.html') return 'home';
+    if (/\.xml$/.test(value)) return 'feed';
+    const [, section, rest] = value.match(/^\/([a-z]+)(\/.*)?$/) ?? [];
+    if (!SECTIONS.has(section)) return 'other';
+    if (section === 'posts' && rest && rest !== '/') return 'post';
+    if (section === 'projects' && rest && rest !== '/') return 'project';
+    return section;
+}
+
+/**
+ * The busiest directive, blocked source and page kind combinations, each part from a fixed
+ * vocabulary (publicBlocked, pageKind). null: the query failed; []: no reports.
+ * @returns {{ directive: string, blocked: string, page: string, count: number }[] | null}
+ */
+export function shapeCspTop(rows) {
+    if (!rows) return null;
+    const counts = new Map();
+    for (const { directive, blocked, path, n } of rows) {
+        const row = {
+            directive: String(directive),
+            blocked: publicBlocked(blocked),
+            page: pageKind(path),
+        };
+        const key = `${row.directive} ${row.blocked} ${row.page}`;
+        const entry = counts.get(key) ?? { ...row, count: 0 };
+        entry.count += number(n) ?? 0;
+        counts.set(key, entry);
+    }
+    return [...counts.values()]
+        .filter(row => row.count > 0)
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 8);
+}
+
+/**
+ * How many reports of "this would have been blocked" in 7 days, by which directive, and the
+ * busiest combinations of directive, blocked source and page kind. A query that worked and found
+ * none is a measured 0; one that failed is null. `since` is the day reporting was switched on (the
+ * CSP_REPORTING_SINCE setting), or null while it has not been: the page must not guess it, since
+ * a zero before reporting existed proves nothing.
+ *
+ * The directive query returns every directive (there are fewer than 30), because the total is
+ * their sum. `top` is null when only its own query failed.
+ * @returns {{ last7d: number, byDirective: { directive: string, count: number }[], top: ReturnType<typeof shapeCspTop>, since: string | null } | null}
+ */
+export function shapeCsp(rows, since, topRows = null) {
     if (!rows) return null;
     const byDirective = rows.map(({ directive, n }) => ({
         directive: String(directive),
@@ -241,6 +319,7 @@ export function shapeCsp(rows, since) {
     return {
         last7d: byDirective.reduce((sum, row) => sum + row.count, 0),
         byDirective: byDirective.filter(row => row.count > 0).slice(0, 5),
+        top: shapeCspTop(topRows),
         since: day ? since : null,
     };
 }
@@ -345,7 +424,7 @@ export async function buildStats(env) {
             ttfb: r.vitalsTtfb,
         }),
         crawlers: shapeCrawlers(r.crawlers),
-        csp: shapeCsp(r.csp, env.CSP_REPORTING_SINCE),
+        csp: shapeCsp(r.csp, env.CSP_REPORTING_SINCE, r.cspTop),
         clientErrors: shapeClientErrors(r.clientErrors),
         browserCheck: shapeBrowserCheck(r.browserCheck),
         edge: shapeEdge(r.edge),
