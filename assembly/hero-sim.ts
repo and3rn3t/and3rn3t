@@ -22,6 +22,16 @@ let pointerX: f32 = 0;
 let pointerY: f32 = 0;
 let pointerStrength: f32 = 0;
 
+// A splash (a tap or click) pushing particles out from a point (-1..1 range), set from JS each
+// frame while it fades
+let burstX: f32 = 0;
+let burstY: f32 = 0;
+let burstStrength: f32 = 0;
+
+// Chance per step that a particle starts again somewhere random. Without it the particles drain
+// into the field's sinks over a few seconds and leave most of it empty; 0 keeps the original field.
+let respawn: f32 = 0;
+
 // Deterministic PRNG so the field is reproducible across reloads.
 let seed: u32 = 0x9e3779b9;
 function rnd(): f32 {
@@ -223,6 +233,21 @@ export function gridNodes(): i32 {
   return count >= GRID_MIN_PARTICLES ? gridCols * gridRows : 0;
 }
 
+/**
+ * Push particles out from a point (range -1..1) at `strength` 0..1, strongest near it and fading
+ * with distance. JS calls it every frame with a falling strength, so a tap splashes and settles.
+ */
+export function setBurst(bx: f32, by: f32, strength: f32): void {
+  burstX = bx;
+  burstY = by;
+  burstStrength = strength;
+}
+
+/** Set the chance per step (0..1) that a particle restarts at a random point. */
+export function setRespawn(rate: f32): void {
+  respawn = rate;
+}
+
 /** Update the eased pointer influence (range -1..1) and its strength 0..1. */
 export function setPointer(px: f32, py: f32, strength: f32): void {
   pointerX = px;
@@ -252,6 +277,12 @@ export function step(time: f32, speed: f32): void {
   const pcx: f32 = (pointerX * 0.5 + 0.5) * w;
   const pcy: f32 = (pointerY * 0.5 + 0.5) * h;
   const pull: f32 = pointerStrength * speed * 1.5;
+  const bcx: f32 = (burstX * 0.5 + 0.5) * w;
+  const bcy: f32 = (burstY * 0.5 + 0.5) * h;
+  const push: f32 = burstStrength * speed * 14.0;
+  // The splash reaches about a third of the short side before it falls to half strength
+  const reach: f32 = (w < h ? w : h) * 0.3;
+  const reach2: f32 = reach * reach;
 
   // Raw loads and stores: an indexed typed-array access compiles to a call that Binaryen inlines
   // only while this function stays small, and losing it halved the grid's speed-up
@@ -310,6 +341,16 @@ export function step(time: f32, speed: f32): void {
       vy += dy * scale;
     }
 
+    // Splash: outward, falling off as reach² / (reach² + d²), cheaper than an exponential.
+    if (push > 0.0) {
+      const dx: f32 = x - bcx;
+      const dy: f32 = y - bcy;
+      const d2: f32 = dx * dx + dy * dy;
+      const scale: f32 = (push * reach2) / ((reach2 + d2) * (Mathf.sqrt(d2) + 0.0001));
+      vx += dx * scale;
+      vy += dy * scale;
+    }
+
     let nxp: f32 = x + vx;
     let nyp: f32 = y + vy;
 
@@ -327,6 +368,13 @@ export function step(time: f32, speed: f32): void {
       wrapped = true;
     } else if (nyp >= h) {
       nyp -= h;
+      wrapped = true;
+    }
+
+    // A restart is drawn like a wrap: a fresh trail anchor, so no line jumps across the field
+    if (respawn > 0.0 && rnd() < respawn) {
+      nxp = rnd() * w;
+      nyp = rnd() * h;
       wrapped = true;
     }
 

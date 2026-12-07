@@ -157,14 +157,17 @@ export async function mountHeroSim(canvas, opts = {}) {
     const reduced = Boolean(opts.reducedMotion);
     const speed = opts.speed ?? 1.4;
     // Trail persistence: lower = longer-lived trails. Erased via destination-out
-    // each frame so the canvas stays transparent over whatever is behind it.
-    const trailFadeInput = Number(opts.trailFade ?? 0.09);
+    // each frame so the canvas stays transparent over whatever is behind it. A phone's field is
+    // small and seen at arm's length, so it keeps its trails longer and draws thicker lines.
+    const trailFadeInput = Number(opts.trailFade ?? (coarse ? 0.06 : 0.09));
     const trailFade = Number.isFinite(trailFadeInput)
         ? Math.min(1, Math.max(0, trailFadeInput))
         : 0.09;
     // Particles scale with area but stay capped so low-power devices stay smooth.
     const density = opts.density ?? 0.0009;
     const maxParticles = opts.maxParticles ?? 14000;
+    const minParticles = coarse ? 1600 : 800;
+    const lineWidth = dpr * (coarse ? 1.5 : 1);
 
     let width = 0;
     let height = 0;
@@ -196,9 +199,12 @@ export async function mountHeroSim(canvas, opts = {}) {
         canvas.height = height;
 
         const target = Math.round(width * height * density);
-        const n = Math.round(Math.max(800, Math.min(maxParticles, target)) * countScale);
+        const n = Math.round(Math.max(minParticles, Math.min(maxParticles, target)) * countScale);
         sim.setSeed?.(opts.seed ?? 0); // an older cached binary has no seed: the default field
         sim.init(n, width, height);
+        // On a phone, about 1 particle in 250 restarts each frame (a life of ~4 s at 60 fps), so
+        // the small field stays filled instead of draining into a few strands
+        sim.setRespawn?.(coarse ? 0.004 : 0);
         refreshView();
         ctx.clearRect(0, 0, width, height);
     }
@@ -207,48 +213,55 @@ export async function mountHeroSim(canvas, opts = {}) {
 
     // Pointer easing toward the cursor target (matches hero-canvas feel).
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0 };
+    // A tap or click splashes the field outward from where it lands, then fades
+    const burst = { x: 0, y: 0, strength: 0 };
 
     /**
-     * Point the field at an event's position. A finger has no hover to ease in from, so a touch
-     * starts the pull where it lands instead of sweeping across from the last point.
-     * @param {PointerEvent} event
-     * @param {boolean} snap
+     * Where a point falls on the canvas, -1..1 on each axis, or null when it is outside it.
+     * @param {number} clientX
+     * @param {number} clientY
+     * @returns {{ x: number, y: number } | null}
      */
-    function aim(event, snap) {
+    function toField(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) {
-            return;
-        }
-        pointer.tx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-        pointer.ty = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-        if (snap) {
-            pointer.x = pointer.tx;
-            pointer.y = pointer.ty;
-        }
-        pointer.strength = 1;
+        if (rect.width <= 0 || rect.height <= 0) return null;
+        const x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        const y = ((clientY - rect.top) / rect.height) * 2 - 1;
+        return Math.abs(x) <= 1 && Math.abs(y) <= 1 ? { x, y } : null;
     }
 
     function onPointerMove(event) {
-        aim(event, false);
+        if (event.pointerType !== 'mouse') return; // touch is followed by onTouchMove
+        const at = toField(event.clientX, event.clientY);
+        if (!at) return;
+        pointer.tx = at.x;
+        pointer.ty = at.y;
+        pointer.strength = 1;
     }
 
-    // Touch and pen send no moves until they press, so a press on the hero is what pulls the field
+    // iOS cancels pointer events once a drag becomes a scroll, but touch events keep coming, so
+    // the pull follows the finger while the page scrolls. No easing: it sits under the finger.
+    function onTouchMove(event) {
+        const touch = event.touches[0];
+        const at = touch && toField(touch.clientX, touch.clientY);
+        if (!at) return;
+        pointer.x = pointer.tx = at.x;
+        pointer.y = pointer.ty = at.y;
+        pointer.strength = 1;
+    }
+
+    // A press on the hero splashes, unless it lands on a link or a button
     function onPointerDown(event) {
-        if (event.pointerType === 'mouse') {
-            return;
-        }
-        const rect = canvas.getBoundingClientRect();
-        const inside =
-            event.clientX >= rect.left &&
-            event.clientX <= rect.right &&
-            event.clientY >= rect.top &&
-            event.clientY <= rect.bottom;
-        if (inside) {
-            aim(event, true);
-        }
+        if (event.target?.closest?.('a, button, input, textarea, select, summary, label')) return;
+        const at = toField(event.clientX, event.clientY);
+        if (!at) return;
+        burst.x = at.x;
+        burst.y = at.y;
+        burst.strength = 1;
     }
     globalThis.addEventListener('pointermove', onPointerMove, { passive: true });
     globalThis.addEventListener('pointerdown', onPointerDown, { passive: true });
+    globalThis.addEventListener('touchmove', onTouchMove, { passive: true });
 
     let raf = 0;
     let running = false;
@@ -315,6 +328,8 @@ export async function mountHeroSim(canvas, opts = {}) {
         pointer.y += (pointer.ty - pointer.y) * ease;
         pointer.strength *= Math.pow(0.96, scale);
         sim.setPointer(pointer.x, pointer.y, pointer.strength);
+        burst.strength = burst.strength > 0.01 ? burst.strength * Math.pow(0.93, scale) : 0;
+        sim.setBurst?.(burst.x, burst.y, burst.strength); // an older cached binary has no splash
 
         sim.step(elapsed, speed * dpr * scale);
         if (sim.memory.buffer !== view?.buffer) {
@@ -330,8 +345,11 @@ export async function mountHeroSim(canvas, opts = {}) {
         ctx.fillRect(0, 0, width, height);
 
         ctx.globalCompositeOperation = isDark() ? 'lighter' : 'source-over';
-        ctx.lineWidth = dpr;
-        ctx.strokeStyle = `rgba(${rgb}, ${isDark() ? 0.7 : 0.55})`;
+        ctx.lineWidth = lineWidth;
+        // The field brightens while it is touched, so a tap or a drag is seen to do something
+        const base = isDark() ? 0.7 : 0.55;
+        const energy = Math.max(burst.strength, pointer.strength * 0.5);
+        ctx.strokeStyle = `rgba(${rgb}, ${base + (1 - base) * energy})`;
         ctx.beginPath();
         for (let i = 0; i < count; i++) {
             const b = i * stride;
@@ -391,6 +409,7 @@ export async function mountHeroSim(canvas, opts = {}) {
         unobserve();
         globalThis.removeEventListener('pointermove', onPointerMove);
         globalThis.removeEventListener('pointerdown', onPointerDown);
+        globalThis.removeEventListener('touchmove', onTouchMove);
         globalThis.removeEventListener('resize', onResize);
         document.removeEventListener('themeChanged', onThemeChange);
         clearTimeout(resizeTimer);

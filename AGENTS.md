@@ -268,6 +268,12 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   faster at 3,000 particles and 6 to 9x at 50,000 to 150,000, about 1.3° mean direction error. Particle and grid
   loops use raw `load`/`store` on `dataStart`: an indexed typed-array access compiles to a call that Binaryen
   inlines only while the function stays small, and losing it halved the speed-up.
+- **Hero on touch screens** (`modules/wasm/hero-sim.js`): a press on the hero (not on a link or button) splashes the
+  field outward (`setBurst`, also a mouse click), and a drag pulls it along under the finger through `touchmove`,
+  which iOS keeps sending while it scrolls, unlike pointer events. Touch screens also get 1,600 particles at
+  least, 1.5 CSS px lines, longer trails, canvas opacity 0.85 and a respawn of 1 particle in 250 a frame
+  (`setRespawn`); without it the particles drain into the field's sinks and a phone shows a few faint strands.
+  Desktop keeps respawn 0, the field it always drew.
 - **GPU hero (experiment)**: `/?hero=gpu` runs the hero's flow field on the GPU (`modules/hero-gpu.js`, WebGPU: the
   `assembly/hero-sim.ts` step ported to a WGSL compute shader, a trail texture that fades, one line-list draw). It is off unless
   asked for (the default page never loads it; `tests/e2e/hero-gpu.spec.js` checks), and `&particles=60000` sets the count (800 to

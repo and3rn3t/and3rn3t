@@ -176,8 +176,9 @@
     transition: opacity 800ms var(--ease-out);
   }
 
+  /* Under the headline on a narrow screen: a little held back, but seen on a phone */
   .intro__canvas.is-active {
-    opacity: 0.6;
+    opacity: 0.85;
   }
 
   @media (min-width: 48rem) {

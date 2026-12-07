@@ -83,3 +83,52 @@ describe('the flow grid', () => {
         expect((worst * 180) / Math.PI).toBeLessThan(20);
     });
 });
+
+describe('the splash and the respawn', () => {
+    it('a splash pushes nearby particles away from where it lands', async () => {
+        const calm = await run(1600, 600, 600, 0);
+        const splashed = await run(1600, 600, 600, 0);
+        // The particles that start within 150 px of the middle (both runs start the same)
+        const start = particles(calm.core, 1600);
+        const near = [];
+        for (let i = 0; i < start.length; i += 4) {
+            if (Math.hypot(start[i] - 300, start[i + 1] - 300) < 150) near.push(i);
+        }
+        splashed.core.setBurst(0, 0, 1); // the middle of the field
+        for (let frame = 0; frame < 5; frame++) {
+            calm.core.step(frame / 60, 2);
+            splashed.core.step(frame / 60, 2);
+        }
+        const spread = values =>
+            near.reduce((sum, i) => sum + Math.hypot(values[i] - 300, values[i + 1] - 300), 0) /
+            near.length;
+        expect(near.length).toBeGreaterThan(50);
+        expect(spread(particles(splashed.core, 1600))).toBeGreaterThan(
+            spread(particles(calm.core, 1600)) + 50
+        );
+    });
+
+    it('is off by default: no splash and no respawn leave the field as it always was', async () => {
+        const a = (await run(1600, 800, 600, 60)).values;
+        const core = await loadCore();
+        core.setSeed(0);
+        core.init(1600, 800, 600);
+        core.setBurst(0, 0, 0);
+        core.setRespawn(0);
+        for (let frame = 0; frame < 60; frame++) core.step(frame / 60, 2);
+        expect(particles(core, 1600)).toEqual(a);
+    });
+
+    it('a respawned particle starts a fresh trail, so no line jumps across the field', async () => {
+        const core = await loadCore();
+        core.setSeed(0);
+        core.init(1600, 800, 600);
+        core.setRespawn(1); // every particle, every step
+        core.step(0, 2);
+        const values = particles(core, 1600);
+        for (let i = 0; i < values.length; i += 4) {
+            expect(values[i + 2]).toBe(values[i]);
+            expect(values[i + 3]).toBe(values[i + 1]);
+        }
+    });
+});
