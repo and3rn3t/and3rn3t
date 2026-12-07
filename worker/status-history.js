@@ -36,7 +36,8 @@ export const isoDay = date => date.toISOString().slice(0, 10);
 export function dayQueries(day) {
     if (!DAY_PATTERN.test(day)) throw new Error(`not a day: ${day}`);
     const next = isoDay(new Date(Date.parse(`${day}T00:00:00Z`) + DAY_MS));
-    const range = `timestamp >= toDateTime('${day} 00:00:00') AND timestamp < toDateTime('${next} 00:00:00')`;
+    // ISO 8601 with a zone: the Analytics SQL binding refuses toDateTime() in a time range
+    const range = `timestamp >= '${day}T00:00:00Z' AND timestamp < '${next}T00:00:00Z'`;
     return {
         probes: `SELECT blob2 AS outcome, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'probe' AND ${range} GROUP BY outcome`,
         api: `SELECT quantileExactWeighted(0.75)(double2, sampleInterval) AS p75, quantileExactWeighted(0.95)(double2, sampleInterval) AS p95, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'request' AND index1 IN ${API_ROUTES} AND ${range}`,
