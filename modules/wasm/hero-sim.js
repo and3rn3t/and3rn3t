@@ -78,10 +78,59 @@ export function needsReseed(from, to) {
     return area === 0 || Math.abs(to.width * to.height - area) / area > 0.2;
 }
 
+/** The frame the tuning constants (speed, trail fade, easing) were picked at: 60 fps. */
+export const BASE_FRAME_MS = 1000 / 60;
+
+/** Frames skipped after a start before timing begins: compile, layout and the fade-in settle. */
+export const WARMUP_FRAMES = 30;
+
+/** Frames timed per verdict. */
+export const SAMPLE_FRAMES = 60;
+
+/** A median frame slower than this (under 40 fps) counts as a device that can't keep up. */
+export const SLOW_FRAME_MS = 25;
+
+/**
+ * How many 60 fps frames `elapsedMs` is worth, clamped so a 120 Hz screen moves the field at the
+ * same speed as a 60 Hz one and a stall doesn't make the particles jump.
+ * @param {number} elapsedMs
+ * @returns {number}
+ */
+export function frameScale(elapsedMs) {
+    if (!Number.isFinite(elapsedMs) || elapsedMs <= 0) return 1;
+    return Math.min(3, Math.max(0.25, elapsedMs / BASE_FRAME_MS));
+}
+
+/**
+ * Turn a per-60fps-frame rate (a fade or easing amount between 0 and 1) into the amount for a frame
+ * `scale` times as long, so trails last the same time at any refresh rate.
+ * @param {number} rate
+ * @param {number} scale
+ * @returns {number}
+ */
+export function perFrame(rate, scale) {
+    return 1 - Math.pow(1 - rate, scale);
+}
+
+/**
+ * Whether a run of frame intervals is too slow, judged by the median so one hitch doesn't count.
+ * @param {number[]} intervals - milliseconds between frames
+ * @param {number} [limitMs]
+ * @returns {boolean}
+ */
+export function isSlow(intervals, limitMs = SLOW_FRAME_MS) {
+    if (intervals.length === 0) return false;
+    const sorted = [...intervals].sort((a, b) => a - b);
+    return sorted[Math.floor(sorted.length / 2)] > limitMs;
+}
+
 /**
  * Mount the WASM particle field onto a canvas.
  * @param {HTMLCanvasElement} canvas
- * @param {{ density?: number, speed?: number, reducedMotion?: boolean, trailFade?: number, maxParticles?: number }} [opts]
+ * A device that holds under 40 fps gets half the particles; if it is still slow the field stops,
+ * clears the canvas and calls `onGiveUp`.
+ * @param {{ density?: number, speed?: number, reducedMotion?: boolean, trailFade?: number,
+ *   maxParticles?: number, seed?: number, onGiveUp?: () => void }} [opts]
  * @returns {Promise<HeroSimHandle | null>}
  */
 export async function mountHeroSim(canvas, opts = {}) {
@@ -101,7 +150,10 @@ export async function mountHeroSim(canvas, opts = {}) {
         return null;
     }
 
-    const dpr = Math.min(globalThis.devicePixelRatio || 1, 2);
+    // A phone at 3x would fill four times the pixels of 1.5x for strokes a pixel wide: touch
+    // screens stop at 1.5
+    const coarse = globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
+    const dpr = Math.min(globalThis.devicePixelRatio || 1, coarse ? 1.5 : 2);
     const reduced = Boolean(opts.reducedMotion);
     const speed = opts.speed ?? 1.4;
     // Trail persistence: lower = longer-lived trails. Erased via destination-out
@@ -119,6 +171,8 @@ export async function mountHeroSim(canvas, opts = {}) {
     let count = 0;
     let stride = 0;
     let view = null; // Float32Array over WASM memory.
+    // 1 until the watchdog finds the device slow, then 0.5
+    let countScale = 1;
 
     function refreshView() {
         const ptr = sim.particlePtr();
@@ -142,7 +196,7 @@ export async function mountHeroSim(canvas, opts = {}) {
         canvas.height = height;
 
         const target = Math.round(width * height * density);
-        const n = Math.max(800, Math.min(maxParticles, target));
+        const n = Math.round(Math.max(800, Math.min(maxParticles, target)) * countScale);
         sim.setSeed?.(opts.seed ?? 0); // an older cached binary has no seed: the default field
         sim.init(n, width, height);
         refreshView();
@@ -154,20 +208,56 @@ export async function mountHeroSim(canvas, opts = {}) {
     // Pointer easing toward the cursor target (matches hero-canvas feel).
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0 };
 
-    function onPointerMove(event) {
+    /**
+     * Point the field at an event's position. A finger has no hover to ease in from, so a touch
+     * starts the pull where it lands instead of sweeping across from the last point.
+     * @param {PointerEvent} event
+     * @param {boolean} snap
+     */
+    function aim(event, snap) {
         const rect = canvas.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) {
             return;
         }
         pointer.tx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.ty = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+        if (snap) {
+            pointer.x = pointer.tx;
+            pointer.y = pointer.ty;
+        }
         pointer.strength = 1;
     }
+
+    function onPointerMove(event) {
+        aim(event, false);
+    }
+
+    // Touch and pen send no moves until they press, so a press on the hero is what pulls the field
+    function onPointerDown(event) {
+        if (event.pointerType === 'mouse') {
+            return;
+        }
+        const rect = canvas.getBoundingClientRect();
+        const inside =
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom;
+        if (inside) {
+            aim(event, true);
+        }
+    }
     globalThis.addEventListener('pointermove', onPointerMove, { passive: true });
+    globalThis.addEventListener('pointerdown', onPointerDown, { passive: true });
 
     let raf = 0;
     let running = false;
     let startTime = performance.now();
+    let lastFrame = 0;
+
+    // Frame-rate watchdog: after a warm-up, time SAMPLE_FRAMES frames. Slow halves the particles
+    // and times again; slow a second time gives up. A pass ends the checks for this page.
+    const watchdog = { frames: 0, intervals: [], settled: reduced };
 
     // Dark backgrounds take additive strokes; on paper they would wash out, so draw normally.
     function isDark() {
@@ -180,16 +270,53 @@ export async function mountHeroSim(canvas, opts = {}) {
     };
     document.addEventListener('themeChanged', onThemeChange);
 
+    /**
+     * Record one frame interval; true when the field gave up and the frame must not draw.
+     * @param {number} interval
+     * @returns {boolean}
+     */
+    function watch(interval) {
+        if (watchdog.settled) return false;
+        watchdog.frames += 1;
+        if (watchdog.frames <= WARMUP_FRAMES) return false;
+        watchdog.intervals.push(interval);
+        if (watchdog.intervals.length < SAMPLE_FRAMES) return false;
+
+        const slow = isSlow(watchdog.intervals);
+        watchdog.intervals = [];
+        watchdog.frames = 0;
+        if (!slow) {
+            watchdog.settled = true;
+            return false;
+        }
+        if (countScale === 1) {
+            countScale = 0.5;
+            sizeAndSeed();
+            return false;
+        }
+        teardown();
+        ctx.clearRect(0, 0, width, height);
+        opts.onGiveUp?.();
+        return true;
+    }
+
     function frame(now) {
         const elapsed = (now - startTime) / 1000;
+        const interval = lastFrame ? now - lastFrame : BASE_FRAME_MS;
+        lastFrame = now;
+        if (watch(interval)) {
+            return;
+        }
+        const scale = frameScale(interval);
 
         // Ease pointer; decay strength when idle.
-        pointer.x += (pointer.tx - pointer.x) * 0.05;
-        pointer.y += (pointer.ty - pointer.y) * 0.05;
-        pointer.strength *= 0.96;
+        const ease = perFrame(0.05, scale);
+        pointer.x += (pointer.tx - pointer.x) * ease;
+        pointer.y += (pointer.ty - pointer.y) * ease;
+        pointer.strength *= Math.pow(0.96, scale);
         sim.setPointer(pointer.x, pointer.y, pointer.strength);
 
-        sim.step(elapsed, speed * dpr);
+        sim.step(elapsed, speed * dpr * scale);
         if (sim.memory.buffer !== view?.buffer) {
             refreshView(); // memory grew → re-bind the view.
         }
@@ -199,7 +326,7 @@ export async function mountHeroSim(canvas, opts = {}) {
         // painting an opaque veil, so the canvas composites cleanly over whatever
         // sits behind it (e.g. the hero's animated gradient) in any theme.
         ctx.globalCompositeOperation = 'destination-out';
-        ctx.fillStyle = `rgba(0, 0, 0, ${trailFade})`;
+        ctx.fillStyle = `rgba(0, 0, 0, ${perFrame(trailFade, scale)})`;
         ctx.fillRect(0, 0, width, height);
 
         ctx.globalCompositeOperation = isDark() ? 'lighter' : 'source-over';
@@ -228,6 +355,10 @@ export async function mountHeroSim(canvas, opts = {}) {
         }
         running = true;
         startTime = performance.now();
+        // A start after a pause times fresh: the gap is not a slow frame
+        lastFrame = 0;
+        watchdog.frames = 0;
+        watchdog.intervals = [];
         raf = requestAnimationFrame(frame);
         if (reduced) {
             running = false; // single static frame only
@@ -255,6 +386,16 @@ export async function mountHeroSim(canvas, opts = {}) {
     }
     globalThis.addEventListener('resize', onResize, { passive: true });
 
+    function teardown() {
+        stop();
+        unobserve();
+        globalThis.removeEventListener('pointermove', onPointerMove);
+        globalThis.removeEventListener('pointerdown', onPointerDown);
+        globalThis.removeEventListener('resize', onResize);
+        document.removeEventListener('themeChanged', onThemeChange);
+        clearTimeout(resizeTimer);
+    }
+
     start();
 
     return {
@@ -265,13 +406,10 @@ export async function mountHeroSim(canvas, opts = {}) {
             pointer.ty = Math.max(-1, Math.min(1, y));
             pointer.strength = Math.max(pointer.strength, strength);
         },
-        destroy() {
-            stop();
-            unobserve();
-            globalThis.removeEventListener('pointermove', onPointerMove);
-            globalThis.removeEventListener('resize', onResize);
-            document.removeEventListener('themeChanged', onThemeChange);
-            clearTimeout(resizeTimer);
+        /** What the field is drawing, for the console and the e2e. */
+        stats() {
+            return { kind: 'wasm', particles: count, countScale, settled: watchdog.settled };
         },
+        destroy: teardown,
     };
 }

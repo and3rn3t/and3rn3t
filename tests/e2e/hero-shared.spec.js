@@ -7,8 +7,8 @@ import { test, expect } from './fixtures.js';
 
 const PRESENCE = /\/presence$/;
 
-// The hero only starts on a device that passes capabilities.js's low-end check, which a CI runner
-// does not, and the e2e config forces reduced motion
+// Pin the device so a runner's memory can't stop the hero mounting (canRunHeroField), and the e2e
+// config forces reduced motion
 test.use({ reducedMotion: 'no-preference' });
 test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {

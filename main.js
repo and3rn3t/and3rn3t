@@ -378,9 +378,9 @@ async function initializeApp() {
  */
 async function initHeroEnhancements() {
     try {
-        const { canRunHeavyEffects, lab } = await import('./modules/capabilities.js');
+        const { canRunHeroField, lab } = await import('./modules/capabilities.js');
         const { heroSeed } = await import('./modules/utils/hero-seed.js');
-        if (!canRunHeavyEffects()) {
+        if (!canRunHeroField()) {
             return; // CSS fallback gradient remains visible.
         }
         const canvas = document.getElementById('hero-canvas');
@@ -423,7 +423,15 @@ async function initHeroEnhancements() {
             }
             if (!handle) {
                 const { mountHeroSim } = await import('./modules/wasm/hero-sim.js');
-                handle = await mountHeroSim(canvas, heroOptions);
+                // A device that can't hold the frame rate even at half the particles gets the
+                // stylesheet's static glow back
+                handle = await mountHeroSim(canvas, {
+                    ...heroOptions,
+                    onGiveUp: () => {
+                        canvas.classList.remove('is-active');
+                        appState.managers.heroCanvas = null;
+                    },
+                });
             }
             if (handle) {
                 appState.managers.heroCanvas = handle;

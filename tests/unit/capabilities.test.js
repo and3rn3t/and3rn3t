@@ -12,16 +12,6 @@ beforeEach(async () => {
 
 // ── matchMedia fallback (no-browser context) ─────────────────────────────────
 
-test('canRunHeavyEffects returns a boolean', () => {
-    expect(typeof capabilities.canRunHeavyEffects()).toBe('boolean');
-});
-
-test('canRunHeavyEffects is false when motion.reduced is true', () => {
-    capabilities.motion.reduced = true;
-    expect(capabilities.canRunHeavyEffects()).toBe(false);
-    capabilities.motion.reduced = false; // restore
-});
-
 // ── onReducedMotionChange ────────────────────────────────────────────────────
 
 test('onReducedMotionChange returns an unsubscribe function', () => {
@@ -58,18 +48,30 @@ test('onReducedMotionChange updates motion.reduced when MQ fires', () => {
     capabilities.motion.reduced = false;
 });
 
-// ── prefersReducedData / isLowEndDevice / hasFinePointer ────────────────────
+// ── prefersReducedData / hasFinePointer / canRunHeroField ────────────────────
 
 test('prefersReducedData is a boolean', () => {
     expect(typeof capabilities.prefersReducedData).toBe('boolean');
 });
 
-test('isLowEndDevice is a boolean', () => {
-    expect(typeof capabilities.isLowEndDevice).toBe('boolean');
-});
-
 test('hasFinePointer is a boolean', () => {
     expect(typeof capabilities.hasFinePointer).toBe('boolean');
+});
+
+test('canRunHeroField ignores the core count, which shuts out phones', () => {
+    const nav = globalThis.navigator;
+    Object.defineProperty(nav, 'hardwareConcurrency', { value: 4, configurable: true });
+    expect(capabilities.canRunHeroField()).toBe(true);
+    delete nav.hardwareConcurrency;
+});
+
+test('canRunHeroField is false with reduced motion or 2 GB of memory', () => {
+    capabilities.motion.reduced = true;
+    expect(capabilities.canRunHeroField()).toBe(false);
+    capabilities.motion.reduced = false;
+    Object.defineProperty(globalThis.navigator, 'deviceMemory', { value: 2, configurable: true });
+    expect(capabilities.canRunHeroField()).toBe(false);
+    delete globalThis.navigator.deviceMemory;
 });
 
 // ── lab flags ────────────────────────────────────────────────────────────────
