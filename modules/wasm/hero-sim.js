@@ -78,6 +78,33 @@ export function needsReseed(from, to) {
     return area === 0 || Math.abs(to.width * to.height - area) / area > 0.2;
 }
 
+/**
+ * The colour for segments moving `level` steps above the flow's own speed (0 normal, 1 fast, 2 very
+ * fast): toward white on a dark background, toward a deeper shade on a light one, so what a tap, a
+ * drag or a gust throws stands out from the drift.
+ * @param {string} rgb - "r, g, b"
+ * @param {0 | 1 | 2} level
+ * @param {boolean} dark
+ * @returns {string} "r, g, b"
+ */
+export function speedColour(rgb, level, dark) {
+    if (level === 0) return rgb;
+    const amount = level === 1 ? 0.35 : 0.7;
+    const target = dark ? 255 : 0;
+    // On paper, black at full strength would turn the accent grey: go only part of the way
+    const reach = dark ? amount : amount * 0.5;
+    return rgb
+        .split(',')
+        .map(part => Math.round(Number(part) + (target - Number(part)) * reach))
+        .join(', ');
+}
+
+/** Gust per pixel scrolled, in field pixels per step (before the device pixel ratio). */
+export const GUST_PER_PIXEL = 0.12;
+
+/** The strongest gust, in flow steps: a fling down the page tops out here. */
+export const MAX_GUST_STEPS = 5;
+
 /** The frame the tuning constants (speed, trail fade, easing) were picked at: 60 fps. */
 export const BASE_FRAME_MS = 1000 / 60;
 
@@ -164,9 +191,14 @@ export async function mountHeroSim(canvas, opts = {}) {
         ? Math.min(1, Math.max(0, trailFadeInput))
         : 0.09;
     // Particles scale with area but stay capped so low-power devices stay smooth.
-    const density = opts.density ?? 0.0009;
-    const maxParticles = opts.maxParticles ?? 14000;
-    const minParticles = coarse ? 1600 : 800;
+    // Dense enough to read as texture: past 2,000 particles the core samples a flow grid, so the
+    // count costs little (assembly/hero-sim.ts)
+    const density = opts.density ?? 0.00225;
+    const maxParticles = opts.maxParticles ?? 30000;
+    const minParticles = coarse ? 3200 : 800;
+    // The counts the strokes' strength was picked at; more particles draw fainter, so the field gets
+    // finer rather than brighter
+    const referenceCount = coarse ? 1600 : 4000;
     const lineWidth = dpr * (coarse ? 1.5 : 1);
 
     let width = 0;
@@ -215,6 +247,8 @@ export async function mountHeroSim(canvas, opts = {}) {
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0 };
     // A tap or click splashes the field outward from where it lands, then fades
     const burst = { x: 0, y: 0, strength: 0 };
+    // Scrolling throws a gust: the page moves and the particles lag behind it, as water would
+    const wind = { y: 0, lastScroll: globalThis.scrollY ?? 0 };
 
     /**
      * Where a point falls on the canvas, -1..1 on each axis, or null when it is outside it.
@@ -262,6 +296,13 @@ export async function mountHeroSim(canvas, opts = {}) {
     globalThis.addEventListener('pointermove', onPointerMove, { passive: true });
     globalThis.addEventListener('pointerdown', onPointerDown, { passive: true });
     globalThis.addEventListener('touchmove', onTouchMove, { passive: true });
+
+    function onScroll() {
+        const scrolled = (globalThis.scrollY ?? 0) - wind.lastScroll;
+        wind.lastScroll = globalThis.scrollY ?? 0;
+        wind.y += scrolled * GUST_PER_PIXEL * dpr;
+    }
+    globalThis.addEventListener('scroll', onScroll, { passive: true });
 
     let raf = 0;
     let running = false;
@@ -330,6 +371,10 @@ export async function mountHeroSim(canvas, opts = {}) {
         sim.setPointer(pointer.x, pointer.y, pointer.strength);
         burst.strength = burst.strength > 0.01 ? burst.strength * Math.pow(0.93, scale) : 0;
         sim.setBurst?.(burst.x, burst.y, burst.strength); // an older cached binary has no splash
+        const gustLimit = speed * dpr * MAX_GUST_STEPS;
+        wind.y = Math.max(-gustLimit, Math.min(gustLimit, wind.y)) * Math.pow(0.9, scale);
+        if (Math.abs(wind.y) < 0.01) wind.y = 0;
+        sim.setWind?.(0, wind.y * scale);
 
         sim.step(elapsed, speed * dpr * scale);
         if (sim.memory.buffer !== view?.buffer) {
@@ -344,23 +389,39 @@ export async function mountHeroSim(canvas, opts = {}) {
         ctx.fillStyle = `rgba(0, 0, 0, ${perFrame(trailFade, scale)})`;
         ctx.fillRect(0, 0, width, height);
 
-        ctx.globalCompositeOperation = isDark() ? 'lighter' : 'source-over';
+        const dark = isDark();
+        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
         ctx.lineWidth = lineWidth;
         // The field brightens while it is touched, so a tap or a drag is seen to do something
-        const base = isDark() ? 0.7 : 0.55;
-        const energy = Math.max(burst.strength, pointer.strength * 0.5);
-        ctx.strokeStyle = `rgba(${rgb}, ${base + (1 - base) * energy})`;
-        ctx.beginPath();
+        const base = dark ? 0.7 : 0.55;
+        const gust = Math.abs(wind.y) / (speed * dpr * MAX_GUST_STEPS);
+        const energy = Math.max(burst.strength, pointer.strength * 0.5, gust * 0.6);
+        const fineness = Math.min(1, Math.sqrt(referenceCount / Math.max(1, count)));
+        const alpha = (base + (1 - base) * energy) * fineness;
+
+        // Bucket each segment by how far it moved against a flow step: the drift moves exactly one
+        // step a frame, so only what is thrown lands in the faster paths
+        const step = speed * dpr * scale;
+        const fast2 = (step * 1.5) ** 2;
+        const veryFast2 = (step * 3) ** 2;
+        const paths = [new Path2D(), new Path2D(), new Path2D()];
         for (let i = 0; i < count; i++) {
             const b = i * stride;
             const x = view[b];
             const y = view[b + 1];
             const px = view[b + 2];
             const py = view[b + 3];
-            ctx.moveTo(px, py);
-            ctx.lineTo(x, y);
+            const moved2 = (x - px) ** 2 + (y - py) ** 2;
+            let level = 0;
+            if (moved2 > veryFast2) level = 2;
+            else if (moved2 > fast2) level = 1;
+            paths[level].moveTo(px, py);
+            paths[level].lineTo(x, y);
         }
-        ctx.stroke();
+        for (let level = 0; level < 3; level++) {
+            ctx.strokeStyle = `rgba(${speedColour(rgb, level, dark)}, ${Math.min(1, alpha + level * 0.15)})`;
+            ctx.stroke(paths[level]);
+        }
 
         if (running && !reduced) {
             raf = requestAnimationFrame(frame);
@@ -375,6 +436,8 @@ export async function mountHeroSim(canvas, opts = {}) {
         startTime = performance.now();
         // A start after a pause times fresh: the gap is not a slow frame
         lastFrame = 0;
+        wind.y = 0;
+        wind.lastScroll = globalThis.scrollY ?? 0;
         watchdog.frames = 0;
         watchdog.intervals = [];
         raf = requestAnimationFrame(frame);
@@ -410,6 +473,7 @@ export async function mountHeroSim(canvas, opts = {}) {
         globalThis.removeEventListener('pointermove', onPointerMove);
         globalThis.removeEventListener('pointerdown', onPointerDown);
         globalThis.removeEventListener('touchmove', onTouchMove);
+        globalThis.removeEventListener('scroll', onScroll);
         globalThis.removeEventListener('resize', onResize);
         document.removeEventListener('themeChanged', onThemeChange);
         clearTimeout(resizeTimer);

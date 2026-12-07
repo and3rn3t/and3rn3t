@@ -274,6 +274,12 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   least, 1.5 CSS px lines, longer trails, canvas opacity 0.85 and a respawn of 1 particle in 250 a frame
   (`setRespawn`); without it the particles drain into the field's sinks and a phone shows a few faint strands.
   Desktop keeps respawn 0, the field it always drew.
+- **Hero look** (`modules/wasm/hero-sim.js`): density 0.00225 a device pixel (about 11,600 particles on a 1440-wide
+  desktop hero, cap 30,000; touch screens at least 3,200), with stroke alpha scaled by `sqrt(reference / count)`
+  (reference 4,000, or 1,600 on touch) so more particles read finer, not brighter. Segments that move more than
+  1.5x or 3x a flow step (a splash, a drag, a gust) are drawn lighter on dark and deeper on light (`speedColour`).
+  Scrolling throws a gust (`setWind`, `GUST_PER_PIXEL`, capped at `MAX_GUST_STEPS`): the particles lag the page,
+  each by its own share. Main-thread cost measured at 0.4 ms a frame on desktop, 0.2–0.3 ms on a phone.
 - **GPU hero (experiment)**: `/?hero=gpu` runs the hero's flow field on the GPU (`modules/hero-gpu.js`, WebGPU: the
   `assembly/hero-sim.ts` step ported to a WGSL compute shader, a trail texture that fades, one line-list draw). It is off unless
   asked for (the default page never loads it; `tests/e2e/hero-gpu.spec.js` checks), and `&particles=60000` sets the count (800 to
