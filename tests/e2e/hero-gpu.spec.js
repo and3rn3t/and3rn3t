@@ -19,9 +19,8 @@ test.use({
     },
 });
 
-// The hero only starts on a device that passes capabilities.js's low-end check (more than 4 cores
-// and more than 4 GB), and a CI runner does not, so without this the field never mounts there and
-// every test below waits for nothing. These tests are about the field, not about that check.
+// The hero only starts with 4 GB or more (canRunHeroField in capabilities.js). Pin the device so a
+// runner's numbers can't decide whether the field mounts: these tests are about the field, not that check.
 test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
         Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 });

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { needsReseed } from '../../modules/wasm/hero-sim.js';
+import {
+    BASE_FRAME_MS,
+    SLOW_FRAME_MS,
+    frameScale,
+    isSlow,
+    needsReseed,
+    perFrame,
+} from '../../modules/wasm/hero-sim.js';
 
 describe('needsReseed', () => {
     const was = { width: 800, height: 600 };
@@ -19,5 +26,40 @@ describe('needsReseed', () => {
 
     it('re-seeds when there was no area to compare', () => {
         expect(needsReseed({ width: 0, height: 0 }, was)).toBe(true);
+    });
+});
+
+describe('frameScale', () => {
+    it('is 1 at 60 fps and 0.5 at 120 fps, so the field moves at the same speed', () => {
+        expect(frameScale(BASE_FRAME_MS)).toBeCloseTo(1);
+        expect(frameScale(BASE_FRAME_MS / 2)).toBeCloseTo(0.5);
+    });
+
+    it('caps a stall so particles do not jump, and treats a bad interval as one frame', () => {
+        expect(frameScale(1000)).toBe(3);
+        expect(frameScale(0)).toBe(1);
+        expect(frameScale(Number.NaN)).toBe(1);
+    });
+});
+
+describe('perFrame', () => {
+    it('two half frames fade as much as one whole frame', () => {
+        const half = perFrame(0.09, 0.5);
+        expect(1 - (1 - half) * (1 - half)).toBeCloseTo(0.09);
+        expect(perFrame(0.09, 1)).toBeCloseTo(0.09);
+    });
+});
+
+describe('isSlow', () => {
+    it('judges by the median, so one hitch does not count', () => {
+        const smooth = Array.from({ length: 60 }, () => BASE_FRAME_MS);
+        smooth[10] = 200;
+        expect(isSlow(smooth)).toBe(false);
+    });
+
+    it('is slow at 30 fps (an iPhone in Low Power Mode) and not with no samples', () => {
+        expect(isSlow(Array.from({ length: 60 }, () => 1000 / 30))).toBe(true);
+        expect(isSlow([])).toBe(false);
+        expect(isSlow([SLOW_FRAME_MS])).toBe(false);
     });
 });
