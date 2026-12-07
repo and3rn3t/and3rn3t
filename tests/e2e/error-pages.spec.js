@@ -81,8 +81,13 @@ test.describe('offline page', () => {
     test('does not reload in a loop when the browser says it is online', async ({ page }) => {
         let loads = 0;
         page.on('load', () => (loads += 1));
+        await page.clock.install();
         await page.goto('/offline.html');
-        await page.waitForTimeout(7000); // past the old five-second poll, and the one-second reload
+        // Past the old five-second poll and the one-second reload, on a fake clock: any timer the
+        // page sets fires here, without a seven-second wait
+        await page.clock.runFor(7000);
+        // A reload those timers start is a real navigation: give it real time to land
+        await page.waitForTimeout(500);
         expect(loads).toBe(1);
     });
 
