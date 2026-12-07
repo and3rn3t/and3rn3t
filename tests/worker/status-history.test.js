@@ -77,7 +77,7 @@ describe('nextDay', () => {
 describe('dayQueries', () => {
     it('covers exactly one UTC day, and only takes a real date', () => {
         expect(dayQueries('2026-12-31').probes).toContain(
-            "timestamp >= toDateTime('2026-12-31 00:00:00') AND timestamp < toDateTime('2027-01-01 00:00:00')"
+            "timestamp >= '2026-12-31T00:00:00Z' AND timestamp < '2027-01-01T00:00:00Z'"
         );
         expect(() => dayQueries("2026-12-01'; DROP")).toThrow();
     });
