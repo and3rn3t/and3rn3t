@@ -1,11 +1,18 @@
 /**
  * The preview comparison and comment (#421): scripts/visual-diff.mjs.
  */
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
 
-import { MARKER, readResults, renderPreviewComment } from '../../scripts/preview-comment.mjs';
+import {
+    MARKER,
+    readResults,
+    readSmoke,
+    renderPreviewComment,
+} from '../../scripts/preview-comment.mjs';
 import { comparePngs } from '../../scripts/visual-diff.mjs';
 
 /** A solid PNG, with an optional block of another colour in the top-left corner. */
@@ -100,6 +107,39 @@ describe('renderPreviewComment', () => {
     it('says so when the upload or the comparison did not happen', () => {
         expect(renderPreviewComment({ ...base, url: null, results: null })).toContain('No preview');
         expect(renderPreviewComment({ ...base, results: null })).toContain('did not finish');
+    });
+});
+
+describe('smoke checks in the comment', () => {
+    const base = {
+        url: 'https://pr-1-and3rn3t-portfolio.andernet.workers.dev',
+        runUrl: 'https://run',
+        results: [],
+    };
+
+    it('counts what passed and names each failure with its reason', () => {
+        const body = renderPreviewComment({
+            ...base,
+            smoke: [
+                { check: 'a missing page is a 404', ok: true, detail: null },
+                { check: 'every sitemap page answers 200', ok: false, detail: '/x/ 404' },
+            ],
+        });
+        expect(body).toContain('Smoke checks on the preview: 1 of 2 passed');
+        expect(body).toContain('- **every sitemap page answers 200**: /x/ 404');
+        expect(body).not.toContain('a missing page is a 404');
+    });
+
+    it('says nothing about smoke checks when none ran', () => {
+        expect(renderPreviewComment(base)).not.toContain('Smoke');
+    });
+
+    it('reads one file per check, failures first', () => {
+        const dir = mkdtempSync(join(tmpdir(), 'smoke-'));
+        writeFileSync(join(dir, 'b.json'), JSON.stringify({ check: 'b', ok: true, detail: null }));
+        writeFileSync(join(dir, 'a.json'), JSON.stringify({ check: 'a', ok: false, detail: 'x' }));
+        expect(readSmoke(dir).map(result => result.check)).toEqual(['a', 'b']);
+        expect(readSmoke(join(dir, 'missing'))).toBeNull();
     });
 });
 

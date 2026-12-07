@@ -114,7 +114,7 @@ export const PARTLY_GENERATED = {
   },
   'sitemap.xml': text => {
     const start = text.indexOf('  <!-- Project Pages -->');
-    const end = text.indexOf('  <!-- Offline Page (for PWA) -->');
+    const end = text.indexOf('  <!-- End of the generated pages -->');
     return start === -1 || end === -1 || end < start ? [] : [[start, end]];
   },
 };

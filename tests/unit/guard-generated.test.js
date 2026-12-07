@@ -19,8 +19,7 @@ const SITEMAP = [
     '  <url>/projects/health/</url>',
     '  <!-- Blog Posts -->',
     '  <url>/posts/a/</url>',
-    '  <!-- Offline Page (for PWA) -->',
-    '  <url>/offline.html</url>',
+    '  <!-- End of the generated pages -->',
 ].join('\n');
 
 const reader = files => path => {
@@ -88,9 +87,6 @@ describe('guard-generated hook', () => {
         expect(
             blockedReason(call('/repo/sitemap.xml', { old_string: '/posts/a/' }), read)
         ).toContain('sitemap');
-        expect(
-            blockedReason(call('/repo/sitemap.xml', { old_string: '/offline.html' }), read)
-        ).toBeNull();
         expect(
             blockedReason(call('/repo/sitemap.xml', { old_string: '<url>/</url>' }), read)
         ).toBeNull();
