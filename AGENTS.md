@@ -262,6 +262,12 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   one address can fill all 500 presence seats (`MAX_SOCKETS`) in about 25 minutes, since `PRESENCE_LIMITER` counts per
   minute. The effect is a wrong "N here now" and a 503 for presence only; the page works without it, and a per-address
   cap would mean keeping a hashed address per socket, against "stores nothing about who joined".
+- **WASM hero core** (`assembly/hero-sim.ts`): under 2,000 particles (the default density gives about a thousand)
+  each particle samples the domain-warped noise itself. From 2,000 up the flow is sampled on a (cos, sin) grid of
+  64 cells across the short side, a sixteenth of its rows refreshed per step, and particles read it bilinearly: 3x
+  faster at 3,000 particles and 6 to 9x at 50,000 to 150,000, about 1.3° mean direction error. Particle and grid
+  loops use raw `load`/`store` on `dataStart`: an indexed typed-array access compiles to a call that Binaryen
+  inlines only while the function stays small, and losing it halved the speed-up.
 - **GPU hero (experiment)**: `/?hero=gpu` runs the hero's flow field on the GPU (`modules/hero-gpu.js`, WebGPU: the
   `assembly/hero-sim.ts` step ported to a WGSL compute shader, a trail texture that fades, one line-list draw). It is off unless
   asked for (the default page never loads it; `tests/e2e/hero-gpu.spec.js` checks), and `&particles=60000` sets the count (800 to

@@ -408,7 +408,14 @@ export async function mountHeroSim(canvas, opts = {}) {
         },
         /** What the field is drawing, for the console and the e2e. */
         stats() {
-            return { kind: 'wasm', particles: count, countScale, settled: watchdog.settled };
+            return {
+                kind: 'wasm',
+                particles: count,
+                // Flow-grid nodes, 0 while each particle samples the noise itself (under 2,000)
+                grid: sim.gridNodes?.() ?? 0,
+                countScale,
+                settled: watchdog.settled,
+            };
         },
         destroy: teardown,
     };
