@@ -86,6 +86,9 @@ async function init(data) {
 }
 
 globalThis.addEventListener('message', event => {
+    // Only the page that created this dedicated worker can post to it, and its
+    // messages arrive with an empty origin; refuse anything claiming another one.
+    if (event.origin !== '' && event.origin !== globalThis.location.origin) return;
     const data = event.data ?? {};
     switch (data.type) {
         case 'caps':
