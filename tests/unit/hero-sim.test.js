@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
     BASE_FRAME_MS,
+    SAMPLE_FRAMES,
+    WARMUP_FRAMES,
+    createWatchdog,
     SLOW_FRAME_MS,
     frameScale,
     isSlow,
@@ -78,5 +81,41 @@ describe('speedColour', () => {
     it('deepens them on a light background, without going grey', () => {
         expect(speedColour('21, 128, 61', 1, false)).toBe('17, 106, 50');
         expect(speedColour('21, 128, 61', 2, false)).toBe('14, 83, 40');
+    });
+});
+
+describe('createWatchdog', () => {
+    /** Feed `frames` intervals of `ms` and return the verdicts that were not null. */
+    const feed = (watchdog, frames, ms) =>
+        Array.from({ length: frames }, () => watchdog.record(ms)).filter(Boolean);
+    const sample = WARMUP_FRAMES + SAMPLE_FRAMES;
+
+    it('passes a fast device once, then stops judging', () => {
+        const watchdog = createWatchdog();
+        expect(feed(watchdog, sample, BASE_FRAME_MS)).toEqual(['pass']);
+        expect(watchdog.settled).toBe(true);
+        expect(feed(watchdog, sample, 100)).toEqual([]);
+    });
+
+    it('halves a slow device, then gives up if it is still slow', () => {
+        const watchdog = createWatchdog();
+        expect(feed(watchdog, sample, 50)).toEqual(['halve']);
+        expect(feed(watchdog, sample, 50)).toEqual(['give-up']);
+        expect(watchdog.settled).toBe(true);
+    });
+
+    it('keeps a halved field that is then fast enough', () => {
+        const watchdog = createWatchdog();
+        feed(watchdog, sample, 50);
+        expect(feed(watchdog, sample, BASE_FRAME_MS)).toEqual(['pass']);
+    });
+
+    it('never judges a still field, and a restart throws away a part-filled sample', () => {
+        expect(feed(createWatchdog(true), sample * 2, 100)).toEqual([]);
+        const watchdog = createWatchdog();
+        feed(watchdog, sample - 1, 50);
+        watchdog.restart();
+        expect(feed(watchdog, sample - 1, BASE_FRAME_MS)).toEqual([]);
+        expect(feed(watchdog, 1, BASE_FRAME_MS)).toEqual(['pass']);
     });
 });
