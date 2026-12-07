@@ -216,11 +216,11 @@ console.log('  wrote feed.xml');
 const sitemapPath = join(ROOT, 'sitemap.xml');
 const sitemap = readFileSync(sitemapPath, 'utf8');
 const start = '  <!-- Blog Posts -->\n';
-const end = '  <!-- Offline Page (for PWA) -->';
+const end = '  <!-- End of the generated pages -->';
 const from = sitemap.indexOf(start);
 const to = sitemap.indexOf(end);
 if (from === -1 || to === -1 || to < from) {
-  throw new Error('sitemap.xml is missing the "Blog Posts" / "Offline Page" markers');
+  throw new Error('sitemap.xml is missing the "Blog Posts" / "End of the generated pages" markers');
 }
 const urls = posts
   .map(
