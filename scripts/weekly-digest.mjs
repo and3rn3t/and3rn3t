@@ -69,6 +69,51 @@ export const ERROR_RATE_RED = 1;
  * @param {{ since: Date }} window
  * @returns {string[]}
  */
+/** A Playwright test's place, `tests/e2e/name.spec.js:118`: all a flaky test is named by. */
+const FLAKY_TEST = /› (tests\/e2e\/[\w-]+\.spec\.js:\d+):\d+ ›/;
+
+/**
+ * The tests a Playwright run summary (the github reporter's "🎭 Playwright Run Summary" notice)
+ * lists under "N flaky": passed only on the retry. Only the file and line are kept; a title is text
+ * a pull request wrote, and these lines reach the triage job.
+ * @param {string} message
+ * @returns {string[]}
+ */
+export function flakyFromSummary(message) {
+  const tests = [];
+  let inFlaky = false;
+  for (const line of String(message).split('\n')) {
+    const count = line.match(/^\s*\d+ (\w+)/);
+    if (count) {
+      inFlaky = count[1] === 'flaky';
+      continue;
+    }
+    const test = inFlaky && line.match(FLAKY_TEST);
+    if (test) tests.push(test[1]);
+  }
+  return tests;
+}
+
+/**
+ * How many runs each test was flaky in, most first.
+ * @param {{ run: number, message: string }[]} summaries - one per shard job
+ * @returns {{ test: string, runs: number }[]}
+ */
+export function tallyFlaky(summaries) {
+  const seen = new Set();
+  const runs = new Map();
+  for (const { run, message } of summaries) {
+    for (const test of flakyFromSummary(message)) {
+      if (seen.has(`${run} ${test}`)) continue;
+      seen.add(`${run} ${test}`);
+      runs.set(test, (runs.get(test) ?? 0) + 1);
+    }
+  }
+  return [...runs]
+    .map(([test, count]) => ({ test, runs: count }))
+    .sort((a, b) => b.runs - a.runs || a.test.localeCompare(b.test));
+}
+
 export function redSignals(data, { since }) {
   const signals = [];
   const stats = data.stats;
@@ -90,6 +135,11 @@ export function redSignals(data, { since }) {
     .filter(({ run }) => run && run.conclusion !== 'success')
     .map(({ run }) => run.name);
   if (redScheduled.length) signals.push(`Scheduled checks not green: ${redScheduled.join(', ')}`);
+  const flaky = data.flaky ?? [];
+  if (flaky.length) {
+    const named = flaky.slice(0, 3).map(({ test, runs }) => `${test} (${runs} run(s))`);
+    signals.push(`${flaky.length} flaky E2E test(s): ${named.join(', ')}`);
+  }
   return signals;
 }
 
@@ -208,6 +258,15 @@ export function renderDigest(data, { now, since }) {
         : 'No PR check needed a re-run.'
     );
   }
+  if (data.flaky) {
+    ci.push(
+      data.flaky.length
+        ? `E2E tests that passed only on the retry (CI retries once, which hides them):\n${data.flaky
+            .map(({ test, runs }) => `- \`${test}\`: ${runs} run(s)`)
+            .join('\n')}`
+        : 'No E2E test was flaky.'
+    );
+  }
   if (data.scheduled) {
     ci.push(
       `Scheduled checks, latest run:\n${data.scheduled
@@ -278,7 +337,7 @@ async function gatherDigest({ token, since }) {
   const runs = path => gh(path).then(body => body.workflow_runs);
 
   // In the order of the names: a swap here once read the stats as the Webmentions, and the reverse
-  const [edge, stats, webmentions, deploys, redOnMain, prRuns, scheduled, pulls, plans] =
+  const [edge, stats, webmentions, deploys, redOnMain, prRuns, scheduled, pulls, plans, flaky] =
     await Promise.all([
       attempt('edge', () => json(`${SITE}/api/edge`)),
       attempt('stats', () => json(`${SITE}/api/stats`)),
@@ -316,6 +375,35 @@ async function gatherDigest({ token, since }) {
           })
         )
       ),
+      // Each E2E run's summary notice, from this repository's own branches only (#508)
+      attempt('flaky tests', async () => {
+        const e2e = (
+          await runs(`repos/${REPO}/actions/workflows/e2e.yml/runs?${created}&per_page=100`)
+        ).filter(
+          run =>
+            run.head_repository?.full_name === REPO &&
+            (run.conclusion === 'success' || run.conclusion === 'failure')
+        );
+        const summaries = [];
+        for (let start = 0; start < e2e.length; start += 10) {
+          await Promise.all(
+            e2e.slice(start, start + 10).map(async run => {
+              const { jobs } = await gh(`repos/${REPO}/actions/runs/${run.id}/jobs?per_page=20`);
+              for (const job of jobs.filter(job => /shard/.test(job.name))) {
+                const notes = await gh(
+                  `repos/${REPO}/check-runs/${job.id}/annotations?per_page=50`
+                );
+                for (const note of notes) {
+                  if (note.title === '🎭 Playwright Run Summary') {
+                    summaries.push({ run: run.id, message: note.message });
+                  }
+                }
+              }
+            })
+          );
+        }
+        return tallyFlaky(summaries);
+      }),
     ]);
 
   return {
@@ -332,6 +420,7 @@ async function gatherDigest({ token, since }) {
           .sort((a, b) => a.created_at.localeCompare(b.created_at))
       : null,
     plans,
+    flaky,
   };
 }
 

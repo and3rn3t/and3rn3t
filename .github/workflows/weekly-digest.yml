@@ -30,6 +30,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      checks: read # the E2E runs' summary notices, for the flaky tests
       issues: write
       pull-requests: read
     steps:
