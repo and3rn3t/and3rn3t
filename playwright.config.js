@@ -17,8 +17,9 @@ export default defineConfig({
         reducedMotion: 'reduce',
     },
     projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-    // Serve the repo root statically — mirrors GitHub Pages (raw source), which is
-    // the actual deployment.
+    // Serve the repo root statically: the source as written, with the Worker mocked
+    // (tests/e2e/fixtures.js). Production serves the built dist-site/ behind the Worker; that is
+    // checked against the per-PR preview version instead (preview.yml).
     webServer: {
         command: 'python3 -m http.server 4173',
         url: 'http://localhost:4173',
