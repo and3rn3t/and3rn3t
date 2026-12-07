@@ -78,6 +78,27 @@ export function needsReseed(from, to) {
     return area === 0 || Math.abs(to.width * to.height - area) / area > 0.2;
 }
 
+/**
+ * The colour for segments moving `level` steps above the flow's own speed (0 normal, 1 fast, 2 very
+ * fast): toward white on a dark background, toward a deeper shade on a light one, so what a tap, a
+ * drag or a gust throws stands out from the drift.
+ * @param {string} rgb - "r, g, b"
+ * @param {0 | 1 | 2} level
+ * @param {boolean} dark
+ * @returns {string} "r, g, b"
+ */
+export function speedColour(rgb, level, dark) {
+    if (level === 0) return rgb;
+    const amount = level === 1 ? 0.35 : 0.7;
+    const target = dark ? 255 : 0;
+    // On paper, black at full strength would turn the accent grey: go only part of the way
+    const reach = dark ? amount : amount * 0.5;
+    return rgb
+        .split(',')
+        .map(part => Math.round(Number(part) + (target - Number(part)) * reach))
+        .join(', ');
+}
+
 /** The frame the tuning constants (speed, trail fade, easing) were picked at: 60 fps. */
 export const BASE_FRAME_MS = 1000 / 60;
 
@@ -344,23 +365,37 @@ export async function mountHeroSim(canvas, opts = {}) {
         ctx.fillStyle = `rgba(0, 0, 0, ${perFrame(trailFade, scale)})`;
         ctx.fillRect(0, 0, width, height);
 
-        ctx.globalCompositeOperation = isDark() ? 'lighter' : 'source-over';
+        const dark = isDark();
+        ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
         ctx.lineWidth = lineWidth;
         // The field brightens while it is touched, so a tap or a drag is seen to do something
-        const base = isDark() ? 0.7 : 0.55;
+        const base = dark ? 0.7 : 0.55;
         const energy = Math.max(burst.strength, pointer.strength * 0.5);
-        ctx.strokeStyle = `rgba(${rgb}, ${base + (1 - base) * energy})`;
-        ctx.beginPath();
+        const alpha = base + (1 - base) * energy;
+
+        // Bucket each segment by how far it moved against a flow step: the drift moves exactly one
+        // step a frame, so only what is thrown lands in the faster paths
+        const step = speed * dpr * scale;
+        const fast2 = (step * 1.5) ** 2;
+        const veryFast2 = (step * 3) ** 2;
+        const paths = [new Path2D(), new Path2D(), new Path2D()];
         for (let i = 0; i < count; i++) {
             const b = i * stride;
             const x = view[b];
             const y = view[b + 1];
             const px = view[b + 2];
             const py = view[b + 3];
-            ctx.moveTo(px, py);
-            ctx.lineTo(x, y);
+            const moved2 = (x - px) ** 2 + (y - py) ** 2;
+            let level = 0;
+            if (moved2 > veryFast2) level = 2;
+            else if (moved2 > fast2) level = 1;
+            paths[level].moveTo(px, py);
+            paths[level].lineTo(x, y);
         }
-        ctx.stroke();
+        for (let level = 0; level < 3; level++) {
+            ctx.strokeStyle = `rgba(${speedColour(rgb, level, dark)}, ${Math.min(1, alpha + level * 0.15)})`;
+            ctx.stroke(paths[level]);
+        }
 
         if (running && !reduced) {
             raf = requestAnimationFrame(frame);

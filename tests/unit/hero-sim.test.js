@@ -6,6 +6,7 @@ import {
     isSlow,
     needsReseed,
     perFrame,
+    speedColour,
 } from '../../modules/wasm/hero-sim.js';
 
 describe('needsReseed', () => {
@@ -61,5 +62,21 @@ describe('isSlow', () => {
         expect(isSlow(Array.from({ length: 60 }, () => 1000 / 30))).toBe(true);
         expect(isSlow([])).toBe(false);
         expect(isSlow([SLOW_FRAME_MS])).toBe(false);
+    });
+});
+
+describe('speedColour', () => {
+    it('leaves the drift in the accent colour', () => {
+        expect(speedColour('21, 128, 61', 0, true)).toBe('21, 128, 61');
+    });
+
+    it('lightens fast segments on a dark background, more for very fast', () => {
+        expect(speedColour('74, 222, 128', 1, true)).toBe('137, 234, 172');
+        expect(speedColour('74, 222, 128', 2, true)).toBe('201, 245, 217');
+    });
+
+    it('deepens them on a light background, without going grey', () => {
+        expect(speedColour('21, 128, 61', 1, false)).toBe('17, 106, 50');
+        expect(speedColour('21, 128, 61', 2, false)).toBe('14, 83, 40');
     });
 });
