@@ -9,7 +9,9 @@ export default defineConfig({
     // 4-vCPU runner some room, so the timing-sensitive budget tests are not starved. PW_WORKERS
     // overrides it (set PW_WORKERS=1 to rule out contention when a test flakes on CI).
     workers: Number(process.env.PW_WORKERS) || (process.env.CI ? 3 : undefined),
-    reporter: process.env.CI ? 'github' : 'list',
+    // On CI, the HTML report too: the shared workflow uploads playwright-report/ (one per shard),
+    // so a failure comes with its trace (taken on the retry) to open with `playwright show-report`
+    reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
     use: {
         baseURL: process.env.BASE_URL || 'http://localhost:4173',
         trace: 'on-first-retry',
