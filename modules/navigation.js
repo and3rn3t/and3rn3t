@@ -10,7 +10,10 @@ const SECTION_HASH = /^#[A-Za-z][\w-]*$/;
 
 // Navigation configuration
 const CONFIG = {
-    scrollOffset: 80, // roughly the fixed navbar; keep in step with --nav-h in styles/core.css
+    scrollOffset: 80, // fallback for a section's scroll-margin-top
+    // The spy band starts this far below where a section lands, or it also holds the edge of the
+    // one above, and Experience could be marked Projects
+    bandGap: 16,
     activeClass: 'active',
 };
 
@@ -112,13 +115,19 @@ export class NavigationManager {
                 // A band just under the navbar; a section is current while it overlaps the band.
                 // (A height-based threshold never fires for sections taller than the band.)
                 threshold: 0,
-                rootMargin: `-${CONFIG.scrollOffset}px 0px -60% 0px`,
+                rootMargin: `-${this.#landingLine() + CONFIG.bandGap}px 0px -60% 0px`,
             }
         );
 
         this.sections.forEach(section => {
             observer.observe(section);
         });
+    }
+
+    /** Where a section lands after a jump to it, in px from the top. */
+    #landingLine() {
+        const margin = Number.parseFloat(getComputedStyle(this.sections[0]).scrollMarginTop);
+        return Number.isFinite(margin) && margin > 0 ? margin : CONFIG.scrollOffset;
     }
 
     setActiveSection(sectionId) {

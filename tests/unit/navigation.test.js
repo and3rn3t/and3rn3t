@@ -122,9 +122,11 @@ describe('NavigationManager', () => {
         const active = () =>
             [...document.querySelectorAll('nav a.active')].map(link => link.getAttribute('href'));
 
+        // The band starts 16 px below where a section lands (its scroll-margin-top, 80 px when it
+        // cannot be read, as here), so it never holds the edge of the section above
         it('watches every section in a band under the navbar', () => {
             expect(observed.targets.map(section => section.id)).toEqual(['about', 'work']);
-            expect(observed.options.rootMargin).toBe('-80px 0px -60% 0px');
+            expect(observed.options.rootMargin).toBe('-96px 0px -60% 0px');
         });
 
         it('marks the link of the section that enters the band', () => {
