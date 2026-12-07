@@ -280,6 +280,14 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   1.5x or 3x a flow step (a splash, a drag, a gust) are drawn lighter on dark and deeper on light (`speedColour`).
   Scrolling throws a gust (`setWind`, `GUST_PER_PIXEL`, capped at `MAX_GUST_STEPS`): the particles lag the page,
   each by its own share. Main-thread cost measured at 0.4 ms a frame on desktop, 0.2–0.3 ms on a phone.
+- **Hero thread** (`modules/wasm/hero-sim.js` host, `hero-field.js` engine, `hero-worker.js`): where a module worker
+  reports `requestAnimationFrame`, a 2D `OffscreenCanvas` and WebAssembly, the host transfers the canvas and the
+  field (step, watchdog, drawing) runs in the worker; the page only forwards input, size, theme and visibility by
+  `postMessage`. The canvas is transferred only after that answer, so any other browser keeps a 2D canvas and runs
+  the same engine on the page. `stats().thread` says which (`worker` | `main`); stats from the worker are a copy
+  refreshed about once a second. A transferred canvas can't be asked for a context (the GPU fallback e2e treats
+  `thread: 'worker'` as proof no WebGPU context was taken) and doesn't report its bitmap size (use `stats().width`).
+  Measured in headless Chromium: page main-thread task time 655 → 32 ms a second on desktop, 269 → 34 on a phone.
 - **GPU hero (experiment)**: `/?hero=gpu` runs the hero's flow field on the GPU (`modules/hero-gpu.js`, WebGPU: the
   `assembly/hero-sim.ts` step ported to a WGSL compute shader, a trail texture that fades, one line-list draw). It is off unless
   asked for (the default page never loads it; `tests/e2e/hero-gpu.spec.js` checks), and `&particles=60000` sets the count (800 to

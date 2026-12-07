@@ -55,8 +55,12 @@ test.describe('with ?hero=gpu in a browser that has no usable adapter', () => {
             const canvas = document.getElementById('hero-canvas');
             return {
                 active: canvas.classList.contains('is-active'),
-                // A canvas that had been given a WebGPU context would answer null here
-                twoD: Boolean(canvas.getContext('2d')),
+                // A canvas that had been given a WebGPU context would answer null here. One handed to
+                // the field's worker can't be asked, but transferring a canvas that has a context
+                // throws, so a field in the worker proves the GPU never took it.
+                twoD:
+                    globalThis.appState.managers.heroCanvas.stats?.().thread === 'worker' ||
+                    Boolean(canvas.getContext('2d')),
                 kind: globalThis.appState.managers.heroCanvas.stats?.().kind ?? 'wasm',
             };
         });
@@ -84,7 +88,9 @@ test.describe('with ?hero=gpu on an adapter that cannot present to a canvas', ()
             const canvas = document.getElementById('hero-canvas');
             return {
                 active: canvas.classList.contains('is-active'),
-                twoD: Boolean(canvas.getContext('2d')),
+                twoD:
+                    globalThis.appState.managers.heroCanvas.stats?.().thread === 'worker' ||
+                    Boolean(canvas.getContext('2d')),
                 kind: globalThis.appState.managers.heroCanvas.stats?.().kind ?? 'wasm',
             };
         });

@@ -40,12 +40,40 @@ test("the field starts on a 4-core phone, at a touch screen's pixel ratio", asyn
     expect(active).toBe(true);
     expect(stats.kind).toBe('wasm');
     expect(stats.particles).toBeGreaterThanOrEqual(3200); // a touch screen's floor
-    // iPhone 14 is 3x; touch screens stop at 1.5
-    const ratio = await page.evaluate(() => {
-        const canvas = document.getElementById('hero-canvas');
-        return canvas.width / canvas.clientWidth;
+    // iPhone 14 is 3x; touch screens stop at 1.5. The field's own size: a canvas handed to the
+    // worker no longer reports its bitmap's
+    const cssWidth = await page.evaluate(() => document.getElementById('hero-canvas').clientWidth);
+    expect(stats.width / cssWidth).toBeCloseTo(1.5, 1);
+});
+
+test('the field runs in a worker, off the main thread, where the browser can', async ({ page }) => {
+    const requested = [];
+    page.on('request', request => requested.push(new URL(request.url()).pathname));
+    await page.goto('/');
+    await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
+        timeout: 15000,
     });
-    expect(ratio).toBeCloseTo(1.5, 1);
+    const { stats } = await heroStats(page);
+    expect(stats.thread).toBe('worker');
+    expect(requested.some(path => path.endsWith('/hero-worker.js'))).toBe(true);
+});
+
+test('without OffscreenCanvas the field runs on the page, and the canvas stays a 2D canvas', async ({
+    page,
+}) => {
+    await page.addInitScript(() => {
+        delete globalThis.HTMLCanvasElement.prototype.transferControlToOffscreen;
+    });
+    await page.goto('/');
+    await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
+        timeout: 15000,
+    });
+    const { active, stats } = await heroStats(page);
+    expect(active).toBe(true);
+    expect(stats.thread).toBe('main');
+    expect(
+        await page.evaluate(() => Boolean(document.getElementById('hero-canvas').getContext('2d')))
+    ).toBe(true);
 });
 
 test('a tap on the hero does not throw, and the field keeps running', async ({ page }) => {
@@ -64,8 +92,11 @@ test('a tap on the hero does not throw, and the field keeps running', async ({ p
 test('a device too slow for the field halves it, then gives the static glow back', async ({
     page,
 }) => {
-    // Every frame arrives 50 ms after the last (20 fps), however fast the machine running the test
+    // Every frame arrives 50 ms after the last (20 fps), however fast the machine running the test.
+    // The clock is the page's, so the field must run on the page: no OffscreenCanvas. (The worker
+    // runs the same watchdog, createWatchdog in hero-field.js, which the unit tests cover.)
     await page.addInitScript(() => {
+        delete globalThis.HTMLCanvasElement.prototype.transferControlToOffscreen;
         let clock = 0;
         globalThis.requestAnimationFrame = callback =>
             setTimeout(() => {
