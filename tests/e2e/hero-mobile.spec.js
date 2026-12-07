@@ -39,7 +39,7 @@ test("the field starts on a 4-core phone, at a touch screen's pixel ratio", asyn
     const { active, stats } = await heroStats(page);
     expect(active).toBe(true);
     expect(stats.kind).toBe('wasm');
-    expect(stats.particles).toBeGreaterThanOrEqual(1600); // a touch screen's floor
+    expect(stats.particles).toBeGreaterThanOrEqual(3200); // a touch screen's floor
     // iPhone 14 is 3x; touch screens stop at 1.5
     const ratio = await page.evaluate(() => {
         const canvas = document.getElementById('hero-canvas');

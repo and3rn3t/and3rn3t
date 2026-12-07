@@ -191,9 +191,14 @@ export async function mountHeroSim(canvas, opts = {}) {
         ? Math.min(1, Math.max(0, trailFadeInput))
         : 0.09;
     // Particles scale with area but stay capped so low-power devices stay smooth.
-    const density = opts.density ?? 0.0009;
-    const maxParticles = opts.maxParticles ?? 14000;
-    const minParticles = coarse ? 1600 : 800;
+    // Dense enough to read as texture: past 2,000 particles the core samples a flow grid, so the
+    // count costs little (assembly/hero-sim.ts)
+    const density = opts.density ?? 0.00225;
+    const maxParticles = opts.maxParticles ?? 30000;
+    const minParticles = coarse ? 3200 : 800;
+    // The counts the strokes' strength was picked at; more particles draw fainter, so the field gets
+    // finer rather than brighter
+    const referenceCount = coarse ? 1600 : 4000;
     const lineWidth = dpr * (coarse ? 1.5 : 1);
 
     let width = 0;
@@ -391,7 +396,8 @@ export async function mountHeroSim(canvas, opts = {}) {
         const base = dark ? 0.7 : 0.55;
         const gust = Math.abs(wind.y) / (speed * dpr * MAX_GUST_STEPS);
         const energy = Math.max(burst.strength, pointer.strength * 0.5, gust * 0.6);
-        const alpha = base + (1 - base) * energy;
+        const fineness = Math.min(1, Math.sqrt(referenceCount / Math.max(1, count)));
+        const alpha = (base + (1 - base) * energy) * fineness;
 
         // Bucket each segment by how far it moved against a flow step: the drift moves exactly one
         // step a frame, so only what is thrown lands in the faster paths
