@@ -144,16 +144,15 @@ test.describe('the report-only policy', () => {
 
         // An inline script nobody hashed: exactly what the policy exists to catch
         await page.addScriptTag({ content: 'globalThis.__violation = 1;' });
-        await expect.poll(() => posted.length).toBeGreaterThan(0);
+        // Setting the script's text is also a Trusted Types sink, and Chromium posts that report
+        // first and on its own: wait for the script's, not just the first to arrive
+        const reports = () => posted.flatMap(entry => parseReports(entry.body));
+        const scriptReport = () =>
+            reports().find(candidate => directiveName(candidate.directive) === 'script-src-elem');
+        await expect.poll(() => scriptReport()).toBeDefined();
 
-        // Setting the script's text is also a Trusted Types sink, so that one report comes with it
-        const [report] = posted;
-        expect(report.type).toMatch(/csp-report|reports\+json/);
-        const all = posted.flatMap(entry => parseReports(entry.body));
-        const parsed = all.find(
-            candidate => directiveName(candidate.directive) === 'script-src-elem'
-        );
-        expect(parsed, JSON.stringify(all)).toBeDefined();
+        expect(posted[0].type).toMatch(/csp-report|reports\+json/);
+        const parsed = scriptReport();
         expect(blockedSource(parsed.blockedUrl)).toBe('inline');
         // (On the real site the page is andernet.dev, so the Worker keeps it; here it is localhost.)
         expect(new URL(parsed.documentUrl).pathname).toBe('/');
