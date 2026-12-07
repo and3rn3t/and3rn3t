@@ -132,3 +132,32 @@ describe('the splash and the respawn', () => {
         }
     });
 });
+
+describe('the gust', () => {
+    it('blows every particle along it, each by its own share, so the field streaks', async () => {
+        const calm = await run(1600, 800, 600, 0);
+        const gusty = await run(1600, 800, 600, 0);
+        gusty.core.setWind(0, 6);
+        calm.core.step(0, 2);
+        gusty.core.step(0, 2);
+        const a = particles(calm.core, 1600);
+        const b = particles(gusty.core, 1600);
+        const extra = [];
+        for (let i = 0; i < a.length; i += 4) {
+            const dy = b[i + 1] - a[i + 1];
+            if (Math.abs(dy) < 100) extra.push(dy); // not wrapped
+        }
+        expect(Math.min(...extra)).toBeGreaterThanOrEqual(3 - 0.01); // half of 6
+        expect(Math.max(...extra)).toBeLessThanOrEqual(9 + 0.01); // one and a half
+        expect(Math.max(...extra) - Math.min(...extra)).toBeGreaterThan(4);
+    });
+
+    it('stops when set back to nothing', async () => {
+        const calm = await run(1600, 800, 600, 0);
+        const after = await run(1600, 800, 600, 0);
+        after.core.setWind(0, 0);
+        calm.core.step(0, 2);
+        after.core.step(0, 2);
+        expect(particles(after.core, 1600)).toEqual(particles(calm.core, 1600));
+    });
+});

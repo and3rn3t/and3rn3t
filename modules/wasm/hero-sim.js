@@ -99,6 +99,12 @@ export function speedColour(rgb, level, dark) {
         .join(', ');
 }
 
+/** Gust per pixel scrolled, in field pixels per step (before the device pixel ratio). */
+export const GUST_PER_PIXEL = 0.12;
+
+/** The strongest gust, in flow steps: a fling down the page tops out here. */
+export const MAX_GUST_STEPS = 5;
+
 /** The frame the tuning constants (speed, trail fade, easing) were picked at: 60 fps. */
 export const BASE_FRAME_MS = 1000 / 60;
 
@@ -236,6 +242,8 @@ export async function mountHeroSim(canvas, opts = {}) {
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0 };
     // A tap or click splashes the field outward from where it lands, then fades
     const burst = { x: 0, y: 0, strength: 0 };
+    // Scrolling throws a gust: the page moves and the particles lag behind it, as water would
+    const wind = { y: 0, lastScroll: globalThis.scrollY ?? 0 };
 
     /**
      * Where a point falls on the canvas, -1..1 on each axis, or null when it is outside it.
@@ -283,6 +291,13 @@ export async function mountHeroSim(canvas, opts = {}) {
     globalThis.addEventListener('pointermove', onPointerMove, { passive: true });
     globalThis.addEventListener('pointerdown', onPointerDown, { passive: true });
     globalThis.addEventListener('touchmove', onTouchMove, { passive: true });
+
+    function onScroll() {
+        const scrolled = (globalThis.scrollY ?? 0) - wind.lastScroll;
+        wind.lastScroll = globalThis.scrollY ?? 0;
+        wind.y += scrolled * GUST_PER_PIXEL * dpr;
+    }
+    globalThis.addEventListener('scroll', onScroll, { passive: true });
 
     let raf = 0;
     let running = false;
@@ -351,6 +366,10 @@ export async function mountHeroSim(canvas, opts = {}) {
         sim.setPointer(pointer.x, pointer.y, pointer.strength);
         burst.strength = burst.strength > 0.01 ? burst.strength * Math.pow(0.93, scale) : 0;
         sim.setBurst?.(burst.x, burst.y, burst.strength); // an older cached binary has no splash
+        const gustLimit = speed * dpr * MAX_GUST_STEPS;
+        wind.y = Math.max(-gustLimit, Math.min(gustLimit, wind.y)) * Math.pow(0.9, scale);
+        if (Math.abs(wind.y) < 0.01) wind.y = 0;
+        sim.setWind?.(0, wind.y * scale);
 
         sim.step(elapsed, speed * dpr * scale);
         if (sim.memory.buffer !== view?.buffer) {
@@ -370,7 +389,8 @@ export async function mountHeroSim(canvas, opts = {}) {
         ctx.lineWidth = lineWidth;
         // The field brightens while it is touched, so a tap or a drag is seen to do something
         const base = dark ? 0.7 : 0.55;
-        const energy = Math.max(burst.strength, pointer.strength * 0.5);
+        const gust = Math.abs(wind.y) / (speed * dpr * MAX_GUST_STEPS);
+        const energy = Math.max(burst.strength, pointer.strength * 0.5, gust * 0.6);
         const alpha = base + (1 - base) * energy;
 
         // Bucket each segment by how far it moved against a flow step: the drift moves exactly one
@@ -410,6 +430,8 @@ export async function mountHeroSim(canvas, opts = {}) {
         startTime = performance.now();
         // A start after a pause times fresh: the gap is not a slow frame
         lastFrame = 0;
+        wind.y = 0;
+        wind.lastScroll = globalThis.scrollY ?? 0;
         watchdog.frames = 0;
         watchdog.intervals = [];
         raf = requestAnimationFrame(frame);
@@ -445,6 +467,7 @@ export async function mountHeroSim(canvas, opts = {}) {
         globalThis.removeEventListener('pointermove', onPointerMove);
         globalThis.removeEventListener('pointerdown', onPointerDown);
         globalThis.removeEventListener('touchmove', onTouchMove);
+        globalThis.removeEventListener('scroll', onScroll);
         globalThis.removeEventListener('resize', onResize);
         document.removeEventListener('themeChanged', onThemeChange);
         clearTimeout(resizeTimer);

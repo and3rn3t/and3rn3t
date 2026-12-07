@@ -28,6 +28,10 @@ let burstX: f32 = 0;
 let burstY: f32 = 0;
 let burstStrength: f32 = 0;
 
+// A gust (from scrolling) in pixels per step, set from JS each frame while it dies down
+let windX: f32 = 0;
+let windY: f32 = 0;
+
 // Chance per step that a particle starts again somewhere random. Without it the particles drain
 // into the field's sinks over a few seconds and leave most of it empty; 0 keeps the original field.
 let respawn: f32 = 0;
@@ -243,6 +247,15 @@ export function setBurst(bx: f32, by: f32, strength: f32): void {
   burstStrength = strength;
 }
 
+/**
+ * Blow the whole field by (x, y) pixels this step. Each particle takes its own share, between half
+ * and one and a half, so a gust streaks the field instead of sliding it.
+ */
+export function setWind(x: f32, y: f32): void {
+  windX = x;
+  windY = y;
+}
+
 /** Set the chance per step (0..1) that a particle restarts at a random point. */
 export function setRespawn(rate: f32): void {
   respawn = rate;
@@ -339,6 +352,13 @@ export function step(time: f32, speed: f32): void {
       const scale: f32 = pull / (Mathf.sqrt(dx * dx + dy * dy) + 0.0001);
       vx += dx * scale;
       vy += dy * scale;
+    }
+
+    // Gust: a fixed share per particle (0.5..1.5, from a hash of its index), so it streaks
+    if (windX != 0.0 || windY != 0.0) {
+      const share: f32 = 0.5 + <f32>((<u32>i * 2654435761) >> 24) / 255.0;
+      vx += windX * share;
+      vy += windY * share;
     }
 
     // Splash: outward, falling off as reach² / (reach² + d²), cheaper than an exponential.
