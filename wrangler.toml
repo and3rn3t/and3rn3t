@@ -8,9 +8,9 @@ compatibility_date = "2026-10-01"
 # workers_dev stays on: the github.io mirror, local dev and visitors with an older cached copy call
 # the workers.dev address. The _headers file marks that address noindex.
 workers_dev = true
-# Version and preview-alias URLs, one per pull request (#421, preview.yml). Explicit, because they
-# follow workers_dev when this is unset, and #484 turns workers_dev off. A request to one of them
-# cannot write production data (worker/preview.js).
+# The Previews' workers.dev URLs, one per pull request (#421, preview.yml; the `previews` block
+# below), shown in the dashboard as Domains > Worker URL > Preview. Explicit, because it follows
+# workers_dev when unset, and #484 turns workers_dev off.
 preview_urls = true
 routes = [
   { pattern = "andernet.dev/*", zone_name = "andernet.dev" },
@@ -183,3 +183,87 @@ id      = "a35cba6980164bfea60443492b852a8a"
 
 # Secrets set via wrangler secret put:
 #   wrangler secret put GH_TOKEN          (fine-grained PAT: public repositories, read-only, no extra permissions)
+
+# ── Previews (#421): one per pull request, `wrangler preview --name pr-<n>` in preview.yml ────────
+# A Preview inherits none of the bindings above: each is declared again here. Its Durable Objects
+# (PRESENCE, COUNTER) are its own, made for it, so its view counts and presence room are not the
+# site's. It writes analytics to a dataset of its own and has rate limits of its own. It reads the
+# site's D1 databases and view KV so its pages show real data: the crons that write the status
+# history run on production only, Webmentions are not received (WEBMENTIONS_RECEIVE), and
+# worker/preview.js still makes every remaining writer inert (IS_PREVIEW). GH_TOKEN is optional
+# (`wrangler preview base-config secret put GH_TOKEN`); without it GitHub calls go unauthenticated.
+[previews.vars]
+CSP_REPORTING_SINCE = "2026-11-13"
+WEBMENTIONS_RECEIVE = "off"
+IS_PREVIEW = "true"
+
+[previews.version_metadata]
+binding = "CF_VERSION"
+
+[previews.browser]
+binding = "BROWSER"
+
+[previews.analytics]
+binding = "ANALYTICS_SQL"
+
+[[previews.analytics_engine_datasets]]
+binding = "METRICS"
+dataset = "portfolio_metrics_preview"
+
+[[previews.d1_databases]]
+binding = "WEBMENTIONS_DB"
+database_name = "andernet-webmentions"
+database_id = "e342dd40-973f-490e-9b82-8d655db6bbff"
+
+[[previews.d1_databases]]
+binding = "STATUS_DB"
+database_name = "andernet-status"
+database_id = "b542a7ca-e6c1-4564-9544-2fb6dada1e3d"
+
+[[previews.kv_namespaces]]
+binding = "VIEWS_KV"
+id = "a35cba6980164bfea60443492b852a8a"
+
+[[previews.durable_objects.bindings]]
+name = "PRESENCE"
+class_name = "Presence"
+
+[[previews.durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+# Namespaces of their own, so a preview's requests never count against the site's limits
+[[previews.ratelimits]]
+name = "MCP_LIMITER"
+namespace_id = "11311"
+  [previews.ratelimits.simple]
+  limit = 60
+  period = 60
+
+[[previews.ratelimits]]
+name = "PRESENCE_LIMITER"
+namespace_id = "11313"
+  [previews.ratelimits.simple]
+  limit = 20
+  period = 60
+
+[[previews.ratelimits]]
+name = "WEBMENTION_LIMITER"
+namespace_id = "11315"
+  [previews.ratelimits.simple]
+  limit = 10
+  period = 60
+
+[[previews.ratelimits]]
+name = "VIEWS_LIMITER"
+namespace_id = "11316"
+  [previews.ratelimits.simple]
+  limit = 10
+  period = 60
+
+[[previews.ratelimits]]
+name = "CSP_LIMITER"
+namespace_id = "11314"
+  [previews.ratelimits.simple]
+  limit = 60
+  period = 60

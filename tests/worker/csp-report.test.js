@@ -204,7 +204,16 @@ describe('the setting that says reporting is on', () => {
         const vars = tableBody(toml, 'vars');
         expect(vars, 'wrangler.toml has no [vars] table').not.toBeNull();
         expect(vars).toMatch(/^CSP_REPORTING_SINCE = ".*"$/m);
-        expect(toml.match(/^CSP_REPORTING_SINCE\b/gm)).toHaveLength(1);
+        expect(vars.match(/^CSP_REPORTING_SINCE\b/gm)).toHaveLength(1);
+    });
+
+    // A Preview inherits no var (#421), so [previews.vars] has its own copy: the same date
+    it('has the same date in [previews.vars], and nowhere else', () => {
+        const line = /^CSP_REPORTING_SINCE = ".*"$/m;
+        expect(tableBody(toml, 'previews.vars')?.match(line)?.[0]).toBe(
+            tableBody(toml, 'vars').match(line)[0]
+        );
+        expect(toml.match(/^CSP_REPORTING_SINCE\b/gm)).toHaveLength(2);
     });
 
     // Set only once someone has seen the live header carry report-uri: empty is the safe default,

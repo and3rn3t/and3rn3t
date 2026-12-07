@@ -5,10 +5,23 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import worker from '../../worker/index.js';
-import { isPreviewHost, previewEnv } from '../../worker/preview.js';
+import { isPreview, isPreviewHost, previewEnv } from '../../worker/preview.js';
 
 const PREVIEW = 'https://pr-421-and3rn3t-portfolio.andernet.workers.dev';
 const SITE = 'https://andernet.dev';
+
+describe('isPreview', () => {
+    it('is a Preview by its IS_PREVIEW var, whatever its host (a custom Preview domain too)', () => {
+        expect(isPreview('preview.andernet.dev', { IS_PREVIEW: 'true' })).toBe(true);
+        expect(isPreview('pr-1-and3rn3t-portfolio.andernet.workers.dev', {})).toBe(true);
+    });
+
+    it('is the site without the var on a production host', () => {
+        expect(isPreview('andernet.dev', {})).toBe(false);
+        expect(isPreview('andernet.dev', { IS_PREVIEW: 'false' })).toBe(false);
+        expect(isPreview('andernet.dev', undefined)).toBe(false);
+    });
+});
 
 describe('isPreviewHost', () => {
     it('is a preview alias or a version URL', () => {

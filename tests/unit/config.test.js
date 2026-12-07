@@ -10,6 +10,11 @@ describe('workerBase', () => {
         expect(workerBase('andernet.dev')).toBe('/api');
     });
 
+    it("is same-origin /api on the Worker's own address and its Previews'", () => {
+        expect(workerBase('and3rn3t-portfolio.andernet.workers.dev')).toBe('/api');
+        expect(workerBase('pr-511-and3rn3t-portfolio.andernet.workers.dev')).toBe('/api');
+    });
+
     // Lookalike hosts must not get a relative URL that would call that host's own /api
     it.each([
         'localhost',
@@ -19,6 +24,9 @@ describe('workerBase', () => {
         'evilandernet.dev',
         'health.andernet.dev',
         'www.andernet.dev',
+        'pr-1-and3rn3t-portfolio.evil.workers.dev',
+        'and3rn3t-portfolio.andernet.workers.dev.evil.com',
+        'a.b-and3rn3t-portfolio.andernet.workers.dev',
         '',
         undefined,
     ])('is /api on the Worker address on %s', host => {

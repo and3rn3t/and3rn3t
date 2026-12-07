@@ -38,7 +38,7 @@ export function renderPreviewComment({ url, results, runUrl, sha = '', smoke = n
     '',
     `**${url}**${sha ? ` (\`${sha.slice(0, 7)}\`)` : ''}`,
     '',
-    'The site and the Worker as this pull request would deploy them, on production data. A preview visit records nothing and counts nothing.'
+    "The site and the Worker as this pull request would deploy them, as a Worker Preview: its own view counts and presence, reading the site's databases. A preview visit changes nothing on the site. It is deleted when the pull request closes."
   );
   if (smoke?.length) {
     const failed = smoke.filter(result => !result.ok);

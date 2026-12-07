@@ -1,15 +1,16 @@
 name: Preview
 
 # A preview of every pull request (#421): the site and the Worker as the pull request would deploy
-# them, uploaded as a Worker version with the alias pr-<n> (uploading does not deploy it, so
-# production is untouched). Then each page is compared with andernet.dev in both themes at three
-# widths, and one sticky comment links the preview and lists what changed.
+# them, as a Worker Preview named pr-<n> (`wrangler preview`; production is untouched). Then each
+# page is compared with andernet.dev in both themes at three widths, the preview is smoke-checked,
+# and one sticky comment links it and lists what changed. Closing the pull request deletes it.
 #
-# A version shares the production bindings, so worker/preview.js makes every write from a preview
-# host inert. Pull requests from forks get no preview: they have no secrets.
+# A Preview has its own Durable Objects, analytics dataset and rate limits, and reads the site's D1
+# and view KV (the `previews` block in wrangler.toml); worker/preview.js still makes every write
+# from it inert. Pull requests from forks get no preview: they have no secrets.
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, closed]
 
 concurrency:
   group: preview-${{ github.event.pull_request.number }}
@@ -19,7 +20,9 @@ permissions: {}
 
 jobs:
   upload:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -70,13 +73,13 @@ jobs:
           SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           pnpm build:site
-          pnpm exec wrangler versions upload --preview-alias "pr-$PR" --tag "pr-$PR" \
+          pnpm exec wrangler preview --name "pr-$PR" --tag "pr-$PR" \
             --message "Preview of #$PR at ${SHA:0:7}" | tee "$RUNNER_TEMP/upload.log"
           url=$(grep -oE 'https://pr-[0-9]+-[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/upload.log" | head -1)
           if [ -z "$url" ]; then
-            # Version URLs are a setting of the Worker, not of a version: while it is off the upload
-            # works but has no URL. preview_urls = true in wrangler.toml did not turn it on at deploy.
-            echo "::warning::Uploaded, but Version URLs are off for the Worker, so there is no preview to check. Turn them on in the dashboard: Workers & Pages > and3rn3t-portfolio > Settings > Domains & Routes > Version URLs."
+            # Preview URLs on workers.dev are a setting of the Worker: while it is off the Preview is
+            # made but has no URL there
+            echo "::warning::The Preview was made, but it printed no workers.dev URL, so there is nothing to check. See that Preview URLs are on: Workers & Pages > and3rn3t-portfolio > Domains > Worker URL > Preview."
             exit 0
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
@@ -119,6 +122,43 @@ jobs:
           path: ${{ runner.temp }}/preview
           if-no-files-found: ignore
           retention-days: 14
+
+  # A closed pull request's Preview goes, with its Durable Objects (merged or not)
+  cleanup:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    environment: preview
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Delete the Preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::No CLOUDFLARE_API_TOKEN in the preview environment: nothing to delete"
+            exit 0
+          fi
+          # A pull request that never got a Preview has nothing to delete: not an error
+          pnpm exec wrangler preview delete --name "pr-$PR" --skip-confirmation \
+            || echo "::notice::No Preview pr-$PR to delete"
 
   # One comment, updated on every push: found by the marker on its first line
   comment:
