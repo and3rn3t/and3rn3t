@@ -289,17 +289,18 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   no data is stored with `probes = 0` and never shown. `/api/stats` → `history` (up to 365 days) feeds the "Past year"
   calendar on `/status/` (`styles/status-year.css`); the MCP tools get only a summary (`statsForAgents`), since a year
   of days is about 20 KB. Apply a new migration with `wrangler d1 migrations apply andernet-status --remote` first.
-- **Preview versions** (#421; `.github/workflows/preview.yml`, `worker/preview.js`): every same-repo pull request is
-  uploaded as a Worker version with the alias `pr-<n>` (`wrangler versions upload`, not a deploy), using the deploy token
-  from the `preview` environment. `tests/visual/preview.spec.js` (`playwright.preview.config.js`) compares five pages
-  with andernet.dev in both themes at 375, 768 and 1280 px, blocking POSTs, presence and the analytics beacon on both
-  sides, and one sticky comment (`scripts/preview-comment.mjs`) links the preview and lists what changed. `tests/visual/smoke.spec.js` checks on the preview what e2e cannot see (every sitemap page published, pages loading cleanly, the 404, the slash redirect, the Worker's read routes) and fails the job when one fails. **A version
-  shares the production bindings**, so `previewEnv()` gives a request to a preview host inert writers: no data points,
-  view counts read but never added to, read-only KV, no presence room, no webmention receive. A new binding that writes
-  must be made inert there too (`tests/worker/preview.test.js`); one written only by a cron, like `STATUS_DB`, needs
-  nothing, since a version never runs the crons. `preview_urls = true` is applied only by `wrangler deploy`, not by an upload (until a deploy has turned Version URLs on, the job
-  warns and skips the screenshots); it stays set when #484 turns
-  `workers_dev` off.
+- **Previews** (#421; `.github/workflows/preview.yml`, the `previews` block in `wrangler.toml`, `worker/preview.js`): every
+  same-repo pull request gets a Worker Preview named `pr-<n>` (`wrangler preview`, not a deploy), using the deploy token from the
+  `preview` environment, and closing the pull request deletes it. `tests/visual/preview.spec.js` (`playwright.preview.config.js`)
+  compares five pages with andernet.dev in both themes at 375, 768 and 1280 px, blocking POSTs, presence and the analytics beacon
+  on both sides; `tests/visual/smoke.spec.js` checks on the preview what e2e cannot see (every sitemap page published, pages
+  loading cleanly, the 404, the slash redirect, the Worker's read routes) and fails the job when one fails; one sticky comment
+  (`scripts/preview-comment.mjs`) links the preview and lists what changed. **A Preview inherits no binding**: each is declared
+  again in `previews`. Its Durable Objects are its own (made for it), and it has its own analytics dataset and rate limits, but it
+  reads the site's D1 databases and view KV, so `previewEnv()` (switched on by `IS_PREVIEW`) still gives it inert writers. A new
+  binding goes in both places, and one that writes must be made inert there too (`tests/worker/preview.test.js`); one written
+  only by a cron, like `STATUS_DB`, needs nothing, since crons never run on a Preview. Preview URLs are the dashboard's Domains >
+  Worker URL > Preview (`preview_urls = true`); it stays set when #484 turns `workers_dev` off.
 - **Webmentions** (#457; `worker/webmention.js`, D1 `andernet-webmentions`): `POST /api/webmention` queues a mention, its own cron
   (`WEBMENTION_CRON`, separate from the probe's) checks a few at a time, `GET /api/webmentions` lists the verified and approved ones, and `awaiting`, how many wait. A source is a stranger's
   page, so everything is bounded (#475–#477): the parser (`worker/webmention-parse.js`) is one linear pass with no regular expression over the

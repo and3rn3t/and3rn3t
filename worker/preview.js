@@ -1,13 +1,14 @@
 /**
- * Preview versions (#421): every pull request's version gets a preview URL on workers.dev
- * (`pr-<n>-and3rn3t-portfolio.<account>.workers.dev`, or a version's own `<id>-and3rn3t-portfolio…`).
- * A version shares the production bindings: D1, the Durable Objects, KV and Analytics Engine are
- * per Worker, not per version. So a request to a preview host gets an env whose writing bindings
- * are inert, and a preview visit changes no production data. Doing it here, once, covers every
- * handler, including ones added later.
+ * Previews (#421): every pull request is a Worker Preview, `pr-<n>-and3rn3t-portfolio.<account>.
+ * workers.dev` (preview.yml). A Preview has its own Durable Objects, analytics dataset and rate
+ * limits (the `previews` block in wrangler.toml), but reads the site's D1 databases and view KV so
+ * its pages show real data. So a Preview's env still gets inert writers here, as a second guard:
+ * a preview visit changes no production data, whatever a handler added later does. Doing it here,
+ * once, covers every handler.
  *
- * Reads still work (the real view count, the webmentions, the stats snapshot), so a preview looks
- * like the site. Crons run only on the deployed version, so the cron-only bindings are left alone.
+ * A Preview is known by IS_PREVIEW (its `previews.vars`), and, for a Version URL from
+ * `wrangler versions upload`, which shares every production binding, by its hostname. Crons run
+ * only on production, so the cron-only bindings are left alone.
  */
 
 const WORKER = 'and3rn3t-portfolio';
@@ -26,6 +27,15 @@ export function isPreviewHost(hostname) {
         labels[0].endsWith(`-${WORKER}`) &&
         labels[0].length > WORKER.length + 1
     );
+}
+
+/**
+ * Whether this request is to a Preview or a Version URL rather than the site.
+ * @param {string} hostname
+ * @param {{ IS_PREVIEW?: string }} env
+ */
+export function isPreview(hostname, env) {
+    return env?.IS_PREVIEW === 'true' || isPreviewHost(hostname);
 }
 
 const NO_METRICS = { writeDataPoint() {} };
