@@ -36,8 +36,10 @@ const stubFormspree = async (page, respond = ok) => {
 test.describe('with JavaScript', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/');
-        // The submit handler is attached by an optional module; wait for it, or the form would
-        // fall back to a native POST.
+        // The submit handler is attached by an optional module, started when #contact comes near
+        // (or after main.js's 4 s fallback, which every test would otherwise wait out); wait for
+        // it, or the form would fall back to a native POST.
+        await page.locator('#contact').scrollIntoViewIfNeeded();
         await page.waitForFunction(() => Boolean(globalThis.appState?.managers?.contactForm));
     });
 
@@ -269,6 +271,11 @@ test.describe('with JavaScript', () => {
     });
 
     test.describe('the copy button', () => {
+        // A fake clock for the two-second label timer, so these tests need not wait it out
+        test.beforeEach(async ({ page }) => {
+            await page.clock.install();
+        });
+
         test('copies the address and says so', async ({ page, context }) => {
             await context.grantPermissions(['clipboard-read', 'clipboard-write']);
             const copy = page.locator('[data-copy]');
@@ -278,7 +285,8 @@ test.describe('with JavaScript', () => {
                 'and3rn3t@icloud.com'
             );
             // ...and goes back to saying Copy
-            await expect(copy).toHaveText('Copy', { timeout: 5000 });
+            await page.clock.runFor(2000);
+            await expect(copy).toHaveText('Copy');
         });
 
         test('goes back to saying Copy after a second click while it still says Copied', async ({
@@ -290,11 +298,16 @@ test.describe('with JavaScript', () => {
             await copy.click();
             await expect(copy).toHaveText('Copied');
             // The second click lands inside the first one's two-second window
+            await page.clock.runFor(1000);
             await copy.click();
             await expect(copy).toHaveText('Copied');
-            await expect(copy).toHaveText('Copy', { timeout: 5000 });
-            // ...and stays that way: the first click's timer must not fire late and change it
-            await page.waitForTimeout(2500);
+            // The first click's timer would have fired here; the second click replaced it
+            await page.clock.runFor(1500);
+            await expect(copy).toHaveText('Copied');
+            await page.clock.runFor(600);
+            await expect(copy).toHaveText('Copy');
+            // ...and stays that way: no timer is left to change it
+            await page.clock.runFor(2500);
             await expect(copy).toHaveText('Copy');
         });
 

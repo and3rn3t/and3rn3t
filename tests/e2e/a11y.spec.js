@@ -110,6 +110,7 @@ test.describe('Accessibility — main page', () => {
         }) => {
             await page.addInitScript(t => localStorage.setItem('theme', t), theme);
             await page.goto('/');
+            await page.locator('#contact').scrollIntoViewIfNeeded(); // starts the form's module
             await page.waitForFunction(() => Boolean(globalThis.appState?.managers?.contactForm));
             await page.locator('#submit-button').click();
             await expect(page.locator('#name-error')).toBeVisible();
