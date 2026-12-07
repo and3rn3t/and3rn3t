@@ -82,6 +82,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/related.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -199,6 +200,33 @@
             <ul class="tag-list"><li class="tag">TypeScript</li><li class="tag">React</li><li class="tag">Raspberry Pi</li><li class="tag">Cloudflare Pages</li></ul>
           </aside>
         </div>
+
+        <section class="related" aria-labelledby="related-title">
+          <h2 class="related__title-heading" id="related-title">Related</h2>
+          <ul class="related__list">
+            <li class="related__item">
+              <a class="related__link" href="/projects/homehub/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">HomeHub</span>
+                <span class="related__summary">An iOS-inspired smart home dashboard: Philips Hue control, live Arlo camera streaming, scenes and automations. A React 19 PWA on Cloudflare.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/projects/health/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">VitalSense</span>
+                <span class="related__summary">Apple Health insights, fall-risk scoring and caregiver alerts: a native iOS app feeding a web dashboard on Cloudflare Workers.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/posts/local-first-iot-dashboard/">
+                <span class="eyebrow">Post</span>
+                <span class="related__title">Building a Local-First IoT Dashboard Without the Cloud</span>
+                <span class="related__summary">Why I stopped routing smart home data through vendor clouds and what I built instead — a local-first dashboard that works even when the internet is down.</span>
+              </a>
+            </li>
+          </ul>
+        </section>
 
         <nav class="pager" aria-label="More projects">
           <a class="pager__link pager__link--prev" href="/projects/apple-music-dj/" rel="prev">

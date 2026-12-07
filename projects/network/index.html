@@ -82,6 +82,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/related.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -198,6 +199,33 @@
             <ul class="tag-list"><li class="tag">Python</li><li class="tag">UniFi API</li><li class="tag">SQLite</li></ul>
           </aside>
         </div>
+
+        <section class="related" aria-labelledby="related-title">
+          <h2 class="related__title-heading" id="related-title">Related</h2>
+          <ul class="related__list">
+            <li class="related__item">
+              <a class="related__link" href="/projects/net-traffic/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">NetInsight</span>
+                <span class="related__summary">A home network traffic dashboard: packet capture on a Raspberry Pi 5, with the dashboard served from Cloudflare Pages.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/projects/minecraft/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">Minecraft Server for Raspberry Pi 5</span>
+                <span class="related__summary">A Minecraft server stack for the Raspberry Pi 5: Docker deployment, automated and offsite backups, a Flask REST API and a React admin panel.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/projects/apple-music-dj/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">Apple Music DJ</span>
+                <span class="related__summary">An AI Apple Music curator: it profiles your real listening history and builds playlists in your library. An Agent Skill for Claude Code and OpenClaw.</span>
+              </a>
+            </li>
+          </ul>
+        </section>
 
         <nav class="pager" aria-label="More projects">
           <a class="pager__link pager__link--prev" href="/projects/couple-connect/" rel="prev">

@@ -82,6 +82,7 @@
     />
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/related.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -199,6 +200,33 @@
             <ul class="tag-list"><li class="tag">Rust</li><li class="tag">Cybersecurity</li><li class="tag">CTF</li></ul>
           </aside>
         </div>
+
+        <section class="related" aria-labelledby="related-title">
+          <h2 class="related__title-heading" id="related-title">Related</h2>
+          <ul class="related__list">
+            <li class="related__item">
+              <a class="related__link" href="/projects/guess/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">Andernator</span>
+                <span class="related__summary">An Akinator-style guessing game that shows its reasoning: Bayesian scoring over 53,000+ characters, with every question explained.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/projects/minecraft/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">Minecraft Server for Raspberry Pi 5</span>
+                <span class="related__summary">A Minecraft server stack for the Raspberry Pi 5: Docker deployment, automated and offsite backups, a Flask REST API and a React admin panel.</span>
+              </a>
+            </li>
+            <li class="related__item">
+              <a class="related__link" href="/projects/fastlane/">
+                <span class="eyebrow">Project</span>
+                <span class="related__title">Fast Lane</span>
+                <span class="related__summary">A single-player life-sim board game where the rat race is the board: 60 hours a week to reach four life goals before your rival does.</span>
+              </a>
+            </li>
+          </ul>
+        </section>
 
         <nav class="pager" aria-label="More projects">
           <a class="pager__link pager__link--prev" href="/projects/huggingface/" rel="prev">

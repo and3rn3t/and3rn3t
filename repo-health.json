@@ -3,13 +3,13 @@
     "and3rn3t": {
       "ci": "passing",
       "failing": [],
-      "pushed": "2026-12-06",
+      "pushed": "2026-12-07",
       "release": null
     },
     "apple-music-dj": {
       "ci": "passing",
       "failing": [],
-      "pushed": "2026-12-05",
+      "pushed": "2026-12-06",
       "release": {
         "date": "2026-12-04",
         "tag": "v3.5.3",
@@ -35,13 +35,13 @@
     "dbt": {
       "ci": "passing",
       "failing": [],
-      "pushed": "2026-11-15",
+      "pushed": "2026-12-06",
       "release": null
     },
     "fastlane": {
       "ci": "passing",
       "failing": [],
-      "pushed": "2026-12-05",
+      "pushed": "2026-12-07",
       "release": {
         "date": "2026-09-11",
         "tag": "v0.1.0",
@@ -51,7 +51,7 @@
     "guess": {
       "ci": "passing",
       "failing": [],
-      "pushed": "2026-12-05",
+      "pushed": "2026-12-06",
       "release": {
         "date": "2026-05-23",
         "tag": "v1.8.0",
@@ -73,9 +73,11 @@
       }
     },
     "health": {
-      "ci": "passing",
-      "failing": [],
-      "pushed": "2026-12-06",
+      "ci": "failing",
+      "failing": [
+        "CI"
+      ],
+      "pushed": "2026-12-07",
       "release": {
         "date": "2025-09-20",
         "tag": "v0.1.0",
@@ -85,7 +87,7 @@
     "homehub": {
       "ci": "passing",
       "failing": [],
-      "pushed": "2026-12-04",
+      "pushed": "2026-12-06",
       "release": {
         "date": "2025-10-13",
         "tag": "v1.0.0",
