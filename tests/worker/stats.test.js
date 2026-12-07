@@ -567,12 +567,45 @@ describe('the uptime probe', () => {
         const fetchImpl = vi.fn(async () => new Response('<html>', { status: 200 }));
         const result = await runProbe(env, fetchImpl);
         expect(result).toMatchObject({ ok: true, status: 200 });
-        expect(fetchImpl.mock.calls[0][0]).toBe('https://andernet.dev/');
+        expect(fetchImpl.mock.calls[0][0].url).toBe('https://andernet.dev/');
         expect(env.METRICS.writeDataPoint).toHaveBeenCalledWith({
             indexes: ['home'],
             blobs: ['probe', 'ok'],
             doubles: [200, expect.any(Number)],
         });
+    });
+
+    it('asks its own assets, and never the network, when the ASSETS binding is there (#463)', async () => {
+        const assets = vi.fn(async () => new Response('<html>', { status: 200 }));
+        const env = { METRICS: metrics(), ASSETS: { fetch: assets } };
+        const fetchImpl = vi.fn(async () => {
+            throw new Error('the probe must not go to the network for andernet.dev');
+        });
+        const result = await runProbe(env, fetchImpl);
+        expect(result).toMatchObject({ ok: true, status: 200 });
+        expect(fetchImpl).not.toHaveBeenCalled();
+        expect(assets.mock.calls[0][0].url).toBe('https://andernet.dev/');
+    });
+
+    it('records a fail point when the assets answer an error', async () => {
+        const env = {
+            METRICS: metrics(),
+            ASSETS: { fetch: async () => new Response('gone', { status: 404 }) },
+        };
+        expect(await runProbe(env)).toMatchObject({ ok: false, status: 404 });
+    });
+
+    it('goes to the network when SITE_ORIGIN points elsewhere, even with ASSETS', async () => {
+        const assets = vi.fn();
+        const env = {
+            METRICS: metrics(),
+            ASSETS: { fetch: assets },
+            SITE_ORIGIN: 'https://preview.example',
+        };
+        const fetchImpl = vi.fn(async () => new Response('ok', { status: 200 }));
+        await runProbe(env, fetchImpl);
+        expect(assets).not.toHaveBeenCalled();
+        expect(fetchImpl.mock.calls[0][0].url).toBe('https://preview.example/');
     });
 
     it.each([

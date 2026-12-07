@@ -106,6 +106,8 @@ describe('OpenAPI document', () => {
             '/presence',
             '/stats',
             '/views',
+            '/webmention',
+            '/webmentions',
         ]);
         expect(Object.keys(openApi().paths).sort()).toEqual(served.sort());
     });

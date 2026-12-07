@@ -1,0 +1,4 @@
+{
+  "$comment": "Hosts whose Webmentions are ignored (#457, worker/webmention.js): accepted with the usual 202, never stored or fetched. A host here covers its subdomains. Redeploy the Worker after an edit.",
+  "hosts": []
+}

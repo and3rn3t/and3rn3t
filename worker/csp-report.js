@@ -7,7 +7,8 @@
  * a minute, a report about any other site is ignored, and the answer is always an empty 204 so
  * nothing a sender does changes what they see. What is kept is three short strings, a directive,
  * where it was blocked from (a host or a keyword, never a full address) and the page path with
- * no query: no address, no user agent, no query strings.
+ * no query: no address, no user agent, no query strings. Only reports from the site's pages count,
+ * not from a feed or an API answer a browser was shown raw.
  *
  * Two formats arrive: the legacy `report-uri` one ({"csp-report": {...}}, application/csp-report)
  * and the Reporting API's ([{ "type": "csp-violation", "body": {...} }]).
@@ -15,7 +16,7 @@
  * Workers-compatible: no Node built-ins.
  */
 
-import { methodNotAllowed } from './http.js';
+import { methodNotAllowed, readCapped } from './http.js';
 import { SITE_HOST } from './site-data.js';
 import { recordCsp } from './telemetry.js';
 
@@ -123,6 +124,20 @@ export function pageOf(documentUrl) {
 }
 
 /**
+ * Whether a path is one of the site's pages. They are all directories (`/posts/x/`) or `.html`
+ * files. A report from anything else, such as a feed, a podcast file or a plain-text API answer,
+ * is about the viewer page the browser builds to show raw XML or text: its inline `<style>` is
+ * the browser's, not the site's, and counting it would keep the zero #383 waits for from ever
+ * being reached (#444).
+ * @param {string} path
+ * @returns {boolean}
+ */
+export function isPagePath(path) {
+    if (!path || path.startsWith('/api/') || path === '/mcp') return false;
+    return path.endsWith('/') || path.endsWith('.html');
+}
+
+/**
  * The reports in a request body, in either format, at most MAX_REPORTS.
  * @param {string} raw
  * @returns {{ documentUrl: unknown, blockedUrl: unknown, directive: unknown, sample: unknown }[]}
@@ -159,26 +174,6 @@ export function parseReports(raw) {
     return reports.slice(0, MAX_REPORTS);
 }
 
-/** The body as text, or null if it is larger than `max` bytes (reading stops there). */
-async function readCapped(request, max) {
-    if (Number(request.headers.get('Content-Length')) > max) return null;
-    if (!request.body) return '';
-    const reader = request.body.getReader();
-    const chunks = [];
-    let total = 0;
-    for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        total += value.byteLength;
-        if (total > max) {
-            await reader.cancel();
-            return null;
-        }
-        chunks.push(value);
-    }
-    return new Blob(chunks).text();
-}
-
 /**
  * @param {Request} request
  * @param {{ CSP_LIMITER?: { limit: Function }, METRICS?: object }} env
@@ -203,6 +198,7 @@ export async function handleCspReport(request, env) {
             const { host, path } = pageOf(report.documentUrl);
             // A report about some other site, or about nothing, is not about this one
             if (host !== SITE_HOST) continue;
+            if (!isPagePath(path)) continue;
             recordCsp(env, {
                 directive: directiveName(report.directive),
                 // A Trusted Types violation has no address: what matters is which sink was reached

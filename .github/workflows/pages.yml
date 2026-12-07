@@ -25,7 +25,7 @@ jobs:
   # PR (e2e.yml) and is not repeated here.
   verify:
     name: Lint, unit tests, refs, generated files
-    uses: and3rn3t/.github/.github/workflows/reusable-node-verify.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
+    uses: and3rn3t/.github/.github/workflows/reusable-node-verify.yml@8a80886dd713ea6e0677829ab44c04ce6674f7f3 # v1
     with:
       command: pnpm validate && pnpm check:generated
       package-manager: pnpm
@@ -61,6 +61,7 @@ jobs:
             /projects-data.json
             /repo-health.json
             /lighthouse-history.json
+            /search-index.json
             /data/changelog.json
             /data/radar.json
             /fonts/
@@ -163,7 +164,7 @@ jobs:
     needs: [deploy, purge-cache]
     permissions:
       contents: read
-    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
+    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@8a80886dd713ea6e0677829ab44c04ce6674f7f3 # v1
     with:
       url: https://andernet.dev
       config-path: .lighthouserc.cjs
@@ -173,7 +174,7 @@ jobs:
     needs: [deploy, purge-cache]
     permissions:
       contents: read
-    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
+    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@8a80886dd713ea6e0677829ab44c04ce6674f7f3 # v1
     with:
       url: https://andernet.dev
       config-path: .lighthouserc.mobile.cjs

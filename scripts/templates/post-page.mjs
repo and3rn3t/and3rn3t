@@ -15,7 +15,9 @@ import {
   renderNav,
   renderPagerLink,
 } from './chrome.mjs';
+import { WEBMENTION_ENDPOINT, renderMentions } from './mentions.mjs';
 import { renderListen } from './podcast.mjs';
+import { RELATED_STYLESHEET, renderRelated } from './related.mjs';
 import { longDate, minutes } from './shared.mjs';
 
 /** @param {{ slug: string }} post */
@@ -31,9 +33,19 @@ const pagerLink = (post, label) => post && { href: postPath(post), title: post.t
  * @param {object | undefined} args.older - the next older post, if any
  * @param {string} [args.image] - the absolute URL of the share card; the default card without one
  * @param {{ seconds: number }} [args.audio] - the post's reading (audio/posts/manifest.json), if any
+ * @param {object[]} [args.mentions] - the post's verified Webmentions, newest first (#457)
+ * @param {import('./related.mjs').RelatedLink[]} [args.related] - the nearest pages (#417)
  * @returns {string} a complete HTML document
  */
-export function renderPostPage({ post, newer, older, image = `${SITE}/og/default.png`, audio }) {
+export function renderPostPage({
+  post,
+  newer,
+  older,
+  image = `${SITE}/og/default.png`,
+  audio,
+  mentions = [],
+  related = [],
+}) {
   const path = postPath(post);
   const url = `${SITE}${path}`;
   const title = `${post.title} | ${AUTHOR}`;
@@ -71,6 +83,8 @@ export function renderPostPage({ post, newer, older, image = `${SITE}/og/default
     `    <meta property="article:published_time" content="${post.date}" />`,
     `    <meta property="article:author" content="${AUTHOR}" />`,
     ...tags.map(tag => `    <meta property="article:tag" content="${esc(tag)}" />`),
+    // Where another site tells this one it linked here (worker/webmention.js)
+    `    <link rel="webmention" href="${WEBMENTION_ENDPOINT}" />`,
   ].join('\n');
 
   return `<!doctype html>
@@ -83,7 +97,11 @@ export function renderPostPage({ post, newer, older, image = `${SITE}/og/default
     type: 'article',
     structuredData,
     extraMeta,
-    stylesheets: audio ? ['/styles/listen.css'] : [],
+    stylesheets: [
+      ...(audio ? ['/styles/listen.css'] : []),
+      ...(mentions.length ? ['/styles/mentions.css'] : []),
+      ...(related.length ? [RELATED_STYLESHEET] : []),
+    ],
   })}
   <body>
     <div class="reading-progress" aria-hidden="true"></div>
@@ -114,7 +132,7 @@ export function renderPostPage({ post, newer, older, image = `${SITE}/og/default
             }
           </header>${renderListen(post, audio)}
           <div class="prose">${post.content}</div>
-        </article>${
+        </article>${renderMentions(post, mentions)}${renderRelated(related)}${
           newer || older
             ? `
 

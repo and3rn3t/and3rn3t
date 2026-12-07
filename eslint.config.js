@@ -104,7 +104,7 @@ export default [
 
     // E2E tests (Node; page.evaluate()/waitForFunction callbacks run in the browser)
     {
-        files: ['tests/e2e/**/*.{js,mjs}'],
+        files: ['tests/e2e/**/*.{js,mjs}', 'tests/visual/**/*.{js,mjs}'],
         languageOptions: {
             globals: {
                 ...globals.node,

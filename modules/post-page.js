@@ -16,6 +16,11 @@ if (document.querySelector('[data-health]')) {
     whenIdle(() => import('./project-health.js').then(m => m.initProjectHealth()).catch(() => {}));
 }
 
+// Webmentions newer than the build (#457): posts only, once the browser is idle
+if (document.querySelector('[data-mentions]')) {
+    whenIdle(() => import('./webmentions.js').then(m => m.initWebmentions()).catch(() => {}));
+}
+
 // Lab experiments, off unless switched on (see /lab/). `labModule` loads a module only when its
 // switch is on, so a page without it never fetches the module.
 const labModule = async (flag, load) => {

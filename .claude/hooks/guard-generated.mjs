@@ -57,6 +57,20 @@ export const GENERATED = [
       '`scripts/render-post-audio.mjs` (the daily data workflow runs it; it reads `posts-data.json`)',
   },
   {
+    test: p => p === 'data/webmentions-sent.json',
+    source: '`scripts/send-webmentions.mjs` (the daily data workflow runs it)',
+  },
+  {
+    test: p => p === 'data/webmentions.json',
+    source:
+      '`scripts/update-webmentions.mjs` (the daily data workflow copies them from the Worker)',
+  },
+  {
+    test: p => p === 'data/related.json',
+    source:
+      '`scripts/related.mjs` (the daily data workflow runs it; it reads `posts-data.json` and `projects-data.json`)',
+  },
+  {
     test: p => p === 'data/changelog.json',
     source: '`scripts/update-changelog.mjs` (the daily data workflow runs it)',
   },
@@ -66,6 +80,10 @@ export const GENERATED = [
   },
   { test: p => p === 'feed.xml', source: '`posts-data.json` and `scripts/generate-site.mjs`' },
   { test: p => p === 'llms.txt', source: '`scripts/templates/llms.mjs` and the data files' },
+  {
+    test: p => p === 'search-index.json',
+    source: '`posts-data.json`, `projects-data.json` and `scripts/search-index.mjs`',
+  },
   { test: p => p === '404.html', source: '`scripts/templates/`' },
   {
     test: p => /^images\/projects\/.+-cover-(light|dark)\.svg$/.test(p),

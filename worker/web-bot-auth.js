@@ -24,6 +24,8 @@
  * Workers-compatible: Web Crypto only.
  */
 
+import { readCapped } from './http.js';
+
 export const SIGNATURE_TAG = 'web-bot-auth';
 export const DIRECTORY_PATH = '/.well-known/http-message-signatures-directory';
 
@@ -240,10 +242,10 @@ export async function fetchDirectory({ host, url }, nowMs = Date.now()) {
             },
             cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true },
         });
-        const length = Number(response.headers.get('content-length') ?? 0);
-        if (!response.ok || length > MAX_DIRECTORY_BYTES) return null;
-        const text = await response.text();
-        if (text.length > MAX_DIRECTORY_BYTES) return null;
+        if (!response.ok) return null;
+        // Stops reading at the cap, with or without a Content-Length
+        const text = await readCapped(response, MAX_DIRECTORY_BYTES);
+        if (text === null) return null;
         const directory = JSON.parse(text);
         if (!Array.isArray(directory?.keys)) return null;
         if (directories.size >= CACHE_ENTRIES) directories.delete(directories.keys().next().value);

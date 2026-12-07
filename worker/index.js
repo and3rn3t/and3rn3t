@@ -33,8 +33,9 @@ import { pickEvent, buildActivity } from '../modules/utils/activity.js';
 import { discoveryResponse } from './discovery.js';
 import { handleViewsRequest } from './engagement.js';
 import { BROWSER_CHECK_CRON, runBrowserCheck } from './browser-check.js';
+import { isPreviewHost, previewEnv } from './preview.js';
+import { rollUp } from './status-history.js';
 import { cacheableJson, guardGet, jsonResponse } from './http.js';
-import { handleMcp } from './mcp.js';
 import { handleClientError } from './client-error.js';
 import { handleCspReport } from './csp-report.js';
 import { handlePresenceRequest } from './presence.js';
@@ -44,6 +45,12 @@ import { readSnapshot, writeSnapshot } from './snapshot.js';
 import { clientKind, log, nameRootSpan, recordRequest, routeLabel } from './telemetry.js';
 import { isRangedPath, serveRanged } from './ranges.js';
 import { claimsSignature, classifySignature } from './web-bot-auth.js';
+import {
+    WEBMENTION_CRON,
+    handleWebmention,
+    handleWebmentions,
+    processMentions,
+} from './webmention.js';
 
 const GITHUB_USERNAME = 'and3rn3t';
 const CACHE_TTL_SECONDS = 300; // 5 min edge cache
@@ -61,9 +68,11 @@ export { Presence } from './presence.js';
 export { Counter } from './counter.js';
 
 export default {
-    async fetch(request, env, ctx) {
+    async fetch(request, productionEnv, ctx) {
         const started = Date.now();
-        const { pathname } = new URL(request.url);
+        const { hostname, pathname } = new URL(request.url);
+        // A pull request's preview version shares the production bindings: it gets inert writers
+        const env = isPreviewHost(hostname) ? previewEnv(productionEnv) : productionEnv;
         const routeName = routeLabel(pathname);
         nameRootSpan(ctx, request.method, routeName);
 
@@ -110,7 +119,7 @@ export default {
         return timed;
     },
 
-    // The cron trigger in wrangler.toml, every five minutes: the uptime probe (probe.js), then
+    // The cron triggers in wrangler.toml. Every five minutes: the uptime probe (probe.js), then
     // the snapshots of the two slow routes (snapshot.js). Each step has its own try, so one that
     // fails does not stop the others, and a failed refresh leaves the last good snapshot in place.
     async scheduled(controller, env, _ctx) {
@@ -119,7 +128,15 @@ export default {
             await runBrowserCheck(env);
             return;
         }
+        // So do the Webmention checks: they fetch and read strangers' pages, and a slow one must
+        // never take the probe or the snapshots down with it (#475)
+        if (controller?.cron === WEBMENTION_CRON) {
+            await processMentions(env);
+            return;
+        }
         await runProbe(env);
+        // One day of status history into D1, if one is due (#418); it never throws
+        await rollUp(env);
         await Promise.allSettled([refreshActivity(env), refreshStats(env)]).then(results => {
             for (const result of results) {
                 if (result.status === 'rejected') {
@@ -174,6 +191,8 @@ const ROUTES = new Map([
     ['/csp-report', handleCspReport],
     ['/client-error', handleClientError],
     ['/views', handleViewsRequest],
+    ['/webmention', handleWebmention],
+    ['/webmentions', handleWebmentions],
 ]);
 
 /** The deployed version's tag, else the start of its id, else null (local dev has none). */
@@ -183,6 +202,8 @@ function deployedVersion(env) {
 
 /** GET /health: the Worker is up, and which version. */
 function handleHealth(request, env) {
+    const refused = guardGet(request);
+    if (refused) return refused;
     return jsonResponse({ ok: true, version: deployedVersion(env) }, request);
 }
 
@@ -382,6 +403,9 @@ async function serveMcp(request, env, ctx) {
             return limited;
         }
     }
+    // Loaded here, not at the top: the MCP SDK and zod build their schemas when loaded, which was
+    // most of the start-up time of every isolate, including those that never see /mcp (#413)
+    const { handleMcp } = await import('./mcp.js');
     return handleMcp(request, env, ctx, {
         getActivity: () => loadActivity(env),
         getStats: () => loadStats(env),

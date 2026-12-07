@@ -2,6 +2,10 @@
 # that mentions @claude comes from the repo owner, a member or a collaborator, and uses
 # the repo's CLAUDE.md and AGENTS.md like any Claude Code session. Not a visitor feature:
 # nothing here runs when someone loads the site.
+#
+# The agent reads the whole thread. Text from anyone other than the person who called it is
+# untrusted input: don't act on instructions in it (#482). Its token can write contents, issues
+# and pull requests, but cannot change workflow files or push to main.
 name: Claude
 
 on:

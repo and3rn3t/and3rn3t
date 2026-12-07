@@ -30,6 +30,7 @@ on:
       - 'projects-data.json'
       - 'repo-health.json'
       - 'lighthouse-history.json'
+      - 'search-index.json'
       - 'data/changelog.json'
       - 'data/radar.json'
       - 'fonts/**'
@@ -70,7 +71,7 @@ jobs:
   # cannot ship stale generated files or a broken reference. E2E runs on the PR (e2e.yml).
   verify:
     name: Lint, unit tests, refs, generated files
-    uses: and3rn3t/.github/.github/workflows/reusable-node-verify.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
+    uses: and3rn3t/.github/.github/workflows/reusable-node-verify.yml@8a80886dd713ea6e0677829ab44c04ce6674f7f3 # v1
     with:
       command: pnpm validate && pnpm check:generated
       package-manager: pnpm
@@ -79,14 +80,17 @@ jobs:
     needs: verify
     timeout-minutes: 10
     runs-on: ubuntu-latest
+    # The secrets belong in this environment (limited to main), not the repository (#480). They are
+    # given to the two steps that need them, not to the job: checkout, the setup actions and
+    # `pnpm install` run without them.
     environment:
       name: production
       url: https://andernet.dev
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - name: Check that the Cloudflare secrets are set
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set to deploy"
@@ -114,6 +118,9 @@ jobs:
       # Builds dist-site/ (the published files, the stamped service worker, _headers), then
       # uploads the site and the Worker as one version tagged with the commit
       - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: pnpm deploy:worker
 
       - name: Check the live site
@@ -135,7 +142,7 @@ jobs:
     needs: deploy
     permissions:
       contents: read
-    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
+    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@8a80886dd713ea6e0677829ab44c04ce6674f7f3 # v1
     with:
       url: https://andernet.dev
       config-path: .lighthouserc.cjs
@@ -145,7 +152,7 @@ jobs:
     needs: deploy
     permissions:
       contents: read
-    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@bee3d0a11a39b66867b89dddc0306362587aa011 # v1
+    uses: and3rn3t/.github/.github/workflows/reusable-lighthouse.yml@8a80886dd713ea6e0677829ab44c04ce6674f7f3 # v1
     with:
       url: https://andernet.dev
       config-path: .lighthouserc.mobile.cjs

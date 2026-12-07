@@ -1,0 +1,12 @@
+# Gitleaks findings reviewed and accepted (#482). Each is a public client value in a commit
+# that is still in history, not a secret, so it cannot be fixed without rewriting history.
+# A run on a push scans only the new commits; a run started by hand scans all of them and
+# needs these. Format: <commit>:<file>:<rule>:<line>, as gitleaks prints "Fingerprint".
+#
+# Turnstile site key in the old script.js (the guestbook, removed in #410). A site key is
+# public by design: it is served in the page for the widget to render.
+e71e65593a77d6a2de6586ce7edd9c2fc903cfd6:script.js:generic-api-key:4337
+90b13e8888f66c7e28e80352c027cfdff75b185a:script.js:generic-api-key:4017
+# Cloudflare Web Analytics beacon token in a test page that was deleted. Served to every
+# visitor, so public by design (the live token is allowlisted in .gitleaks.toml).
+0203cd0d14be7557ec5b78bf1859b46178cf2baa:test-cloudflare-analytics.html:generic-api-key:79

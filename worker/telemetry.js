@@ -35,6 +35,8 @@ const ROUTES = new Set([
     '/presence',
     '/csp-report',
     '/client-error',
+    '/webmention',
+    '/webmentions',
 ]);
 
 /**
@@ -91,6 +93,35 @@ export function recordTool(env, { tool, ok, ms }) {
             blobs: ['tool', ok ? 'ok' : 'error'],
             doubles: [0, Math.round(ms)],
         });
+    } catch {
+        // Telemetry must never break a response.
+    }
+}
+
+/**
+ * The client name an MCP client sends in `initialize` (`clientInfo.name`), made safe to store:
+ * letters, digits, space, dot, dash and underscore only, at most 40 characters. It is whatever
+ * the client says, so it is a label to count, never trusted or shown as markup.
+ * @param {unknown} raw
+ * @returns {string}
+ */
+export function mcpClientName(raw) {
+    const name = String(raw ?? '')
+        .replace(/[^\w .-]/g, '')
+        .trim()
+        .slice(0, 40);
+    return name || 'unknown';
+}
+
+/**
+ * One MCP session started (#420): counted by client name, to see whether registry listings
+ * bring new clients. Only the name is kept, never the address.
+ * @param {{ METRICS?: { writeDataPoint: (point: object) => void } }} env
+ * @param {{ client: unknown }} point
+ */
+export function recordMcpInit(env, { client }) {
+    try {
+        env.METRICS?.writeDataPoint({ indexes: [mcpClientName(client)], blobs: ['mcp-init'] });
     } catch {
         // Telemetry must never break a response.
     }

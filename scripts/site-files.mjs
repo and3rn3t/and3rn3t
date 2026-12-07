@@ -25,6 +25,8 @@ export const PUBLISHED = [
   '/projects-data.json',
   '/repo-health.json',
   '/lighthouse-history.json',
+  // The palette's search, fetched when it first opens (#408)
+  '/search-index.json',
   // Read by the MCP tools recent_changes and get_stack
   '/data/changelog.json',
   '/data/radar.json',

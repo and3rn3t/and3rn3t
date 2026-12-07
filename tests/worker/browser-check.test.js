@@ -260,7 +260,7 @@ describe('the cron', () => {
     it('is one of the crons in wrangler.toml, next to the five-minute one', async () => {
         const { readFileSync } = await import('node:fs');
         const toml = readFileSync(new URL('../../wrangler.toml', import.meta.url), 'utf8');
-        expect(toml).toContain(`crons = ["*/5 * * * *", "${BROWSER_CHECK_CRON}"]`);
+        expect(toml).toContain(`crons = ["*/5 * * * *", "${BROWSER_CHECK_CRON}", `);
         expect(toml).toMatch(/\[browser\]\nbinding = "BROWSER"/);
     });
 });

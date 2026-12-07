@@ -1,7 +1,7 @@
 /**
  * The weekly "week in review" issue (#452): one place for the state of the site, so it doesn't
  * take five dashboards. Plain data, no model: the live numbers from /api/stats and /api/edge, and
- * from GitHub the week's deploys, red runs on main, re-run PR checks (a flake signal), the
+ * the number of Webmentions waiting for approval from /api/webmentions, and from GitHub the week's deploys, red runs on main, re-run PR checks (a flake signal), the
  * scheduled checks, open Renovate PRs and the plans' progress.
  *
  * weekly-digest.yml runs it every Monday and opens the issue. Each source that fails is "no data",
@@ -58,6 +58,41 @@ const NO_DATA = '_No data this week._';
 const link = (text, url) => `[${text}](${url})`;
 const ago = (iso, now) => Math.floor((now - Date.parse(iso)) / 86_400_000);
 
+/** Above this 7-day API error rate (in %), the week counts as red. */
+export const ERROR_RATE_RED = 1;
+
+/**
+ * What is red this week, as short lines built only from numbers and this repo's own workflow
+ * names (never a PR title or commit message, which others can write). weekly-digest.yml runs its
+ * triage job (#422) only when there is at least one; a quiet week costs nothing.
+ * @param {object} data - what gatherDigest collected; any part may be null
+ * @param {{ since: Date }} window
+ * @returns {string[]}
+ */
+export function redSignals(data, { since }) {
+  const signals = [];
+  const stats = data.stats;
+  const uptime = uptimeSince(stats?.uptime?.days, since.toISOString().slice(0, 10));
+  if (uptime?.failed) signals.push(`Uptime ${uptime.percent}%: ${uptime.failed} failed probes`);
+  const errorRate = stats?.api?.last7d?.errorRate;
+  if (typeof errorRate === 'number' && errorRate > ERROR_RATE_RED) {
+    signals.push(`API error rate ${errorRate}% over 7 days`);
+  }
+  const mcpErrors = (stats?.mcp ?? []).reduce((sum, tool) => sum + (tool.errors ?? 0), 0);
+  if (mcpErrors) signals.push(`${mcpErrors} MCP tool errors`);
+  const failingPages = (stats?.browserCheck?.pages ?? []).filter(page => !page.ok).length;
+  if (failingPages) signals.push(`Browser check: ${failingPages} page(s) failing`);
+  const failedDeploys = (data.deploys ?? []).filter(run => run.conclusion === 'failure').length;
+  if (failedDeploys) signals.push(`${failedDeploys} failed deploy(s)`);
+  const redWorkflows = [...new Set((data.redOnMain ?? []).map(run => run.name))];
+  if (redWorkflows.length) signals.push(`Red on main: ${redWorkflows.join(', ')}`);
+  const redScheduled = (data.scheduled ?? [])
+    .filter(({ run }) => run && run.conclusion !== 'success')
+    .map(({ run }) => run.name);
+  if (redScheduled.length) signals.push(`Scheduled checks not green: ${redScheduled.join(', ')}`);
+  return signals;
+}
+
 /**
  * The issue body.
  * @param {object} data - what gatherDigest collected; any part may be null
@@ -70,9 +105,23 @@ export function renderDigest(data, { now, since }) {
     `The state of andernet.dev from ${shortDate(since.toISOString())} to ${shortDate(now.toISOString())}, collected by \`weekly-digest.yml\`. Last week's digest is closed when this one opens.`,
   ];
 
+  // What the triage job (#422) looks into; only in a week with something red
+  const signals = redSignals(data, { since });
+  if (signals.length) {
+    out.push(`## Red this week\n\n${signals.map(signal => `- ${signal}`).join('\n')}`);
+  }
+
   // The site
   const site = [];
   if (data.edge?.version) site.push(`- Live Worker: \`${data.edge.version}\``);
+  // A site's first Webmention is not listed until it is approved (#476); this is where that is seen
+  if (typeof data.webmentions?.awaiting === 'number') {
+    site.push(
+      data.webmentions.awaiting
+        ? `- Webmentions waiting for approval: **${data.webmentions.awaiting}** (\`pnpm webmention:approve --list\`)`
+        : '- Webmentions waiting for approval: none'
+    );
+  }
   const stats = data.stats;
   if (stats) {
     const uptime = uptimeSince(stats.uptime?.days, sinceDay);
@@ -228,47 +277,50 @@ async function gatherDigest({ token, since }) {
   const created = `created=>=${since.toISOString().slice(0, 10)}`;
   const runs = path => gh(path).then(body => body.workflow_runs);
 
-  const [edge, stats, deploys, redOnMain, prRuns, scheduled, pulls, plans] = await Promise.all([
-    attempt('edge', () => json(`${SITE}/api/edge`)),
-    attempt('stats', () => json(`${SITE}/api/stats`)),
-    attempt('deploys', () =>
-      runs(
-        `repos/${REPO}/actions/workflows/deploy-site.yml/runs?branch=main&${created}&per_page=50`
-      )
-    ),
-    attempt('red runs', () =>
-      runs(`repos/${REPO}/actions/runs?branch=main&status=failure&${created}&per_page=100`)
-    ),
-    attempt('PR runs', () =>
-      runs(`repos/${REPO}/actions/runs?event=pull_request&${created}&per_page=100`)
-    ),
-    attempt('scheduled', () =>
-      Promise.all(
-        SCHEDULED.map(async workflow => ({
-          workflow,
-          run:
-            (
-              await runs(
-                `repos/${REPO}/actions/workflows/${workflow}/runs?status=completed&per_page=1`
-              )
-            )[0] ?? null,
-        }))
-      )
-    ),
-    attempt('pull requests', () => gh(`repos/${REPO}/pulls?state=open&per_page=100`)),
-    attempt('plans', () =>
-      Promise.all(
-        PLANS.map(async number => {
-          const issue = await gh(`repos/${REPO}/issues/${number}`);
-          return { number, title: issue.title, ...progress(issue.body ?? '') };
-        })
-      )
-    ),
-  ]);
+  const [edge, stats, webmentions, deploys, redOnMain, prRuns, scheduled, pulls, plans] =
+    await Promise.all([
+      attempt('edge', () => json(`${SITE}/api/edge`)),
+      attempt('webmentions', () => json(`${SITE}/api/webmentions`)),
+      attempt('stats', () => json(`${SITE}/api/stats`)),
+      attempt('deploys', () =>
+        runs(
+          `repos/${REPO}/actions/workflows/deploy-site.yml/runs?branch=main&${created}&per_page=50`
+        )
+      ),
+      attempt('red runs', () =>
+        runs(`repos/${REPO}/actions/runs?branch=main&status=failure&${created}&per_page=100`)
+      ),
+      attempt('PR runs', () =>
+        runs(`repos/${REPO}/actions/runs?event=pull_request&${created}&per_page=100`)
+      ),
+      attempt('scheduled', () =>
+        Promise.all(
+          SCHEDULED.map(async workflow => ({
+            workflow,
+            run:
+              (
+                await runs(
+                  `repos/${REPO}/actions/workflows/${workflow}/runs?status=completed&per_page=1`
+                )
+              )[0] ?? null,
+          }))
+        )
+      ),
+      attempt('pull requests', () => gh(`repos/${REPO}/pulls?state=open&per_page=100`)),
+      attempt('plans', () =>
+        Promise.all(
+          PLANS.map(async number => {
+            const issue = await gh(`repos/${REPO}/issues/${number}`);
+            return { number, title: issue.title, ...progress(issue.body ?? '') };
+          })
+        )
+      ),
+    ]);
 
   return {
     edge,
     stats,
+    webmentions,
     deploys,
     redOnMain,
     reruns: prRuns?.filter(run => run.run_attempt > 1) ?? null,
@@ -292,8 +344,16 @@ async function main() {
   const data = await gatherDigest({ token, since });
   // The workflow names the issue from this; run by hand, the title is printed first
   const title = digestTitle(since, now);
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `title=${title}\n`);
-  else console.error(title);
+  // Only the title (from dates) and a count go in the step outputs; the red items themselves are
+  // in the issue body, so nothing read from GitHub is written to $GITHUB_OUTPUT
+  const signals = redSignals(data, { since });
+  const red = Number(signals.length > 0);
+  if (process.env.GITHUB_OUTPUT) {
+    appendFileSync(process.env.GITHUB_OUTPUT, `title=${title}\nred=${red}\n`);
+  } else {
+    console.error(title);
+    console.error(signals.length ? `Red: ${signals.join('; ')}` : 'Nothing red');
+  }
   process.stdout.write(renderDigest(data, { now, since }));
 }
 

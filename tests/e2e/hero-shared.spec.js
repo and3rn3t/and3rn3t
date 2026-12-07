@@ -109,7 +109,10 @@ test.describe('with ?lab=hero-shared', () => {
         const seen = await room(page);
         await page.goto('/?lab=hero-shared');
         await heroReady(page);
-        await expect.poll(() => seen.sockets.length).toBe(1);
+        // The socket opens before modules/hero-share.js has loaded (it waits for an idle moment);
+        // its "share" is the sign it is listening, so a message sent earlier would be lost
+        await expect.poll(() => seen.received).toContain('share');
+        expect(seen.sockets).toHaveLength(1);
         await recordNudges(page);
         seen.sockets[0].send(JSON.stringify({ g: [255, 0] }));
         await expect.poll(() => page.evaluate(() => globalThis.__nudges)).toEqual([[1, -1, 0.7]]);
@@ -119,7 +122,10 @@ test.describe('with ?lab=hero-shared', () => {
         const seen = await room(page);
         await page.goto('/?lab=hero-shared');
         await heroReady(page);
-        await expect.poll(() => seen.sockets.length).toBe(1);
+        // The socket opens before modules/hero-share.js has loaded (it waits for an idle moment);
+        // its "share" is the sign it is listening, so a message sent earlier would be lost
+        await expect.poll(() => seen.received).toContain('share');
+        expect(seen.sockets).toHaveLength(1);
         await recordNudges(page);
         seen.sockets[0].send(JSON.stringify({ share: false }));
         await page.waitForTimeout(100);

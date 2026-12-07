@@ -21,8 +21,13 @@ test.describe('edge receipt', () => {
 
     test('the footer stays as it was when the Worker does not answer', async ({ page }) => {
         await page.route(/\/edge$/, route => route.fulfill({ status: 503, body: '{}' }));
+        const answered = page.waitForResponse(/\/edge$/);
         await page.goto('/');
-        await page.waitForTimeout(3500);
+        await answered;
+        // The widget is shown only once an answer has been read; give that a moment, then check
+        await page.evaluate(
+            () => new Promise(resolve => globalThis.requestAnimationFrame(resolve))
+        );
         await expect(page.locator('[data-edge-widget]')).toBeHidden();
     });
 });
