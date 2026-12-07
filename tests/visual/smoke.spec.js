@@ -71,6 +71,19 @@ for (const path of PAGES) {
                 failed.push(`${url.pathname} ${response.status()}`);
             }
         });
+        // A request that never got an answer (CORS, DNS) to the preview or to the Worker's
+        // production address: a preview page must call its own Worker. POSTs, presence and the
+        // beacon are aborted on purpose above.
+        page.on('requestfailed', request => {
+            const url = new URL(request.url());
+            if (request.method() !== 'GET' || url.pathname.endsWith('/presence')) return;
+            if (
+                url.origin === PREVIEW ||
+                url.hostname.endsWith('and3rn3t-portfolio.andernet.workers.dev')
+            ) {
+                failed.push(`${url.origin}${url.pathname} ${request.failure()?.errorText}`);
+            }
+        });
         page.on('pageerror', error => errors.push(error.message));
         const response = await page.goto(`${PREVIEW}${path}`, { waitUntil: 'networkidle' });
         expect(response?.status()).toBe(200);

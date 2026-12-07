@@ -17,13 +17,18 @@
 const SITE_HOSTS = new Set(['andernet.dev']);
 
 export const WORKER_ORIGIN = 'https://and3rn3t-portfolio.andernet.workers.dev';
+// The Worker's own address and its Previews' (pr-1-and3rn3t-portfolio…): /api there is that
+// Worker, so a preview page calls its own Worker, not production's (#421)
+const WORKER_HOST = /^([a-z0-9-]+-)?and3rn3t-portfolio\.andernet\.workers\.dev$/;
 
 /**
  * @param {string | undefined} hostname - the page's hostname; undefined outside a browser
  * @returns {string} the base URL for Worker requests, with no trailing slash
  */
 export function workerBase(hostname) {
-    return SITE_HOSTS.has(hostname ?? '') ? '/api' : `${WORKER_ORIGIN}/api`;
+    return SITE_HOSTS.has(hostname ?? '') || WORKER_HOST.test(hostname ?? '')
+        ? '/api'
+        : `${WORKER_ORIGIN}/api`;
 }
 
 export const WORKER_BASE = workerBase(globalThis.location?.hostname);
