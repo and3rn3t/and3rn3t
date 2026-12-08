@@ -5,8 +5,106 @@
   <link href="https://andernet.dev/changelog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://andernet.dev/changelog/" rel="alternate" type="text/html"/>
   <id>https://andernet.dev/changelog/</id>
-  <updated>2026-12-07T00:00:00Z</updated>
+  <updated>2026-12-08T00:00:00Z</updated>
   <author><name>Matthew Anderson</name><uri>https://andernet.dev</uri></author>
+  <entry>
+    <title>Added: Publish visits referred by AI answer engines</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/551"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/551</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: An on-demand check that the AI Gateway route works</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/550"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/550</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Fixed: Compress text with gzip first, measured smallest at the edge</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/549"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/549</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Added: Edge WAF rules and a POST rate limit for /api and /mcp</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/548"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/548</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: Route build-time Workers AI calls through AI Gateway</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/547"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/547</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: Web Vitals by kind of page, and where the LCP time goes</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/545"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/545</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Fixed: Let Cloudflare's injected beacon report from every page</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/544"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/544</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Fixed: No breakpoint overlap at 768px; split contact and dialogs out of home.css</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/535"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/535</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Fixed: Try a failed palette or keyboard-help load again on the next key press</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/534"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/534</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Fixed: The hero worker's Trusted Types report, and say which policy was refused</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/528"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/528</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Faster: Draw the field in a worker on an OffscreenCanvas</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/524"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/524</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="faster"/>
+  </entry>
+  <entry>
+    <title>Added: Colour by speed, scroll gusts, and a denser field</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/522"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/522</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Added: A tap splashes the field, a drag pulls it, and phones see it</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/518"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/518</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
+  <entry>
+    <title>Faster: Sample the flow on a grid when the field is dense</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/517"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/517</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <category term="faster"/>
+  </entry>
   <entry>
     <title>Added: Run the WASM field on phones, at any refresh rate</title>
     <link href="https://github.com/and3rn3t/and3rn3t/pull/515"/>
@@ -257,104 +355,6 @@
     <link href="https://github.com/and3rn3t/and3rn3t/pull/440"/>
     <id>https://github.com/and3rn3t/and3rn3t/pull/440</id>
     <updated>2026-12-06T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Fixed: Get the service worker and Worker calls ready for Static Assets</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/439"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/439</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="fixed"/>
-  </entry>
-  <entry>
-    <title>Added: Count script errors on /status/, and start features even if the shell fails</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/436"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/436</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Faster: Navigation preload, and a timeout before the cached page</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/435"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/435</id>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <category term="faster"/>
-  </entry>
-  <entry>
-    <title>Added: Retire the guestbook</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/430"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/430</id>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Fixed: Turn off email obfuscation for andernet.dev only</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/429"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/429</id>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <category term="fixed"/>
-  </entry>
-  <entry>
-    <title>Fixed: Make the status panel say numbers the way /status/ does</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/367"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/367</id>
-    <updated>2026-11-18T00:00:00Z</updated>
-    <category term="fixed"/>
-  </entry>
-  <entry>
-    <title>Added: The on-device ask declines what the site cannot answer, with the first real-model measure</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/360"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/360</id>
-    <updated>2026-11-18T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Fixed: Run the ask eval headless, and say how Chrome ended</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/359"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/359</id>
-    <updated>2026-11-18T00:00:00Z</updated>
-    <category term="fixed"/>
-  </entry>
-  <entry>
-    <title>Added: Ask the portfolio on the device</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/358"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/358</id>
-    <updated>2026-11-18T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Scroll timeline for the nav hairline, starting-style for the terminal</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/356"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/356</id>
-    <updated>2026-11-17T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Fixed: Register the service worker through the Trusted Types policy</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/355"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/355</id>
-    <updated>2026-11-17T00:00:00Z</updated>
-    <category term="fixed"/>
-  </entry>
-  <entry>
-    <title>Added: Trusted Types in the report-only policy</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/354"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/354</id>
-    <updated>2026-11-17T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: On-device post tools</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/353"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/353</id>
-    <updated>2026-11-17T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: The mobile menu is a popover</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/352"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/352</id>
-    <updated>2026-11-17T00:00:00Z</updated>
     <category term="added"/>
   </entry>
 </feed>
