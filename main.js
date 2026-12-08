@@ -44,23 +44,6 @@ async function startOptional(label, load, start) {
     }
 }
 
-/**
- * Once a load has worked, its promise is kept, and every later call gets the same feature. A load
- * that came back empty (a module request dropped on a bad connection) is forgotten, so the next
- * key press tries again instead of finding the feature dead until a reload (#530). Chromium and
- * Firefox fetch a failed module again; WebKit does for the module itself, but keeps a failed
- * dependency's error for the life of the page, so there only a reload helps.
- * @param {Promise<any>} promise - from startOptional
- * @param {() => void} forget - clears the cached promise
- * @returns {Promise<any>}
- */
-function forgetIfEmpty(promise, forget) {
-    return promise.then(result => {
-        if (result === undefined) forget();
-        return result;
-    });
-}
-
 /** Run `task` when the browser is idle, at the latest after `timeout` ms. */
 const whenIdle = (task, timeout = 1500) => globalThis.requestIdleCallback(task, { timeout });
 
@@ -203,41 +186,37 @@ function startFeatures(uiManager) {
     );
 }
 
-let palettePromise;
-/** Load and start the command palette (once it works), resolving to it. */
-function loadPalette() {
-    palettePromise ??= forgetIfEmpty(
-        startOptional(
-            'Command palette',
-            () => import('./modules/command-palette.js'),
-            m => {
-                m.commandPalette.init();
-                appState.managers.palette = m.commandPalette;
-                return m.commandPalette;
-            }
-        ),
-        () => (palettePromise = undefined)
-    );
-    return palettePromise;
+/** `start` once it works: a load that came back empty (a dropped request) runs again next time (#530). */
+function retryable(start) {
+    let pending;
+    return () => (pending ??= start().then(feature => feature ?? (pending = undefined)));
 }
 
-let keyboardHelpPromise;
-/** Load and start keyboard help (once it works), resolving to it. */
-function loadKeyboardHelp() {
-    keyboardHelpPromise ??= forgetIfEmpty(
-        startOptional(
-            'Keyboard help',
-            () => import('./modules/keyboard-help.js'),
-            m => {
-                m.keyboardHelp.init();
-                appState.managers.keyboardHelp = m.keyboardHelp;
-                return m.keyboardHelp;
-            }
-        ),
-        () => (keyboardHelpPromise = undefined)
-    );
-    return keyboardHelpPromise;
-}
+/** Load and start the command palette, resolving to it. */
+const loadPalette = retryable(() =>
+    startOptional(
+        'Command palette',
+        () => import('./modules/command-palette.js'),
+        m => {
+            m.commandPalette.init();
+            appState.managers.palette = m.commandPalette;
+            return m.commandPalette;
+        }
+    )
+);
+
+/** Load and start keyboard help, resolving to it. */
+const loadKeyboardHelp = retryable(() =>
+    startOptional(
+        'Keyboard help',
+        () => import('./modules/keyboard-help.js'),
+        m => {
+            m.keyboardHelp.init();
+            appState.managers.keyboardHelp = m.keyboardHelp;
+            return m.keyboardHelp;
+        }
+    )
+);
 
 // `g` then a letter jumps to a section, within this long of the `g`
 const GO_TO = { h: 'home', a: 'about', p: 'projects', c: 'contact' };
