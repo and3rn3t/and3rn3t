@@ -23,7 +23,7 @@ export default defineConfig({
     // (tests/e2e/fixtures.js). Production serves the built dist-site/ behind the Worker; that is
     // checked against the per-PR preview version instead (preview.yml).
     webServer: {
-        command: 'python3 -m http.server 4173',
+        command: 'python3 scripts/serve-static.py 4173',
         url: 'http://localhost:4173',
         reuseExistingServer: !process.env.CI,
         timeout: 30_000,

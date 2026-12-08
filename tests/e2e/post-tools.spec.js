@@ -154,6 +154,8 @@ test.describe('with ?lab=post-tools and the APIs', () => {
         });
         await page.goto(`${POST}?lab=post-tools`);
         const panel = page.locator('.post-tools');
+        // The panel first: a count of 0 below would pass with no panel at all (#441)
+        await expect(panel).toBeVisible();
         await expect(panel.getByRole('button', { name: 'Read in this language' })).toHaveCount(0);
         await panel.getByRole('button', { name: 'Key points' }).click();
         await expect(panel.getByRole('status')).toContainText('did not work');
