@@ -67,7 +67,7 @@
     white-space: nowrap;
   }
 
-  @media (max-width: 40rem) {
+  @media (width < 40rem) {
     .log-entry {
       grid-template-columns: 4.5rem 1fr;
     }

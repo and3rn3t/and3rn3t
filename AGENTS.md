@@ -169,7 +169,7 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
       `--border-strong`, `--accent`, `--accent-strong`, `--accent-contrast`, `--danger`, `--scrim`, each defined
       once with `light-dark()`. A hex, `rgb()` or named colour is allowed only in that token block in `core.css`,
       behind a `stylelint-disable` comment.
-    - Fixed control sizes use `rem`, because the larger spacing tokens shrink at 768px and below. Display text may
+    - Fixed control sizes use `rem`, because the larger spacing tokens shrink below 48rem (768px). Display text may
       use `clamp()` where no fluid token fits.
   - **What `pnpm lint:css` fails** (Stylelint, part of `validate`): raw px/rem/em lengths in padding, margin, gap,
     font-size and letter-spacing; raw line-height or font-weight numbers; any colour outside the token block. A raw
@@ -177,6 +177,9 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
     (`max(var(--space-4), env(...)) 12px` still fails). A value with no matching token needs
     `/* stylelint-disable-next-line declaration-property-value-disallowed-list -- reason */`; a disable that no
     longer suppresses anything also fails.
+  - **Breakpoints** are in rem, and a pair never overlaps: `(width < 48rem)` against `(min-width: 48rem)`, the same
+    for 40rem and 64rem (`main.js` matches `(min-width: 48rem)` for the menu). A `max-width` of the same value would
+    match both at exactly 768px (#402).
   - `<html data-theme>` is the theme (set before first paint); there is no `body.dark-theme` class.
   - **CSS before script** (Phase 15.11): where a CSS feature is Baseline and the effect is cosmetic, it replaces the script and
     there is no fallback, as `.reading-progress` always did. The home bar's hairline is a scroll timeline (`nav-rule` in
