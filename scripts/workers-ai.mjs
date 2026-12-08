@@ -12,7 +12,11 @@
  *   WORKERS_AI_TOKEN       a token with Workers AI access (sent either way: the gateway passes it on)
  *   AI_GATEWAY             optional: the gateway's id (a repository variable), e.g. andernet-build
  *   AI_GATEWAY_TOKEN       optional: for an authenticated gateway, its token (cf-aig-authorization)
+ *
+ * `node scripts/workers-ai.mjs --check` makes one tiny call by the same route (checkRoute).
  */
+
+import { fileURLToPath } from 'node:url';
 
 const API = 'https://api.cloudflare.com/client/v4';
 const GATEWAY = 'https://gateway.ai.cloudflare.com/v1';
@@ -82,3 +86,39 @@ export function runModel(model, body, settings, metadata) {
 /** "through AI Gateway <id>" or "straight to Workers AI", for the scripts' log lines. */
 export const aiRoute = settings =>
   settings.gateway ? `through AI Gateway ${settings.gateway}` : 'straight to Workers AI';
+
+/** The model the check runs: the embeddings model, the cheapest call the scripts make. */
+export const CHECK_MODEL = '@cf/baai/bge-base-en-v1.5';
+
+/**
+ * One tiny embedding through whichever route applies, to see the route works without waiting for
+ * a post to change (`node scripts/workers-ai.mjs --check`, ai-gateway-check.yml). Prints the route
+ * and the status; fails on anything but one vector back.
+ * @returns {Promise<string>} the line it printed
+ */
+export async function checkRoute(env, fetchImpl = fetch) {
+  const settings = aiSettings(env);
+  if (!settings) throw new Error('no CLOUDFLARE_ACCOUNT_ID or WORKERS_AI_TOKEN');
+  const response = await fetchImpl(aiRunUrl(CHECK_MODEL, settings), {
+    method: 'POST',
+    headers: aiHeaders(settings, { script: 'check' }),
+    body: JSON.stringify({ text: ['andernet.dev gateway check'] }),
+  });
+  const body = await response.json().catch(() => null);
+  const vectors = body?.result?.data;
+  if (!response.ok || !Array.isArray(vectors) || vectors.length !== 1) {
+    throw new Error(
+      `${aiRoute(settings)}: ${response.status} ${JSON.stringify(body?.errors ?? body).slice(0, 300)}`
+    );
+  }
+  const line = `ok ${aiRoute(settings)}: ${response.status}, one vector of ${vectors[0].length}`;
+  console.log(line);
+  return line;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes('--check')) {
+  checkRoute(process.env).catch(error => {
+    console.error(`workers-ai check failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}
