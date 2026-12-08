@@ -185,12 +185,14 @@ describe('the Content-Security-Policy', () => {
     });
 
     it('allows the services the page uses: analytics, Formspree, GitHub and the Worker', () => {
-        // Trusted Types: strings may not reach a sink, and only these two policies may be made
+        // Trusted Types: strings may not reach a sink, and only the site's one policy may be made
         expect(directive('require-trusted-types-for')).toBe("require-trusted-types-for 'script'");
-        expect(directive('trusted-types')).toBe('trusted-types andernet andernet-loader');
+        expect(directive('trusted-types')).toBe('trusted-types andernet');
         // Turnstile went with the guestbook (2026-12-04): no captcha script, and no frames at all
         expect(directive('script-src')).not.toContain('https://challenges.cloudflare.com');
+        // The beacon Cloudflare injects loads from there and reports to this host ('self')
         expect(directive('script-src')).toContain('https://static.cloudflareinsights.com');
+        expect(directive('connect-src')).not.toContain('https://cloudflareinsights.com');
         expect(directive('frame-src')).toBe("frame-src 'none'");
         expect(directive('form-action')).toContain('https://formspree.io');
         expect(directive('connect-src')).toContain('https://api.github.com');

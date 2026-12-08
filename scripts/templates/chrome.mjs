@@ -9,8 +9,6 @@ import { reviewYears, yearPath } from './years.mjs';
 
 export const SITE = 'https://andernet.dev';
 export const AUTHOR = 'Matthew Anderson';
-export const CF_BEACON_TOKEN = '883fb1c6a2c744d4b745475d92f474bf';
-
 /** JSON for an inline <script>: keep "<" from ever closing the tag. */
 export const jsonLd = data => JSON.stringify(data, null, 2).replaceAll('<', '\\u003c');
 
@@ -103,37 +101,6 @@ export function renderHeadBlocks() {
     <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
          design tokens in styles/core.css resolve with light-dark(). -->
     <script>${THEME_SCRIPT}</script>`;
-}
-
-/**
- * Cloudflare Web Analytics on the home page, loaded after first paint. Failure is harmless. Its
- * address goes through its own Trusted Types policy (named in the CSP): an inline script cannot
- * import html.js without delay. The generated pages load the beacon directly (PAGE_SCRIPTS).
- * @returns {string} index.html's gen:analytics region
- */
-export function renderAnalyticsLoader() {
-  return `<script>
-      setTimeout(() => {
-        const script = document.createElement('script');
-        const url = 'https://static.cloudflareinsights.com/beacon.min.js';
-        let policy = null;
-        try {
-          policy = window.trustedTypes?.createPolicy('andernet-loader', {
-            createScriptURL: u => {
-              if (u !== url) throw new TypeError('Unexpected script address');
-              return u;
-            },
-          });
-        } catch {}
-        script.defer = true;
-        script.src = policy ? policy.createScriptURL(url) : url;
-        script.setAttribute(
-          'data-cf-beacon',
-          '{"token": "${CF_BEACON_TOKEN}", "spa": true}'
-        );
-        document.head.appendChild(script);
-      }, 500);
-    </script>`;
 }
 
 /**
@@ -290,10 +257,10 @@ export function renderFooter() {
     </footer>`;
 }
 
-/** Everything a generated page needs to run: the theme toggle, and the analytics beacon. */
-export const PAGE_SCRIPTS = `<script type="module" src="/modules/post-page.js"></script>
-    <script
-      defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token": "${CF_BEACON_TOKEN}"}'
-    ></script>`;
+/**
+ * Everything a generated page needs to run: the theme toggle. Cloudflare Web Analytics is not
+ * here: the zone's automatic setup injects its beacon into every page at the edge, and a beacon
+ * tag of our own would be read first by that script and send its reports with our token instead
+ * of the zone's (see AGENTS.md, "Web Analytics").
+ */
+export const PAGE_SCRIPTS = `<script type="module" src="/modules/post-page.js"></script>`;

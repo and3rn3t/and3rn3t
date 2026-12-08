@@ -145,8 +145,8 @@ export function buildCsp({ scripts, styles }) {
     'img-src': ["'self'", 'data:'],
     'font-src': ["'self'"],
     'connect-src': [
+      // 'self' also covers Web Analytics: the injected beacon reports to /cdn-cgi/rum on this host
       "'self'",
-      'https://cloudflareinsights.com',
       'https://api.github.com',
       'https://and3rn3t-portfolio.andernet.workers.dev',
       // The "N here now" WebSocket. Not left to 'self': older browsers do not match ws: to it
@@ -165,8 +165,8 @@ export function buildCsp({ scripts, styles }) {
     // counts what would break: the site's own sinks all go through modules/utils/html.js, and what
     // the reports still show comes from outside (Cloudflare's beacon, an extension).
     'require-trusted-types-for': ["'script'"],
-    // andernet: modules/utils/html.js. andernet-loader: the inline analytics loader in index.html.
-    'trusted-types': ['andernet', 'andernet-loader'],
+    // andernet: modules/utils/html.js, the only policy the site makes
+    'trusted-types': ['andernet'],
     // Where the browser says what this policy would have blocked (worker/csp-report.js)
     'report-uri': ['/api/csp-report'],
   };
