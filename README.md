@@ -18,7 +18,14 @@ This repo is both my GitHub profile and the source of that site.
 
 - **No framework.** Plain ES modules, served as-is by a Cloudflare Worker (static assets). The only "build" copies the published files and writes the headers.
 - **A WebAssembly hero.** The particle background is written in AssemblyScript and compiled to WebAssembly.
-- **A small Cloudflare Worker** handles the parts a static site can't: view counts, the recent-activity feed, the `/status/` page and a read-only MCP server for AI agents.
+- **A Cloudflare Worker** serves the pages and handles what a static site can't:
+  - a read-only MCP server for AI agents, plus the discovery documents under `/.well-known/`
+  - view counts and the "N here now" line, each in a Durable Object
+  - the recent-activity feed
+  - the `/status/` page: an uptime probe every five minutes, a daily check in a real browser, and a year of history in D1
+  - Webmentions, stored in D1; a site's first mention waits for approval
+  - reports of what the Content-Security-Policy would block, and of errors in the browser
+  - byte ranges for the posts' audio readings, which Safari needs to play them
 - **Pre-rendered pages.** The project and post pages are generated from JSON files, so they read fine without JavaScript.
 - **Light and dark themes** that follow your system, and it works offline as a PWA.
 - **Readable by machines too.** There's an [llms.txt](https://andernet.dev/llms.txt), and every page comes back as Markdown if you ask for it with `Accept: text/markdown`.
