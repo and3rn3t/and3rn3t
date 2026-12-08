@@ -42,6 +42,52 @@ const window = interval => `timestamp >= NOW() - INTERVAL '${interval}' DAY`;
 const vitalQuery = column =>
     `SELECT COUNT(*) AS samples, quantileExactWeighted(0.75)(${column}, sampleInterval) AS p75 FROM events.rumWebvitalsEvents WHERE requestHost = '${SITE_HOST}' AND bot = 0 AND ${column} >= 0 AND ${window(7)}`;
 
+/**
+ * The kinds of page the vitals are grouped by (#537), in the order /status/ lists them. A kind,
+ * never the path: the path is whatever the visitor asked for (a 404 page reports it too), so only
+ * these names are ever published. Grouping also gives each row enough samples to say anything.
+ */
+export const VITAL_PAGE_KINDS = [
+    'home',
+    'post',
+    'project',
+    'posts',
+    'projects',
+    'status',
+    'lab',
+    'year',
+    'changelog',
+    'radar',
+];
+
+/** A page's kind in SQL: the same names pageKind() gives (below), anything else 'other'. */
+const PAGE_KIND_SQL = `CASE WHEN requestPath IN ('/', '/index.html') THEN 'home' WHEN requestPath LIKE '/posts/_%' THEN 'post' WHEN requestPath LIKE '/projects/_%' THEN 'project' ${VITAL_PAGE_KINDS.slice(
+    3
+)
+    .map(
+        kind =>
+            `WHEN requestPath IN ('/${kind}', '/${kind}/') OR requestPath LIKE '/${kind}/%' THEN '${kind}'`
+    )
+    .join(' ')} ELSE 'other' END`;
+
+const VITALS_WHERE = `requestHost = '${SITE_HOST}' AND bot = 0 AND ${window(7)}`;
+
+/** One vital at p75 for each kind of page; the minimum is applied per kind. */
+const vitalByPageQuery = column =>
+    `SELECT ${PAGE_KIND_SQL} AS page, COUNT(*) AS samples, quantileExactWeighted(0.75)(${column}, sampleInterval) AS p75 FROM events.rumWebvitalsEvents WHERE ${VITALS_WHERE} AND ${column} >= 0 GROUP BY page LIMIT 20`;
+
+/**
+ * Where the time to the largest paint goes, at p75 (web.dev's four LCP sub-parts): time to first
+ * byte, the wait before the LCP resource starts loading, its load time, and the render delay after.
+ * Only visits that measured all four, so the parts come from the same visits.
+ */
+const LCP_PARTS = {
+    ttfbMs: 'timeToFirstByteUs',
+    resourceDelayMs: 'lcpResourceLoadDelayUs',
+    resourceLoadMs: 'lcpResourceLoadTimeUs',
+    renderDelayMs: 'lcpElementRenderDelayUs',
+};
+
 /** The fixed queries, by name. Exported so tests can check them and a script can try them. */
 export const QUERIES = {
     totals24h: `SELECT COUNT(*) AS requests, quantileExactWeighted(0.5)(double2, sampleInterval) AS p50, quantileExactWeighted(0.95)(double2, sampleInterval) AS p95 FROM ${DATASET} WHERE blob1 = 'request' AND index1 IN ${API_ROUTES} AND ${window(1)}`,
@@ -57,6 +103,21 @@ export const QUERIES = {
     vitalsInp: vitalQuery('interactionToNextPaintUs'),
     vitalsCls: vitalQuery('cumulativeLayoutShift'),
     vitalsTtfb: vitalQuery('timeToFirstByteUs'),
+    vitalsPageLcp: vitalByPageQuery('largestContentfulPaintUs'),
+    vitalsPageInp: vitalByPageQuery('interactionToNextPaintUs'),
+    vitalsPageCls: vitalByPageQuery('cumulativeLayoutShift'),
+    vitalsPageElement: `SELECT ${PAGE_KIND_SQL} AS page, largestContentfulPaintElement AS element, COUNT(*) AS n FROM events.rumWebvitalsEvents WHERE ${VITALS_WHERE} AND largestContentfulPaintUs >= 0 GROUP BY page, element ORDER BY n DESC LIMIT 50`,
+    lcpParts: `SELECT COUNT(*) AS samples, ${Object.entries(LCP_PARTS)
+        .map(
+            ([name, column]) => `quantileExactWeighted(0.75)(${column}, sampleInterval) AS ${name}`
+        )
+        .join(
+            ', '
+        )} FROM events.rumWebvitalsEvents WHERE ${VITALS_WHERE} AND largestContentfulPaintUs >= 0 AND ${Object.values(
+        LCP_PARTS
+    )
+        .map(column => `${column} >= 0`)
+        .join(' AND ')}`,
     crawlers: `SELECT verifiedBotCategory AS category, COUNT(*) AS requests FROM events.httpRequests WHERE clientRequestHttpHost = '${SITE_HOST}' AND verifiedBotCategory != '' AND ${window(7)} GROUP BY category ORDER BY requests DESC LIMIT 10`,
     csp: `SELECT index1 AS directive, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'csp' AND ${window(7)} GROUP BY directive ORDER BY n DESC LIMIT 30`,
     cspTop: `SELECT index1 AS directive, blob2 AS blocked, blob3 AS path, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'csp' AND ${window(7)} GROUP BY index1, blob2, blob3 ORDER BY n DESC LIMIT 200`,
@@ -199,19 +260,74 @@ function shapeVital(rows, scale, digits = 0) {
 }
 
 /**
+ * An LCP element as the API names it, a CSS path such as `#home>div.wrap>h1`. It comes from the
+ * page's own markup, but an extension can add elements, so anything that is not plainly a selector
+ * of ids, classes and tag names is left out.
+ */
+const SELECTOR = /^[a-z0-9#.>_ :()-]{1,200}$/i;
+
+/**
+ * The vitals for each kind of page, in VITAL_PAGE_KINDS order. Each metric has its own minimum
+ * per kind, and a kind with none that reaches it is left out. `element` is the commonest LCP
+ * element on that kind of page, shown only with its LCP. null: no query worked; []: none yet.
+ * @param {{ lcp?: object[] | null, inp?: object[] | null, cls?: object[] | null, element?: object[] | null }} rows
+ * @returns {{ page: string, lcpMs: number | null, inpMs: number | null, cls: number | null, element: string | null }[] | null}
+ */
+export function shapeVitalsByPage({ lcp, inp, cls, element }) {
+    if (!lcp && !inp && !cls) return null;
+    const forPage = (rows, page) => rows?.filter(row => row.page === page);
+    const topElement = page => {
+        const value = forPage(element, page)?.find(row => SELECTOR.test(String(row.element)));
+        return value ? String(value.element) : null;
+    };
+    return VITAL_PAGE_KINDS.map(page => {
+        const lcpMs = shapeVital(forPage(lcp, page), 1 / 1000);
+        return {
+            page,
+            lcpMs,
+            inpMs: shapeVital(forPage(inp, page), 1 / 1000),
+            cls: shapeVital(forPage(cls, page), 1, 3),
+            element: lcpMs === null ? null : topElement(page),
+        };
+    }).filter(row => row.lcpMs !== null || row.inpMs !== null || row.cls !== null);
+}
+
+/**
+ * The four parts of the time to the largest paint, each at p75 over the same visits, in ms; null
+ * below the minimum number of samples or when the query failed. Percentiles do not add up, so
+ * the parts' sum is near the LCP but not equal to it.
+ * @returns {{ ttfbMs: number | null, resourceDelayMs: number | null, resourceLoadMs: number | null, renderDelayMs: number | null } | null}
+ */
+export function shapeLcpParts(rows) {
+    const row = rows?.[0];
+    if ((number(row?.samples) ?? 0) < MIN_VITALS_SAMPLES) return null;
+    const parts = Object.fromEntries(
+        Object.keys(LCP_PARTS).map(name => {
+            const value = number(row[name]);
+            return [name, value === null || value < 0 ? null : round(value / 1000)];
+        })
+    );
+    return Object.values(parts).every(value => value === null) ? null : parts;
+}
+
+/**
  * Real visitors only (bots are excluded in the queries). Each metric has its own minimum number
  * of samples, so one that few visits measure (INP) is null while the others still show. The
- * sample counts are never returned.
+ * sample counts are never returned. `byPage` (shapeVitalsByPage) and `lcpParts` (shapeLcpParts)
+ * are null when they could not be read or, for lcpParts, when too few visits measured it.
  * @param {{ lcp?: object[] | null, inp?: object[] | null, cls?: object[] | null, ttfb?: object[] | null }} rows
+ * @param {{ byPage?: ReturnType<typeof shapeVitalsByPage>, lcpParts?: ReturnType<typeof shapeLcpParts> }} [extra]
  */
-export function shapeVitals({ lcp, inp, cls, ttfb }) {
+export function shapeVitals({ lcp, inp, cls, ttfb }, { byPage = null, lcpParts = null } = {}) {
     const vitals = {
         lcpMs: shapeVital(lcp, 1 / 1000),
         inpMs: shapeVital(inp, 1 / 1000),
         cls: shapeVital(cls, 1, 3),
         ttfbMs: shapeVital(ttfb, 1 / 1000),
     };
-    return Object.values(vitals).every(value => value === null) ? null : vitals;
+    const nothing =
+        Object.values(vitals).every(value => value === null) && !byPage?.length && !lcpParts;
+    return nothing ? null : { ...vitals, byPage, lcpParts };
 }
 
 /** Verified crawlers by category, busiest first. Aggregates only. null: the query failed; []: none. */
@@ -421,12 +537,18 @@ export async function buildStats(env) {
         mcpClients: shapeMcpClients(r.mcpClients),
         clients: shapeClients(r.clients),
         uptime: shapeUptime(r.uptime, r.lastProbe),
-        vitals: shapeVitals({
-            lcp: r.vitalsLcp,
-            inp: r.vitalsInp,
-            cls: r.vitalsCls,
-            ttfb: r.vitalsTtfb,
-        }),
+        vitals: shapeVitals(
+            { lcp: r.vitalsLcp, inp: r.vitalsInp, cls: r.vitalsCls, ttfb: r.vitalsTtfb },
+            {
+                byPage: shapeVitalsByPage({
+                    lcp: r.vitalsPageLcp,
+                    inp: r.vitalsPageInp,
+                    cls: r.vitalsPageCls,
+                    element: r.vitalsPageElement,
+                }),
+                lcpParts: shapeLcpParts(r.lcpParts),
+            }
+        ),
         crawlers: shapeCrawlers(r.crawlers),
         csp: shapeCsp(r.csp, env.CSP_REPORTING_SINCE, r.cspTop),
         clientErrors: shapeClientErrors(r.clientErrors),

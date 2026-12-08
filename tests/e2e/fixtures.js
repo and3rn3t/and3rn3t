@@ -36,7 +36,16 @@ export const STATS_FIXTURE = {
             { day: dayOffset(0), probes: 40, ok: 40 },
         ],
     },
-    vitals: { lcpMs: 440, inpMs: null, cls: 0, ttfbMs: 247 },
+    vitals: {
+        lcpMs: 440,
+        inpMs: null,
+        cls: 0,
+        ttfbMs: 247,
+        byPage: [
+            { page: 'home', lcpMs: 440, inpMs: null, cls: 0, element: '#home>h1.intro__title' },
+        ],
+        lcpParts: { ttfbMs: 115, resourceDelayMs: 0, resourceLoadMs: 0, renderDelayMs: 249 },
+    },
     crawlers: [
         { category: 'AI Assistant', requests: 532 },
         { category: 'Search Engine Crawler', requests: 337 },
