@@ -360,6 +360,16 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   only when `inputsSha` (the model plus every text) changes, and with no `WORKERS_AI_TOKEN` it keeps the committed file.
   `generate:site` lists them above the pager; with no file there is no list. Run by hand:
   `CLOUDFLARE_ACCOUNT_ID=… WORKERS_AI_TOKEN=… node scripts/related.mjs`, then `pnpm generate:site`.
+- **AI Gateway for the build-time models** (#538; `scripts/workers-ai.mjs`): `related.mjs` and
+  `render-post-audio.mjs` call Workers AI through it. With the repository variable `AI_GATEWAY` set to a gateway id
+  the calls go to `gateway.ai.cloudflare.com/v1/<account>/<id>/workers-ai/<model>` (the same request and answer as
+  the REST API, the same `WORKERS_AI_TOKEN`), each tagged with `cf-aig-metadata` (`script`, and `slug`/`part` for a
+  reading), so the gateway's logs and analytics show cost, time and errors per run and per post. Without the variable
+  they call the REST API directly, as before. For an authenticated gateway, add the secret `AI_GATEWAY_TOKEN`
+  (sent as `cf-aig-authorization`). Gateway settings (dashboard, AI > AI Gateway): logs on; rate limit about 100
+  requests a minute (a reading is about one request per 1,800 characters, so a long post is around 10); caching
+  optional (the scripts already skip unchanged inputs, and the embeddings go out as one batch, so a repeat is rare).
+  The zone token in `.cloudflare.env` can't read AI Gateway.
 - **Status history** (#418; `worker/status-history.js`, D1 `andernet-status`, binding `STATUS_DB`, migrations in
   `migrations/status/`): each five-minute cron run rolls up at most one UTC day from Analytics Engine into `daily`
   (probes, ok, API p75/p95, CSP reports, client errors) and `daily_route`: yesterday from 00:15 UTC, otherwise the newest

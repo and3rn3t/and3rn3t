@@ -101,6 +101,19 @@ describe('embed', () => {
         expect(JSON.parse(init.body)).toEqual({ text: ['x', 'y'] });
     });
 
+    it('goes through AI Gateway when one is named, tagged with the script', async () => {
+        const fetchMock = vi.fn(async () => Response.json({ result: { data: [[1], [2]] } }));
+        vi.stubGlobal('fetch', fetchMock);
+        await embed(['x', 'y'], { account: 'acc', token: 'tok', gateway: 'g', gatewayToken: null });
+        const [url, init] = fetchMock.mock.calls[0];
+        expect(url).toBe(`https://gateway.ai.cloudflare.com/v1/acc/g/workers-ai/${MODEL}`);
+        expect(init.headers.Authorization).toBe('Bearer tok');
+        expect(JSON.parse(init.headers['cf-aig-metadata'])).toEqual({
+            script: 'related',
+            texts: 2,
+        });
+    });
+
     it('fails on an error, or on a vector count that does not match', async () => {
         vi.stubGlobal('fetch', async () =>
             Response.json({ success: false, errors: [{ message: 'no' }] }, { status: 403 })

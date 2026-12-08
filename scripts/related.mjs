@@ -8,7 +8,8 @@
  * post and project templates list the links; with no file, the pages have no "Related" list.
  *
  * Needs CLOUDFLARE_ACCOUNT_ID and WORKERS_AI_TOKEN (a token with Workers AI access only). With no
- * token it keeps the committed file and says so, as scripts/render-post-audio.mjs does.
+ * token it keeps the committed file and says so, as scripts/render-post-audio.mjs does. With
+ * AI_GATEWAY set, the call goes through AI Gateway (scripts/workers-ai.mjs, #538).
  *
  * Usage: node scripts/related.mjs [--dry-run]
  */
@@ -18,6 +19,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projectPages } from '../modules/utils/projects.js';
+import { aiRoute, aiSettings, runModel } from './workers-ai.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const RELATED_FILE = join(ROOT, 'data', 'related.json');
@@ -92,15 +94,11 @@ export function nearest(items, vectors, count = NEIGHBOURS) {
 }
 
 /** One batched call: Workers AI returns one vector per text. */
-export async function embed(texts, { account, token }) {
-  const response = await fetch(
-    `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${MODEL}`,
-    {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: texts }),
-    }
-  );
+export async function embed(texts, settings) {
+  const response = await runModel(MODEL, { text: texts }, settings, {
+    script: 'related',
+    texts: texts.length,
+  });
   const body = await response.json().catch(() => null);
   const vectors = body?.result?.data;
   if (!response.ok || !Array.isArray(vectors) || vectors.length !== texts.length) {
@@ -139,9 +137,8 @@ async function main() {
     console.log(`related: ${items.length} pages changed since the last run; would embed them`);
     return;
   }
-  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
-  const token = process.env.WORKERS_AI_TOKEN;
-  if (!account || !token) {
+  const settings = aiSettings(process.env);
+  if (!settings) {
     console.log(
       'related: no CLOUDFLARE_ACCOUNT_ID or WORKERS_AI_TOKEN: skipping (keeping the old file, if any)'
     );
@@ -149,14 +146,16 @@ async function main() {
   }
   const vectors = await embed(
     items.map(item => item.text),
-    { account, token }
+    settings
   );
   mkdirSync(dirname(RELATED_FILE), { recursive: true });
   writeFileSync(
     RELATED_FILE,
     `${JSON.stringify({ model: MODEL, inputsSha: sha, related: nearest(items, vectors) }, null, 2)}\n`
   );
-  console.log(`related: embedded ${items.length} pages, wrote data/related.json`);
+  console.log(
+    `related: embedded ${items.length} pages ${aiRoute(settings)}, wrote data/related.json`
+  );
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

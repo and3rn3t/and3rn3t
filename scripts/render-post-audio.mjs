@@ -12,6 +12,8 @@
  *
  * Needs CLOUDFLARE_ACCOUNT_ID and WORKERS_AI_TOKEN (a token with Workers AI access only). With no
  * token it does nothing and says so, so the daily workflow can run it before the secret exists.
+ * With AI_GATEWAY set, the calls go through AI Gateway (scripts/workers-ai.mjs, #538), each tagged
+ * with the post and the part.
  *
  * Usage: node scripts/render-post-audio.mjs [--dry-run]
  */
@@ -20,6 +22,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { aiRoute, aiSettings, runModel } from './workers-ai.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const AUDIO_DIR = join(ROOT, 'audio', 'posts');
@@ -150,14 +153,12 @@ export function planAudio(posts, manifest, hasFile) {
   return { read, remove };
 }
 
-async function speak(text, { account, token }) {
-  const response = await fetch(
-    `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${MODEL}`,
-    {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, speaker: VOICE, encoding: 'mp3', bit_rate: BIT_RATE }),
-    }
+async function speak(text, settings, metadata) {
+  const response = await runModel(
+    MODEL,
+    { text, speaker: VOICE, encoding: 'mp3', bit_rate: BIT_RATE },
+    settings,
+    metadata
   );
   const type = response.headers.get('content-type') ?? '';
   if (!response.ok || !type.startsWith('audio/')) {
@@ -182,8 +183,7 @@ function writeManifest(manifest) {
 
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
-  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
-  const token = process.env.WORKERS_AI_TOKEN;
+  const settings = aiSettings(process.env);
   const { posts } = JSON.parse(readFileSync(join(ROOT, 'posts-data.json'), 'utf8'));
   const manifest = readManifest();
   const { read, remove } = planAudio(posts, manifest, slug =>
@@ -201,7 +201,7 @@ async function main() {
     read.forEach(({ post }) => console.log(`  would read ${post.slug}`));
     return;
   }
-  if (read.length && (!account || !token)) {
+  if (read.length && !settings) {
     console.log(
       '  no CLOUDFLARE_ACCOUNT_ID or WORKERS_AI_TOKEN: skipping (the posts keep their old audio, if any)'
     );
@@ -217,7 +217,11 @@ async function main() {
   for (const { post, hash } of read) {
     const chunks = chunkText(speechParagraphs(post));
     const parts = [];
-    for (const chunk of chunks) parts.push(await speak(chunk, { account, token }));
+    for (const [index, chunk] of chunks.entries()) {
+      parts.push(
+        await speak(chunk, settings, { script: 'audio', slug: post.slug, part: index + 1 })
+      );
+    }
     // MP3 is a run of frames, so one reading is its parts end to end
     const audio = Buffer.concat(parts);
     writeFileSync(join(AUDIO_DIR, `${post.slug}.mp3`), audio);
@@ -225,7 +229,7 @@ async function main() {
     // Saved after each post, so a run cut short keeps what it has read
     writeManifest(manifest);
     console.log(
-      `  read ${post.slug}: ${chunks.length} requests, ${audio.length} bytes, ${manifest[post.slug].seconds} s`
+      `  read ${post.slug} ${aiRoute(settings)}: ${chunks.length} requests, ${audio.length} bytes, ${manifest[post.slug].seconds} s`
     );
   }
   // Stray files the manifest does not know (a rename by hand) go too
