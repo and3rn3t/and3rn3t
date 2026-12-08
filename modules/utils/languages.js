@@ -29,5 +29,5 @@ const LANGUAGE_COLORS = {
  * @returns {string | null} the language's GitHub colour, if it has one
  */
 export function languageColor(language) {
-    return LANGUAGE_COLORS[language] ?? null;
+    return Object.hasOwn(LANGUAGE_COLORS, language) ? LANGUAGE_COLORS[language] : null;
 }
