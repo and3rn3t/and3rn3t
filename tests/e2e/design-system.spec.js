@@ -28,14 +28,19 @@ test.describe('cascade layers', () => {
     });
 });
 
-test('the home page needs no stylesheet but core.css and home.css', async ({ page }) => {
+test('the home page needs no stylesheet but core, home, contact and dialogs', async ({ page }) => {
     const sheets = [];
     page.on('request', request => {
         if (request.resourceType() === 'stylesheet') sheets.push(new URL(request.url()).pathname);
     });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
-    expect(sheets.sort()).toEqual(['/styles/core.css', '/styles/home.css']);
+    expect(sheets.sort()).toEqual([
+        '/styles/contact.css',
+        '/styles/core.css',
+        '/styles/dialogs.css',
+        '/styles/home.css',
+    ]);
     expect((await page.request.get('/styles.css')).status()).toBe(404);
 });
 

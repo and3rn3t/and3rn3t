@@ -1,0 +1,84 @@
+/* The contact section of the home page, split out of home.css (#402). Loaded after it, so the
+   cascade is the same as when it was the end of that file's `sections` layer. */
+@layer sections {
+  /* ==========================================================================
+     Contact: ways to reach me directly, and a panel with the form
+     ========================================================================== */
+  .contact__grid {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  .direct-list {
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  .direct-list__row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: var(--border-width) solid var(--border);
+  }
+
+  .direct-list__label {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+  }
+
+  .direct-list__value {
+    color: var(--text);
+    overflow-wrap: anywhere;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 0.25em;
+  }
+
+  .direct-list__value:hover {
+    color: var(--accent);
+    text-decoration-color: currentcolor;
+  }
+
+  .contact__panel {
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+  }
+
+  /* Where a no-JS submit lands: Formspree redirects to #message-sent, and :target shows this */
+  .notice {
+    display: none;
+    margin: 0 0 var(--space-5);
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--accent);
+    border-radius: var(--radius-base);
+    background: var(--accent-wash);
+    font-size: var(--font-size-sm);
+  }
+
+  .notice:target {
+    display: block;
+  }
+
+  @media (min-width: 48rem) {
+    .contact__panel {
+      padding: var(--space-8);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-16);
+    }
+  }
+}

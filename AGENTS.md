@@ -144,8 +144,9 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   `<style>` in each page's `<head>` (`VIEW_TRANSITION_CSS`, see `scripts/templates/chrome.mjs`).
 - **CSS** is the design system in `styles/` (Phase 10, `docs/ROADMAP-archive.md`): `core.css` (cascade layers, tokens,
   nav, footer and primitives; every page), `article.css` (project, post and 404 pages) and `home.css` (the
-  home page, including its base: the reset, body type and the phone-sized scale). The old `styles.css` is
-  gone. Rules for `styles/`:
+  home page, including its base: the reset, body type and the phone-sized scale), followed on the home page by
+  `contact.css` and `dialogs.css` (the palette, keyboard help, dev terminal and toasts), split out of it in #402.
+  The old `styles.css` is gone. Rules for `styles/`:
   - The layer order (`scale, reset, tokens, base, components, sections, utilities`) is declared first in
     `index.html`'s `<head>`, in `scripts/templates/chrome.mjs` **and** at the top of `core.css`; keep them
     identical. Layers are ordered by first appearance, so an `@layer` that comes earlier (e.g. inline

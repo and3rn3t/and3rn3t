@@ -20,6 +20,8 @@ const PRECACHE_ASSETS = [
     '/',
     '/styles/core.css',
     '/styles/home.css',
+    '/styles/contact.css',
+    '/styles/dialogs.css',
     '/fonts/jetbrains-mono-500.woff2',
     '/main.js',
     '/modules/debug.js',

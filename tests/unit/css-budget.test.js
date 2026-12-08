@@ -14,8 +14,13 @@ const size = files => {
 };
 
 describe('stylesheet budgets', () => {
-    it('the home page: core.css + home.css stay under 72 KB raw and 16 KB gzipped', () => {
-        const { raw, gzip } = size(['styles/core.css', 'styles/home.css']);
+    it('the home page: core, home, contact and dialogs stay under 72 KB raw and 16 KB gzipped', () => {
+        const { raw, gzip } = size([
+            'styles/core.css',
+            'styles/home.css',
+            'styles/contact.css',
+            'styles/dialogs.css',
+        ]);
         expect(raw, `${(raw / KB).toFixed(1)} KB raw`).toBeLessThanOrEqual(72 * KB);
         expect(gzip, `${(gzip / KB).toFixed(1)} KB gzipped`).toBeLessThanOrEqual(16 * KB);
     });
