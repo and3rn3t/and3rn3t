@@ -17,11 +17,12 @@ describe('the compression rule (#541)', () => {
         expect(rule.expression.startsWith(`http.host eq "${HOST}" and `)).toBe(true);
     });
 
-    it('offers Zstandard first, then Brotli, then gzip', () => {
+    // Measured 2026-12-08: at the edge's level, gzip was smallest and zstd largest for every file
+    it('offers gzip first, then Brotli, then Zstandard', () => {
         expect(rule.action).toBe('compress_response');
         expect(rule.enabled).toBe(true);
         expect(rule.action_parameters).toEqual({
-            algorithms: [{ name: 'zstd' }, { name: 'brotli' }, { name: 'gzip' }],
+            algorithms: [{ name: 'gzip' }, { name: 'brotli' }, { name: 'zstd' }],
         });
     });
 
@@ -51,7 +52,7 @@ describe('the compression rule (#541)', () => {
 
     it('is described on one line, without the list of types', () => {
         expect(describeRule(rule)).toBe(
-            `when http.host eq "${HOST}" and text -> compress: zstd, brotli, gzip`
+            `when http.host eq "${HOST}" and text -> compress: gzip, brotli, zstd`
         );
     });
 });

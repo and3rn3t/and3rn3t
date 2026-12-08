@@ -98,7 +98,7 @@ export const GROUPS = {
   compression: {
     kind: 'ruleset',
     phase: 'http_response_compression',
-    why: 'Zstandard for text where the browser takes it, then Brotli, then gzip (apex host only).',
+    why: 'Compress all the text the site serves, gzip first: the smallest at the edge, measured (apex host only).',
     values: () => compressionRules(),
   },
   waf: {
