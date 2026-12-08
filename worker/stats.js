@@ -9,7 +9,9 @@
  *
  * What is and is not published (Matt, 2026-11-12): performance, reliability and agent activity.
  * No counts of human visits over time and no geography. Human sample sizes are therefore never
- * returned, only whether there were enough samples to say anything.
+ * returned, only whether there were enough samples to say anything. One exception (Matt,
+ * 2026-12-07, #543): visits referred by AI answer engines, counted per engine from a fixed list
+ * of hosts over a fixed window. No other referrer is ever named or counted.
  *
  * Workers-compatible: no Node built-ins.
  */
@@ -88,6 +90,22 @@ const LCP_PARTS = {
     renderDelayMs: 'lcpElementRenderDelayUs',
 };
 
+/**
+ * The AI answer engines whose referrals are counted (#543), in the order they are listed, and
+ * the referrer hosts that mean each. Only these names are ever published: a referrer is whatever
+ * the visitor's browser sends, so a host outside this list is never printed or counted.
+ */
+export const ANSWER_ENGINES = [
+    { engine: 'ChatGPT', hosts: ['chatgpt.com', 'chat.openai.com'] },
+    { engine: 'Perplexity', hosts: ['perplexity.ai', 'www.perplexity.ai'] },
+    { engine: 'Claude', hosts: ['claude.ai'] },
+    { engine: 'Gemini', hosts: ['gemini.google.com'] },
+    { engine: 'Copilot', hosts: ['copilot.microsoft.com'] },
+];
+/** The window the referrals are counted over, in days. */
+export const ANSWER_ENGINE_DAYS = 30;
+const ANSWER_ENGINE_HOSTS = ANSWER_ENGINES.flatMap(({ hosts }) => hosts);
+
 /** The fixed queries, by name. Exported so tests can check them and a script can try them. */
 export const QUERIES = {
     totals24h: `SELECT COUNT(*) AS requests, quantileExactWeighted(0.5)(double2, sampleInterval) AS p50, quantileExactWeighted(0.95)(double2, sampleInterval) AS p95 FROM ${DATASET} WHERE blob1 = 'request' AND index1 IN ${API_ROUTES} AND ${window(1)}`,
@@ -123,6 +141,9 @@ export const QUERIES = {
     cspTop: `SELECT index1 AS directive, blob2 AS blocked, blob3 AS path, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'csp' AND ${window(7)} GROUP BY index1, blob2, blob3 ORDER BY n DESC LIMIT 200`,
     clientErrors: `SELECT index1 AS name, blob3 AS file, COUNT(*) AS n FROM ${DATASET} WHERE blob1 = 'client-error' AND ${window(7)} GROUP BY name, file ORDER BY n DESC LIMIT 30`,
     browserCheck: `SELECT timestamp AS at, index1 AS page, blob2 AS outcome, blob3 AS bfcache, double1 AS csp, double2 AS errors, double3 AS lcp, double4 AS cls FROM ${DATASET} WHERE blob1 = 'browser' AND ${window(7)} ORDER BY timestamp DESC LIMIT 12`,
+    answerEngines: `SELECT refererHost AS host, SUM(sampleInterval) AS visits FROM events.rumPageloadEvents WHERE requestHost = '${SITE_HOST}' AND bot = 0 AND refererHost IN (${ANSWER_ENGINE_HOSTS.map(
+        host => `'${host}'`
+    ).join(',')}) AND ${window(ANSWER_ENGINE_DAYS)} GROUP BY host LIMIT 20`,
     edge: `SELECT CASE WHEN originResponseStatus = 0 THEN 'edge' ELSE 'origin' END AS served, COUNT(*) AS requests FROM events.httpRequests WHERE clientRequestHttpHost = '${SITE_HOST}' AND clientRequestPath NOT LIKE '/api/%' AND clientRequestPath NOT LIKE '/mcp%' AND requestSource = 'eyeball' AND ${window(1)} GROUP BY served LIMIT 5`,
 };
 
@@ -334,6 +355,26 @@ export function shapeVitals({ lcp, inp, cls, ttfb }, { byPage = null, lcpParts =
 export function shapeCrawlers(rows) {
     if (!rows) return null;
     return rows.map(({ category, requests }) => ({ category, requests: number(requests) ?? 0 }));
+}
+
+/**
+ * Page views referred by each AI answer engine over the window, every engine listed even at 0, in
+ * the fixed order. Rows for any other host are ignored. null: the query failed.
+ * @returns {{ days: number, engines: { engine: string, visits: number }[] } | null}
+ */
+export function shapeAnswerEngines(rows) {
+    if (!rows) return null;
+    const byHost = new Map();
+    for (const { host, visits } of rows) {
+        byHost.set(host, (byHost.get(host) ?? 0) + Math.max(0, Math.round(number(visits) ?? 0)));
+    }
+    return {
+        days: ANSWER_ENGINE_DAYS,
+        engines: ANSWER_ENGINES.map(({ engine, hosts }) => ({
+            engine,
+            visits: hosts.reduce((sum, host) => sum + (byHost.get(host) ?? 0), 0),
+        })),
+    };
 }
 
 /**
@@ -550,6 +591,7 @@ export async function buildStats(env) {
             }
         ),
         crawlers: shapeCrawlers(r.crawlers),
+        answerEngines: shapeAnswerEngines(r.answerEngines),
         csp: shapeCsp(r.csp, env.CSP_REPORTING_SINCE, r.cspTop),
         clientErrors: shapeClientErrors(r.clientErrors),
         browserCheck: shapeBrowserCheck(r.browserCheck),
@@ -577,6 +619,7 @@ export function hasData(stats) {
         stats.uptime,
         stats.vitals,
         stats.crawlers,
+        stats.answerEngines,
         stats.csp,
         stats.clientErrors,
         stats.browserCheck,

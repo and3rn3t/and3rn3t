@@ -306,6 +306,13 @@
           </p>
           <h3 class="status-subtitle">Verified crawlers</h3>
           <ol class="rank" data-rank="crawlers"></ol>
+          <h3 class="status-subtitle">Visits from AI answer engines</h3>
+          <ol class="rank" data-rank="answer-engines"></ol>
+          <p class="status-note status-note--after">
+            Visits in the last 30 days that followed a link from an AI answer engine, by
+            engine. Only these engines are counted; no other referrer is shown. Many links from
+            them arrive without a referrer, so this is a floor, not a total.
+          </p>
           <h3 class="status-subtitle">MCP tools used</h3>
           <ol class="rank" data-rank="tools"></ol>
         </section>
@@ -320,7 +327,8 @@
             site, and caches the answer for five minutes.
           </p>
           <p>
-            Nothing here says how many people visit or where they are. The same numbers are
+            Apart from the visits AI answer engines send, nothing here says how many people visit,
+            and nothing says where they are. The same numbers are
             <a class="link" href="/api/stats">available as JSON</a>, and to AI agents as the
             <code>get_site_stats</code> tool on the MCP server. The code is in the
             <a class="link" href="https://github.com/and3rn3t/and3rn3t/tree/main/worker" target="_blank" rel="noopener noreferrer">site’s repository</a>.

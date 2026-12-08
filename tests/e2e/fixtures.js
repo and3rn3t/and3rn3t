@@ -51,6 +51,16 @@ export const STATS_FIXTURE = {
         { category: 'Search Engine Crawler', requests: 337 },
         { category: 'AI Crawler', requests: 5 },
     ],
+    answerEngines: {
+        days: 30,
+        engines: [
+            { engine: 'ChatGPT', visits: 3 },
+            { engine: 'Perplexity', visits: 1 },
+            { engine: 'Claude', visits: 0 },
+            { engine: 'Gemini', visits: 0 },
+            { engine: 'Copilot', visits: 0 },
+        ],
+    },
     csp: { last7d: 0, byDirective: [], since: dayOffset(-2) },
     clientErrors: { last7d: 0, top: [] },
     edge: { answeredAtEdge: 0.536 },

@@ -672,6 +672,22 @@ function renderAgents(root, stats) {
         })),
         'No verified crawler traffic in the last 7 days.'
     );
+    // Every engine is listed even at 0; when all are 0 there is nothing to rank
+    const engines = stats.answerEngines?.engines;
+    renderRank(
+        root,
+        'answer-engines',
+        engines &&
+            engines
+                .filter(row => row.visits > 0)
+                .sort((a, b) => b.visits - a.visits)
+                .map(row => ({
+                    name: row.engine,
+                    value: row.visits,
+                    label: formatCount(row.visits),
+                })),
+        `No visits from ${engines?.map(row => row.engine).join(', ') ?? 'AI answer engines'} in the last ${stats.answerEngines?.days ?? 30} days.`
+    );
     renderRank(
         root,
         'tools',
@@ -991,6 +1007,7 @@ const NO_STATS = {
     uptime: null,
     vitals: null,
     crawlers: null,
+    answerEngines: null,
     csp: null,
     clientErrors: null,
     browserCheck: null,

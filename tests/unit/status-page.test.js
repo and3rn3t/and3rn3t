@@ -402,8 +402,32 @@ describe('rendering', () => {
         );
         expect(text('[data-verdict-label]')).toBe('No checks recorded yet');
         expect(text('[data-rank="crawlers"]')).toBe('Not available right now.');
+        expect(text('[data-rank="answer-engines"]')).toBe('Not available right now.');
         expect(text('[data-rank="tools"]')).toBe('Not available right now.');
         expect(text('[data-table="uptime"]')).toBe('No checks recorded yet.');
+    });
+
+    it('ranks the answer engines that sent visits, and says so when none did (#543)', () => {
+        const engines = (chatgpt, claude) => ({
+            days: 30,
+            engines: [
+                { engine: 'ChatGPT', visits: chatgpt },
+                { engine: 'Perplexity', visits: 0 },
+                { engine: 'Claude', visits: claude },
+                { engine: 'Gemini', visits: 0 },
+                { engine: 'Copilot', visits: 0 },
+            ],
+        });
+        renderStatus(root, { ...full, answerEngines: engines(2, 5) }, NOW);
+        const rows = [...root.querySelectorAll('[data-rank="answer-engines"] .rank__row')];
+        expect(rows.map(row => row.querySelector('.rank__name').textContent)).toEqual([
+            'Claude',
+            'ChatGPT',
+        ]);
+        renderStatus(root, { ...full, answerEngines: engines(0, 0) }, NOW);
+        expect(text('[data-rank="answer-engines"]')).toBe(
+            'No visits from ChatGPT, Perplexity, Claude, Gemini, Copilot in the last 30 days.'
+        );
     });
 
     it('says "not available yet" for a vital with no figure, and rates one that has it', () => {
