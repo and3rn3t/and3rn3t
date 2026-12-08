@@ -14,7 +14,7 @@
   "scripts": {
     "prepare": "husky",
     "dev": "vite",
-    "serve": "python3 -m http.server 8000",
+    "serve": "python3 scripts/serve-static.py 8000",
     "build:wasm": "asc assembly/hero-sim.ts --config asconfig.json --target release && node -e \"const { rmSync } = require('node:fs'); rmSync('modules/wasm/hero-core.js', { force: true }); rmSync('modules/wasm/hero-core.d.ts', { force: true });\"",
     "build:wasm:debug": "asc assembly/hero-sim.ts --config asconfig.json --target debug",
     "build:site": "node scripts/build-site.mjs",
