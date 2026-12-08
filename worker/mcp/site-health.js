@@ -42,7 +42,7 @@ export function registerSiteHealth({ server, deps, registerTool }) {
         {
             title: 'Site health and traffic',
             description:
-                'How andernet.dev and its API are doing: API latency and error rate, uptime history (90 days by day, and a summary of up to a year), MCP tool use, real-visitor Web Vitals and verified crawler traffic, cached for five minutes. Aggregates only; any section can be null when there is nothing to report.',
+                'How andernet.dev and its API are doing: API latency and error rate, uptime history (90 days by day, and a summary of up to a year), MCP tool use, real-visitor Web Vitals (site-wide, by kind of page, and the parts of the largest paint) and verified crawler traffic, cached for five minutes. Aggregates only; any section can be null when there is nothing to report.',
             outputSchema: OUTPUT.stats,
         },
         async () => {

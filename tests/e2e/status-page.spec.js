@@ -104,7 +104,7 @@ test.describe('the status page', () => {
         await days.last().hover();
         await expect(page.locator('[data-uptime-readout]')).toContainText('40 of 40 checks passed');
 
-        await page.locator('.status-table summary').click();
+        await page.locator('.status-table:has([data-table="uptime"]) summary').click();
         await expect(page.locator('[data-table="uptime"] tbody tr')).toHaveCount(3);
         await expect(page.locator('[data-table="uptime"]')).toContainText('97.22%');
     });

@@ -380,6 +380,12 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   five minutes (`worker/probe.js`, the cron in `wrangler.toml`), and has traces and Issues on. `/api/stats`
   (`worker/stats.js`, cached five minutes, fixed queries, any section `null` when it cannot be read) feeds `/status/` and
   the MCP tool `get_site_stats`. Nothing published counts visitors over time or says where they are.
+  - **Web Vitals** (`vitals`, real visitors from Web Analytics, 7 days, p75, each figure null below 20 visits):
+    site-wide, `byPage` by kind of page (#537; `VITAL_PAGE_KINDS`, never a path, since a 404 page reports any path a
+    visitor typed; listed in a fixed order, never by traffic; `element` is the commonest LCP element, kept only if it
+    looks like a plain CSS path) and `lcpParts`, the four LCP sub-parts over the same visits. `/status/` shows `byPage`
+    as a table under the meters and `lcpParts` as one sentence; the weekly digest names any kind over 2.5 s LCP or
+    0.1 CLS.
   - **Real-browser check** (`worker/browser-check.js`, #415): a second cron (06:30 UTC) opens `/`, the newest post and
     `/status/` in real Chrome through Browser Run (the `BROWSER` binding) and writes one `browser` point per page: policy
     violations, console errors (failed requests to other origins are left out), LCP, layout shift, and for `/` whether going

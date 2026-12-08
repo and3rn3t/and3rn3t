@@ -13,6 +13,7 @@ import {
     tallyFlaky,
     renderDigest,
     shortDate,
+    slowPages,
     uptimeSince,
 } from '../../scripts/weekly-digest.mjs';
 
@@ -40,6 +41,32 @@ describe('helpers', () => {
             ticked: 2,
             total: 4,
         });
+    });
+});
+
+describe('Web Vitals by page (#537)', () => {
+    const byPage = [
+        { page: 'home', lcpMs: 372, inpMs: null, cls: 0, element: null },
+        { page: 'post', lcpMs: 2600, inpMs: null, cls: 0.1, element: null },
+        { page: 'status', lcpMs: 900, inpMs: null, cls: 0.25, element: null },
+    ];
+
+    it('names each kind of page over a limit, and only those (2.5 s and 0.1 are still good)', () => {
+        expect(slowPages(byPage)).toEqual(['`post` LCP 2600 ms', '`status` CLS 0.25']);
+        expect(slowPages([{ page: 'home', lcpMs: 2500, cls: 0.1 }])).toEqual([]);
+        expect(slowPages(null)).toBeNull();
+        expect(slowPages([])).toBeNull();
+    });
+
+    it('has a line in the site section only when there are per-page figures', () => {
+        const body = renderDigest({ stats: { vitals: { byPage } } }, { now, since });
+        expect(body).toContain('**over the limit:** `post` LCP 2600 ms; `status` CLS 0.25');
+        const fine = renderDigest(
+            { stats: { vitals: { byPage: byPage.slice(0, 1) } } },
+            { now, since }
+        );
+        expect(fine).toContain('every page within the limits');
+        expect(renderDigest({ stats: { vitals: null } }, { now, since })).not.toContain('by page');
     });
 });
 

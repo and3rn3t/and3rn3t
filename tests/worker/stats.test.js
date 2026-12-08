@@ -10,6 +10,7 @@ import { runProbe } from '../../worker/probe.js';
 import {
     MIN_VITALS_SAMPLES,
     QUERIES,
+    VITAL_PAGE_KINDS,
     pageKind,
     publicBlocked,
     shapeCspTop,
@@ -21,9 +22,11 @@ import {
     shapeClientErrors,
     shapeCsp,
     shapeEdge,
+    shapeLcpParts,
     shapeTools,
     shapeUptime,
     shapeVitals,
+    shapeVitalsByPage,
     shapeWindow,
 } from '../../worker/stats.js';
 
@@ -59,7 +62,17 @@ describe('the queries', () => {
     });
 
     it('count only real visitors for vitals, and only this host', () => {
-        for (const name of ['vitalsLcp', 'vitalsInp', 'vitalsCls', 'vitalsTtfb']) {
+        for (const name of [
+            'vitalsLcp',
+            'vitalsInp',
+            'vitalsCls',
+            'vitalsTtfb',
+            'vitalsPageLcp',
+            'vitalsPageInp',
+            'vitalsPageCls',
+            'vitalsPageElement',
+            'lcpParts',
+        ]) {
             expect(QUERIES[name], name).toContain('bot = 0');
             expect(QUERIES[name], name).toContain("requestHost = 'andernet.dev'");
         }
@@ -72,6 +85,35 @@ describe('the queries', () => {
         expect(QUERIES.vitalsInp).toContain('interactionToNextPaintUs >= 0');
         expect(QUERIES.vitalsCls).toContain('cumulativeLayoutShift >= 0');
         expect(QUERIES.vitalsTtfb).toContain('timeToFirstByteUs >= 0');
+        expect(QUERIES.vitalsPageLcp).toContain('largestContentfulPaintUs >= 0');
+        expect(QUERIES.vitalsPageInp).toContain('interactionToNextPaintUs >= 0');
+        expect(QUERIES.vitalsPageCls).toContain('cumulativeLayoutShift >= 0');
+        for (const column of [
+            'largestContentfulPaintUs',
+            'timeToFirstByteUs',
+            'lcpResourceLoadDelayUs',
+            'lcpResourceLoadTimeUs',
+            'lcpElementRenderDelayUs',
+        ]) {
+            expect(QUERIES.lcpParts).toContain(`${column} >= 0`);
+        }
+    });
+
+    // The path is whatever a visitor asked for: the SQL may only ever name a fixed kind
+    it('group the per-page vitals into the fixed page kinds, and nothing else', () => {
+        const named = [...QUERIES.vitalsPageLcp.matchAll(/THEN '([a-z]+)'/g)].map(m => m[1]);
+        expect(new Set(named)).toEqual(new Set(VITAL_PAGE_KINDS));
+        expect(QUERIES.vitalsPageLcp).toContain("ELSE 'other' END AS page");
+        // The post and project pages come before their section, or /posts/x/ would read 'posts'
+        const at = text => QUERIES.vitalsPageLcp.indexOf(text);
+        expect(at("THEN 'post'")).toBeLessThan(at("THEN 'posts'"));
+        expect(at("THEN 'project'")).toBeLessThan(at("THEN 'projects'"));
+        expect(QUERIES.vitalsPageLcp).toContain("requestPath LIKE '/posts/_%' THEN 'post'");
+        // The same names the CSP breakdown publishes for a page
+        const example = { home: '/', post: '/posts/x/', project: '/projects/x/' };
+        for (const kind of VITAL_PAGE_KINDS) {
+            expect(pageKind(example[kind] ?? `/${kind}/`)).toBe(kind);
+        }
     });
 
     // A probe outage longer than a day must still read as "no recent check", not "no checks"
@@ -213,7 +255,14 @@ describe('shaping', () => {
             cls: vital(MIN_VITALS_SAMPLES, 0.0123),
             ttfb: vital(MIN_VITALS_SAMPLES, 247000),
         });
-        expect(vitals).toEqual({ lcpMs: 440, inpMs: 16, cls: 0.012, ttfbMs: 247 });
+        expect(vitals).toEqual({
+            lcpMs: 440,
+            inpMs: 16,
+            cls: 0.012,
+            ttfbMs: 247,
+            byPage: null,
+            lcpParts: null,
+        });
         expect(JSON.stringify(vitals)).not.toMatch(/sample/i);
     });
 
@@ -225,13 +274,109 @@ describe('shaping', () => {
                 cls: vital(MIN_VITALS_SAMPLES, 0),
                 ttfb: vital(MIN_VITALS_SAMPLES, 200000),
             })
-        ).toEqual({ lcpMs: 400, inpMs: null, cls: 0, ttfbMs: 200 }); // a measured zero stays a zero
+        ).toMatchObject({ lcpMs: 400, inpMs: null, cls: 0, ttfbMs: 200 }); // a measured zero stays a zero
     });
 
     it('shapeVitals is null when nothing has enough samples', () => {
         expect(
             shapeVitals({ lcp: vital(3, 400000), inp: [], cls: null, ttfb: undefined })
         ).toBeNull();
+        expect(shapeVitals({ lcp: vital(3, 400000) }, { byPage: [], lcpParts: null })).toBeNull();
+    });
+
+    const pageVital = (page, samples, p75) => ({ page, samples, p75 });
+
+    describe('the vitals by kind of page (#537)', () => {
+        const enough = MIN_VITALS_SAMPLES;
+
+        it('gives each kind its own minimum per metric, and leaves out a kind with none', () => {
+            const byPage = shapeVitalsByPage({
+                lcp: [pageVital('post', enough, 900000), pageVital('home', enough, 400000)],
+                inp: [pageVital('home', enough - 1, 40000)],
+                cls: [pageVital('home', enough, 0), pageVital('status', enough - 1, 0.2)],
+                element: [],
+            });
+            expect(byPage).toEqual([
+                { page: 'home', lcpMs: 400, inpMs: null, cls: 0, element: null },
+                { page: 'post', lcpMs: 900, inpMs: null, cls: null, element: null },
+            ]);
+            expect(JSON.stringify(byPage)).not.toMatch(/sample/i);
+        });
+
+        // Ordered by kind, not by samples: an order by traffic would say which pages are visited most
+        it('lists the kinds in a fixed order, whatever order the rows come in', () => {
+            const rows = ['radar', 'post', 'home'].map(page => pageVital(page, enough * 9, 1000));
+            const pages = shapeVitalsByPage({ lcp: rows }).map(row => row.page);
+            expect(pages).toEqual(['home', 'post', 'radar']);
+        });
+
+        it('never publishes a page name outside the fixed kinds', () => {
+            const byPage = shapeVitalsByPage({
+                lcp: [pageVital('other', enough, 1000), pageVital('/wp-admin', enough, 1000)],
+            });
+            expect(byPage).toEqual([]);
+        });
+
+        it('names the commonest LCP element that is plainly a selector, and only with an LCP', () => {
+            const element = [
+                { page: 'home', element: '<img src=x onerror=alert(1)>', n: 40 },
+                { page: 'home', element: '#home>div.wrap>h1.intro__title', n: 30 },
+                { page: 'status', element: 'main>h1', n: 30 },
+            ];
+            const byPage = shapeVitalsByPage({
+                lcp: [pageVital('home', enough, 400000)],
+                cls: [pageVital('status', enough, 0)],
+                element,
+            });
+            expect(byPage.find(row => row.page === 'home').element).toBe(
+                '#home>div.wrap>h1.intro__title'
+            );
+            expect(byPage.find(row => row.page === 'status').element).toBeNull();
+        });
+
+        it('is null when no query worked, and an empty list when none had enough', () => {
+            expect(
+                shapeVitalsByPage({ lcp: null, inp: null, cls: null, element: null })
+            ).toBeNull();
+            expect(shapeVitalsByPage({ lcp: [], inp: null, cls: null })).toEqual([]);
+        });
+
+        it('keeps the vitals section when only the per-page rows have data', () => {
+            const byPage = [{ page: 'post', lcpMs: 900, inpMs: null, cls: null, element: null }];
+            expect(shapeVitals({}, { byPage })).toMatchObject({ lcpMs: null, byPage });
+        });
+    });
+
+    describe('the parts of the largest paint (#537)', () => {
+        const parts = samples => [
+            {
+                samples,
+                ttfbMs: 115000,
+                resourceDelayMs: 0,
+                resourceLoadMs: 0,
+                renderDelayMs: 249400,
+            },
+        ];
+
+        it('converts each part to ms, keeping a measured zero', () => {
+            expect(shapeLcpParts(parts(MIN_VITALS_SAMPLES))).toEqual({
+                ttfbMs: 115,
+                resourceDelayMs: 0,
+                resourceLoadMs: 0,
+                renderDelayMs: 249,
+            });
+        });
+
+        it('is null below the minimum, or when the query failed', () => {
+            expect(shapeLcpParts(parts(MIN_VITALS_SAMPLES - 1))).toBeNull();
+            expect(shapeLcpParts(null)).toBeNull();
+            expect(shapeLcpParts([])).toBeNull();
+        });
+
+        it('drops a part the API could not measure', () => {
+            const [row] = parts(MIN_VITALS_SAMPLES);
+            expect(shapeLcpParts([{ ...row, resourceLoadMs: -1 }]).resourceLoadMs).toBeNull();
+        });
     });
 
     // 0 is a measurement ("the query ran and nothing was reported"); null is "could not be read"

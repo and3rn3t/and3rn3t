@@ -11,6 +11,8 @@ import {
     formatPercent,
     formatUptime,
     formatVital,
+    lcpElementName,
+    lcpPartsSentence,
     loadStatus,
     parseTime,
     rateVital,
@@ -417,6 +419,64 @@ describe('rendering', () => {
         const over = root.querySelector('[data-vitals] .meter');
         expect(over.dataset.rating).toBe('over');
         expect(over.textContent).toContain('Needs work');
+    });
+
+    describe('vitals by kind of page, and the parts of the largest paint (#537)', () => {
+        const byPage = [
+            {
+                page: 'home',
+                lcpMs: 372,
+                inpMs: null,
+                cls: 0,
+                element: '#home>div.wrap>h1.intro__title>span.intro__headline',
+            },
+            { page: 'post', lcpMs: 2900, inpMs: 40, cls: 0.12, element: null },
+        ];
+        const lcpParts = { ttfbMs: 115, resourceDelayMs: 0, resourceLoadMs: 0, renderDelayMs: 249 };
+
+        it('draws a row for each kind, with a dash for a figure that is not there yet', () => {
+            renderStatus(root, { ...full, vitals: { ...full.vitals, byPage, lcpParts } }, NOW);
+            expect(root.querySelector('[data-vitals-pages]').hidden).toBe(false);
+            const rows = [...root.querySelectorAll('[data-table="vitals-pages"] tbody tr')].map(
+                row => [...row.cells].map(cell => cell.textContent)
+            );
+            expect(rows).toEqual([
+                ['Home page', '372 ms', '—', '0'],
+                ['A post', '2.9 s', '40 ms', '0.12'],
+            ]);
+            expect(root.querySelector('[data-table="vitals-pages"] .status-note').textContent).toBe(
+                'The largest element: Home page: span.intro__headline.'
+            );
+            const note = root.querySelector('[data-lcp-parts]');
+            expect(note.hidden).toBe(false);
+            expect(note.textContent).toContain('115 ms until the page starts arriving');
+            expect(note.textContent).toContain('249 ms to draw it');
+            expect(note.textContent).toContain('0 ms loading it');
+        });
+
+        it('hides both while there is nothing to show, and after a refresh that lost them', () => {
+            renderStatus(root, { ...full, vitals: { ...full.vitals, byPage, lcpParts } }, NOW);
+            renderStatus(root, full, NOW);
+            expect(root.querySelector('[data-vitals-pages]').hidden).toBe(true);
+            expect(root.querySelector('[data-table="vitals-pages"]').textContent).toBe('');
+            expect(root.querySelector('[data-lcp-parts]').hidden).toBe(true);
+            renderStatus(root, nothing, NOW);
+            expect(root.querySelector('[data-vitals-pages]').hidden).toBe(true);
+        });
+
+        it('lcpPartsSentence leaves out a part that was not measured, and is null for none', () => {
+            expect(lcpPartsSentence({ ...lcpParts, resourceLoadMs: null })).not.toContain(
+                'loading it'
+            );
+            expect(lcpPartsSentence({ ttfbMs: null })).toBeNull();
+            expect(lcpPartsSentence(null)).toBeNull();
+        });
+
+        it('lcpElementName keeps the last step of the path', () => {
+            expect(lcpElementName('#projects-lead>article.lead-card>picture.shot>img')).toBe('img');
+            expect(lcpElementName('main')).toBe('main');
+            expect(lcpElementName(null)).toBe('—');
+        });
     });
 
     // The Worker sends [] when a query worked and found none, and null when it could not be read

@@ -282,6 +282,46 @@ export function formatVital(vital, value) {
     return vital.unit === 'ms' ? formatMs(value) : String(value);
 }
 
+/** The kinds of page the vitals are grouped by (VITAL_PAGE_KINDS in worker/stats.js), in words. */
+export const VITAL_PAGE_NAMES = {
+    home: 'Home page',
+    post: 'A post',
+    project: 'A project page',
+    posts: 'Writing',
+    projects: 'Projects',
+    status: 'Status',
+    lab: 'Lab',
+    year: 'Year in review',
+    changelog: 'Changelog',
+    radar: 'Tech radar',
+};
+
+/** The last step of an LCP element's CSS path, e.g. "span.intro__headline": the whole path is long. */
+export function lcpElementName(selector) {
+    if (typeof selector !== 'string' || !selector) return DASH;
+    return selector.split('>').pop().trim() || DASH;
+}
+
+/**
+ * Where the time to the largest paint goes, in one sentence; null when nothing was measured.
+ * @param {{ ttfbMs: number | null, resourceDelayMs: number | null, resourceLoadMs: number | null, renderDelayMs: number | null } | null | undefined} parts
+ * @returns {string | null}
+ */
+export function lcpPartsSentence(parts) {
+    if (!parts) return null;
+    const pieces = [
+        [parts.ttfbMs, 'until the page starts arriving'],
+        [parts.resourceDelayMs, 'before its image or font starts loading'],
+        [parts.resourceLoadMs, 'loading it'],
+        [parts.renderDelayMs, 'to draw it'],
+    ]
+        .filter(([ms]) => Number.isFinite(ms))
+        // A measured 0 is 0 here (a text element has nothing to load), not formatMs's "<1 ms"
+        .map(([ms, what]) => `${ms === 0 ? '0 ms' : formatMs(ms)} ${what}`);
+    if (!pieces.length) return null;
+    return `Where the time to the largest paint goes (each at the 75th percentile, so they come close to the total without adding up to it): ${pieces.join(', ')}.`;
+}
+
 /** The real-browser check's pages, as the page names them (worker/browser-check.js). */
 export const BROWSER_PAGE_NAMES = { home: 'Home page', post: 'Newest post', status: 'This page' };
 /** A daily check older than this has missed a run, which is worth saying. */
@@ -358,6 +398,51 @@ function meterRow({ name, hint, fill, figure, note, rating }) {
     if (note) value.append(el('span', 'meter__note', note));
     row.append(label, track, value);
     return row;
+}
+
+/** The vitals by kind of page (#537), as a table; hidden until a kind has a figure. */
+function renderVitalsByPage(root, byPage) {
+    const box = $(root, '[data-vitals-pages]');
+    const host = $(root, '[data-table="vitals-pages"]');
+    if (!box || !host) return;
+    box.hidden = !byPage?.length;
+    if (box.hidden) {
+        host.replaceChildren();
+        return;
+    }
+    const columns = ['lcpMs', 'inpMs', 'cls'].map(key => VITALS.find(vital => vital.key === key));
+    const table = el('table', 'status-table__grid');
+    const head = el('tr');
+    for (const name of ['Page', 'Largest paint', 'Interaction', 'Layout shift'])
+        head.append(el('th', undefined, name));
+    const thead = el('thead');
+    thead.append(head);
+    const body = el('tbody');
+    for (const row of byPage) {
+        const line = el('tr');
+        line.append(el('td', undefined, VITAL_PAGE_NAMES[row.page] ?? row.page));
+        for (const vital of columns)
+            line.append(el('td', undefined, formatVital(vital, row[vital.key])));
+        body.append(line);
+    }
+    table.append(thead, body);
+    // The largest element in words under the table: a fifth column is wider than a phone
+    const elements = byPage
+        .filter(row => row.element)
+        .map(row => `${VITAL_PAGE_NAMES[row.page] ?? row.page}: ${lcpElementName(row.element)}`);
+    const parts = [table];
+    if (elements.length) {
+        parts.push(el('p', 'status-note', `The largest element: ${elements.join('; ')}.`));
+    }
+    host.replaceChildren(...parts);
+}
+
+function renderLcpParts(root, parts) {
+    const note = $(root, '[data-lcp-parts]');
+    if (!note) return;
+    const sentence = lcpPartsSentence(parts);
+    note.hidden = sentence === null;
+    note.textContent = sentence ?? '';
 }
 
 function renderVerdict(root, uptime, now) {
@@ -884,6 +969,8 @@ export function renderStatus(root, stats, now = new Date()) {
     renderYear(root, stats, now);
     renderApi(root, stats.api);
     renderVitals(root, stats.vitals);
+    renderVitalsByPage(root, stats.vitals?.byPage);
+    renderLcpParts(root, stats.vitals?.lcpParts);
     renderEdge(root, stats.edge);
     renderCsp(root, stats.csp, now);
     renderClientErrors(root, stats.clientErrors);

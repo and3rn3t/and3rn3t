@@ -17,6 +17,9 @@ const REPO = 'and3rn3t/and3rn3t';
 const SITE = 'https://andernet.dev';
 const SCHEDULED = ['site-check.yml', 'lighthouse.yml', 'mcp-eval.yml', 'update-github-data.yml'];
 const PLANS = [458, 428];
+/** Web Vitals limits a page kind is flagged over (web.dev's "good"; the same as /status/). */
+const LCP_LIMIT_MS = 2500;
+const CLS_LIMIT = 0.1;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** "2026-12-06" as "6 Dec 2026". */
@@ -114,6 +117,22 @@ export function tallyFlaky(summaries) {
     .sort((a, b) => b.runs - a.runs || a.test.localeCompare(b.test));
 }
 
+/**
+ * The kinds of page whose p75 LCP or CLS is over the limit (/api/stats `vitals.byPage`, #537),
+ * as digest lines; null when there are no per-page figures to judge.
+ * @param {{ page: string, lcpMs: number | null, cls: number | null }[] | null | undefined} byPage
+ * @returns {string[] | null}
+ */
+export function slowPages(byPage) {
+  if (!byPage?.length) return null;
+  return byPage.flatMap(row => {
+    const over = [];
+    if (row.lcpMs > LCP_LIMIT_MS) over.push(`LCP ${row.lcpMs} ms`);
+    if (row.cls > CLS_LIMIT) over.push(`CLS ${row.cls}`);
+    return over.length ? [`\`${row.page}\` ${over.join(', ')}`] : [];
+  });
+}
+
 export function redSignals(data, { since }) {
   const signals = [];
   const stats = data.stats;
@@ -202,6 +221,12 @@ export function renderDigest(data, { now, since }) {
       const top = (stats.clientErrors.top ?? []).slice(0, 3);
       site.push(
         `- Client errors: **${stats.clientErrors.last7d}**${top.length ? ` (${top.map(e => `${e.name} in \`${e.file}\` ×${e.count}`).join(', ')})` : ''}`
+      );
+    }
+    const slow = slowPages(stats.vitals?.byPage);
+    if (slow) {
+      site.push(
+        `- Web Vitals by page (p75, 7 days): ${slow.length ? `**over the limit:** ${slow.join('; ')}` : 'every page within the limits'}`
       );
     }
     if (stats.browserCheck?.at) {

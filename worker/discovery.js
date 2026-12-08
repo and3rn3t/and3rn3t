@@ -386,7 +386,7 @@ export const openApi = () => ({
                                 vitals: {
                                     type: ['object', 'null'],
                                     description:
-                                        'Real visitors only: lcpMs, inpMs, cls, ttfbMs at p75',
+                                        'Real visitors only, 7 days, at p75: lcpMs, inpMs, cls, ttfbMs; byPage (page: home, post, project, posts, projects, status, lab, year, changelog or radar; lcpMs, inpMs, cls, and element: the commonest LCP element), listing a kind once a metric has enough visits; lcpParts (ttfbMs, resourceDelayMs, resourceLoadMs, renderDelayMs: where the time to the largest paint goes). Each figure is null until enough visits measured it',
                                 },
                                 crawlers: {
                                     type: ['array', 'null'],
