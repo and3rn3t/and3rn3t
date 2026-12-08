@@ -210,8 +210,9 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   was the only live source of Trusted Types reports (#396). The token needs **Zone > Config Rules > Edit** for it.
   The `ech` group turns on Encrypted Client Hello (zone-wide; browsers that can't use it fall back). The
   `compression` group (`scripts/zone-compression.mjs`, #541) is a compression rule for `andernet.dev`, text media types
-  only: zstd, then Brotli, then gzip. The edge compresses each response for the browser that asked and by default never
-  offered zstd. The token needs the Compression Rules permission for it; until then a dry run says "could not read it"
+  only: gzip, then Brotli, then zstd. The edge compresses each response for the browser that asked; measured on 2026-12-08,
+  its gzip was the smallest and its zstd the largest for every file (zstd first made pages up to 11% bigger), so gzip
+  leads. The rule also compresses `/openapi.json`, which went out uncompressed (17 KB → about 3 KB). The token needs the Compression Rules permission for it; until then a dry run says "could not read it"
   for that group, checks the others, and exits 1.
   The `waf` and `ratelimit` groups (`scripts/zone-waf.mjs`, #539) stop abuse at the edge, before the Worker runs (its own
   limiters stay as the inner layer). `waf` has two custom rules: block any method `/api/*` never takes (it answers GET, HEAD,
