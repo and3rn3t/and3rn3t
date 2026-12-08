@@ -13,7 +13,9 @@
  *
  * The API token comes from CLOUDFLARE_API_TOKEN or from a gitignored `.cloudflare.env`
  * (`token=<value>`). It needs, for this zone: Zone Read, Zone Settings Edit, Bot Management
- * Edit and Transform Rules Edit. Not `.dev.vars`: wrangler loads that file into the local Worker's
+ * Edit, Transform Rules Edit, Config Rules Edit, Cache Rules Edit and, for the compression group,
+ * the permission that reads and writes Compression Rules (the token got "request is not
+ * authorized" on that phase on 2026-12-08). Not `.dev.vars`: wrangler loads that file into the local Worker's
  * environment.
  *
  * SSL mode is zone-wide: it applies to every proxied hostname on andernet.dev, not only this
@@ -25,6 +27,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { RULE_PREFIX, zoneHeaderRules } from './zone-headers.mjs';
 import { configRules } from './zone-config.mjs';
+import { compressionRules } from './zone-compression.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://api.cloudflare.com/client/v4';
@@ -52,6 +55,13 @@ export const GROUPS = {
       ssl: 'full',
       min_tls_version: '1.2',
     },
+  },
+  ech: {
+    kind: 'settings',
+    // Zone-wide, like tls: every proxied hostname gets it. Browsers that can't use it, and
+    // networks that block it, fall back to the plain handshake, so nothing stops answering.
+    why: 'Encrypted Client Hello: hide which site a visitor is opening from the network (the hostname in the TLS handshake).',
+    values: { ech: 'on' },
   },
   'ai-crawlers': {
     kind: 'bot_management',
@@ -83,6 +93,12 @@ export const GROUPS = {
     phase: 'http_config_settings',
     why: 'Leave mailto: links alone: no Scrape Shield email obfuscation (apex host only).',
     values: () => configRules(),
+  },
+  compression: {
+    kind: 'ruleset',
+    phase: 'http_response_compression',
+    why: 'Zstandard for text where the browser takes it, then Brotli, then gzip (apex host only).',
+    values: () => compressionRules(),
   },
   'security-txt': {
     kind: 'security_txt',
@@ -364,6 +380,10 @@ export function describeRule(item) {
     const { mode, default: seconds } = parameters.edge_ttl ?? {};
     return `when ${item.expression} -> cache${mode ? `, edge TTL ${seconds}s (${mode})` : ''}`;
   }
+  if (item.action === 'compress_response') {
+    const names = (parameters.algorithms ?? []).map(({ name }) => name).join(', ');
+    return `when ${item.expression.split(' and ')[0]} and text -> compress: ${names}`;
+  }
   if (item.action === 'set_config') {
     const settings = Object.entries(parameters)
       .map(([name, value]) => `${name}=${value}`)
@@ -389,6 +409,9 @@ async function main() {
   console.log(`${zone.name} (${zone.plan.name})${apply ? '' : ', dry run'}`);
 
   let pending = 0;
+  // Groups the token could not read: reported, and the others still checked (a group added before
+  // the token got its permission must not hide drift in the groups after it)
+  const unreadable = [];
   for (const name of only) {
     const group = GROUPS[name];
     const { read, write, prune = false } = KINDS[group.kind];
@@ -397,10 +420,17 @@ async function main() {
     const { why } = group;
     // Groups whose values depend on the zone's state read it whole; the others read what they set
     const names = typeof group.values === 'function' ? [] : Object.keys(group.values);
-    const before = await read(token, zone.id, names, group);
+    console.log(`\n${name}: ${why}`);
+    let before;
+    try {
+      before = await read(token, zone.id, names, group);
+    } catch (error) {
+      console.log(`  could not read it: ${error.message}`);
+      unreadable.push(name);
+      continue;
+    }
     const values = desiredValues(group, before);
     const changes = diffValues(before, values, { prune });
-    console.log(`\n${name}: ${why}`);
     if (!changes.length) {
       console.log('  as it should be');
       continue;
@@ -431,6 +461,11 @@ async function main() {
   }
 
   if (pending) console.log(`\n${pending} to change. Run again with --apply to write them.`);
+  if (unreadable.length) {
+    throw new Error(
+      `could not read ${unreadable.join(', ')} (see above); the other groups were checked`
+    );
+  }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
