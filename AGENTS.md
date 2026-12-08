@@ -113,6 +113,8 @@ pnpm check:bfcache     # by hand: does each live page come back from the back/fo
 pnpm eval:ask --serve  # by hand (recommended): a localhost page to run the on-device ask in your own Chrome
 pnpm eval:ask          # by hand: the same in a Chrome it launches (unreliable, see "Ask the portfolio"); no model download without --download
 pnpm eval:search       # the same questions through the palette's plain page search (no browser); a unit test holds it at 10/13 or better
+pnpm eval:mcp          # dry run: print the MCP eval's cases, spend nothing; `pnpm eval:mcp https://andernet.dev --run` asks Claude Code through the live /mcp (mcp-eval.yml)
+pnpm follow-ups        # dry run: which dated follow-up issues are due; add `https://andernet.dev --create` to open them (site-check.yml)
 
 # Cloudflare zone
 pnpm zone              # dry run: how the live zone differs from scripts/cloudflare-zone.mjs
