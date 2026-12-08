@@ -416,7 +416,13 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   guess; no address, no user agent, and presence and CSP-report requests are not recorded), probes the home page every
   five minutes (`worker/probe.js`, the cron in `wrangler.toml`), and has traces and Issues on. `/api/stats`
   (`worker/stats.js`, cached five minutes, fixed queries, any section `null` when it cannot be read) feeds `/status/` and
-  the MCP tool `get_site_stats`. Nothing published counts visitors over time or says where they are.
+  the MCP tool `get_site_stats`. Nothing published counts visitors over time or says where they are, with one
+  exception below.
+  - **AI answer-engine referrals** (`answerEngines`, #543; Matt reversed the no-visit-counts rule for this one figure on
+    2026-12-07): page views from real visitors in the last 30 days whose referrer is one of the hosts in `ANSWER_ENGINES`
+    (ChatGPT, Perplexity, Claude, Gemini, Copilot), from `events.rumPageloadEvents` weighted by `sampleInterval`. Every
+    engine is listed, 0 included, in a fixed order; a referrer outside the list is never named or counted (it is whatever
+    the browser sends). It is a floor: many answer-engine links send no referrer. A new engine is a new entry in the list.
   - **Web Vitals** (`vitals`, real visitors from Web Analytics, 7 days, p75, each figure null below 20 visits):
     site-wide, `byPage` by kind of page (#537; `VITAL_PAGE_KINDS`, never a path, since a 404 page reports any path a
     visitor typed; listed in a fixed order, never by traffic; `element` is the commonest LCP element, kept only if it

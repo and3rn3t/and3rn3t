@@ -393,6 +393,11 @@ export const openApi = () => ({
                                     description:
                                         'Verified crawler requests by category, 7 days; empty when none, null when it could not be read',
                                 },
+                                answerEngines: {
+                                    type: ['object', 'null'],
+                                    description:
+                                        'Real visitors only: days (30) and engines, one entry per AI answer engine (ChatGPT, Perplexity, Claude, Gemini, Copilot) with visits, the page views that followed a link from it. Every engine is listed, 0 included; no other referrer is ever named. A floor: many such links send no referrer',
+                                },
                                 csp: {
                                     type: ['object', 'null'],
                                     description:

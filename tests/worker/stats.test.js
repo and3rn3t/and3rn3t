@@ -8,6 +8,7 @@ import worker from '../../worker/index.js';
 import { DIRECTIVES } from '../../worker/csp-report.js';
 import { runProbe } from '../../worker/probe.js';
 import {
+    ANSWER_ENGINES,
     MIN_VITALS_SAMPLES,
     QUERIES,
     VITAL_PAGE_KINDS,
@@ -16,6 +17,7 @@ import {
     shapeCspTop,
     buildStats,
     loadStats,
+    shapeAnswerEngines,
     shapeBrowserCheck,
     shapeClients,
     shapeCrawlers,
@@ -72,6 +74,7 @@ describe('the queries', () => {
             'vitalsPageCls',
             'vitalsPageElement',
             'lcpParts',
+            'answerEngines',
         ]) {
             expect(QUERIES[name], name).toContain('bot = 0');
             expect(QUERIES[name], name).toContain("requestHost = 'andernet.dev'");
@@ -528,6 +531,50 @@ describe('shaping', () => {
         const env = { ANALYTICS_SQL: fakeBinding(), CSP_REPORTING_SINCE: '2026-11-14' };
         expect((await buildStats(env)).csp.since).toBe('2026-11-14');
         expect((await buildStats({ ANALYTICS_SQL: fakeBinding() })).csp.since).toBeNull();
+    });
+
+    describe('answer-engine referrals (#543)', () => {
+        it('asks only for the fixed hosts, over 30 days', () => {
+            for (const { hosts } of ANSWER_ENGINES) {
+                for (const host of hosts) expect(QUERIES.answerEngines).toContain(`'${host}'`);
+            }
+            expect(QUERIES.answerEngines).toContain('refererHost IN (');
+            expect(QUERIES.answerEngines).toContain("INTERVAL '30' DAY");
+        });
+
+        it('lists every engine in order, 0 included, and sums its hosts', () => {
+            expect(
+                shapeAnswerEngines([
+                    { host: 'chat.openai.com', visits: 2 },
+                    { host: 'chatgpt.com', visits: 5 },
+                    { host: 'claude.ai', visits: 1 },
+                ])
+            ).toEqual({
+                days: 30,
+                engines: [
+                    { engine: 'ChatGPT', visits: 7 },
+                    { engine: 'Perplexity', visits: 0 },
+                    { engine: 'Claude', visits: 1 },
+                    { engine: 'Gemini', visits: 0 },
+                    { engine: 'Copilot', visits: 0 },
+                ],
+            });
+        });
+
+        it('never publishes a host outside the list', () => {
+            const shaped = shapeAnswerEngines([{ host: 'evil.example', visits: 9 }]);
+            expect(JSON.stringify(shaped)).not.toContain('evil');
+            expect(shaped.engines.every(row => row.visits === 0)).toBe(true);
+        });
+
+        it('is null when the query failed, and measured zeros when there were none', async () => {
+            expect(shapeAnswerEngines(null)).toBeNull();
+            expect(shapeAnswerEngines([]).engines).toHaveLength(ANSWER_ENGINES.length);
+            const failed = await buildStats({
+                ANALYTICS_SQL: fakeBinding({}, { fail: ['answerEngines'] }),
+            });
+            expect(failed.answerEngines).toBeNull();
+        });
     });
 
     it('shapeCrawlers and shapeEdge are aggregates', () => {
