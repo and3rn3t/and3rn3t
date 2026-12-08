@@ -14,8 +14,8 @@
  * The API token comes from CLOUDFLARE_API_TOKEN or from a gitignored `.cloudflare.env`
  * (`token=<value>`). It needs, for this zone: Zone Read, Zone Settings Edit, Bot Management
  * Edit, Transform Rules Edit, Config Rules Edit, Cache Rules Edit and, for the compression group,
- * the permission that reads and writes Compression Rules (the token got "request is not
- * authorized" on that phase on 2026-12-08). Not `.dev.vars`: wrangler loads that file into the local Worker's
+ * the permission that reads and writes Compression Rules, and for the waf and ratelimit groups
+ * Zone WAF Edit (the token got "request is not authorized" on those three phases on 2026-12-08). Not `.dev.vars`: wrangler loads that file into the local Worker's
  * environment.
  *
  * SSL mode is zone-wide: it applies to every proxied hostname on andernet.dev, not only this
@@ -28,6 +28,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { RULE_PREFIX, zoneHeaderRules } from './zone-headers.mjs';
 import { configRules } from './zone-config.mjs';
 import { compressionRules } from './zone-compression.mjs';
+import { rateLimitRules, wafRules } from './zone-waf.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://api.cloudflare.com/client/v4';
@@ -99,6 +100,18 @@ export const GROUPS = {
     phase: 'http_response_compression',
     why: 'Zstandard for text where the browser takes it, then Brotli, then gzip (apex host only).',
     values: () => compressionRules(),
+  },
+  waf: {
+    kind: 'ruleset',
+    phase: 'http_request_firewall_custom',
+    why: 'Block the methods /api and /mcp never take, at the edge (apex host only).',
+    values: () => wafRules(),
+  },
+  ratelimit: {
+    kind: 'ruleset',
+    phase: 'http_ratelimit',
+    why: 'Block an address flooding /api or /mcp with POSTs before the Worker runs (apex host only).',
+    values: () => rateLimitRules(),
   },
   'security-txt': {
     kind: 'security_txt',
@@ -353,12 +366,14 @@ const ruleSequence = rules => rules.map(item => (isOurs(item) ? item.ref : item.
 const isOurs = item => typeof item.ref === 'string' && item.ref.startsWith(RULE_PREFIX);
 
 /** A rule as the script defines it, without the fields the API adds (id, version, last_updated, ...). */
-const ruleShape = item => ({
+export const ruleShape = item => ({
   description: item.description,
   expression: item.expression,
   action: item.action,
   enabled: item.enabled ?? true,
   action_parameters: item.action_parameters,
+  // A rate limiting rule's counting (scripts/zone-waf.mjs); absent on the others
+  ...(item.ratelimit ? { ratelimit: item.ratelimit } : {}),
 });
 
 /** The rules in a phase; a phase nobody has put a rule in has no ruleset yet. */
@@ -380,6 +395,11 @@ export function describeRule(item) {
     const { mode, default: seconds } = parameters.edge_ttl ?? {};
     return `when ${item.expression} -> cache${mode ? `, edge TTL ${seconds}s (${mode})` : ''}`;
   }
+  if (item.ratelimit) {
+    const { requests_per_period: count, period, mitigation_timeout: timeout } = item.ratelimit;
+    return `when ${item.expression} -> ${item.action} over ${count} per ${period}s for ${timeout}s`;
+  }
+  if (item.action === 'block') return `when ${item.expression} -> block`;
   if (item.action === 'compress_response') {
     const names = (parameters.algorithms ?? []).map(({ name }) => name).join(', ');
     return `when ${item.expression.split(' and ')[0]} and text -> compress: ${names}`;
