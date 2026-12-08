@@ -1,6 +1,104 @@
 {
   "entries": [
     {
+      "number": 551,
+      "date": "2026-12-08",
+      "section": "Added",
+      "text": "Publish visits referred by AI answer engines",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/551"
+    },
+    {
+      "number": 550,
+      "date": "2026-12-08",
+      "section": "Added",
+      "text": "An on-demand check that the AI Gateway route works",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/550"
+    },
+    {
+      "number": 549,
+      "date": "2026-12-08",
+      "section": "Fixed",
+      "text": "Compress text with gzip first, measured smallest at the edge",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/549"
+    },
+    {
+      "number": 548,
+      "date": "2026-12-08",
+      "section": "Added",
+      "text": "Edge WAF rules and a POST rate limit for /api and /mcp",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/548"
+    },
+    {
+      "number": 547,
+      "date": "2026-12-08",
+      "section": "Added",
+      "text": "Route build-time Workers AI calls through AI Gateway",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/547"
+    },
+    {
+      "number": 545,
+      "date": "2026-12-08",
+      "section": "Added",
+      "text": "Web Vitals by kind of page, and where the LCP time goes",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/545"
+    },
+    {
+      "number": 544,
+      "date": "2026-12-08",
+      "section": "Fixed",
+      "text": "Let Cloudflare's injected beacon report from every page",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/544"
+    },
+    {
+      "number": 535,
+      "date": "2026-12-08",
+      "section": "Fixed",
+      "text": "No breakpoint overlap at 768px; split contact and dialogs out of home.css",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/535"
+    },
+    {
+      "number": 534,
+      "date": "2026-12-08",
+      "section": "Fixed",
+      "text": "Try a failed palette or keyboard-help load again on the next key press",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/534"
+    },
+    {
+      "number": 528,
+      "date": "2026-12-07",
+      "section": "Fixed",
+      "text": "The hero worker's Trusted Types report, and say which policy was refused",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/528"
+    },
+    {
+      "number": 524,
+      "date": "2026-12-07",
+      "section": "Faster",
+      "text": "Draw the field in a worker on an OffscreenCanvas",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/524"
+    },
+    {
+      "number": 522,
+      "date": "2026-12-07",
+      "section": "Added",
+      "text": "Colour by speed, scroll gusts, and a denser field",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/522"
+    },
+    {
+      "number": 518,
+      "date": "2026-12-07",
+      "section": "Added",
+      "text": "A tap splashes the field, a drag pulls it, and phones see it",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/518"
+    },
+    {
+      "number": 517,
+      "date": "2026-12-07",
+      "section": "Faster",
+      "text": "Sample the flow on a grid when the field is dense",
+      "url": "https://github.com/and3rn3t/and3rn3t/pull/517"
+    },
+    {
       "number": 515,
       "date": "2026-12-07",
       "section": "Added",
