@@ -16,6 +16,7 @@
     <style>
       :root {
         color-scheme: light dark;
+        /* stylelint-disable color-no-hex -- core.css's colour tokens, copied (brand-colours.test.js keeps them equal) */
         --surface: light-dark(#fbfbf8, #0b0d0b);
         --surface-raised: light-dark(#ffffff, #131613);
         --text: light-dark(#15181a, #eef1ee);
@@ -24,6 +25,7 @@
         --border-strong: light-dark(#b9beb4, #3a403a);
         --accent: light-dark(#15803d, #4ade80);
         --accent-contrast: light-dark(#ffffff, #052e16);
+        /* stylelint-enable color-no-hex */
 
         --space-2: 0.5rem;
         --space-3: 0.75rem;
