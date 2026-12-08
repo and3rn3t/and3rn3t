@@ -3,7 +3,7 @@ version: 2
 
 secret:
   ignored-matches:
-    # Cloudflare Web Analytics site token: public by design, served in the page source of
-    # index.html and the generated posts/*. It cannot be kept secret.
+    # A retired Cloudflare Web Analytics site token: public by design (it was served in the page
+    # source of every visit) and still in the history.
     - name: Cloudflare Web Analytics site token
       match: 883fb1c6a2c744d4b745475d92f474bf

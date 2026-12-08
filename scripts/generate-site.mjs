@@ -33,13 +33,7 @@ import { fileURLToPath } from 'node:url';
 import { escapeHtml } from '../modules/utils/html.js';
 import { projectPages, projectView, selectProjects } from '../modules/utils/projects.js';
 import { renderEducation, renderFacts, renderJobs } from './templates/experience.mjs';
-import {
-  AUTHOR,
-  SITE,
-  renderAnalyticsLoader,
-  renderHeadBlocks,
-  renderYearLink,
-} from './templates/chrome.mjs';
+import { AUTHOR, SITE, renderHeadBlocks, renderYearLink } from './templates/chrome.mjs';
 import { renderCover } from './templates/cover.mjs';
 import { postCardPath } from './og-pages.mjs';
 import { renderLlmsTxt } from './templates/llms.mjs';
@@ -378,7 +372,6 @@ console.log('  wrote llms.txt');
 const indexPath = join(ROOT, 'index.html');
 let index = readFileSync(indexPath, 'utf8');
 index = fillBlock(index, 'head', renderHeadBlocks());
-index = fillBlock(index, 'analytics', renderAnalyticsLoader());
 index = fillBlock(index, 'lead', lead);
 index = fillBlock(index, 'projects', cards);
 index = fillBlock(index, 'more', more);

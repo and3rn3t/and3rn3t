@@ -269,32 +269,8 @@
       type="font/woff2"
       crossorigin
     />
-    <!-- Cloudflare Web Analytics, loaded after first paint (renderAnalyticsLoader in
-         scripts/templates/chrome.mjs, where the beacon token lives). -->
-    <!-- gen:analytics -->
-    <script>
-      setTimeout(() => {
-        const script = document.createElement('script');
-        const url = 'https://static.cloudflareinsights.com/beacon.min.js';
-        let policy = null;
-        try {
-          policy = window.trustedTypes?.createPolicy('andernet-loader', {
-            createScriptURL: u => {
-              if (u !== url) throw new TypeError('Unexpected script address');
-              return u;
-            },
-          });
-        } catch {}
-        script.defer = true;
-        script.src = policy ? policy.createScriptURL(url) : url;
-        script.setAttribute(
-          'data-cf-beacon',
-          '{"token": "883fb1c6a2c744d4b745475d92f474bf", "spa": true}'
-        );
-        document.head.appendChild(script);
-      }, 500);
-    </script>
-    <!-- /gen:analytics -->
+    <!-- Cloudflare Web Analytics: the zone injects its beacon at the edge (AGENTS.md, "Web
+         Analytics"). Never add a beacon tag here: that script reads the first one on the page. -->
 
     <!-- No preconnect for the Worker: on andernet.dev it is same-origin (/api), so the connection
          is already open. See WORKER_BASE in modules/config.js. -->

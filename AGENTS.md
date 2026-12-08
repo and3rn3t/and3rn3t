@@ -216,14 +216,12 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   (as old as the last apply) override the build's. Everything is scoped to `http.host eq "andernet.dev"` (the
   zone carries ~20 other apps). The script owns only rules whose ref starts with `andernet-`; a PUT replaces a
   whole phase, so it sends the others back unchanged.
-  **Trusted Types** (Phase 15.10, report-only like the rest): `require-trusted-types-for 'script'` and `trusted-types andernet
-andernet-loader`. Every first-party `innerHTML =` and script `src =` goes through `modules/utils/html.js`
+  **Trusted Types** (Phase 15.10, report-only like the rest): `require-trusted-types-for 'script'` and `trusted-types andernet`. Every first-party `innerHTML =` and script `src =` goes through `modules/utils/html.js`
   (`trustedHtml`, `trustedScriptUrl`; its `createHTML` passes markup through, so the call sites must build it from
-  `escapeHtml`'d data, and its `createScriptURL` only allows this site and Cloudflare's analytics script); the inline analytics
-  loader in `index.html` makes its own `andernet-loader` policy. A new bare `innerHTML =` fails
+  `escapeHtml`'d data, and its `createScriptURL` only allows this site and Cloudflare's analytics script). A new bare `innerHTML =` fails
   `tests/e2e/csp-report.spec.js`, which browses every page in both themes plus the palette and
   easter egg under the real policy and expects zero reports. The Worker records a Trusted Types report as the directive and
-  `sink:<name>` (`sinkName`, a fixed list; never the value). Changing the inline loader or the directives ships with the
+  `sink:<name>` (`sinkName`, a fixed list; never the value). Changing the directives ships with the
   next deploy (the Worker that counts the new directives is in the same version).
   The CSP is report-only and has `report-uri /api/csp-report`: browsers post what it would have blocked to
   `worker/csp-report.js`, which keeps only a directive, a blocked host or keyword and a page path (no query,
@@ -240,6 +238,15 @@ andernet-loader`. Every first-party `innerHTML =` and script `src =` goes throug
   needs them re-applied from the commit before the cut-over.
   Zone tracing (Cloudflare Traces) is a dashboard toggle (Observability > Traces for the domain), not scripted:
   set the default sample rate to about 10% and add a trace rule at 100% for `/api/*` and `/mcp`.
+- **Web Analytics** (the Real User Monitoring behind `/status/` vitals): the zone's automatic setup injects
+  Cloudflare's beacon into every HTML page at the edge (for browsers only, so `curl` without a browser user agent
+  doesn't show it). It reports to `/cdn-cgi/rum` on this host, covered by `connect-src 'self'`. The pages carry no
+  beacon of their own: the injected script is a module, finds its configuration by looking for the first
+  `[data-cf-beacon]` on the page, and an extra tag there made it report with that tag's token. Until 2026-12-07 (#537) the pages
+  had a tag with a dead token (`883fb1c6…`, refused with a 404 and no CORS header), so every page except the home
+  page, where the tag came 500 ms late, sent nothing (0 of 456 vitals events in 30 days had another path).
+  `tests/unit/shared-head.test.js` fails if a generated page gets a `data-cf-beacon` again. If the
+  automatic setup is ever turned off in the dashboard (Analytics > Web Analytics), the site's RUM stops.
 - **Prerender on hover**: every generated page and `index.html` carry the same inline `<script type="speculationrules">`
   (`SPECULATION_RULES` in `scripts/templates/chrome.mjs`, a unit test keeps `index.html` identical): hovering a project or post link
   prerenders it in Chromium (Cloudflare's Speed Brain adds its own conservative prefetch). The rules are hashed into the CSP

@@ -205,11 +205,7 @@ describe('renderYearPage', () => {
 
     it('loads no script of its own beyond the shared page scripts', () => {
         const sources = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map(m => m[1]);
-        expect(sources.sort()).toEqual([
-            '/modules/page-transitions.js',
-            '/modules/post-page.js',
-            'https://static.cloudflareinsights.com/beacon.min.js',
-        ]);
+        expect(sources.sort()).toEqual(['/modules/page-transitions.js', '/modules/post-page.js']);
     });
 });
 
