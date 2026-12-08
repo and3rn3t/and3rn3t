@@ -9,10 +9,9 @@ and completion tools most often get wrong.
   Vite is only the local dev server.
 - **Vanilla JS modules, not React.** Browser code lives in `main.js` and `modules/`. Use
   `globalThis`, not `window` or `self` (ESLint enforces it).
-- **Design tokens, no hardcoded values** (`pnpm lint:css`): spacing from `--space-*`, type from
-  `--font-size-*`, `--font-weight-*`, `--letter-spacing-*`, `--line-height-*`. `clamp()`, `max()`,
-  `min()` and `env()` are allowed. Fixed control sizes use `rem`, because the larger spacing tokens
-  shrink at 768px and below.
+- **Design tokens, no hardcoded values** (`pnpm lint:css`): `--space-*`, `--font-size-*`,
+  `--font-weight-*`, `--letter-spacing-*`, `--line-height-*` and the colour tokens. The full list and
+  the Stylelint rules are in [`AGENTS.md`](../AGENTS.md) under **CSS**.
 - **Icons** come from the SVG sprite: add one in `scripts/build-icons.mjs`, run
   `pnpm build:icons`, render it with `icon('name')` from `modules/utils/icon.js`.
 - **Escape anything interpolated into `innerHTML`** with `escapeHtml()` and validate URLs with
