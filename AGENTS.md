@@ -212,7 +212,16 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   `compression` group (`scripts/zone-compression.mjs`, #541) is a compression rule for `andernet.dev`, text media types
   only: zstd, then Brotli, then gzip. The edge compresses each response for the browser that asked and by default never
   offered zstd. The token needs the Compression Rules permission for it; until then a dry run says "could not read it"
-  for that group, checks the others, and exits 1. Left as they are, on purpose (#541):
+  for that group, checks the others, and exits 1.
+  The `waf` and `ratelimit` groups (`scripts/zone-waf.mjs`, #539) stop abuse at the edge, before the Worker runs (its own
+  limiters stay as the inner layer). `waf` has two custom rules: block any method `/api/*` never takes (it answers GET, HEAD,
+  POST and OPTIONS) and any method `/mcp` never takes (those plus DELETE, which ends an MCP session). `ratelimit` has one
+  rule: more than 120 POSTs a minute to `/api/*` or `/mcp` from one address at one location blocks it for 60 s; verified
+  bots aren't counted. The busiest minute measured over 30 days was 54 POSTs from every client together (the weekly MCP
+  eval). Pro has no Log action (Enterprise only), so the rules block from the start; after an apply, read Security >
+  Events for a week and write the result on #539. Not covered: the old paths without `/api` (`/views`, `/csp-report`,
+  …) that cached pages still call, and `*.workers.dev`, which is outside the zone (#484). The token needs **Zone > WAF >
+  Edit** for both groups. Left as they are, on purpose (#541):
   - **Polish (`lossy`) and WebP (`on`)** are zone-wide and do nothing for this site: a PNG asked for with
     `Accept: image/webp` comes back byte for byte as built, with no `cf-polished` header (Workers Static Assets responses
     aren't polished). The images are sized and converted to AVIF/WebP at build time. They stay on for the other apps.
