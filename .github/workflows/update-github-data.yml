@@ -147,11 +147,14 @@ jobs:
       # A generated reading of each post (#456), only for posts whose words changed. Does nothing
       # until the WORKERS_AI_TOKEN secret exists (a token with Workers AI access only). The account
       # id is a repository variable, not a secret: the deploy's copy moves into the production
-      # environment (#480), which this job does not use
+      # environment (#480), which this job does not use. With the AI_GATEWAY variable set (and
+      # AI_GATEWAY_TOKEN for an authenticated gateway) the calls go through AI Gateway (#538)
       - name: Read new or changed posts aloud
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           WORKERS_AI_TOKEN: ${{ secrets.WORKERS_AI_TOKEN }}
+          AI_GATEWAY: ${{ vars.AI_GATEWAY }}
+          AI_GATEWAY_TOKEN: ${{ secrets.AI_GATEWAY_TOKEN }}
         run: node scripts/render-post-audio.mjs
 
       # Related posts and projects (#417): text embeddings, made only when a page's title,
@@ -160,6 +163,8 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           WORKERS_AI_TOKEN: ${{ secrets.WORKERS_AI_TOKEN }}
+          AI_GATEWAY: ${{ vars.AI_GATEWAY }}
+          AI_GATEWAY_TOKEN: ${{ secrets.AI_GATEWAY_TOKEN }}
         run: node scripts/related.mjs
 
       # Webmentions (#457): tell the sites a new or changed post links to, if they take them
