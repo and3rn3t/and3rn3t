@@ -379,7 +379,9 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   (sent as `cf-aig-authorization`). Gateway settings (dashboard, AI > AI Gateway): logs on; rate limit about 100
   requests a minute (a reading is about one request per 1,800 characters, so a long post is around 10); caching
   optional (the scripts already skip unchanged inputs, and the embeddings go out as one batch, so a repeat is rare).
-  The zone token in `.cloudflare.env` can't read AI Gateway.
+  The zone token in `.cloudflare.env` can't read AI Gateway. To check the route without waiting for a post to change, run
+  the **AI Gateway check** workflow (`ai-gateway-check.yml`, on demand): one tiny embedding by the same route, logged in
+  the gateway with `script=check`.
 - **Status history** (#418; `worker/status-history.js`, D1 `andernet-status`, binding `STATUS_DB`, migrations in
   `migrations/status/`): each five-minute cron run rolls up at most one UTC day from Analytics Engine into `daily`
   (probes, ok, API p75/p95, CSP reports, client errors) and `daily_route`: yesterday from 00:15 UTC, otherwise the newest

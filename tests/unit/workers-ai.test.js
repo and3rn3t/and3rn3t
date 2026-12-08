@@ -3,7 +3,14 @@
  * named, else the REST API, with the same request either way.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { aiHeaders, aiRoute, aiRunUrl, aiSettings, runModel } from '../../scripts/workers-ai.mjs';
+import {
+    aiHeaders,
+    aiRoute,
+    aiRunUrl,
+    aiSettings,
+    checkRoute,
+    runModel,
+} from '../../scripts/workers-ai.mjs';
 
 const MODEL = '@cf/baai/bge-base-en-v1.5';
 const base = { CLOUDFLARE_ACCOUNT_ID: 'acc', WORKERS_AI_TOKEN: 'tok' };
@@ -111,5 +118,33 @@ describe('runModel', () => {
     it('names the route for the log line', () => {
         expect(aiRoute({ gateway: null })).toBe('straight to Workers AI');
         expect(aiRoute({ gateway: 'g' })).toBe('through AI Gateway g');
+    });
+});
+
+describe('checkRoute', () => {
+    const settingsEnv = { ...base, AI_GATEWAY: 'andernet-build' };
+
+    it('makes one tiny embedding through the gateway, tagged as a check', async () => {
+        vi.spyOn(console, 'log').mockImplementation(() => {});
+        const fetchMock = vi.fn(async () => Response.json({ result: { data: [[0.1, 0.2, 0.3]] } }));
+        const line = await checkRoute(settingsEnv, fetchMock);
+        expect(line).toBe('ok through AI Gateway andernet-build: 200, one vector of 3');
+        const [url, init] = fetchMock.mock.calls[0];
+        expect(url).toBe(
+            `https://gateway.ai.cloudflare.com/v1/acc/andernet-build/workers-ai/${MODEL}`
+        );
+        expect(JSON.parse(init.headers['cf-aig-metadata'])).toEqual({ script: 'check' });
+        expect(JSON.parse(init.body).text).toHaveLength(1);
+        vi.restoreAllMocks();
+    });
+
+    it('fails with the route and the status on an error, and without credentials', async () => {
+        const denied = vi.fn(async () =>
+            Response.json({ success: false, errors: [{ message: 'denied' }] }, { status: 401 })
+        );
+        await expect(checkRoute(settingsEnv, denied)).rejects.toThrow(
+            /through AI Gateway andernet-build: 401 .*denied/
+        );
+        await expect(checkRoute({}, denied)).rejects.toThrow(/WORKERS_AI_TOKEN/);
     });
 });
