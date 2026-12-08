@@ -67,3 +67,28 @@ test.describe('mobile navbar', () => {
         }
     });
 });
+
+// One breakpoint, no overlap (#402): the phone rules were `max-width: 768px` and the desktop ones
+// `min-width: 48rem`, so at exactly 768px both applied. Now the phone side is `width < 48rem`.
+for (const [width, phone] of [
+    [767, true],
+    [768, false],
+    [769, false],
+]) {
+    test.describe(`at ${width}px wide`, () => {
+        test.use({ viewport: { width, height: 900 } });
+
+        test(`shows ${phone ? 'the menu button' : 'the links'}, never both, with the ${phone ? 'phone' : 'desktop'} scale`, async ({
+            page,
+        }) => {
+            const button = page.locator('#mobile-menu');
+            const links = page.locator('#nav-menu a[href="#projects"]');
+            await expect(phone ? button : links).toBeVisible();
+            await expect(phone ? links : button).toBeHidden();
+            const space10 = await page.evaluate(() =>
+                getComputedStyle(document.documentElement).getPropertyValue('--space-10').trim()
+            );
+            expect(space10).toBe(phone ? '2rem' : '2.5rem');
+        });
+    });
+}

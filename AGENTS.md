@@ -144,8 +144,9 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   `<style>` in each page's `<head>` (`VIEW_TRANSITION_CSS`, see `scripts/templates/chrome.mjs`).
 - **CSS** is the design system in `styles/` (Phase 10, `docs/ROADMAP-archive.md`): `core.css` (cascade layers, tokens,
   nav, footer and primitives; every page), `article.css` (project, post and 404 pages) and `home.css` (the
-  home page, including its base: the reset, body type and the phone-sized scale). The old `styles.css` is
-  gone. Rules for `styles/`:
+  home page, including its base: the reset, body type and the phone-sized scale), followed on the home page by
+  `contact.css` and `dialogs.css` (the palette, keyboard help, dev terminal and toasts), split out of it in #402.
+  The old `styles.css` is gone. Rules for `styles/`:
   - The layer order (`scale, reset, tokens, base, components, sections, utilities`) is declared first in
     `index.html`'s `<head>`, in `scripts/templates/chrome.mjs` **and** at the top of `core.css`; keep them
     identical. Layers are ordered by first appearance, so an `@layer` that comes earlier (e.g. inline
@@ -169,7 +170,7 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
       `--border-strong`, `--accent`, `--accent-strong`, `--accent-contrast`, `--danger`, `--scrim`, each defined
       once with `light-dark()`. A hex, `rgb()` or named colour is allowed only in that token block in `core.css`,
       behind a `stylelint-disable` comment.
-    - Fixed control sizes use `rem`, because the larger spacing tokens shrink at 768px and below. Display text may
+    - Fixed control sizes use `rem`, because the larger spacing tokens shrink below 48rem (768px). Display text may
       use `clamp()` where no fluid token fits.
   - **What `pnpm lint:css` fails** (Stylelint, part of `validate`): raw px/rem/em lengths in padding, margin, gap,
     font-size and letter-spacing; raw line-height or font-weight numbers; any colour outside the token block. A raw
@@ -177,6 +178,9 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
     (`max(var(--space-4), env(...)) 12px` still fails). A value with no matching token needs
     `/* stylelint-disable-next-line declaration-property-value-disallowed-list -- reason */`; a disable that no
     longer suppresses anything also fails.
+  - **Breakpoints** are in rem, and a pair never overlaps: `(width < 48rem)` against `(min-width: 48rem)`, the same
+    for 40rem and 64rem (`main.js` matches `(min-width: 48rem)` for the menu). A `max-width` of the same value would
+    match both at exactly 768px (#402).
   - `<html data-theme>` is the theme (set before first paint); there is no `body.dark-theme` class.
   - **CSS before script** (Phase 15.11): where a CSS feature is Baseline and the effect is cosmetic, it replaces the script and
     there is no fallback, as `.reading-progress` always did. The home bar's hairline is a scroll timeline (`nav-rule` in
