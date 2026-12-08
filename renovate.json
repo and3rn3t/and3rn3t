@@ -2,5 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>and3rn3t/.github//renovate-config"],
   "minimumReleaseAge": "3 days",
-  "internalChecksFilter": "strict"
+  "internalChecksFilter": "strict",
+  "packageRules": [
+    {
+      "description": "vitest and its coverage plugin must move together (test:coverage)",
+      "matchPackageNames": ["vitest", "@vitest/*"],
+      "groupName": "vitest"
+    }
+  ]
 }

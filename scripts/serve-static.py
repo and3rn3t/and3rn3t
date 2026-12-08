@@ -1,5 +1,5 @@
 """
-The static server for local previews and the E2E tests:
+The static server for the E2E tests (playwright.config.js):
 `python3 -m http.server` with a longer listen queue.
 
 socketserver keeps 5 connections waiting by default. The home page asks
