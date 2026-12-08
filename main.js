@@ -186,10 +186,15 @@ function startFeatures(uiManager) {
     );
 }
 
-let palettePromise;
-/** Load and start the command palette (once), resolving to it. */
-function loadPalette() {
-    palettePromise ??= startOptional(
+/** `start` once it works: a load that came back empty (a dropped request) runs again next time (#530). */
+function retryable(start) {
+    let pending;
+    return () => (pending ??= start().then(feature => feature ?? (pending = undefined)));
+}
+
+/** Load and start the command palette, resolving to it. */
+const loadPalette = retryable(() =>
+    startOptional(
         'Command palette',
         () => import('./modules/command-palette.js'),
         m => {
@@ -197,14 +202,12 @@ function loadPalette() {
             appState.managers.palette = m.commandPalette;
             return m.commandPalette;
         }
-    );
-    return palettePromise;
-}
+    )
+);
 
-let keyboardHelpPromise;
-/** Load and start keyboard help (once), resolving to it. */
-function loadKeyboardHelp() {
-    keyboardHelpPromise ??= startOptional(
+/** Load and start keyboard help, resolving to it. */
+const loadKeyboardHelp = retryable(() =>
+    startOptional(
         'Keyboard help',
         () => import('./modules/keyboard-help.js'),
         m => {
@@ -212,9 +215,8 @@ function loadKeyboardHelp() {
             appState.managers.keyboardHelp = m.keyboardHelp;
             return m.keyboardHelp;
         }
-    );
-    return keyboardHelpPromise;
-}
+    )
+);
 
 // `g` then a letter jumps to a section, within this long of the `g`
 const GO_TO = { h: 'home', a: 'about', p: 'projects', c: 'contact' };
