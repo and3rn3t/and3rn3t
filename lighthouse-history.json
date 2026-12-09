@@ -2365,6 +2365,34 @@
       "lcpMs": 2491,
       "cls": 0,
       "tbtMs": 82
+    },
+    {
+      "date": "2026-12-08",
+      "runId": 47976879228,
+      "sha": "fbbb94e",
+      "workflow": "deploy-site.yml",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92,
+      "lcpMs": 731,
+      "cls": 0,
+      "tbtMs": 13
+    },
+    {
+      "date": "2026-12-08",
+      "runId": 47976879228,
+      "sha": "fbbb94e",
+      "workflow": "deploy-site.yml",
+      "formFactor": "mobile",
+      "performance": 96,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92,
+      "lcpMs": 2462,
+      "cls": 0,
+      "tbtMs": 88
     }
   ]
 }
