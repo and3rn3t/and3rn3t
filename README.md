@@ -50,11 +50,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
-### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
+### 🌐 [homehub](https://github.com/and3rn3t/homehub)
 
-> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
+> iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.
 >
-> **Tech:** Python, arm64, docker
+> **Tech:** TypeScript, arlo, cloudflare-pages
+> 🔗 [Live](https://homehub.andernet.dev)
 
 ### 🌐 [health](https://github.com/and3rn3t/health)
 
@@ -63,12 +64,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 > **Tech:** TypeScript, ai, caregiver
 > 🔗 [Live](https://health.andernet.dev)
 
-### 🌐 [homehub](https://github.com/and3rn3t/homehub)
+### 🌐 [guess](https://github.com/and3rn3t/guess)
 
-> iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.
+> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
 >
-> **Tech:** TypeScript, arlo, cloudflare-pages
-> 🔗 [Live](https://homehub.andernet.dev)
+> **Tech:** TypeScript, akinator, bayesian
+> 🔗 [Live](https://andernator.com)
 
 ### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
 
@@ -76,12 +77,11 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 >
 > **Tech:** TypeScript
 
-### 🌐 [guess](https://github.com/and3rn3t/guess)
+### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
 
-> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
+> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
 >
-> **Tech:** TypeScript, akinator, bayesian
-> 🔗 [Live](https://andernator.com)
+> **Tech:** Python, arm64, docker
 
 ### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
 

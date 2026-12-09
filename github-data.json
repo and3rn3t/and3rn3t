@@ -9,6 +9,133 @@
   },
   "repositories": [
     {
+      "id": 1093825727,
+      "name": "silas",
+      "full_name": "and3rn3t/silas",
+      "description": "Personal webpage for Silas",
+      "html_url": "https://github.com/and3rn3t/silas",
+      "homepage": "https://silas-anderson.pages.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-pages",
+        "game",
+        "javascript",
+        "playwright"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 6,
+      "pushed_at": "2026-12-09T02:24:51Z",
+      "updated_at": "2026-11-07T21:40:52Z",
+      "created_at": "2025-11-10T22:25:39Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1047182978,
+      "name": "homehub",
+      "full_name": "and3rn3t/homehub",
+      "description": "iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.",
+      "html_url": "https://github.com/and3rn3t/homehub",
+      "homepage": "https://homehub.andernet.dev",
+      "language": "TypeScript",
+      "topics": [
+        "arlo",
+        "cloudflare-pages",
+        "cloudflare-workers",
+        "dashboard",
+        "featured",
+        "home-automation",
+        "iot",
+        "mqtt",
+        "philips-hue",
+        "pwa",
+        "react",
+        "react19",
+        "smart-home",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 1,
+      "open_issues_count": 49,
+      "pushed_at": "2026-12-09T01:57:58Z",
+      "updated_at": "2026-11-10T23:01:51Z",
+      "created_at": "2025-08-29T22:05:27Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1047636691,
+      "name": "health",
+      "full_name": "and3rn3t/health",
+      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
+      "html_url": "https://github.com/and3rn3t/health",
+      "homepage": "https://health.andernet.dev",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "caregiver",
+        "cloudflare-workers",
+        "fall-detection",
+        "featured",
+        "gait-analysis",
+        "health",
+        "healthkit",
+        "lidar",
+        "react",
+        "swift",
+        "swiftui",
+        "typescript",
+        "wellness"
+      ],
+      "stargazers_count": 5,
+      "forks_count": 1,
+      "open_issues_count": 7,
+      "pushed_at": "2026-12-08T23:35:50Z",
+      "updated_at": "2026-11-10T23:01:35Z",
+      "created_at": "2025-08-30T21:38:34Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1212957728,
+      "name": "guess",
+      "full_name": "and3rn3t/guess",
+      "description": "Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.",
+      "html_url": "https://github.com/and3rn3t/guess",
+      "homepage": "https://andernator.com",
+      "language": "TypeScript",
+      "topics": [
+        "akinator",
+        "bayesian",
+        "cloudflare-d1",
+        "cloudflare-pages",
+        "cloudflare-workers",
+        "expo",
+        "featured",
+        "game",
+        "guessing-game",
+        "openai",
+        "pnpm-monorepo",
+        "pwa",
+        "react",
+        "react-native",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 4,
+      "pushed_at": "2026-12-08T07:52:34Z",
+      "updated_at": "2026-11-10T23:01:52Z",
+      "created_at": "2026-04-16T22:47:09Z",
+      "fork": false,
+      "archived": false
+    },
+    {
       "id": 390771666,
       "name": "and3rn3t",
       "full_name": "and3rn3t/and3rn3t",
@@ -30,9 +157,52 @@
       "stargazers_count": 0,
       "forks_count": 3,
       "open_issues_count": 22,
-      "pushed_at": "2026-12-08T02:50:47Z",
+      "pushed_at": "2026-12-08T05:05:52Z",
       "updated_at": "2026-12-07T02:28:22Z",
       "created_at": "2021-07-29T15:36:40Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1332356750,
+      "name": "fastlane",
+      "full_name": "and3rn3t/fastlane",
+      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
+      "html_url": "https://github.com/and3rn3t/fastlane",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "featured"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 6,
+      "pushed_at": "2026-12-08T04:07:49Z",
+      "updated_at": "2026-11-07T21:34:27Z",
+      "created_at": "2026-08-12T18:59:03Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1288624692,
+      "name": "eslint-config",
+      "full_name": "and3rn3t/eslint-config",
+      "description": "Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).",
+      "html_url": "https://github.com/and3rn3t/eslint-config",
+      "homepage": null,
+      "language": "JavaScript",
+      "topics": [
+        "eslint",
+        "react",
+        "shared-config",
+        "typescript"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 4,
+      "pushed_at": "2026-12-08T03:37:54Z",
+      "updated_at": "2026-11-07T21:40:19Z",
+      "created_at": "2026-07-03T19:42:39Z",
       "fork": false,
       "archived": false
     },
@@ -69,94 +239,6 @@
       "archived": false
     },
     {
-      "id": 1047636691,
-      "name": "health",
-      "full_name": "and3rn3t/health",
-      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
-      "html_url": "https://github.com/and3rn3t/health",
-      "homepage": "https://health.andernet.dev",
-      "language": "TypeScript",
-      "topics": [
-        "ai",
-        "caregiver",
-        "cloudflare-workers",
-        "fall-detection",
-        "featured",
-        "gait-analysis",
-        "health",
-        "healthkit",
-        "lidar",
-        "react",
-        "swift",
-        "swiftui",
-        "typescript",
-        "wellness"
-      ],
-      "stargazers_count": 5,
-      "forks_count": 1,
-      "open_issues_count": 7,
-      "pushed_at": "2026-12-07T23:35:47Z",
-      "updated_at": "2026-11-10T23:01:35Z",
-      "created_at": "2025-08-30T21:38:34Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1047182978,
-      "name": "homehub",
-      "full_name": "and3rn3t/homehub",
-      "description": "iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.",
-      "html_url": "https://github.com/and3rn3t/homehub",
-      "homepage": "https://homehub.andernet.dev",
-      "language": "TypeScript",
-      "topics": [
-        "arlo",
-        "cloudflare-pages",
-        "cloudflare-workers",
-        "dashboard",
-        "featured",
-        "home-automation",
-        "iot",
-        "mqtt",
-        "philips-hue",
-        "pwa",
-        "react",
-        "react19",
-        "smart-home",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 1,
-      "open_issues_count": 49,
-      "pushed_at": "2026-12-07T20:15:58Z",
-      "updated_at": "2026-11-10T23:01:51Z",
-      "created_at": "2025-08-29T22:05:27Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1332356750,
-      "name": "fastlane",
-      "full_name": "and3rn3t/fastlane",
-      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
-      "html_url": "https://github.com/and3rn3t/fastlane",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "featured"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 6,
-      "pushed_at": "2026-12-07T19:16:45Z",
-      "updated_at": "2026-11-07T21:34:27Z",
-      "created_at": "2026-08-12T18:59:03Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1424525098,
       "name": "apple-shortcuts-doctor",
       "full_name": "and3rn3t/apple-shortcuts-doctor",
@@ -183,65 +265,6 @@
       "pushed_at": "2026-12-07T19:10:06Z",
       "updated_at": "2026-11-07T21:40:09Z",
       "created_at": "2026-10-18T15:34:10Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1212957728,
-      "name": "guess",
-      "full_name": "and3rn3t/guess",
-      "description": "Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.",
-      "html_url": "https://github.com/and3rn3t/guess",
-      "homepage": "https://andernator.com",
-      "language": "TypeScript",
-      "topics": [
-        "akinator",
-        "bayesian",
-        "cloudflare-d1",
-        "cloudflare-pages",
-        "cloudflare-workers",
-        "expo",
-        "featured",
-        "game",
-        "guessing-game",
-        "openai",
-        "pnpm-monorepo",
-        "pwa",
-        "react",
-        "react-native",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 4,
-      "pushed_at": "2026-12-07T18:56:25Z",
-      "updated_at": "2026-11-10T23:01:52Z",
-      "created_at": "2026-04-16T22:47:09Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1288624692,
-      "name": "eslint-config",
-      "full_name": "and3rn3t/eslint-config",
-      "description": "Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).",
-      "html_url": "https://github.com/and3rn3t/eslint-config",
-      "homepage": null,
-      "language": "JavaScript",
-      "topics": [
-        "eslint",
-        "react",
-        "shared-config",
-        "typescript"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 4,
-      "pushed_at": "2026-12-07T16:59:43Z",
-      "updated_at": "2026-11-07T21:40:19Z",
-      "created_at": "2026-07-03T19:42:39Z",
       "fork": false,
       "archived": false
     },
@@ -464,29 +487,6 @@
       "pushed_at": "2026-12-04T17:26:11Z",
       "updated_at": "2026-11-10T23:01:34Z",
       "created_at": "2025-10-11T06:29:44Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1093825727,
-      "name": "silas",
-      "full_name": "and3rn3t/silas",
-      "description": "Personal webpage for Silas",
-      "html_url": "https://github.com/and3rn3t/silas",
-      "homepage": "https://silas-anderson.pages.dev",
-      "language": "JavaScript",
-      "topics": [
-        "cloudflare-pages",
-        "game",
-        "javascript",
-        "playwright"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 5,
-      "pushed_at": "2026-11-24T06:18:02Z",
-      "updated_at": "2026-11-07T21:40:52Z",
-      "created_at": "2025-11-10T22:25:39Z",
       "fork": false,
       "archived": false
     },
@@ -1283,6 +1283,785 @@
   ],
   "events": [
     {
+      "id": "29572505190",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/ai-referrals-543",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T02:48:17Z"
+    },
+    {
+      "id": "29568248198",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/vitals-by-page-537",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T01:31:55Z"
+    },
+    {
+      "id": "29566657451",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/vitals-by-page-537",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T01:50:10Z"
+    },
+    {
+      "id": "29565854650",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "test/unit-gaps",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T01:04:23Z"
+    },
+    {
+      "id": "29565683231",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "fix/palette-retry",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T00:51:04Z"
+    },
+    {
+      "id": "29565680665",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "bfd8480629e84d139b940b163458ccb5e5b73cb0",
+            "message": "Merge pull request #534 from and3rn3t/fix/palette-retry\n\nfix(palette): try a failed palette or keyboard-help load again on the next key press"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-08T00:51:03Z"
+    },
+    {
+      "id": "29565391630",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "fix/css-breakpoints",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T00:58:36Z"
+    },
+    {
+      "id": "29564379016",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "fbbb94ef428b73c17e3e12dfc75e9bead575a9e3",
+            "message": "Merge pull request #553 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-08"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-08T03:11:45Z"
+    },
+    {
+      "id": "29563773990",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "596d02416a291b2b09429cf9f833792cefc3276d",
+            "message": "Merge pull request #532 from and3rn3t/chore/lint-inline-style\n\nchore(lint): lint every page's inline CSS, colour included, and run Stylelint on commit"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-08T00:33:18Z"
+    },
+    {
+      "id": "29563306730",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "5c345c940d96a8122657f0fecef37fd8bc598c9d",
+            "message": "Merge pull request #533 from and3rn3t/chore/deps-hygiene\n\nchore(deps): drop the three overrides, pin vitest with its coverage plugin"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-08T00:39:38Z"
+    },
+    {
+      "id": "29562826307",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "docs/drift-401",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T00:23:19Z"
+    },
+    {
+      "id": "29562740798",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "chore/lint-inline-style",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T00:33:20Z"
+    },
+    {
+      "id": "29561214999",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "1af3863f7fddcc8aaa0144cc33021cd7c4e9ef6e",
+            "message": "Merge pull request #549 from and3rn3t/fix/compression-order\n\nfix(zone): compress text with gzip first, measured smallest at the edge"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-08T02:34:59Z"
+    },
+    {
+      "id": "29557855194",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "fix/trusted-types-reports",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-07T23:39:45Z"
+    },
+    {
+      "id": "29557333159",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "99d2df271399d095814eea2fb97ded6e969178e2",
+            "message": "Merge pull request #545 from and3rn3t/feat/vitals-by-page-537\n\nfeat(status): Web Vitals by kind of page, and where the LCP time goes"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-08T01:50:08Z"
+    },
+    {
+      "id": "29556686790",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "fix/trusted-types-reports",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-07T23:36:44Z"
+    },
+    {
+      "id": "29556609522",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "test/flaky-e2e",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T00:00:41Z"
+    },
+    {
+      "id": "29554341597",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "perf/hero-worker",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-07T23:15:45Z"
+    },
+    {
+      "id": "29552561534",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "f9a165c77b99dccf3bd54ca91d605b81139769ac",
+            "message": "Merge pull request #520 from and3rn3t/renovate/playwright\n\nchore(deps): update dependency @playwright/test to v1.65.2"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-07T23:16:50Z"
+    },
+    {
+      "id": "29552462528",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "b03fccec139bdeb34c622802eb3052c24aa4ca28",
+            "message": "Merge pull request #524 from and3rn3t/perf/hero-worker\n\nperf(hero): draw the field in a worker on an OffscreenCanvas"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-07T23:15:44Z"
+    },
+    {
+      "id": "29551881838",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "perf/hero-worker",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-07T22:52:59Z"
+    },
+    {
+      "id": "29548639280",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/ai-referrals-543",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T02:50:48Z"
+    },
+    {
+      "id": "29546575835",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "fix/compression-order",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T02:26:40Z"
+    },
+    {
+      "id": "29546117588",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "8c97cc337a331a9789a6a167e9dbeb7e927107af",
+            "message": "Merge pull request #548 from and3rn3t/feat/zone-waf-539\n\nfeat(zone): edge WAF rules and a POST rate limit for /api and /mcp"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-08T02:21:28Z"
+    },
+    {
+      "id": "29545512834",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/ai-gateway-538",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T02:15:12Z"
+    },
+    {
+      "id": "29543216993",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "d9e59522f22e23d60869cbd730872b2e0da9cdac",
+            "message": "Merge pull request #544 from and3rn3t/fix/analytics-beacon\n\nfix(analytics): let Cloudflare's injected beacon report from every page"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-08T01:49:33Z"
+    },
+    {
+      "id": "29538890803",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "fix/compression-order",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T02:35:00Z"
+    },
+    {
+      "id": "29538118746",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "test/modules-part2-404",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T03:10:48Z"
+    },
+    {
+      "id": "29536124259",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/ai-gateway-check",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T02:49:06Z"
+    },
+    {
+      "id": "29535863446",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "chore/zone-toggles-541",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T02:04:53Z"
+    },
+    {
+      "id": "29535708358",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "docs/drift-401",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T00:25:43Z"
+    },
+    {
+      "id": "29535442678",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "chore/zone-toggles-541",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T02:00:52Z"
+    },
+    {
+      "id": "29528151230",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "6513dd82079c8627d2b0e990262b3696eb571f72",
+            "message": "Merge pull request #515 from and3rn3t/feat/hero-mobile\n\nfeat(hero): run the WASM field on phones, at any refresh rate"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-07T03:07:58Z"
+    },
+    {
+      "id": "29526244971",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "chore/lint-inline-style",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T00:28:15Z"
+    },
+    {
+      "id": "29524614859",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "c697e624fc5bfa81ff52fb0335eb3b259a65d0cd",
+            "message": "perf(palette): fit the retry inside the start-up script budget\n\nThe first version added 1,001 bytes to main.js, which is served raw, and\npushed the at-ready scripts past the 60 KB budget (62,189 bytes). One\nretryable() wrapper now replaces both hand-written promise caches: +106\nbytes. The WebKit note stays in the PR rather than in the shipped file.\n\nRefs #530\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/fix/palette-retry"
+      },
+      "created_at": "2026-12-08T00:48:21Z"
+    },
+    {
+      "id": "29524194685",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "fix/palette-retry",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-08T00:43:39Z"
+    },
+    {
+      "id": "29523295576",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "bda057649b82275ed649205196e527be84c9ebaa",
+            "message": "Merge pull request #512 from and3rn3t/fix/history-time-range\n\nfix(status): the history roll-up's time range, which the Analytics SQL binding refused"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-07T02:14:54Z"
+    },
+    {
+      "id": "29520239313",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "test/faster-e2e",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-07T01:41:02Z"
+    },
+    {
+      "id": "29519845857",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "56f4887f0f7d80a766b5ce1155bb644779693dec",
+            "message": "chore: re-run checks (GitHub missed the last push)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/test/faster-e2e"
+      },
+      "created_at": "2026-12-07T01:36:27Z"
+    },
+    {
+      "id": "29519447670",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "20076d0ddb8b24a8c13190c84e11f39dc031054a",
+            "message": "Merge pull request #509 from and3rn3t/ci/e2e-signals\n\nci: flaky tests named in the digest, smoke checks on each preview, CI traces"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-07T01:32:07Z"
+    },
+    {
+      "id": "29518820430",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "test/faster-e2e",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-07T01:25:15Z"
+    },
+    {
+      "id": "29518585185",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "renovate/playwright",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-07T23:16:51Z"
+    },
+    {
+      "id": "29518490005",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "3b8e45e8a60668152947f4f4e659551e4c306905",
+            "message": "Merge pull request #523 from and3rn3t/renovate/agents-0.x\n\nfix(deps): update dependency agents to v0.35.0"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-07T23:16:09Z"
+    },
+    {
+      "id": "29515141244",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "renovate/agents-0.x",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-07T23:16:10Z"
+    },
+    {
+      "id": "29511676466",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/hero-field-v2",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-07T22:45:17Z"
+    },
+    {
+      "id": "29506266832",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "edb3e6c2cae1fef7e071afeeb7bcbfa29eb4dfa1",
+            "message": "test(e2e): wait for the shared hero to opt in before sending it a gust\n\nThe presence socket opens before modules/hero-share.js loads at an idle moment, so a gust or a\nrefusal sent once the socket was up could arrive with nothing listening: the gust test saw no\nnudge, and the refusal test saw the refusal lost. Wait for the page's \"share\", as the others do.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/feat/preview-deploys-421"
+      },
+      "created_at": "2026-12-06T23:06:00Z"
+    },
+    {
+      "id": "29505713594",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "ecfcad3d06b99277758dc31e678c37eb8ca64110",
+            "message": "fix(ci): a preview upload with no Version URL warns instead of failing\n\npreview_urls is a Worker setting that only `wrangler deploy` applies, so until the first deploy\nwith preview_urls = true the upload succeeds but prints no URL. Warn and skip the screenshots.\n\nRefs #421\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/feat/preview-deploys-421"
+      },
+      "created_at": "2026-12-06T22:59:58Z"
+    },
+    {
+      "id": "29505317928",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/preview-deploys-421",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-06T22:55:42Z"
+    },
+    {
+      "id": "29504190280",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "2d31f4f54aa0f771945c0ea1e23c29f28c335cc3",
+            "message": "Merge pull request #504 from and3rn3t/feat/mcp-registry-420\n\nfeat(mcp): server.json for the MCP Registry, and sessions by client (#420)"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-06T22:42:46Z"
+    },
+    {
+      "id": "22630774704",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-08",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:11:44Z"
+    },
+    {
+      "id": "22630721496",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-08",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:09:37Z"
+    },
+    {
+      "id": "22630696601",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "test(unit): keyboard-help, lab-page and currently (#404, part 2 of 3)",
+          "head": {
+            "ref": "test/modules-part2-404"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:10:45Z"
+    },
+    {
+      "id": "22630600968",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-08",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:09:37Z"
+    },
+    {
+      "id": "22630574589",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "test(unit): keyboard-help, lab-page and currently (#404, part 2 of 3)",
+          "head": {
+            "ref": "test/modules-part2-404"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:08:15Z"
+    },
+    {
+      "id": "22630491712",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "test(unit): keyboard-help, lab-page and currently (#404, part 2 of 3)",
+          "head": {
+            "ref": "test/modules-part2-404"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:08:15Z"
+    },
+    {
       "id": "29475325222",
       "type": "CreateEvent",
       "repo": {
@@ -1771,798 +2550,6 @@
         }
       },
       "created_at": "2026-12-08T02:19:02Z"
-    },
-    {
-      "id": "22626614486",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(zone): edge WAF rules and a POST rate limit for /api and /mcp",
-          "head": {
-            "ref": "feat/zone-waf-539"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:19:02Z"
-    },
-    {
-      "id": "22626614232",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(zone): edge WAF rules and a POST rate limit for /api and /mcp",
-          "head": {
-            "ref": "feat/zone-waf-539"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:19:02Z"
-    },
-    {
-      "id": "22626614219",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(zone): edge WAF rules and a POST rate limit for /api and /mcp",
-          "head": {
-            "ref": "feat/zone-waf-539"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:19:02Z"
-    },
-    {
-      "id": "22626614011",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(zone): edge WAF rules and a POST rate limit for /api and /mcp",
-          "head": {
-            "ref": "feat/zone-waf-539"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:19:02Z"
-    },
-    {
-      "id": "22626612909",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(zone): edge WAF rules and a POST rate limit for /api and /mcp",
-          "head": {
-            "ref": "feat/zone-waf-539"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:19:02Z"
-    },
-    {
-      "id": "22626298611",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(build): route build-time Workers AI calls through AI Gateway",
-          "head": {
-            "ref": "feat/ai-gateway-538"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:15:09Z"
-    },
-    {
-      "id": "22625832710",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(build): route build-time Workers AI calls through AI Gateway",
-          "head": {
-            "ref": "feat/ai-gateway-538"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:09:04Z"
-    },
-    {
-      "id": "22625809685",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(build): route build-time Workers AI calls through AI Gateway",
-          "head": {
-            "ref": "feat/ai-gateway-538"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:09:04Z"
-    },
-    {
-      "id": "22625809398",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(build): route build-time Workers AI calls through AI Gateway",
-          "head": {
-            "ref": "feat/ai-gateway-538"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:09:04Z"
-    },
-    {
-      "id": "22625809085",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(build): route build-time Workers AI calls through AI Gateway",
-          "head": {
-            "ref": "feat/ai-gateway-538"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:09:04Z"
-    },
-    {
-      "id": "22625808714",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(build): route build-time Workers AI calls through AI Gateway",
-          "head": {
-            "ref": "feat/ai-gateway-538"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:09:04Z"
-    },
-    {
-      "id": "22625806999",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(build): route build-time Workers AI calls through AI Gateway",
-          "head": {
-            "ref": "feat/ai-gateway-538"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:09:04Z"
-    },
-    {
-      "id": "22625466832",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(zone): ECH and a zstd compression rule, and the toggles left alone",
-          "head": {
-            "ref": "chore/zone-toggles-541"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:04:50Z"
-    },
-    {
-      "id": "22625466295",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T02:04:52Z"
-    },
-    {
-      "id": "22625306805",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(zone): ECH and a zstd compression rule, and the toggles left alone",
-          "head": {
-            "ref": "chore/zone-toggles-541"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:01:06Z"
-    },
-    {
-      "id": "22625152173",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(zone): ECH and a zstd compression rule, and the toggles left alone",
-          "head": {
-            "ref": "chore/zone-toggles-541"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:01:06Z"
-    },
-    {
-      "id": "22625151944",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(zone): ECH and a zstd compression rule, and the toggles left alone",
-          "head": {
-            "ref": "chore/zone-toggles-541"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:01:06Z"
-    },
-    {
-      "id": "22625151707",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(zone): ECH and a zstd compression rule, and the toggles left alone",
-          "head": {
-            "ref": "chore/zone-toggles-541"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:01:06Z"
-    },
-    {
-      "id": "22625151435",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(zone): ECH and a zstd compression rule, and the toggles left alone",
-          "head": {
-            "ref": "chore/zone-toggles-541"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:01:06Z"
-    },
-    {
-      "id": "22625150286",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(zone): ECH and a zstd compression rule, and the toggles left alone",
-          "head": {
-            "ref": "chore/zone-toggles-541"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:01:06Z"
-    },
-    {
-      "id": "29470717837",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "cb8e90b3514db12ecbeb98b18ab035729d4c969b",
-            "message": "fix(webmention): strip comments until stable; read the mentions file without an exists check\n\nCodeQL js/incomplete-multi-character-sanitization (#29) and js/file-system-race (#30).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/feat/webmention-receive-457"
-      },
-      "created_at": "2026-12-06T05:21:11Z"
-    },
-    {
-      "id": "22624210717",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(status): Web Vitals by kind of page, and where the LCP time goes",
-          "head": {
-            "ref": "feat/vitals-by-page-537"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:50:07Z"
-    },
-    {
-      "id": "22624209955",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T01:50:09Z"
-    },
-    {
-      "id": "22624174034",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(status): Web Vitals by kind of page, and where the LCP time goes",
-          "head": {
-            "ref": "feat/vitals-by-page-537"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:32:11Z"
-    },
-    {
-      "id": "22624161747",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:49:32Z"
-    },
-    {
-      "id": "22624144301",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:07Z"
-    },
-    {
-      "id": "29469956552",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/.github"
-      },
-      "payload": {
-        "ref": "chore/pin-reusable-actions",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-06T16:43:51Z"
-    },
-    {
-      "id": "29468961814",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "chore/security-followups",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-06T16:33:43Z"
-    },
-    {
-      "id": "22622654282",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(status): Web Vitals by kind of page, and where the LCP time goes",
-          "head": {
-            "ref": "feat/vitals-by-page-537"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:32:11Z"
-    },
-    {
-      "id": "22622654037",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(status): Web Vitals by kind of page, and where the LCP time goes",
-          "head": {
-            "ref": "feat/vitals-by-page-537"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:32:11Z"
-    },
-    {
-      "id": "22622653824",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(status): Web Vitals by kind of page, and where the LCP time goes",
-          "head": {
-            "ref": "feat/vitals-by-page-537"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:32:11Z"
-    },
-    {
-      "id": "22622653584",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(status): Web Vitals by kind of page, and where the LCP time goes",
-          "head": {
-            "ref": "feat/vitals-by-page-537"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:32:11Z"
-    },
-    {
-      "id": "22622653318",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(status): Web Vitals by kind of page, and where the LCP time goes",
-          "head": {
-            "ref": "feat/vitals-by-page-537"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:32:11Z"
-    },
-    {
-      "id": "22622652491",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(status): Web Vitals by kind of page, and where the LCP time goes",
-          "head": {
-            "ref": "feat/vitals-by-page-537"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:32:11Z"
-    },
-    {
-      "id": "22622062367",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:08Z"
-    },
-    {
-      "id": "22622061938",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:08Z"
-    },
-    {
-      "id": "22622061538",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:08Z"
-    },
-    {
-      "id": "22622061179",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:08Z"
-    },
-    {
-      "id": "22622061135",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:07Z"
-    },
-    {
-      "id": "22622060907",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:07Z"
-    },
-    {
-      "id": "22622060660",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:07Z"
-    },
-    {
-      "id": "22622060566",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:08Z"
-    },
-    {
-      "id": "22622060431",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:07Z"
-    },
-    {
-      "id": "22622060102",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:07Z"
-    },
-    {
-      "id": "22622059004",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(analytics): let Cloudflare's injected beacon report from every page",
-          "head": {
-            "ref": "fix/analytics-beacon"
-          }
-        }
-      },
-      "created_at": "2026-12-08T01:25:07Z"
-    },
-    {
-      "id": "29467910436",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/webmention-approval",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-06T16:23:13Z"
-    },
-    {
-      "id": "22621276562",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T01:16:13Z"
-    },
-    {
-      "id": "22621275926",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T01:16:12Z"
-    },
-    {
-      "id": "22621219361",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T01:15:35Z"
-    },
-    {
-      "id": "22621219027",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T01:15:35Z"
-    },
-    {
-      "id": "22621218715",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T01:15:35Z"
-    },
-    {
-      "id": "22621218441",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T01:15:34Z"
-    },
-    {
-      "id": "22621218211",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T01:15:34Z"
-    },
-    {
-      "id": "22621217043",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T01:15:33Z"
-    },
-    {
-      "id": "22621216802",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T01:15:33Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2576,7 +2563,7 @@
     "homehub"
   ],
   "contributions": {
-    "total": 5020,
+    "total": 5025,
     "weeks": [
       {
         "days": [
@@ -4615,11 +4602,16 @@
           },
           {
             "date": "2026-12-07",
-            "count": 76,
+            "count": 81,
             "level": 2
           },
           {
             "date": "2026-12-08",
+            "count": 0,
+            "level": 0
+          },
+          {
+            "date": "2026-12-09",
             "count": 0,
             "level": 0
           }
@@ -4629,9 +4621,9 @@
   },
   "languageBytes": {
     "TypeScript": 10091777,
-    "HTML": 9772241,
+    "HTML": 9778088,
     "Swift": 4473277,
-    "JavaScript": 3913599,
+    "JavaScript": 3933491,
     "Python": 3435069,
     "Shell": 1024319,
     "R": 618546,
@@ -4650,6 +4642,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-08T03:07:19Z",
+  "lastUpdated": "2026-12-09T03:09:08Z",
   "totalRepos": 54
 }
