@@ -2449,6 +2449,62 @@
       "lcpMs": 2434,
       "cls": 0,
       "tbtMs": 143
+    },
+    {
+      "date": "2026-12-11",
+      "runId": 48704190704,
+      "sha": "ba0c4ea",
+      "workflow": "deploy-site.yml",
+      "formFactor": "desktop",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92,
+      "lcpMs": 745,
+      "cls": 0,
+      "tbtMs": 4
+    },
+    {
+      "date": "2026-12-11",
+      "runId": 48704190704,
+      "sha": "ba0c4ea",
+      "workflow": "deploy-site.yml",
+      "formFactor": "mobile",
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92,
+      "lcpMs": 2560,
+      "cls": 0,
+      "tbtMs": 46
+    },
+    {
+      "date": "2026-12-12",
+      "runId": 48915618120,
+      "sha": "9b22f49",
+      "workflow": "deploy-site.yml",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92,
+      "lcpMs": 621,
+      "cls": 0,
+      "tbtMs": 0
+    },
+    {
+      "date": "2026-12-12",
+      "runId": 48915618120,
+      "sha": "9b22f49",
+      "workflow": "deploy-site.yml",
+      "formFactor": "mobile",
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 92,
+      "lcpMs": 2491,
+      "cls": 0,
+      "tbtMs": 115
     }
   ]
 }
