@@ -23,6 +23,8 @@ export const PUBLISHED = [
   '/github-data.json',
   '/posts-data.json',
   '/projects-data.json',
+  // The business pages' copy; what Square holds (prices, lengths, hours) is data/services.json
+  '/services-data.json',
   '/repo-health.json',
   '/lighthouse-history.json',
   // The palette's search, fetched when it first opens (#408)
@@ -30,6 +32,7 @@ export const PUBLISHED = [
   // Read by the MCP tools recent_changes and get_stack
   '/data/changelog.json',
   '/data/radar.json',
+  '/data/services.json',
   '/fonts/',
   '/icons/',
   '/images/',
@@ -43,6 +46,7 @@ export const PUBLISHED = [
   '/year/',
   '/changelog/',
   '/radar/',
+  '/services/',
   '/audio/',
 ];
 

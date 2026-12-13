@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>Everyday helpers | Andernet</title>
+    <meta name="description" content="I set up two or three helpers that run for you: a grocery list you can add to by voice, a morning plan for your day, or a daily news roundup on topics you care about." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://andernet.dev/services/everyday-helpers/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andernet" />
+    <meta property="og:url" content="https://andernet.dev/services/everyday-helpers/" />
+    <meta property="og:title" content="Everyday helpers | Andernet" />
+    <meta property="og:description" content="I set up two or three helpers that run for you: a grocery list you can add to by voice, a morning plan for your day, or a daily news roundup on topics you care about." />
+    <meta property="og:image" content="https://andernet.dev/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Everyday helpers | Andernet" />
+    <meta name="twitter:description" content="I set up two or three helpers that run for you: a grocery list you can add to by voice, a morning plan for your day, or a daily news roundup on topics you care about." />
+    <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/services.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Everyday helpers",
+  "description": "I set up two or three helpers that run for you: a grocery list you can add to by voice, a morning plan for your day, or a daily news roundup on topics you care about.",
+  "url": "https://andernet.dev/services/everyday-helpers/",
+  "provider": {
+    "@type": "ProfessionalService",
+    "@id": "https://andernet.dev/#business",
+    "name": "Andernet"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Bettendorf"
+    },
+    {
+      "@type": "City",
+      "name": "Davenport"
+    },
+    {
+      "@type": "City",
+      "name": "Moline"
+    },
+    {
+      "@type": "City",
+      "name": "Rock Island"
+    }
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "90.00",
+    "priceCurrency": "USD",
+    "url": "https://andernet.dev/services/everyday-helpers/"
+  },
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/THS4WFQCAIP7Z6EW24JD7REH",
+      "actionPlatform": "https://schema.org/DesktopWebPlatform"
+    }
+  }
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled business-nav" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/services/" class="site-nav__logo business-nav__logo">andernet</a>
+        <div class="site-nav__actions">
+          <a class="link business-nav__phone" href="tel:+15639402624">(563) 940-2624</a>
+          <a class="button button--primary business-nav__book" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article services service">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/services/">Services</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Everyday helpers</span>
+        </nav>
+
+        <header class="services-head">
+          <p class="eyebrow">AI for everyday life</p>
+          <h1 class="services-title">Everyday helpers</h1>
+          <p class="service-cost">
+            <span class="service-cost__price">$90</span>
+            <span class="service-cost__time">1½ hours</span>
+          </p>
+          <p class="services-lede">This is where AI starts earning its keep. We set up two or three helpers that quietly take little chores off your plate, every single day.</p>
+          <div class="services-actions">
+            <a class="button button--primary services-actions__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/THS4WFQCAIP7Z6EW24JD7REH">
+              Book this visit
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#arrow-right"></use></svg>
+            </a>
+            <p class="services-actions__other">
+              Or call <a class="link" href="tel:+15639402624">(563) 940-2624</a>
+              or email <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>.
+            </p>
+          </div>
+          <p class="services-note">
+            The Book buttons open my booking page on Square (squareup.com), where you pick a day and
+            a time.
+          </p>
+        </header>
+
+        <div class="service-blocks">
+          <section class="service-block">
+            <h2 class="service-block__title">Pick two or three</h2>
+            <ul class="service-block__list">
+              <li>Grocery list: say &quot;add eggs and coffee&quot; to your phone, and it lands on a list your family can see too</li>
+              <li>Morning plan: a short rundown of your day, from the weather to what&#39;s on your calendar</li>
+              <li>Daily news roundup: a quick summary each morning on topics you choose, like the Hawkeyes, gardening or local news</li>
+              <li>Meal planner: a week of dinner ideas built around what&#39;s already in your fridge, plus the shopping list to match</li>
+              <li>Reminders: birthdays, bills, trash day and anything else you&#39;d rather not keep in your head</li>
+            </ul>
+          </section>
+          <section class="service-block">
+            <h2 class="service-block__title">What we&#39;ll do</h2>
+            <ul class="service-block__list">
+              <li>Pick the helpers that would save you the most time</li>
+              <li>Build each one together, step by step, so you understand how it works</li>
+              <li>Test each one a few times until it does exactly what you want</li>
+              <li>Write down the simple words to use, so you can tweak them later on your own</li>
+            </ul>
+          </section>
+          <section class="service-block">
+            <h2 class="service-block__title">You&#39;ll leave with</h2>
+            <ul class="service-block__list">
+              <li>Two or three helpers running for you</li>
+              <li>Simple written steps for each one</li>
+            </ul>
+          </section>
+          <section class="service-block">
+            <h2 class="service-block__title">Good to know</h2>
+            <ul class="service-block__list">
+              <li>This works best if you already have an AI app set up. If not, we can start with the &quot;Get started&quot; visit.</li>
+              <li>What each helper can do depends on the app you use. I&#39;ll be upfront about what yours can and can&#39;t do.</li>
+            </ul>
+          </section>
+        </div>
+
+
+        <p class="service-rules">
+          $60 an hour, billed in 30-minute blocks. The shortest visit is 30 minutes ($30).
+          <a class="link" href="/services/#how-visits-work">How visits work</a>
+        </p>
+
+        <nav class="pager" aria-label="More services">
+          <a class="pager__link pager__link--prev" href="/services/get-started-with-an-ai-assistant/" rel="prev">
+            <span class="eyebrow">Previous service</span>
+            <span class="pager__title">Get started with an AI assistant</span>
+          </a>
+          <a class="pager__link pager__link--next" href="/services/ask-smarter-check-smarter/" rel="next">
+            <span class="eyebrow">Next service</span>
+            <span class="pager__title">Ask smarter, check smarter</span>
+          </a>
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer business-footer">
+      <div class="wrap business-footer__inner">
+        <div class="business-footer__contact">
+          <p class="business-footer__name">Andernet LLC</p>
+          <p>
+            <a class="link" href="tel:+15639402624">(563) 940-2624</a><br />
+            <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>
+          </p>
+          <p>In-home tech help in the Iowa and Illinois Quad Cities.</p>
+        </div>
+        <div class="business-footer__hours">
+          <p class="eyebrow">Hours</p>
+          <dl class="hours">
+              <div class="hours__row"><dt>Monday to Thursday</dt><dd>5 to 9 pm</dd></div>
+              <div class="hours__row"><dt>Friday</dt><dd>5 to 10 pm</dd></div>
+              <div class="hours__row"><dt>Saturday</dt><dd>10 am to 10 pm</dd></div>
+              <div class="hours__row"><dt>Sunday</dt><dd>11 am to 5 pm</dd></div>
+            </dl>
+        </div>
+        <ul class="business-footer__links">
+          <li><a class="link" href="/services/">Services and prices</a></li>
+          <li><a class="link" href="/services/#how-visits-work">How visits work</a></li>
+          <li><a class="link" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a></li>
+          <li><a class="link" href="/">Matt Anderson&rsquo;s software projects</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/services-page.js"></script>
+  </body>
+</html>

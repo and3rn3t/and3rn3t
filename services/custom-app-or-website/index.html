@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>Custom app or website: free first chat | Andernet</title>
+    <meta name="description" content="A simple website, booking page or small app made just for you. We&#39;ll talk it through first, free, then I&#39;ll give you a written quote." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://andernet.dev/services/custom-app-or-website/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andernet" />
+    <meta property="og:url" content="https://andernet.dev/services/custom-app-or-website/" />
+    <meta property="og:title" content="Custom app or website: free first chat | Andernet" />
+    <meta property="og:description" content="A simple website, booking page or small app made just for you. We&#39;ll talk it through first, free, then I&#39;ll give you a written quote." />
+    <meta property="og:image" content="https://andernet.dev/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Custom app or website: free first chat | Andernet" />
+    <meta name="twitter:description" content="A simple website, booking page or small app made just for you. We&#39;ll talk it through first, free, then I&#39;ll give you a written quote." />
+    <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/services.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Custom app or website: free first chat",
+  "description": "A simple website, booking page or small app made just for you. We'll talk it through first, free, then I'll give you a written quote.",
+  "url": "https://andernet.dev/services/custom-app-or-website/",
+  "provider": {
+    "@type": "ProfessionalService",
+    "@id": "https://andernet.dev/#business",
+    "name": "Andernet"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Bettendorf"
+    },
+    {
+      "@type": "City",
+      "name": "Davenport"
+    },
+    {
+      "@type": "City",
+      "name": "Moline"
+    },
+    {
+      "@type": "City",
+      "name": "Rock Island"
+    }
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0.00",
+    "priceCurrency": "USD",
+    "url": "https://andernet.dev/services/custom-app-or-website/"
+  },
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/YU2JHRXD3PLP5IJJ534UOO2R",
+      "actionPlatform": "https://schema.org/DesktopWebPlatform"
+    }
+  }
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled business-nav" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/services/" class="site-nav__logo business-nav__logo">andernet</a>
+        <div class="site-nav__actions">
+          <a class="link business-nav__phone" href="tel:+15639402624">(563) 940-2624</a>
+          <a class="button button--primary business-nav__book" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article services service">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/services/">Services</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Custom app or website: free first chat</span>
+        </nav>
+
+        <header class="services-head">
+          <p class="eyebrow">Bigger projects</p>
+          <h1 class="services-title">Custom app or website: free first chat</h1>
+          <p class="service-cost">
+            <span class="service-cost__price">Free</span>
+            <span class="service-cost__time">30 minutes</span>
+          </p>
+          <p class="services-lede">Have an idea for a website or a simple app? I build software, and I&#39;d love to help you bring yours to life.</p>
+          <div class="services-actions">
+            <a class="button button--primary services-actions__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/YU2JHRXD3PLP5IJJ534UOO2R">
+              Book a free chat
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#arrow-right"></use></svg>
+            </a>
+            <p class="services-actions__other">
+              Or call <a class="link" href="tel:+15639402624">(563) 940-2624</a>
+              or email <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>.
+            </p>
+          </div>
+          <p class="services-note">
+            The Book buttons open my booking page on Square (squareup.com), where you pick a day and
+            a time.
+          </p>
+        </header>
+
+        <div class="service-blocks">
+          <section class="service-block">
+            <h2 class="service-block__title">How it works</h2>
+            <ul class="service-block__list">
+              <li>We start with a conversation: what you need, who it&#39;s for and what you&#39;d like to spend</li>
+              <li>I send you a written quote with what&#39;s included, the timeline and the price</li>
+              <li>I build it in stages and check in with you along the way, so there are no surprises</li>
+              <li>Once it&#39;s live, I can help with updates and changes as we agree</li>
+            </ul>
+          </section>
+          <section class="service-block">
+            <h2 class="service-block__title">Things I can build</h2>
+            <ul class="service-block__list">
+              <li>A simple website for a small business, club or church</li>
+              <li>An online booking or sign-up page</li>
+              <li>A small app for something you do over and over, like a family recipe book or a club roster</li>
+            </ul>
+          </section>
+        </div>
+
+
+        <nav class="pager" aria-label="More services">
+          <a class="pager__link pager__link--prev" href="/services/anything-else/" rel="prev">
+            <span class="eyebrow">Previous service</span>
+            <span class="pager__title">Anything else</span>
+          </a>
+          <span></span>
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer business-footer">
+      <div class="wrap business-footer__inner">
+        <div class="business-footer__contact">
+          <p class="business-footer__name">Andernet LLC</p>
+          <p>
+            <a class="link" href="tel:+15639402624">(563) 940-2624</a><br />
+            <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>
+          </p>
+          <p>In-home tech help in the Iowa and Illinois Quad Cities.</p>
+        </div>
+        <div class="business-footer__hours">
+          <p class="eyebrow">Hours</p>
+          <dl class="hours">
+              <div class="hours__row"><dt>Monday to Thursday</dt><dd>5 to 9 pm</dd></div>
+              <div class="hours__row"><dt>Friday</dt><dd>5 to 10 pm</dd></div>
+              <div class="hours__row"><dt>Saturday</dt><dd>10 am to 10 pm</dd></div>
+              <div class="hours__row"><dt>Sunday</dt><dd>11 am to 5 pm</dd></div>
+            </dl>
+        </div>
+        <ul class="business-footer__links">
+          <li><a class="link" href="/services/">Services and prices</a></li>
+          <li><a class="link" href="/services/#how-visits-work">How visits work</a></li>
+          <li><a class="link" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a></li>
+          <li><a class="link" href="/">Matt Anderson&rsquo;s software projects</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/services-page.js"></script>
+  </body>
+</html>

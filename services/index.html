@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>Services and prices | Andernet</title>
+    <meta name="description" content="Patient, friendly tech help in the IA/IL Quad Cities: phones, computers, AI setup and custom software. Every visit, what it includes and what it costs." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://andernet.dev/services/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andernet" />
+    <meta property="og:url" content="https://andernet.dev/services/" />
+    <meta property="og:title" content="Services and prices | Andernet" />
+    <meta property="og:description" content="Patient, friendly tech help in the IA/IL Quad Cities: phones, computers, AI setup and custom software. Every visit, what it includes and what it costs." />
+    <meta property="og:image" content="https://andernet.dev/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Services and prices | Andernet" />
+    <meta name="twitter:description" content="Patient, friendly tech help in the IA/IL Quad Cities: phones, computers, AI setup and custom software. Every visit, what it includes and what it costs." />
+    <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/services.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://andernet.dev/#business",
+  "name": "Andernet",
+  "legalName": "Andernet LLC",
+  "description": "Patient, friendly tech help in the IA/IL Quad Cities: phones, computers, AI setup and custom software.",
+  "url": "https://andernet.dev/services/",
+  "telephone": "+15639402624",
+  "email": "matt@andernet.dev",
+  "founder": {
+    "@type": "Person",
+    "name": "Matt Anderson"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Bettendorf"
+    },
+    {
+      "@type": "City",
+      "name": "Davenport"
+    },
+    {
+      "@type": "City",
+      "name": "Moline"
+    },
+    {
+      "@type": "City",
+      "name": "Rock Island"
+    }
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "opens": "17:00",
+      "closes": "21:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Friday"
+      ],
+      "opens": "17:00",
+      "closes": "22:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "22:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Sunday"
+      ],
+      "opens": "11:00",
+      "closes": "17:00"
+    }
+  ],
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://squareup.com/appointments/book/LXC10NRCCM80H",
+      "actionPlatform": "https://schema.org/DesktopWebPlatform"
+    }
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "price": "60.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/get-started-with-an-ai-assistant/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Get started with an AI assistant",
+          "description": "We pick the right app and plan for you, sign up together and try it out. You'll leave knowing how to ask it things."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "90.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/everyday-helpers/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Everyday helpers",
+          "description": "I set up two or three helpers that run for you: a grocery list you can add to by voice, a morning plan for your day, or a daily news roundup on topics you care about."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "60.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/ask-smarter-check-smarter/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Ask smarter, check smarter",
+          "description": "Use AI to compare products, plan a trip or sum up a long article, and learn the easy ways to double-check its answers."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "30.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/ai-tune-up/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AI tune-up",
+          "description": "Adjust what we set up, fix what's not working or add one new helper."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "90.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/iphone-made-easy/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "iPhone made easy",
+          "description": "Bigger text, a simpler home screen, a louder ringer, family on speed dial and emergency contacts on your lock screen. Booked for 1½ hours; if we finish early, you pay less."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "90.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/new-phone-move-in/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "New phone move-in",
+          "description": "Move your contacts, photos, texts and apps from your old phone to your new one, then set it up the way you like. Booked for 1½ hours; if we finish early, you pay less."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "90.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/password-manager-setup/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Password manager setup",
+          "description": "A password manager is a safe for your logins. I set it up and we move in your most-used accounts. You type every password yourself."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "60.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/scam-and-safety-check-up/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Scam and safety check-up",
+          "description": "Learn to spot scam calls, texts and emails, and turn on two-step sign-in (a second lock that sends you a code) for your most important accounts."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "60.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/photos-and-backup/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Photos and backup",
+          "description": "Make sure your photos and contacts are saved safely in iCloud, Apple's online storage, and share albums with family."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "60.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/tech-check-up/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Tech check-up",
+          "description": "I look over your phone, tablet or computer, fix the little annoyances and give you a short list of what's worth doing next."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "30.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/anything-else/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Anything else",
+          "description": "Printer acting up? Email confusing? Bring your list and we'll work through it together. $30 per half hour; book more time if you need it."
+        }
+      },
+      {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "USD",
+        "url": "https://andernet.dev/services/custom-app-or-website/",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Custom app or website: free first chat",
+          "description": "A simple website, booking page or small app made just for you. We'll talk it through first, free, then I'll give you a written quote."
+        }
+      }
+    ]
+  }
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled business-nav" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/services/" class="site-nav__logo business-nav__logo">andernet</a>
+        <div class="site-nav__actions">
+          <a class="link business-nav__phone" href="tel:+15639402624">(563) 940-2624</a>
+          <a class="button button--primary business-nav__book" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article services services-index">
+      <div class="wrap">
+        <header class="services-head">
+          <p class="eyebrow">Tech help · Quad Cities</p>
+          <h1 class="services-title">Services and prices</h1>
+          <p class="services-lede">Hi, I&#39;m Matt! I help folks get more out of their phones, computers and AI apps, in person and at your own pace. No jargon, no rush, and no question is too small.</p>
+          <div class="services-actions">
+            <a class="button button--primary services-actions__book" href="https://squareup.com/appointments/book/LXC10NRCCM80H">
+              Book a visit
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#arrow-right"></use></svg>
+            </a>
+            <p class="services-actions__other">
+              Or call <a class="link" href="tel:+15639402624">(563) 940-2624</a>
+              or email <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>.
+            </p>
+          </div>
+          <p class="services-note">
+            The Book buttons open my booking page on Square (squareup.com), where you pick a day and
+            a time.
+          </p>
+        </header>
+
+        <section class="class-card" aria-labelledby="class-title">
+          <p class="eyebrow">Free &middot; About 1 hour</p>
+          <h2 class="class-card__title" id="class-title">
+            <a href="/services/free-class/">Free monthly class: Put AI to work on your everyday tasks</a>
+          </h2>
+          <p class="class-card__summary">A relaxed group class at a local library. See what AI apps can do for grocery lists, planning your day and keeping up with the news. Call or email me for the next date.</p>
+        </section>
+
+        <section class="service-group" aria-labelledby="group-ai">
+          <h2 class="services-section-title" id="group-ai">AI for everyday life</h2>
+          <p class="service-group__summary">AI apps (programs you can talk or type to, and they answer like a helpful friend) can take small chores off your plate.</p>
+          <ul class="service-list">
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/get-started-with-an-ai-assistant/">Get started with an AI assistant</a></h3>
+                <p class="service-row__summary">We pick the right app and plan for you, sign up together and try it out. You&#39;ll leave knowing how to ask it things.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$60</span>
+                <span class="service-row__time">1 hour</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/HWSQIE6Y5M7UJ52NCRQP5RZL">
+                Book<span class="sr-only">: Get started with an AI assistant</span>
+              </a>
+            </li>
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/everyday-helpers/">Everyday helpers</a></h3>
+                <p class="service-row__summary">I set up two or three helpers that run for you: a grocery list you can add to by voice, a morning plan for your day, or a daily news roundup on topics you care about.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$90</span>
+                <span class="service-row__time">1½ hours</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/THS4WFQCAIP7Z6EW24JD7REH">
+                Book<span class="sr-only">: Everyday helpers</span>
+              </a>
+            </li>
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/ask-smarter-check-smarter/">Ask smarter, check smarter</a></h3>
+                <p class="service-row__summary">Use AI to compare products, plan a trip or sum up a long article, and learn the easy ways to double-check its answers.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$60</span>
+                <span class="service-row__time">1 hour</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/7RULTYAZGK5FKDLQHTQO6UJC">
+                Book<span class="sr-only">: Ask smarter, check smarter</span>
+              </a>
+            </li>
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/ai-tune-up/">AI tune-up</a></h3>
+                <p class="service-row__summary">Adjust what we set up, fix what&#39;s not working or add one new helper.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$30</span>
+                <span class="service-row__time">30 minutes</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/3NK7YGHLZVDVBTPN2O4RE3D4">
+                Book<span class="sr-only">: AI tune-up</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="service-group" aria-labelledby="group-devices">
+          <h2 class="services-section-title" id="group-devices">Phones and everyday tech</h2>
+          <p class="service-group__summary">Make the devices you already own simpler, safer and easier to read.</p>
+          <ul class="service-list">
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/iphone-made-easy/">iPhone made easy</a></h3>
+                <p class="service-row__summary">Bigger text, a simpler home screen, a louder ringer, family on speed dial and emergency contacts on your lock screen. Booked for 1½ hours; if we finish early, you pay less.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$90</span>
+                <span class="service-row__time">1½ hours</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/EJOUANBCK2RQ7LTCJGT3IEI7">
+                Book<span class="sr-only">: iPhone made easy</span>
+              </a>
+            </li>
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/new-phone-move-in/">New phone move-in</a></h3>
+                <p class="service-row__summary">Move your contacts, photos, texts and apps from your old phone to your new one, then set it up the way you like. Booked for 1½ hours; if we finish early, you pay less.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$90</span>
+                <span class="service-row__time">1½ hours</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/BCRFTTSK2ZBUT24XBMKKQFF4">
+                Book<span class="sr-only">: New phone move-in</span>
+              </a>
+            </li>
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/password-manager-setup/">Password manager setup</a></h3>
+                <p class="service-row__summary">A password manager is a safe for your logins. I set it up and we move in your most-used accounts. You type every password yourself.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$90</span>
+                <span class="service-row__time">1½ hours</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/ZLQI25D2NNM2TFZTJRNZ7Z2H">
+                Book<span class="sr-only">: Password manager setup</span>
+              </a>
+            </li>
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/scam-and-safety-check-up/">Scam and safety check-up</a></h3>
+                <p class="service-row__summary">Learn to spot scam calls, texts and emails, and turn on two-step sign-in (a second lock that sends you a code) for your most important accounts.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$60</span>
+                <span class="service-row__time">1 hour</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/QTHLCLGICKC7YQ3XGAGL4CSE">
+                Book<span class="sr-only">: Scam and safety check-up</span>
+              </a>
+            </li>
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/photos-and-backup/">Photos and backup</a></h3>
+                <p class="service-row__summary">Make sure your photos and contacts are saved safely in iCloud, Apple&#39;s online storage, and share albums with family.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$60</span>
+                <span class="service-row__time">1 hour</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/UJ4F3WYPHIE72UZL7VZUJM4N">
+                Book<span class="sr-only">: Photos and backup</span>
+              </a>
+            </li>
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/tech-check-up/">Tech check-up</a></h3>
+                <p class="service-row__summary">I look over your phone, tablet or computer, fix the little annoyances and give you a short list of what&#39;s worth doing next.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$60</span>
+                <span class="service-row__time">1 hour</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/3PHQQWPB7TDQFMJT6MUDAAOI">
+                Book<span class="sr-only">: Tech check-up</span>
+              </a>
+            </li>
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/anything-else/">Anything else</a></h3>
+                <p class="service-row__summary">Printer acting up? Email confusing? Bring your list and we&#39;ll work through it together. $30 per half hour; book more time if you need it.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">$30</span>
+                <span class="service-row__time">30 minutes</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/4EWNSQX5BSDHNL4LSBXMSAX7">
+                Book<span class="sr-only">: Anything else</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="service-group" aria-labelledby="group-projects">
+          <h2 class="services-section-title" id="group-projects">Bigger projects</h2>
+          <p class="service-group__summary">For small businesses, clubs and families who want something built.</p>
+          <ul class="service-list">
+            <li class="service-row">
+              <div class="service-row__text">
+                <h3 class="service-row__name"><a href="/services/custom-app-or-website/">Custom app or website: free first chat</a></h3>
+                <p class="service-row__summary">A simple website, booking page or small app made just for you. We&#39;ll talk it through first, free, then I&#39;ll give you a written quote.</p>
+              </div>
+              <p class="service-row__cost">
+                <span class="service-row__price">Free</span>
+                <span class="service-row__time">30 minutes</span>
+              </p>
+              <a class="button service-row__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/YU2JHRXD3PLP5IJJ534UOO2R">
+                Book<span class="sr-only">: Custom app or website: free first chat</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="visits" id="how-visits-work" aria-labelledby="visits-title">
+          <h2 class="services-section-title" id="visits-title">How visits work</h2>
+          <ul class="visits__list">
+            <li><strong>$60 an hour,</strong> billed in 30-minute blocks. The shortest visit is 30 minutes ($30).</li>
+            <li><strong>Times are estimates.</strong> If we finish early, you pay less. I&#39;ll check with you before going past the estimate.</li>
+            <li><strong>Pay at the end of the visit</strong> by card, through Square.</li>
+            <li><strong>Your passwords stay yours.</strong> You type your own passwords and payment info. I never write them down.</li>
+            <li><strong>App costs are separate.</strong> Any app or plan you choose is paid to that company, not to me.</li>
+            <li><strong>Need to cancel?</strong> Please let me know 24 hours ahead. Late cancellations may be charged $30.</li>
+          </ul>
+        </section>
+
+        <section class="where" aria-labelledby="where-title">
+          <h2 class="services-section-title" id="where-title">Where and when</h2>
+          <p class="where__area">
+            I come to you, anywhere in the Iowa and Illinois Quad Cities: Bettendorf, Davenport, Moline and Rock Island, and the towns
+            around them.
+          </p>
+          <dl class="hours">
+              <div class="hours__row"><dt>Monday to Thursday</dt><dd>5 to 9 pm</dd></div>
+              <div class="hours__row"><dt>Friday</dt><dd>5 to 10 pm</dd></div>
+              <div class="hours__row"><dt>Saturday</dt><dd>10 am to 10 pm</dd></div>
+              <div class="hours__row"><dt>Sunday</dt><dd>11 am to 5 pm</dd></div>
+            </dl>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer business-footer">
+      <div class="wrap business-footer__inner">
+        <div class="business-footer__contact">
+          <p class="business-footer__name">Andernet LLC</p>
+          <p>
+            <a class="link" href="tel:+15639402624">(563) 940-2624</a><br />
+            <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>
+          </p>
+          <p>In-home tech help in the Iowa and Illinois Quad Cities.</p>
+        </div>
+        <div class="business-footer__hours">
+          <p class="eyebrow">Hours</p>
+          <dl class="hours">
+              <div class="hours__row"><dt>Monday to Thursday</dt><dd>5 to 9 pm</dd></div>
+              <div class="hours__row"><dt>Friday</dt><dd>5 to 10 pm</dd></div>
+              <div class="hours__row"><dt>Saturday</dt><dd>10 am to 10 pm</dd></div>
+              <div class="hours__row"><dt>Sunday</dt><dd>11 am to 5 pm</dd></div>
+            </dl>
+        </div>
+        <ul class="business-footer__links">
+          <li><a class="link" href="/services/">Services and prices</a></li>
+          <li><a class="link" href="/services/#how-visits-work">How visits work</a></li>
+          <li><a class="link" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a></li>
+          <li><a class="link" href="/">Matt Anderson&rsquo;s software projects</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/services-page.js"></script>
+  </body>
+</html>
