@@ -48,6 +48,12 @@ import { renderYearPage } from './templates/year-page.mjs';
 import { renderChangelogFeed, renderChangelogPage } from './templates/changelog-page.mjs';
 import { renderPodcastFeed } from './templates/podcast.mjs';
 import { renderRadarPage } from './templates/radar-page.mjs';
+import {
+  renderClassPage,
+  renderServicePage,
+  renderServicesPage,
+} from './templates/services-page.mjs';
+import { servicesView } from '../modules/utils/services.js';
 import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
 import { relatedLinks } from './templates/related.mjs';
 import { buildSearchIndex } from './search-index.mjs';
@@ -161,6 +167,27 @@ console.log('  wrote lab/index.html');
   mkdirSync(join(ROOT, 'radar'), { recursive: true });
   writeFileSync(join(ROOT, 'radar', 'index.html'), renderRadarPage(radar));
   console.log(`  wrote radar/ (${radar.blips.length} entries)`);
+}
+
+// ── services/ (data/services.json from Square, services-data.json written here) ─────────────
+{
+  const read = file => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
+  const view = servicesView(read('data/services.json'), read('services-data.json'));
+  const dir = join(ROOT, 'services');
+  // Start clean, so a service that left Square leaves no page behind
+  rmSync(dir, { recursive: true, force: true });
+  const write = (path, html) => {
+    mkdirSync(join(ROOT, path), { recursive: true });
+    writeFileSync(join(ROOT, path, 'index.html'), html);
+  };
+  write('services', renderServicesPage(view));
+  write(view.freeClass.path, renderClassPage(view));
+  for (const service of view.services) write(service.path, renderServicePage(view, service));
+  console.log(`  wrote services/ (${view.services.length} services and the free class)`);
+  if (view.unwritten.length)
+    console.warn(`  services with no write-up: ${view.unwritten.join(', ')}`);
+  if (view.unsold.length)
+    console.warn(`  write-ups Square no longer sells: ${view.unsold.join(', ')}`);
 }
 
 // ── feed.xml ─────────────────────────────────────────────────────────────────

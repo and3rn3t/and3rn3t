@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>New phone move-in | Andernet</title>
+    <meta name="description" content="Move your contacts, photos, texts and apps from your old phone to your new one, then set it up the way you like. Booked for 1½ hours; if we finish early, you pay less." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://andernet.dev/services/new-phone-move-in/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andernet" />
+    <meta property="og:url" content="https://andernet.dev/services/new-phone-move-in/" />
+    <meta property="og:title" content="New phone move-in | Andernet" />
+    <meta property="og:description" content="Move your contacts, photos, texts and apps from your old phone to your new one, then set it up the way you like. Booked for 1½ hours; if we finish early, you pay less." />
+    <meta property="og:image" content="https://andernet.dev/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="New phone move-in | Andernet" />
+    <meta name="twitter:description" content="Move your contacts, photos, texts and apps from your old phone to your new one, then set it up the way you like. Booked for 1½ hours; if we finish early, you pay less." />
+    <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/services.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "New phone move-in",
+  "description": "Move your contacts, photos, texts and apps from your old phone to your new one, then set it up the way you like. Booked for 1½ hours; if we finish early, you pay less.",
+  "url": "https://andernet.dev/services/new-phone-move-in/",
+  "provider": {
+    "@type": "ProfessionalService",
+    "@id": "https://andernet.dev/#business",
+    "name": "Andernet"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Bettendorf"
+    },
+    {
+      "@type": "City",
+      "name": "Davenport"
+    },
+    {
+      "@type": "City",
+      "name": "Moline"
+    },
+    {
+      "@type": "City",
+      "name": "Rock Island"
+    }
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "90.00",
+    "priceCurrency": "USD",
+    "url": "https://andernet.dev/services/new-phone-move-in/"
+  },
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/BCRFTTSK2ZBUT24XBMKKQFF4",
+      "actionPlatform": "https://schema.org/DesktopWebPlatform"
+    }
+  }
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled business-nav" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/services/" class="site-nav__logo business-nav__logo">andernet</a>
+        <div class="site-nav__actions">
+          <a class="link business-nav__phone" href="tel:+15639402624">(563) 940-2624</a>
+          <a class="button button--primary business-nav__book" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article services service">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/services/">Services</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">New phone move-in</span>
+        </nav>
+
+        <header class="services-head">
+          <p class="eyebrow">Phones and everyday tech</p>
+          <h1 class="services-title">New phone move-in</h1>
+          <p class="service-cost">
+            <span class="service-cost__price">$90</span>
+            <span class="service-cost__time">1½ hours</span>
+          </p>
+          <p class="services-lede">New phone, same you. I&#39;ll move everything over from your old phone, so your new one feels familiar on day one.</p>
+          <div class="services-actions">
+            <a class="button button--primary services-actions__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/BCRFTTSK2ZBUT24XBMKKQFF4">
+              Book this visit
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#arrow-right"></use></svg>
+            </a>
+            <p class="services-actions__other">
+              Or call <a class="link" href="tel:+15639402624">(563) 940-2624</a>
+              or email <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>.
+            </p>
+          </div>
+          <p class="services-note">
+            The Book buttons open my booking page on Square (squareup.com), where you pick a day and
+            a time.
+          </p>
+        </header>
+
+        <div class="service-blocks">
+          <section class="service-block">
+            <h2 class="service-block__title">What we&#39;ll do</h2>
+            <ul class="service-block__list">
+              <li>Back up your old phone first, just in case</li>
+              <li>Move your contacts, photos, texts and apps to the new phone</li>
+              <li>Sign back in to your apps. You type the passwords, and I keep things moving.</li>
+              <li>Set up Face ID or Touch ID, the face or fingerprint unlock</li>
+              <li>Make sure calls, texts and voicemail all work</li>
+              <li>Set up the new phone with the settings you like, including any from &quot;iPhone made easy&quot;</li>
+              <li>If you&#39;d like, erase the old phone safely so you can sell, trade in or recycle it</li>
+            </ul>
+          </section>
+          <section class="service-block">
+            <h2 class="service-block__title">You&#39;ll leave with</h2>
+            <ul class="service-block__list">
+              <li>A new phone with everything right where you expect it</li>
+              <li>An old phone that&#39;s either safely wiped or kept as a spare</li>
+            </ul>
+          </section>
+          <section class="service-block">
+            <h2 class="service-block__title">Before I come</h2>
+            <ul class="service-block__list">
+              <li>Charge both phones</li>
+              <li>Know your Apple ID password</li>
+              <li>Switching phone companies? Have that account info handy too.</li>
+            </ul>
+          </section>
+          <section class="service-block">
+            <h2 class="service-block__title">Good to know</h2>
+            <ul class="service-block__list">
+              <li>Moving from an Android phone to an iPhone? That works too. It may take closer to the full hour and a half.</li>
+            </ul>
+          </section>
+        </div>
+
+
+        <p class="service-rules">
+          $60 an hour, billed in 30-minute blocks. The shortest visit is 30 minutes ($30).
+          <a class="link" href="/services/#how-visits-work">How visits work</a>
+        </p>
+
+        <nav class="pager" aria-label="More services">
+          <a class="pager__link pager__link--prev" href="/services/iphone-made-easy/" rel="prev">
+            <span class="eyebrow">Previous service</span>
+            <span class="pager__title">iPhone made easy</span>
+          </a>
+          <a class="pager__link pager__link--next" href="/services/password-manager-setup/" rel="next">
+            <span class="eyebrow">Next service</span>
+            <span class="pager__title">Password manager setup</span>
+          </a>
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer business-footer">
+      <div class="wrap business-footer__inner">
+        <div class="business-footer__contact">
+          <p class="business-footer__name">Andernet LLC</p>
+          <p>
+            <a class="link" href="tel:+15639402624">(563) 940-2624</a><br />
+            <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>
+          </p>
+          <p>In-home tech help in the Iowa and Illinois Quad Cities.</p>
+        </div>
+        <div class="business-footer__hours">
+          <p class="eyebrow">Hours</p>
+          <dl class="hours">
+              <div class="hours__row"><dt>Monday to Thursday</dt><dd>5 to 9 pm</dd></div>
+              <div class="hours__row"><dt>Friday</dt><dd>5 to 10 pm</dd></div>
+              <div class="hours__row"><dt>Saturday</dt><dd>10 am to 10 pm</dd></div>
+              <div class="hours__row"><dt>Sunday</dt><dd>11 am to 5 pm</dd></div>
+            </dl>
+        </div>
+        <ul class="business-footer__links">
+          <li><a class="link" href="/services/">Services and prices</a></li>
+          <li><a class="link" href="/services/#how-visits-work">How visits work</a></li>
+          <li><a class="link" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a></li>
+          <li><a class="link" href="/">Matt Anderson&rsquo;s software projects</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/services-page.js"></script>
+  </body>
+</html>

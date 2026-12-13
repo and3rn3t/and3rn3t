@@ -1,0 +1,146 @@
+{
+  "asOf": "2026-12-13",
+  "location": {
+    "id": "LXC10NRCCM80H",
+    "name": "Andernet LLC",
+    "timezone": "America/Chicago",
+    "phone": "+15639402624",
+    "email": "matt@andernet.dev",
+    "description": "Patient, friendly tech help in the IA/IL Quad Cities: phones, computers, AI setup and custom software.",
+    "hours": [
+      {
+        "day": "SUN",
+        "opens": "11:00",
+        "closes": "17:00"
+      },
+      {
+        "day": "MON",
+        "opens": "17:00",
+        "closes": "21:00"
+      },
+      {
+        "day": "TUE",
+        "opens": "17:00",
+        "closes": "21:00"
+      },
+      {
+        "day": "WED",
+        "opens": "17:00",
+        "closes": "21:00"
+      },
+      {
+        "day": "THU",
+        "opens": "17:00",
+        "closes": "21:00"
+      },
+      {
+        "day": "FRI",
+        "opens": "17:00",
+        "closes": "22:00"
+      },
+      {
+        "day": "SAT",
+        "opens": "10:00",
+        "closes": "22:00"
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "HWSQIE6Y5M7UJ52NCRQP5RZL",
+      "variationId": "ION6REXAOCA27ZJY2KTHNWJK",
+      "name": "Get started with an AI assistant",
+      "description": "We pick the right app and plan for you, sign up together and try it out. You'll leave knowing how to ask it things.",
+      "priceCents": 6000,
+      "durationMinutes": 60
+    },
+    {
+      "id": "THS4WFQCAIP7Z6EW24JD7REH",
+      "variationId": "H3YXA3CLNCO6YROC3VEKVWEY",
+      "name": "Everyday helpers",
+      "description": "I set up two or three helpers that run for you: a grocery list you can add to by voice, a morning plan for your day, or a daily news roundup on topics you care about.",
+      "priceCents": 9000,
+      "durationMinutes": 90
+    },
+    {
+      "id": "7RULTYAZGK5FKDLQHTQO6UJC",
+      "variationId": "2DL4VKQ2QSRWHW5CDMPASV2I",
+      "name": "Ask smarter, check smarter",
+      "description": "Use AI to compare products, plan a trip or sum up a long article, and learn the easy ways to double-check its answers.",
+      "priceCents": 6000,
+      "durationMinutes": 60
+    },
+    {
+      "id": "3NK7YGHLZVDVBTPN2O4RE3D4",
+      "variationId": "365R67BHYTPZKZM2442UAQT3",
+      "name": "AI tune-up",
+      "description": "Adjust what we set up, fix what's not working or add one new helper.",
+      "priceCents": 3000,
+      "durationMinutes": 30
+    },
+    {
+      "id": "EJOUANBCK2RQ7LTCJGT3IEI7",
+      "variationId": "ZMB6ESJFVCLVXXCP4JWPL7AK",
+      "name": "iPhone made easy",
+      "description": "Bigger text, a simpler home screen, a louder ringer, family on speed dial and emergency contacts on your lock screen. Booked for 1½ hours; if we finish early, you pay less.",
+      "priceCents": 9000,
+      "durationMinutes": 90
+    },
+    {
+      "id": "BCRFTTSK2ZBUT24XBMKKQFF4",
+      "variationId": "BK4YRFZYG7XK3WFXQD7HKBSN",
+      "name": "New phone move-in",
+      "description": "Move your contacts, photos, texts and apps from your old phone to your new one, then set it up the way you like. Booked for 1½ hours; if we finish early, you pay less.",
+      "priceCents": 9000,
+      "durationMinutes": 90
+    },
+    {
+      "id": "ZLQI25D2NNM2TFZTJRNZ7Z2H",
+      "variationId": "2CDUYX6QEUJBFKWN5O6TAFVJ",
+      "name": "Password manager setup",
+      "description": "A password manager is a safe for your logins. I set it up and we move in your most-used accounts. You type every password yourself.",
+      "priceCents": 9000,
+      "durationMinutes": 90
+    },
+    {
+      "id": "QTHLCLGICKC7YQ3XGAGL4CSE",
+      "variationId": "UEMU5ZW2LVGY5INRMXRA44RZ",
+      "name": "Scam and safety check-up",
+      "description": "Learn to spot scam calls, texts and emails, and turn on two-step sign-in (a second lock that sends you a code) for your most important accounts.",
+      "priceCents": 6000,
+      "durationMinutes": 60
+    },
+    {
+      "id": "UJ4F3WYPHIE72UZL7VZUJM4N",
+      "variationId": "RFJ3QN6CLYUJV2QSJ2HCEPE4",
+      "name": "Photos and backup",
+      "description": "Make sure your photos and contacts are saved safely in iCloud, Apple's online storage, and share albums with family.",
+      "priceCents": 6000,
+      "durationMinutes": 60
+    },
+    {
+      "id": "3PHQQWPB7TDQFMJT6MUDAAOI",
+      "variationId": "3VBAVEY52HCL652J6AXHLFHF",
+      "name": "Tech check-up",
+      "description": "I look over your phone, tablet or computer, fix the little annoyances and give you a short list of what's worth doing next.",
+      "priceCents": 6000,
+      "durationMinutes": 60
+    },
+    {
+      "id": "4EWNSQX5BSDHNL4LSBXMSAX7",
+      "variationId": "N5W53YNGKEUFGRWJVTPCEHPH",
+      "name": "Anything else",
+      "description": "Printer acting up? Email confusing? Bring your list and we'll work through it together. $30 per half hour; book more time if you need it.",
+      "priceCents": 3000,
+      "durationMinutes": 30
+    },
+    {
+      "id": "YU2JHRXD3PLP5IJJ534UOO2R",
+      "variationId": "4WKDUZSNYMQGHNY6VCF2AIOU",
+      "name": "Custom app or website: free first chat",
+      "description": "A simple website, booking page or small app made just for you. We'll talk it through first, free, then I'll give you a written quote.",
+      "priceCents": 0,
+      "durationMinutes": 30
+    }
+  ]
+}

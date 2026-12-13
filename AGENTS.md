@@ -364,6 +364,22 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   and registers five tools (search, list and open projects, set the theme, draft a contact message). Other browsers are
   never sent it (`tests/e2e/webmcp.spec.js` asserts that). The contact tool fills the form and **never submits**, and
   never touches the honeypot field; its limits are tested against the form's own attributes in `index.html`.
+- **Business pages** (`/services/`, one page per service, `/services/free-class/`; `scripts/templates/services-page.mjs`,
+  `styles/services.css`, `modules/utils/services.js`): Andernet LLC's services, for clients rather than developers, so
+  the text is a step larger, the phone number and a Book button are always in view, and the only script is the theme
+  toggle. Two files are joined by Square's item id (`servicesView`):
+  - `data/services.json` is what Square holds: each service's name, description, price and length, and the hours, phone
+    and email. **A price changes in Square, never here.** It was read from Square by hand on 2026-12-13; a sync from the
+    Worker replaces that. It must never hold the street address or coordinates of the Square location (a visit is at
+    the client's home; the pages give a service area), and a unit test fails if it does.
+  - `services-data.json` is written here: each page's slug, the groups, the longer copy ("What we'll do", "Before I
+    come"), the visit rules and the free class.
+  - A service Square has and nobody has written about is still shown, under "More help" with Square's words; a write-up
+    for a service Square dropped is left out. The generator prints both.
+  - Booking always finishes on Square's page: a Book link is `bookingServiceBase` plus the item id (not the variation
+    id, which lands on the service list). Nothing on the site writes to Square.
+  - `published: false` in `services-data.json` keeps the pages `noindex` and out of the sitemap until the business home
+    is announced. The business pages never name the employer or VitalSense (a unit test checks).
 - **Related posts and projects** (#417; `scripts/related.mjs`, `scripts/templates/related.mjs`, `styles/related.css`): the daily
   data workflow embeds every post (title, summary, tags) and project page (name, descriptions, stack) with Workers AI
   `@cf/baai/bge-base-en-v1.5` in one call and writes the 3 nearest pages of each to `data/related.json`. It calls the model

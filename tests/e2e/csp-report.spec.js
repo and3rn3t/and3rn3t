@@ -66,6 +66,8 @@ test.describe('the report-only policy', () => {
                 `/year/${YEAR}/`,
                 '/changelog/',
                 '/radar/',
+                '/services/',
+                '/services/iphone-made-easy/',
                 `/posts/${POST}/`,
                 '/404.html',
             ]) {

@@ -114,6 +114,7 @@ export function renderHeadBlocks() {
  * @param {string} [page.robots] - the robots meta content
  * @param {string} [page.extraMeta] - more <meta> tags (an article's date, author and tags)
  * @param {string[]} [page.stylesheets] - more stylesheets, loaded after article.css
+ * @param {string} [page.siteName] - og:site_name; the business pages give the business's name
  * @returns {string} a complete <head> element
  */
 export function renderHead({
@@ -126,6 +127,7 @@ export function renderHead({
   robots = 'index, follow, max-image-preview:large',
   extraMeta = '',
   stylesheets = [],
+  siteName = 'Matthew Anderson Portfolio',
 }) {
   // A page with no address of its own (the 404 page) has no canonical or og:url
   const url = path ? `${SITE}${path}` : null;
@@ -145,7 +147,7 @@ ${url ? `    <link rel="canonical" href="${url}" />\n` : ''}    <link rel="icon"
     <link rel="alternate" type="application/rss+xml" title="${AUTHOR}'s Blog" href="/feed.xml" />
 
     <meta property="og:type" content="${type}" />
-    <meta property="og:site_name" content="Matthew Anderson Portfolio" />
+    <meta property="og:site_name" content="${esc(siteName)}" />
 ${url ? `    <meta property="og:url" content="${url}" />\n` : ''}    <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${image}" />

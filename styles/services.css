@@ -1,0 +1,350 @@
+/*
+ * The business pages: /services/, each service's page and the free class
+ * (scripts/templates/services-page.mjs). Chrome, tokens and primitives are in core.css; the page
+ * shell is in article.css.
+ *
+ * These pages are read by clients, many of them older, so the type is a step larger than the rest
+ * of the site, the buttons are taller, and nothing moves.
+ */
+
+@layer sections {
+  .services {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .services .eyebrow {
+    font-size: var(--font-size-sm);
+  }
+
+  .services .breadcrumb {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+  }
+
+  /* A phone number or an address in a sentence is as large as the sentence */
+  .services .link,
+  .business-footer .link {
+    font-size: inherit;
+  }
+
+  /* --- The bar: the name, the phone number and the way to book ---------------- */
+  .business-nav__logo {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .business-nav__phone {
+    margin-right: var(--space-2);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+  }
+
+  /* On a phone the number is in the page's first screen and in the footer instead */
+  @media (width < 40rem) {
+    .business-nav__phone {
+      display: none;
+    }
+  }
+
+  /* --- The head of a page ------------------------------------------------------ */
+  .services-head {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 46rem;
+    margin: var(--space-6) 0 var(--space-12);
+  }
+
+  .services-title {
+    margin: 0;
+    font-size: var(--font-size-title);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    text-wrap: balance;
+  }
+
+  .services-lede {
+    margin: 0;
+    font-size: var(--font-size-xl);
+  }
+
+  .services-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-2);
+  }
+
+  .services-actions__book {
+    min-height: 3.25rem;
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--font-size-lg);
+  }
+
+  .services-actions__other,
+  .services-note {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .services-note {
+    font-size: var(--font-size-base);
+  }
+
+  .services-section-title {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-size-2xl);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  /* --- The free class ---------------------------------------------------------- */
+  .class-card {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 46rem;
+    margin-bottom: var(--space-12);
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--accent);
+    border-radius: var(--radius-lg);
+    background: var(--accent-wash);
+  }
+
+  .class-card__title {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-snug);
+  }
+
+  .class-card__title a,
+  .service-row__name a {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.2em;
+  }
+
+  .class-card__title a:hover,
+  .service-row__name a:hover {
+    color: var(--accent);
+  }
+
+  .class-card__summary {
+    margin: 0;
+  }
+
+  /* --- A group of services: name and summary, price and length, the way to book - */
+  .service-group {
+    max-width: 60rem;
+    margin-bottom: var(--space-12);
+  }
+
+  .service-group__summary {
+    max-width: 46rem;
+    margin: 0 0 var(--space-4);
+    color: var(--muted);
+  }
+
+  .service-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    border-top: var(--border-width) solid var(--border);
+    list-style: none;
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+    padding: var(--space-5) 0;
+    border-bottom: var(--border-width) solid var(--border);
+  }
+
+  .service-row__text {
+    grid-column: 1 / -1;
+  }
+
+  .service-row__name {
+    margin: 0 0 var(--space-1);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-snug);
+  }
+
+  .service-row__summary,
+  .service-row__cost {
+    margin: 0;
+  }
+
+  .service-row__summary {
+    max-width: 44rem;
+  }
+
+  .service-row__price {
+    margin-right: var(--space-2);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .service-row__time {
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .service-row__book {
+    min-height: 3rem;
+    padding: var(--space-2) var(--space-6);
+    font-size: var(--font-size-base);
+  }
+
+  @media (min-width: 48rem) {
+    .service-row {
+      grid-template-columns: minmax(0, 1fr) 9rem auto;
+      gap: var(--space-6);
+    }
+
+    .service-row__text {
+      grid-column: auto;
+    }
+
+    .service-row__cost {
+      text-align: right;
+    }
+
+    .service-row__price {
+      display: block;
+      margin-right: 0;
+    }
+  }
+
+  /* --- One service's page ------------------------------------------------------ */
+  .service-cost {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .service-cost__price {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .service-cost__time {
+    color: var(--muted);
+  }
+
+  .service-blocks {
+    display: grid;
+    gap: var(--space-8);
+    max-width: 46rem;
+  }
+
+  .service-block__title {
+    margin: 0 0 var(--space-3);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-snug);
+  }
+
+  .service-block__list,
+  .visits__list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding-left: var(--space-6);
+  }
+
+  .service-block__list li::marker,
+  .visits__list li::marker {
+    color: var(--accent);
+  }
+
+  .service-rules {
+    max-width: 46rem;
+    margin: var(--space-10) 0 0;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--surface-sunken);
+    font-size: var(--font-size-base);
+  }
+
+  /* --- How visits work, where and when ---------------------------------------- */
+  .visits,
+  .where {
+    max-width: 46rem;
+    margin-bottom: var(--space-12);
+  }
+
+  .visits__list {
+    margin-top: var(--space-3);
+  }
+
+  .visits__list strong {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .where__area {
+    margin: var(--space-2) 0 var(--space-4);
+  }
+
+  .hours {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 24rem;
+    margin: 0;
+  }
+
+  .hours__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .hours dt {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .hours dd {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  /* --- The footer: how to reach the business, and when ------------------------ */
+  .business-footer {
+    font-size: var(--font-size-base);
+  }
+
+  .business-footer__inner {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .business-footer p {
+    margin: 0 0 var(--space-2);
+  }
+
+  .business-footer__name {
+    color: var(--text);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .business-footer__links {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .business-footer__inner {
+      grid-template-columns: 1.2fr 1fr 1fr;
+    }
+  }
+}
