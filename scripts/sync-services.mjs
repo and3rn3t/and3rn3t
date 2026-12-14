@@ -70,8 +70,41 @@ export function checkServices(data) {
  * @param {{ asOf: string, location: object, services: object[] }} data - a checked answer
  * @returns {string | null}
  */
+/**
+ * The file's contents rebuilt field by field from a checked answer: only what the pages use, in a
+ * fixed order, so nothing else the Worker might send (a new Square field, say) reaches the file.
+ * @param {any} data - an answer that passed checkServices
+ */
+export function pickServices(data) {
+  const { location } = data;
+  return {
+    asOf: data.asOf,
+    location: {
+      id: location.id,
+      name: String(location.name ?? ''),
+      timezone: location.timezone,
+      phone: location.phone,
+      email: String(location.email ?? ''),
+      description: String(location.description ?? ''),
+      hours: location.hours.map(({ day, opens, closes }) => ({
+        day: String(day),
+        opens: String(opens),
+        closes: String(closes),
+      })),
+    },
+    services: data.services.map(service => ({
+      id: service.id,
+      variationId: service.variationId,
+      name: service.name,
+      description: service.description,
+      priceCents: service.priceCents,
+      durationMinutes: service.durationMinutes,
+    })),
+  };
+}
+
 export function nextFile(before, data) {
-  const next = { asOf: data.asOf, location: data.location, services: data.services };
+  const next = pickServices(data);
   let current = null;
   try {
     current = JSON.parse(before);

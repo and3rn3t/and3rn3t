@@ -55,6 +55,16 @@ describe('the next file', () => {
         expect(text.endsWith('}\n')).toBe(true);
     });
 
+    it('keeps only the fields the pages use, whatever else the Worker sends', () => {
+        const extra = structuredClone(data);
+        extra.location.facebook_url = 'https://example.com/';
+        extra.services[0].teamMemberIds = ['TM_SOMEONE'];
+        extra.services[0].priceCents += 100;
+        const written = nextFile(current, extra);
+        expect(written).not.toMatch(/facebook_url|TM_SOMEONE/);
+        expect(Object.keys(JSON.parse(written).location)).toEqual(Object.keys(data.location));
+    });
+
     it('keeps only the three fields the file has', () => {
         const extra = { ...structuredClone(data), cached: true, services: data.services.slice(1) };
         expect(Object.keys(JSON.parse(nextFile(current, extra)))).toEqual([
