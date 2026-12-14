@@ -129,6 +129,11 @@ function serviceData(view, service) {
   };
 }
 
+/** Where the page's script writes "Next opening: …" from the Worker's /api/openings; hidden until then. */
+function renderNextOpening(service) {
+  return `<p class="service-next" data-service="${esc(service.id)}" hidden></p>`;
+}
+
 // ── /services/ ──────────────────────────────────────────────────────────────────────────────────
 
 function renderRow(service) {
@@ -136,6 +141,7 @@ function renderRow(service) {
               <div class="service-row__text">
                 <h3 class="service-row__name"><a href="${service.path}">${esc(service.name)}</a></h3>
                 <p class="service-row__summary">${esc(service.summary)}</p>
+                ${renderNextOpening(service)}
               </div>
               <p class="service-row__cost">
                 <span class="service-row__price">${esc(service.price)}</span>
@@ -236,6 +242,7 @@ export function renderServicePage(view, service) {
             <span class="service-cost__price">${esc(service.price)}</span>
             <span class="service-cost__time">${esc(service.duration)}</span>
           </p>
+          ${renderNextOpening(service)}
           <p class="services-lede">${esc(service.intro || service.summary)}</p>
           ${renderActions(view, { href: service.bookingUrl, label: free ? 'Book a free chat' : 'Book this visit' })}
           ${SQUARE_NOTE}${service.link ? `\n          ${renderMoreLink(service.link)}` : ''}

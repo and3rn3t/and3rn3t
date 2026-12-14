@@ -80,6 +80,10 @@ export function previewEnv(env) {
         VIEWS_KV: readOnlyKv(env.VIEWS_KV),
         PRESENCE: env.PRESENCE ? NO_PRESENCE : undefined,
         WEBMENTIONS_RECEIVE: 'off',
+        // A Version URL shares production's secrets: it never calls Square (square.js)
+        SQUARE_APP_ID: undefined,
+        SQUARE_APP_SECRET: undefined,
+        SQUARE_REFRESH_TOKEN: undefined,
         IS_PREVIEW: true,
     };
 }
