@@ -22,7 +22,7 @@ initThemeManager();
 
 /**
  * @param {HTMLFormElement} form
- * @param {import('./utils/quote.js').Quote & { contact: { phone: string, phoneDisplay: string, email: string } }} quote
+ * @param {import('./utils/quote.js').Quote} quote
  */
 function initQuoteForm(form, quote) {
     const byId = id => document.getElementById(id);
@@ -126,22 +126,9 @@ function initQuoteForm(form, quote) {
         label.textContent = isSending ? 'Sending…' : 'Send my request';
     }
 
+    /** The page carries the message, with the phone and email links already written. */
     function fail() {
-        const { contact } = quote;
-        const call = document.createElement('a');
-        call.href = `tel:${contact.phone}`;
-        call.textContent = contact.phoneDisplay;
-        const write = document.createElement('a');
-        write.href = `mailto:${contact.email}`;
-        write.textContent = contact.email;
-        setStatus(
-            'error',
-            "Your request couldn't be sent. Please try again, or call ",
-            call,
-            ' or email ',
-            write,
-            '.'
-        );
+        setStatus('error', byId('quote-failed').content.cloneNode(true));
     }
 
     async function send(event) {

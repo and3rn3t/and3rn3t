@@ -158,14 +158,13 @@ export function renderQuotePage(view, quote) {
   const start = startAnswers(quote);
   const result = estimate(quote, start);
   const { type } = result;
-  // What the page's script needs to rework the estimate, and to say how else to reach Matt
+  // What the page's script needs to rework the estimate
   const config = {
     pricing: quote.pricing,
     ongoing: quote.ongoing,
     types: quote.types,
     groups: quote.groups,
     budgets: quote.budgets,
-    contact: { phone: business.phone, phoneDisplay: business.phoneDisplay, email: business.email },
   };
 
   const sections = [
@@ -298,6 +297,12 @@ ${renderEstimate(quote, result)}
                 ${icon('arrow-right')}
               </button>
               <output class="form-status" id="quote-status" role="status"></output>
+              <!-- What the status says when the request can't be sent. Written here, so the
+                   script copies these links and never builds one from text. -->
+              <template id="quote-failed">
+                Your request couldn't be sent. Please try again, or
+                ${renderContactLinks(view)}.
+              </template>
             </div>
             <p class="services-actions__other">
               No commitment, and our first conversation is always free. Rather talk? You can

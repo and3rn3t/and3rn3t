@@ -240,11 +240,13 @@ describe('the quote page', () => {
         expect(config.pricing).toEqual(quote.pricing);
         expect(config.types).toEqual(quote.types);
         expect(config.groups).toEqual(quote.groups);
-        expect(config.contact).toEqual({
-            phone: view.business.phone,
-            phoneDisplay: view.business.phoneDisplay,
-            email: view.business.email,
-        });
+    });
+
+    it('carries the message for a request that could not be sent, links included', () => {
+        const [, failed] = html.match(/<template id="quote-failed">([\s\S]*?)<\/template>/);
+        expect(failed).toContain("couldn't be sent");
+        expect(failed).toContain(`href="tel:${view.business.phone}"`);
+        expect(failed).toContain(`href="mailto:${view.business.email}"`);
     });
 
     it('is a plain form that works without the script: a POST that comes back to the page', () => {
