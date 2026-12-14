@@ -1,5 +1,5 @@
 /**
- * The portfolio as an MCP server: read-only tools over the site's own content, at
+ * The portfolio and Andernet LLC's services as an MCP server: read-only tools over the site's own content, at
  * https://andernet.dev/mcp (Streamable HTTP, stateless: every request gets a fresh server).
  *
  * Nothing here writes.
@@ -16,6 +16,7 @@ import { registerPromptsAndResources } from './mcp/prompts-resources.js';
 import { registerExperience, registerProfile } from './mcp/profile.js';
 import { registerPosts } from './mcp/posts.js';
 import { registerProjects } from './mcp/projects.js';
+import { registerServices } from './mcp/services.js';
 import { makeRegisterTool } from './mcp/shared.js';
 import { registerSiteChanges } from './mcp/site-changes.js';
 import { registerSiteHealth } from './mcp/site-health.js';
@@ -27,7 +28,7 @@ export { SERVER_ICONS, SERVER_VERSION };
 
 /**
  * @param {object} env - the Worker's bindings (SITE_ORIGIN overrides where content is read)
- * @param {{ getActivity: () => Promise<{ ok: boolean, activity?: object, error?: string }>, getStats: () => Promise<{ ok: boolean, stats?: object, error?: string }> }} deps
+ * @param {{ getActivity: () => Promise<{ ok: boolean, activity?: object, error?: string }>, getStats: () => Promise<{ ok: boolean, stats?: object, error?: string }>, getOpenings?: () => Promise<{ value: object } | null> }} deps
  */
 export function createServer(env, deps) {
     const server = new McpServer({
@@ -47,6 +48,8 @@ export function createServer(env, deps) {
     registerPosts(context);
     registerSiteHealth(context);
     registerSiteChanges(context);
+    // Andernet LLC's services and open times (#565)
+    registerServices(context);
     registerPromptsAndResources(server, env);
 
     return server;

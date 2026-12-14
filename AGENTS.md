@@ -14,7 +14,7 @@ Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`,
     `modules/config.js` picks the base by hostname, and `sw.js` never caches `/api/`, `/mcp` or `/.well-known/`.
   - **MCP server** at `andernet.dev/mcp`, read-only and stateless (`agents` + `@modelcontextprotocol/server`). `worker/mcp.js`
     builds it; `worker/mcp/` holds one file per tool group (profile, projects, posts, site-health, site-changes,
-    prompts-resources) and `shared.js` (result shapes, output schemas, the timed `registerTool`). Tools read the published
+    services, prompts-resources) and `shared.js` (result shapes, output schemas, the timed `registerTool`). Tools read the published
     `*-data.json` files through `worker/site-data.js`.
     - Every tool declares a zod `outputSchema` (an object at the root) and returns `structuredContent` plus the same JSON as
       text. A "no such project or post" reply is `isError` for the model but a success on `/status/` (`asNotFound`).
@@ -31,6 +31,10 @@ Matt's personal portfolio site. Static-first (vanilla JS `main.js` + `modules/`,
       document; a prompt or resource change bumps `SERVER_VERSION` (tests pin the lists to it); a new app tool needs its own
       `ui://` resource, an `outputSchema` and `qa-live`'s tool count. A `SERVER_VERSION` bump also bumps `server.json`
       (`tests/worker/mcp-registry.test.js` fails otherwise) and is republished with `mcp-publisher publish`.
+    - **Business tools** (`worker/mcp/services.js`, #565): `list_services`, `get_service` and `find_openings` read
+      `data/services.json` and `services-data.json` through `servicesView` (so they say what the pages say) and the
+      openings snapshot through `deps.getOpenings` (`worker/square.js`). They never book: every answer carries the Square
+      booking link. Like the business pages they never name the employer (a test checks).
     - **MCP Registry** (#420): `server.json` lists the server as `dev.andernet/portfolio` (a remote, `streamable-http`).
       The namespace is proven by a DNS TXT record on the apex, `v=MCPv1; k=ed25519; p=<public key>`; the private key is
       Matt's and is never in the repo. Publish: `mcp-publisher login dns --domain andernet.dev` (with `MCP_PRIVATE_KEY`),
@@ -364,6 +368,9 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   and registers five tools (search, list and open projects, set the theme, draft a contact message). Other browsers are
   never sent it (`tests/e2e/webmcp.spec.js` asserts that). The contact tool fills the form and **never submits**, and
   never touches the honeypot field; its limits are tested against the form's own attributes in `index.html`.
+  The business pages offer their own three (`modules/webmcp-services.js`: `list_services`, `find_openings`,
+  `open_booking`), loaded the same way by `modules/services-page.js`; `open_booking` only goes to Square's page for the
+  service, where the visitor books. Both share `modules/utils/webmcp-register.js`.
 - **Business pages** (`/services/`, one page per service, `/services/free-class/`; `scripts/templates/services-page.mjs`,
   `styles/services.css`, `modules/utils/services.js`): Andernet LLC's services, for clients rather than developers, so
   the text is a step larger, the phone number and a Book button are always in view, and the only script is the theme

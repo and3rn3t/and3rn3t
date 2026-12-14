@@ -162,6 +162,13 @@ const FILES = {
     },
 };
 
+// The business files as published: the tools read them the way the pages do
+const ROOT = join(import.meta.dirname, '..', '..');
+FILES['/data/services.json'] = JSON.parse(
+    readFileSync(join(ROOT, 'data', 'services.json'), 'utf8')
+);
+FILES['/services-data.json'] = JSON.parse(readFileSync(join(ROOT, 'services-data.json'), 'utf8'));
+
 const fetchMock = vi.fn(async url => {
     const path = new URL(url).pathname;
     return path in FILES ? Response.json(FILES[path]) : new Response('missing', { status: 404 });
@@ -232,6 +239,9 @@ const TOOLS = [
     'get_site_stats',
     'recent_changes',
     'get_stack',
+    'list_services',
+    'get_service',
+    'find_openings',
 ];
 
 describe('the MCP server', () => {
@@ -282,7 +292,7 @@ describe('the MCP server', () => {
         expect(
             `${SERVER_VERSION}: ${tools.join(' ')} | ${prompts.join(' ')} | ${templates.join(' ')}`
         ).toBe(
-            '1.5.0: get_post get_profile get_project get_recent_activity get_site_stats get_stack list_experience list_posts list_projects recent_changes show_project show_status | brief-for-role compare-projects recent-work | portfolio://posts/{slug} portfolio://projects/{name}'
+            '1.6.0: find_openings get_post get_profile get_project get_recent_activity get_service get_site_stats get_stack list_experience list_posts list_projects list_services recent_changes show_project show_status | brief-for-role compare-projects recent-work | portfolio://posts/{slug} portfolio://projects/{name}'
         );
     });
 
@@ -321,6 +331,8 @@ describe('the MCP server', () => {
         ['get_site_stats', {}],
         ['recent_changes', {}],
         ['get_stack', {}],
+        ['list_services', {}],
+        ['get_service', { service: 'iPhone made easy' }],
     ])('%s returns structuredContent that is the same JSON as its text', async (name, args) => {
         const { isError, structured, data } = await call(name, args);
         expect(isError).toBe(false);
@@ -424,6 +436,125 @@ describe('the MCP server', () => {
             expect(read.text).not.toContain('innerHTML');
         }
     );
+
+    describe('services', () => {
+        const IPHONE = 'EJOUANBCK2RQ7LTCJGT3IEI7';
+        const PHOTOS = 'UJ4F3WYPHIE72UZL7VZUJM4N';
+        const ahead = hours => new Date(Date.now() + hours * 3_600_000).toISOString();
+        const withOpenings = value => ({
+            dependencies: { ...deps, getOpenings: vi.fn(async () => ({ at: Date.now(), value })) },
+        });
+
+        it('list_services gives each service a price, a page and a Square booking link', async () => {
+            const { data } = await call('list_services');
+            expect(data.services.length).toBe(FILES['/data/services.json'].services.length);
+            for (const service of data.services) {
+                expect(service.url).toMatch(/^https:\/\/andernet\.dev\/services\/[a-z0-9-]+\/$/);
+                expect(service.booking_url).toMatch(
+                    /^https:\/\/book\.squareup\.com\/appointments\/[a-z0-9]+\/location\/[A-Z0-9]+\/services\/[A-Z0-9]+$/
+                );
+            }
+            expect(data.business).toMatchObject({
+                phone: '+15639402624',
+                email: 'matt@andernet.dev',
+                service_area: 'Iowa and Illinois Quad Cities',
+            });
+            expect(data.visit_rules.some(rule => rule.includes('24 hours'))).toBe(true);
+            expect(data.free_class.url).toBe('https://andernet.dev/services/free-class/');
+        });
+
+        it('list_services keeps to one group', async () => {
+            const { data } = await call('list_services', { group: 'ai' });
+            expect(data.services.length).toBeGreaterThan(0);
+            expect(new Set(data.services.map(service => service.group))).toEqual(
+                new Set(['AI for everyday life'])
+            );
+        });
+
+        // The business answers carry no address, and never name the employer or the health project
+        it('never carries a street address, the employer or the health project', async () => {
+            const answers = [
+                (await call('list_services')).text,
+                (await call('get_service', { service: 'iphone' })).text,
+            ];
+            for (const text of answers) {
+                expect(text).not.toMatch(/address|postal|latitude|longitude/i);
+                expect(text).not.toMatch(/Deere|VitalSense/);
+            }
+        });
+
+        it('get_service finds a service by a word of its name, its slug or its id', async () => {
+            for (const wanted of ['iphone', 'iphone-made-easy', IPHONE, 'IPHONE MADE EASY']) {
+                const { data } = await call('get_service', { service: wanted });
+                expect(data.id, wanted).toBe(IPHONE);
+            }
+            const { data } = await call('get_service', { service: 'iphone' });
+            expect(data.details.length).toBeGreaterThan(0);
+            expect(data.next_openings).toBeNull();
+        });
+
+        it('get_service lists the services when nothing matches, as an answer and not a failure', async () => {
+            const { isError, text } = await call('get_service', { service: 'lawn mowing' });
+            expect(isError).toBe(true);
+            expect(text).toContain('iPhone made easy');
+        });
+
+        it('get_service adds the next open times when Square has been read', async () => {
+            const { data } = await call(
+                'get_service',
+                { service: 'iphone' },
+                withOpenings({
+                    timezone: 'America/Chicago',
+                    services: { [IPHONE]: { next: ahead(-1), starts: [ahead(-1), ahead(30)] } },
+                })
+            );
+            // The start that has passed is left out
+            expect(data.next_openings).toHaveLength(1);
+            expect(data.next_openings[0].local).toMatch(/ at \d{1,2}(:\d\d)? [ap]m$/);
+        });
+
+        it('find_openings gives every checked service, with the time in words and the link to book', async () => {
+            const { data } = await call(
+                'find_openings',
+                {},
+                withOpenings({
+                    asOf: new Date().toISOString(),
+                    timezone: 'America/Chicago',
+                    services: {
+                        [IPHONE]: { next: ahead(30), starts: [ahead(30), ahead(54)] },
+                        [PHOTOS]: { next: null, starts: [] },
+                    },
+                })
+            );
+            expect(data.services.map(service => service.id)).toEqual(
+                expect.arrayContaining([IPHONE, PHOTOS])
+            );
+            expect(data.services).toHaveLength(2);
+            const iphone = data.services.find(service => service.id === IPHONE);
+            expect(iphone.starts).toHaveLength(2);
+            expect(iphone.booking_url).toMatch(/\/services\/EJOUANBCK2RQ7LTCJGT3IEI7$/);
+            expect(data.services.find(service => service.id === PHOTOS).next).toBeNull();
+        });
+
+        it('find_openings keeps to one service', async () => {
+            const { data } = await call(
+                'find_openings',
+                { service: 'photos' },
+                withOpenings({
+                    services: { [PHOTOS]: { starts: [ahead(5)] }, [IPHONE]: { starts: [] } },
+                })
+            );
+            expect(data.services.map(service => service.id)).toEqual([PHOTOS]);
+            expect(data.timezone).toBe('America/Chicago');
+        });
+
+        it('find_openings says where to book when Square has not been read', async () => {
+            const { isError, text } = await call('find_openings', { service: 'iphone' });
+            expect(isError).toBe(true);
+            expect(text).toContain(`/services/${IPHONE}`);
+            expect(text).toContain('(563) 940-2624');
+        });
+    });
 
     describe('prompts', () => {
         it('lists three prompts, each titled and described, with the arguments they take', async () => {

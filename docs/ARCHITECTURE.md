@@ -169,10 +169,12 @@ flowchart LR
     server --> healthT["mcp/site-health.js<br/>get_recent_activity, get_site_stats,<br/>show_status (MCP App)"]
     server --> changes["mcp/site-changes.js<br/>get_stack, recent_changes"]
     server --> pr["mcp/prompts-resources.js<br/>3 prompts, post/project resources"]
+    server --> svc["mcp/services.js<br/>list_services, get_service,<br/>find_openings"]
 
-    profile & proj & postsT & changes & pr --> sitedata["worker/site-data.js"]
+    profile & proj & postsT & changes & pr & svc --> sitedata["worker/site-data.js"]
     sitedata --> json[("*-data.json,<br/>data/*.json")]
     healthT --> snap[("snapshots, stats")]
+    svc -->|openings| snap
 ```
 
 `mcp/shared.js` holds the result shapes, the output schemas and the `registerTool` wrapper that times each call

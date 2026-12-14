@@ -419,5 +419,7 @@ async function serveMcp(request, env, ctx) {
     return handleMcp(request, env, ctx, {
         getActivity: () => loadActivity(env),
         getStats: () => loadStats(env),
+        // Square's open times, from the cron's snapshot (square.js); null until it has one
+        getOpenings: () => readSnapshot(env, 'openings'),
     });
 }
