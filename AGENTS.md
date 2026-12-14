@@ -367,7 +367,9 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
 - **Business pages** (`/services/`, one page per service, `/services/free-class/`; `scripts/templates/services-page.mjs`,
   `styles/services.css`, `modules/utils/services.js`): Andernet LLC's services, for clients rather than developers, so
   the text is a step larger, the phone number and a Book button are always in view, and the only script is the theme
-  toggle. Two files are joined by Square's item id (`servicesView`):
+  toggle. The bar, the footer and the page around them are `scripts/templates/business-chrome.mjs`, shared with the
+  quote form, the AI app guide and the agreement (next bullet). Two files are joined by Square's item id
+  (`servicesView`):
   - `data/services.json` is what Square holds: each service's name, description, price and length, and the hours, phone
     and email. **A price changes in Square, never here.** It was read from Square by hand on 2026-12-13; a sync from the
     Worker replaces that. It must never hold the street address or coordinates of the Square location (a visit is at
@@ -380,6 +382,26 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
     id, which lands on the service list). Nothing on the site writes to Square.
   - `published: false` in `services-data.json` keeps the pages `noindex` and out of the sitemap until the business home
     is announced. The business pages never name the employer or VitalSense (a unit test checks).
+- **Quote form, AI app guide, client agreement** (`/quote/`, `/ai-apps/`, `/agreement/`;
+  `scripts/templates/business-pages.mjs`, copy and numbers in `business-data.json`, which is read at build time and
+  not published):
+  - `/quote/` plans a website or a small app and shows a ballpark price as choices are made. `modules/utils/quote.js`
+    (`estimate`, pure) is the one place the price is worked out: the generator renders the estimate the page starts
+    with, `modules/quote-page.js` reworks it from the page's own data block (`#quote-config`, the same data), and the
+    tests check both. **A rate or an hour count changes in `business-data.json`'s `quote`, never in code**: each kind
+    of project and each extra has a low and a high count of hours; an option may add a line to "Ongoing costs"
+    (`ongoing`), reveal a field (`asks`, matched by `data-asked` in `styles/quote.css` with `:has()`, so it works
+    without the script) or mark a rush.
+  - The form is a plain POST to Formspree (the contact form's endpoint, told apart by `_subject`) that comes back to
+    `/quote/#request-sent`; with the script it is sent with `fetch`, with the estimate and the choices in plain words
+    in two hidden fields. A name and one of phone or email are required. Nothing is stored in the browser.
+  - `/ai-apps/` lists the AI apps with what each is good at and its price as of `aiApps.asOf`. It links to no app
+    and no company (a unit test checks): the only way on is the visit named by `aiApps.service` (a Square item id).
+  - `/agreement/` is the client agreement as a page, with the printable copy beside it
+    (`agreement/andernet-client-agreement.pdf`, the one file in a generated folder that is not generated; replace it
+    when the text in `business-data.json` changes). A unit test keeps its rate, minimum and notice the same as the
+    visit rules in `services-data.json`.
+  - A group or a service in `services-data.json` may carry `link: { href, label }` to one of these pages.
 - **Related posts and projects** (#417; `scripts/related.mjs`, `scripts/templates/related.mjs`, `styles/related.css`): the daily
   data workflow embeds every post (title, summary, tags) and project page (name, descriptions, stack) with Workers AI
   `@cf/baai/bge-base-en-v1.5` in one call and writes the 3 nearest pages of each to `data/related.json`. It calls the model

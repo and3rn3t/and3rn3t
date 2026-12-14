@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>Client service agreement | Andernet</title>
+    <meta name="description" content="The agreement between Andernet LLC and each client: what a visit covers, your privacy, fees and cancellation." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://andernet.dev/agreement/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andernet" />
+    <meta property="og:url" content="https://andernet.dev/agreement/" />
+    <meta property="og:title" content="Client service agreement | Andernet" />
+    <meta property="og:description" content="The agreement between Andernet LLC and each client: what a visit covers, your privacy, fees and cancellation." />
+    <meta property="og:image" content="https://andernet.dev/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Client service agreement | Andernet" />
+    <meta name="twitter:description" content="The agreement between Andernet LLC and each client: what a visit covers, your privacy, fees and cancellation." />
+    <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/services.css" />
+
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled business-nav" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/services/" class="site-nav__logo business-nav__logo">andernet</a>
+        <div class="site-nav__actions">
+          <a class="link business-nav__phone" href="tel:+15639402624">(563) 940-2624</a>
+          <a class="button button--primary business-nav__book" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article services agreement-page">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/services/">Services</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Client agreement</span>
+        </nav>
+
+        <header class="services-head">
+          <p class="eyebrow">Andernet LLC</p>
+          <h1 class="services-title">Client service agreement</h1>
+          <p class="services-lede">This is the agreement between Andernet and each client. Read it here, or print a copy.</p>
+          <div class="services-actions">
+            <a class="button services-actions__book" href="/agreement/andernet-client-agreement.pdf">
+              Open the printable copy (PDF)
+            </a>
+            <p class="services-actions__other">
+              Questions about it? You can call <a class="link" href="tel:+15639402624">(563) 940-2624</a>
+              or email <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>.
+            </p>
+          </div>
+        </header>
+
+        <div class="agreement">
+          <p>This agreement is between Andernet LLC (&quot;Andernet,&quot; &quot;I&quot; or &quot;me&quot;), an Iowa limited liability company owned by Matt Anderson, and the client named on the signed copy (&quot;you&quot;). It covers every visit until either of us ends it. If anything here is unclear, please ask me before you sign.</p>
+
+          <section class="agreement__section">
+            <h2 class="service-block__title">1. Services</h2>
+            <p>I provide one-on-one tech help. That can include setting up AI tools (apps that answer questions and handle everyday tasks) for things like grocery lists, daily planning and news digests, helping you choose and sign up for apps or service plans, and making phones, tablets and computers simpler to use. We&#39;ll agree on what each visit covers when you book or when I arrive.</p>
+          </section>
+
+          <section class="agreement__section">
+            <h2 class="service-block__title">2. Your accounts, passwords and payments</h2>
+            <ul class="service-block__list">
+              <li>You enter your own passwords, PINs (the short codes that unlock a phone or card) and payment information. I never ask for, write down or store them.</li>
+              <li>You decide which apps, subscriptions and plans to buy. Their costs and terms are between you and the company that provides them.</li>
+            </ul>
+          </section>
+
+          <section class="agreement__section">
+            <h2 class="service-block__title">3. Confidentiality</h2>
+            <p>Anything personal I see during a visit, including messages, photos, documents and account details, stays confidential. I won&#39;t copy, keep or share it unless the law requires me to.</p>
+          </section>
+
+          <section class="agreement__section">
+            <h2 class="service-block__title">4. Backups and data</h2>
+            <p>Changing devices, settings or accounts carries some risk of losing information. Please make a backup (a saved copy of your photos, contacts and files) before each visit, and I can show you how. I&#39;m not responsible for lost or damaged data.</p>
+          </section>
+
+          <section class="agreement__section">
+            <h2 class="service-block__title">5. No guarantee of results</h2>
+            <p>I&#39;ll do the work carefully and to the best of my ability, but I can&#39;t guarantee a particular result. I&#39;m not responsible for how other companies&#39; apps, devices, AI tools or services work, change or go down. AI tools can get things wrong, so please double-check anything important.</p>
+          </section>
+
+          <section class="agreement__section">
+            <h2 class="service-block__title">6. Fees, payment and cancellation</h2>
+            <ul class="service-block__list">
+              <li><strong>Rate:</strong> $60 per hour, billed in 30-minute increments, with a 30-minute minimum ($30).</li>
+              <li><strong>Payment:</strong> due at the end of each visit through Square, a secure card reader and payment app.</li>
+              <li><strong>Cancellation:</strong> please cancel or reschedule at least 24 hours ahead. Late cancellations and missed visits may be charged $30.</li>
+            </ul>
+          </section>
+
+          <section class="agreement__section">
+            <h2 class="service-block__title">7. Limitation of liability</h2>
+            <p>If something goes wrong, my total liability for any claim is limited to what you paid for that visit. I&#39;m not liable for indirect, incidental or consequential damages (losses that follow from a problem rather than the problem itself).</p>
+          </section>
+
+          <section class="agreement__section">
+            <h2 class="service-block__title">8. Termination</h2>
+            <p>Either of us can end this agreement at any time. You only pay for help I&#39;ve already given.</p>
+          </section>
+
+          <section class="agreement__section">
+            <h2 class="service-block__title">9. Governing law</h2>
+            <p>This agreement is governed by Iowa law.</p>
+          </section>
+
+          <section class="agreement__section">
+            <h2 class="service-block__title">Signatures</h2>
+            <p>By signing, you confirm you&#39;ve read this agreement and agree to it. Thanks for trusting me with your tech.</p>
+          </section>
+
+          <p class="agreement__updated">
+            Last updated December 13, 2026.
+            <a class="link" href="/services/#how-visits-work">How visits work</a>
+            has the short version.
+          </p>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer business-footer">
+      <div class="wrap business-footer__inner">
+        <div class="business-footer__contact">
+          <p class="business-footer__name">Andernet LLC</p>
+          <p>
+            <a class="link" href="tel:+15639402624">(563) 940-2624</a><br />
+            <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>
+          </p>
+          <p>In-home tech help in the Iowa and Illinois Quad Cities.</p>
+        </div>
+        <div class="business-footer__hours">
+          <p class="eyebrow">Hours</p>
+          <dl class="hours">
+              <div class="hours__row"><dt>Monday to Thursday</dt><dd>5 to 9 pm</dd></div>
+              <div class="hours__row"><dt>Friday</dt><dd>5 to 10 pm</dd></div>
+              <div class="hours__row"><dt>Saturday</dt><dd>10 am to 10 pm</dd></div>
+              <div class="hours__row"><dt>Sunday</dt><dd>11 am to 5 pm</dd></div>
+            </dl>
+        </div>
+        <ul class="business-footer__links">
+          <li><a class="link" href="/services/">Services and prices</a></li>
+          <li><a class="link" href="/services/#how-visits-work">How visits work</a></li>
+          <li><a class="link" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a></li>
+          <li><a class="link" href="/ai-apps/">Which AI app is right for me?</a></li>
+          <li><a class="link" href="/quote/">Plan a website or app</a></li>
+          <li><a class="link" href="/agreement/">Client agreement</a></li>
+          <li><a class="link" href="/">Matt Anderson&rsquo;s software projects</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/services-page.js"></script>
+  </body>
+</html>

@@ -1,7 +1,8 @@
 /*
  * The business pages: /services/, each service's page and the free class
- * (scripts/templates/services-page.mjs). Chrome, tokens and primitives are in core.css; the page
- * shell is in article.css.
+ * (scripts/templates/services-page.mjs), and the AI app guide and the client agreement
+ * (business-pages.mjs). The quote form adds quote.css. Chrome, tokens and primitives are in
+ * core.css; the page shell is in article.css.
  *
  * These pages are read by clients, many of them older, so the type is a step larger than the rest
  * of the site, the buttons are taller, and nothing moves.
@@ -288,6 +289,19 @@
     font-weight: var(--font-weight-semibold);
   }
 
+  .visits__terms {
+    margin: var(--space-4) 0 0;
+  }
+
+  /* A way on to a page that says more: the AI app guide, the quote form */
+  .services-more {
+    margin: 0;
+  }
+
+  .service-group .services-more {
+    margin-bottom: var(--space-4);
+  }
+
   .where__area {
     margin: var(--space-2) 0 var(--space-4);
   }
@@ -312,6 +326,81 @@
   .hours dd {
     margin: 0;
     white-space: nowrap;
+  }
+
+  /* --- Which AI app is right for me? ------------------------------------------- */
+  .app-list {
+    display: grid;
+    max-width: 46rem;
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    border-top: var(--border-width) solid var(--border);
+    list-style: none;
+  }
+
+  .app {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5) 0;
+    border-bottom: var(--border-width) solid var(--border);
+  }
+
+  .app__name {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-snug);
+  }
+
+  .app__by {
+    color: var(--muted);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    white-space: nowrap;
+  }
+
+  .app__text,
+  .app__plan,
+  .apps-next p,
+  .agreement p {
+    margin: 0;
+  }
+
+  .app__plan {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .apps-note {
+    max-width: 46rem;
+    margin: 0 0 var(--space-12);
+    color: var(--muted);
+  }
+
+  .apps-next {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 46rem;
+    margin-bottom: var(--space-12);
+  }
+
+  /* --- The client agreement ---------------------------------------------------- */
+  .agreement {
+    display: grid;
+    gap: var(--space-8);
+    max-width: 46rem;
+  }
+
+  .agreement__section {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .agreement__section .service-block__title {
+    margin: 0;
+  }
+
+  .agreement__updated {
+    color: var(--muted);
+    font-size: var(--font-size-base);
   }
 
   /* --- The footer: how to reach the business, and when ------------------------ */

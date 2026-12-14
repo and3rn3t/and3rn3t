@@ -53,6 +53,11 @@ import {
   renderServicePage,
   renderServicesPage,
 } from './templates/services-page.mjs';
+import {
+  renderAgreementPage,
+  renderAiAppsPage,
+  renderQuotePage,
+} from './templates/business-pages.mjs';
 import { servicesView } from '../modules/utils/services.js';
 import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
 import { relatedLinks } from './templates/related.mjs';
@@ -188,6 +193,14 @@ console.log('  wrote lab/index.html');
     console.warn(`  services with no write-up: ${view.unwritten.join(', ')}`);
   if (view.unsold.length)
     console.warn(`  write-ups Square no longer sells: ${view.unsold.join(', ')}`);
+
+  // The quote form, the AI app guide and the client agreement (business-data.json). Each folder
+  // holds one page; agreement/ also keeps the printable copy, so nothing is cleared first.
+  const pages = read('business-data.json');
+  write('quote', renderQuotePage(view, pages.quote));
+  write('ai-apps', renderAiAppsPage(view, pages.aiApps));
+  write('agreement', renderAgreementPage(view, pages.agreement));
+  console.log('  wrote quote/, ai-apps/ and agreement/');
 }
 
 // ── feed.xml ─────────────────────────────────────────────────────────────────

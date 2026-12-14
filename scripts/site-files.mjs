@@ -47,6 +47,10 @@ export const PUBLISHED = [
   '/changelog/',
   '/radar/',
   '/services/',
+  // The other business pages: the quote form, the AI app guide and the client agreement
+  '/quote/',
+  '/ai-apps/',
+  '/agreement/',
   '/audio/',
 ];
 

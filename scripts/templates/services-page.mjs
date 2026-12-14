@@ -10,125 +10,22 @@
  */
 
 import { escapeHtml } from '../../modules/utils/html.js';
-import { icon } from '../../modules/utils/icon.js';
 import { SERVICES_PATH, daysOfRun } from '../../modules/utils/services.js';
-import { SITE, renderHead, renderPagerLink } from './chrome.mjs';
+import {
+  AGREEMENT_PATH,
+  BUSINESS_ID,
+  SQUARE_NOTE,
+  renderActions,
+  renderBreadcrumb,
+  renderBusinessPage,
+  renderContactLinks,
+  renderHoursList,
+} from './business-chrome.mjs';
+import { SITE, renderPagerLink } from './chrome.mjs';
 
 const esc = escapeHtml;
 
-/** Where the wordmark leads. The business home is /services/ until it moves to the site's root. */
-const BUSINESS_HOME = SERVICES_PATH;
-/** Where the portfolio lives: the site's root until it moves to /work/. */
-const PORTFOLIO_HOME = '/';
-const BUSINESS_ID = `${SITE}/#business`;
-
-/** Until the business pages are announced, search engines are asked to leave them out. */
-const robotsFor = view => (view.published ? undefined : 'noindex, follow');
-
-const telHref = phone => `tel:${phone}`;
-
-// ── Chrome ──────────────────────────────────────────────────────────────────────────────────────
-
-function renderBusinessNav({ business }) {
-  return `<nav class="site-nav scrolled business-nav" aria-label="Main navigation">
-      <div class="wrap site-nav__inner">
-        <a href="${BUSINESS_HOME}" class="site-nav__logo business-nav__logo">andernet</a>
-        <div class="site-nav__actions">
-          <a class="link business-nav__phone" href="${telHref(business.phone)}">${esc(business.phoneDisplay)}</a>
-          <a class="button button--primary business-nav__book" href="${esc(business.bookingUrl)}">Book a visit</a>
-          <button
-            type="button"
-            class="icon-button"
-            id="theme-toggle"
-            aria-label="Switch to dark theme"
-            title="Switch to dark theme (T)"
-          >
-            ${icon('moon')}
-          </button>
-        </div>
-      </div>
-    </nav>`;
-}
-
-function renderHoursList({ business }) {
-  return `<dl class="hours">
-              ${business.hours.map(run => `<div class="hours__row"><dt>${esc(run.days)}</dt><dd>${esc(run.hours)}</dd></div>`).join('\n              ')}
-            </dl>`;
-}
-
-function renderBusinessFooter(view) {
-  const { business } = view;
-  return `<footer class="site-footer business-footer">
-      <div class="wrap business-footer__inner">
-        <div class="business-footer__contact">
-          <p class="business-footer__name">${esc(business.legalName)}</p>
-          <p>
-            <a class="link" href="${telHref(business.phone)}">${esc(business.phoneDisplay)}</a><br />
-            <a class="link" href="mailto:${esc(business.email)}">${esc(business.email)}</a>
-          </p>
-          <p>In-home tech help in the ${esc(business.area)}.</p>
-        </div>
-        <div class="business-footer__hours">
-          <p class="eyebrow">Hours</p>
-          ${renderHoursList(view)}
-        </div>
-        <ul class="business-footer__links">
-          <li><a class="link" href="${SERVICES_PATH}">Services and prices</a></li>
-          <li><a class="link" href="${SERVICES_PATH}#how-visits-work">How visits work</a></li>
-          <li><a class="link" href="${esc(business.bookingUrl)}">Book a visit</a></li>
-          <li><a class="link" href="${PORTFOLIO_HOME}">${esc(business.owner)}&rsquo;s software projects</a></li>
-        </ul>
-      </div>
-    </footer>`;
-}
-
-const PAGE_SCRIPT = `<script type="module" src="/modules/services-page.js"></script>`;
-
-/** A whole page: the head, the bar, the main content and the footer. */
-function renderPage(view, { head, mainClass, content }) {
-  return `<!doctype html>
-<html lang="en">
-  ${renderHead({
-    siteName: view.business.name,
-    robots: robotsFor(view),
-    stylesheets: ['/styles/services.css'],
-    ...head,
-  })}
-  <body>
-    <a href="#main" class="skip-link">Skip to main content</a>
-    ${renderBusinessNav(view)}
-    <main id="main" class="article services ${mainClass}">
-      <div class="wrap">${content}
-      </div>
-    </main>
-    ${renderBusinessFooter(view)}
-    ${PAGE_SCRIPT}
-  </body>
-</html>
-`;
-}
-
 // ── Shared pieces ───────────────────────────────────────────────────────────────────────────────
-
-/** The main button and the other ways to reach Matt. */
-function renderActions({ business }, { href, label }) {
-  return `<div class="services-actions">
-            <a class="button button--primary services-actions__book" href="${esc(href)}">
-              ${esc(label)}
-              ${icon('arrow-right')}
-            </a>
-            <p class="services-actions__other">
-              Or call <a class="link" href="${telHref(business.phone)}">${esc(business.phoneDisplay)}</a>
-              or email <a class="link" href="mailto:${esc(business.email)}">${esc(business.email)}</a>.
-            </p>
-          </div>`;
-}
-
-/** Says where a Book button leads, since it leaves this site. */
-const SQUARE_NOTE = `<p class="services-note">
-            The Book buttons open my booking page on Square (squareup.com), where you pick a day and
-            a time.
-          </p>`;
 
 function renderBlocks(blocks) {
   return blocks
@@ -144,6 +41,14 @@ function renderBlocks(blocks) {
     .join('');
 }
 
+/** A way on to a page that says more: the AI app guide from its group, the quote form from its service. */
+const renderMoreLink = link =>
+  link
+    ? `<p class="services-more">
+            <a class="link" href="${esc(link.href)}">${esc(link.label)}</a>
+          </p>`
+    : '';
+
 function renderVisits(view) {
   return `
         <section class="visits" id="how-visits-work" aria-labelledby="visits-title">
@@ -151,6 +56,9 @@ function renderVisits(view) {
           <ul class="visits__list">
             ${view.visits.map(rule => `<li><strong>${esc(rule.lead)}</strong> ${esc(rule.text)}</li>`).join('\n            ')}
           </ul>
+          <p class="visits__terms">
+            The full terms are in the <a class="link" href="${AGREEMENT_PATH}">client agreement</a>.
+          </p>
         </section>`;
 }
 
@@ -242,7 +150,7 @@ function renderRow(service) {
 function renderGroup(group) {
   return `
         <section class="service-group" aria-labelledby="group-${group.id}">
-          <h2 class="services-section-title" id="group-${group.id}">${esc(group.title)}</h2>${group.summary ? `\n          <p class="service-group__summary">${esc(group.summary)}</p>` : ''}
+          <h2 class="services-section-title" id="group-${group.id}">${esc(group.title)}</h2>${group.summary ? `\n          <p class="service-group__summary">${esc(group.summary)}</p>` : ''}${group.link ? `\n          ${renderMoreLink(group.link)}` : ''}
           <ul class="service-list">
             ${group.services.map(renderRow).join('\n            ')}
           </ul>
@@ -267,7 +175,7 @@ function renderClassCard({ freeClass }) {
 export function renderServicesPage(view) {
   const { business } = view;
   const cities = `${business.cities.slice(0, -1).join(', ')} and ${business.cities.at(-1)}`;
-  return renderPage(view, {
+  return renderBusinessPage(view, {
     head: {
       title: `Services and prices | ${business.name}`,
       description: `${business.description} Every visit, what it includes and what it costs.`,
@@ -300,13 +208,6 @@ ${renderVisits(view)}
 
 // ── /services/<slug>/ ───────────────────────────────────────────────────────────────────────────
 
-const renderBreadcrumb = name => `
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="${SERVICES_PATH}">Services</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">${esc(name)}</span>
-        </nav>`;
-
 const pagerLink = (service, label) =>
   service ? { href: service.path, title: service.name, label } : null;
 
@@ -318,7 +219,7 @@ const pagerLink = (service, label) =>
 export function renderServicePage(view, service) {
   const index = view.services.indexOf(service);
   const free = service.priceCents === 0;
-  return renderPage(view, {
+  return renderBusinessPage(view, {
     head: {
       title: `${service.name} | ${view.business.name}`,
       description: service.summary,
@@ -337,7 +238,7 @@ export function renderServicePage(view, service) {
           </p>
           <p class="services-lede">${esc(service.intro || service.summary)}</p>
           ${renderActions(view, { href: service.bookingUrl, label: free ? 'Book a free chat' : 'Book this visit' })}
-          ${SQUARE_NOTE}
+          ${SQUARE_NOTE}${service.link ? `\n          ${renderMoreLink(service.link)}` : ''}
         </header>
 
         <div class="service-blocks">${renderBlocks(service.blocks)}
@@ -369,7 +270,7 @@ ${
  */
 export function renderClassPage(view) {
   const { business, freeClass } = view;
-  return renderPage(view, {
+  return renderBusinessPage(view, {
     head: {
       title: `${freeClass.shortName} | ${business.name}`,
       description: freeClass.summary,
@@ -387,9 +288,7 @@ export function renderClassPage(view) {
           </p>
           <p class="services-lede">${esc(freeClass.intro)}</p>
           <p class="services-actions__other">
-            For the next date, call
-            <a class="link" href="${telHref(business.phone)}">${esc(business.phoneDisplay)}</a>
-            or email <a class="link" href="mailto:${esc(business.email)}">${esc(business.email)}</a>.
+            For the next date, ${renderContactLinks(view)}.
           </p>
         </header>
 
