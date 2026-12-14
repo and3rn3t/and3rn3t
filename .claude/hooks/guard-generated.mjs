@@ -52,6 +52,11 @@ export const GENERATED = [
       '`services-data.json` (the copy), `data/services.json` (prices and lengths, from Square) or `scripts/templates/services-page.mjs`',
   },
   {
+    test: p => ['quote/', 'ai-apps/', 'agreement/'].some(folder => p.startsWith(folder)),
+    source:
+      "`business-data.json` (the quote form's options and rates, the AI app guide, the agreement's text) or `scripts/templates/business-pages.mjs`",
+  },
+  {
     test: p => p === 'data/radar.json',
     source:
       '`scripts/update-radar.mjs` (the daily data workflow runs it); hand edits go in `data/radar-overrides.json`',

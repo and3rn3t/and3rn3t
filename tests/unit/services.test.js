@@ -23,6 +23,11 @@ const square = read('data/services.json');
 const written = read('services-data.json');
 const view = servicesView(square, written);
 
+/** The shape of a US street address ("123 Some Street"), and the fields that would hold one. */
+const STREET_ADDRESS =
+    /\b\d{2,5} (?:[NSEW]\.? )?[A-Z][a-z]+ (?:[A-Z][a-z]+ )?(?:St|Street|Ave|Avenue|Dr|Drive|Rd|Road|Ln|Lane|Ct|Court|Blvd|Boulevard|Way|Pl|Place|Cir|Circle)\b/;
+const ADDRESS_FIELDS = /streetAddress|postalCode|address_line|latitude|longitude/i;
+
 /** Every JSON-LD block of a page, parsed. */
 const structuredData = html =>
     [...html.matchAll(/<script type="application\/ld\+json">\n([\s\S]*?)\n\s*<\/script>/g)].map(
@@ -180,7 +185,8 @@ describe('the pages', () => {
     // The employer belongs to the portfolio, and VitalSense is kept out of the pitch.
     it('never carries a street address, the employer or the health project', () => {
         for (const html of pages) {
-            expect(html).not.toMatch(/Olympia|52722|streetAddress|postalCode|latitude/i);
+            expect(html).not.toMatch(STREET_ADDRESS);
+            expect(html).not.toMatch(ADDRESS_FIELDS);
             expect(html).not.toMatch(/Deere|VitalSense/);
         }
         expect(JSON.stringify(square)).not.toMatch(/address|coordinates|latitude/i);

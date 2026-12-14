@@ -30,6 +30,9 @@ describe('the shared head', () => {
         'lab/index.html',
         'services/index.html',
         'services/iphone-made-easy/index.html',
+        'quote/index.html',
+        'ai-apps/index.html',
+        'agreement/index.html',
         '404.html',
     ])('gives %s the same inline blocks as the home page, byte for byte', file => {
         const shared = inlineBlocks(renderHeadBlocks());
@@ -50,6 +53,9 @@ describe('the shared head', () => {
         'radar/index.html',
         'services/index.html',
         'services/iphone-made-easy/index.html',
+        'quote/index.html',
+        'ai-apps/index.html',
+        'agreement/index.html',
         'year/2026/index.html',
         '404.html',
         'offline.html',

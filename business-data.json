@@ -1,0 +1,527 @@
+{
+  "quote": {
+    "action": "https://formspree.io/f/xqagvdrq",
+    "kicker": "Custom apps and websites · Quad Cities",
+    "title": "Let's plan your project",
+    "lede": "Tell me what you have in mind, and you'll see a ballpark price as you go. No commitment, and our first conversation is always free.",
+    "steps": ["Fill this out", "We talk it through", "I send a written quote"],
+    "pricing": {
+      "rate": 75,
+      "hoursPerWeek": 10,
+      "carePlan": 40,
+      "rushPercent": 25,
+      "productHours": [0.2, 0.35]
+    },
+    "includes": [
+      "planning together",
+      "works on phones",
+      "easy-to-read text",
+      "testing",
+      "two rounds of changes",
+      "launch help"
+    ],
+    "ongoing": ["Hosting: often free for small sites; I'll recommend the cheapest fit"],
+    "types": [
+      {
+        "id": "site",
+        "name": "Simple website",
+        "note": "Up to about 8 pages for a business, club or church",
+        "base": [8, 12],
+        "per": [1, 2],
+        "unit": "pages",
+        "size": 4,
+        "min": 1,
+        "max": 8,
+        "help": "Home, About, Contact and a few more is typical."
+      },
+      {
+        "id": "bigsite",
+        "name": "Bigger website",
+        "note": "9 to 30 pages, with more to organize",
+        "base": [12, 18],
+        "per": [1, 1.75],
+        "unit": "pages",
+        "size": 12,
+        "min": 9,
+        "max": 30,
+        "help": "Count each page a visitor can go to."
+      },
+      {
+        "id": "booking",
+        "name": "Booking or sign-up page",
+        "note": "One page where people book a time, register or sign up",
+        "base": [5, 8],
+        "per": [1.5, 2.5],
+        "unit": "pages",
+        "size": 1,
+        "min": 1,
+        "max": 4,
+        "help": "Most booking pages are one page, plus a thank-you page."
+      },
+      {
+        "id": "store",
+        "name": "Small online store",
+        "note": "Sell a handful of products or tickets online",
+        "base": [16, 24],
+        "per": [1, 2],
+        "unit": "pages",
+        "size": 3,
+        "min": 1,
+        "max": 12,
+        "help": "Pages besides the products themselves, like Home and About.",
+        "products": true,
+        "asks": "products",
+        "ongoing": "Card fees: charged per sale by the payment company, usually around 3%"
+      },
+      {
+        "id": "app",
+        "name": "Small custom app",
+        "note": "A tool for something you do over and over, like a club roster or recipe book",
+        "base": [18, 28],
+        "per": [3, 5],
+        "unit": "screens",
+        "size": 4,
+        "min": 1,
+        "max": 25,
+        "help": "A screen is one view, like a list, a detail page or a form. Saving your information is included."
+      }
+    ],
+    "groups": {
+      "reach": {
+        "legend": "Best way to reach you",
+        "label": "Best way to reach me",
+        "start": "call",
+        "options": [
+          { "id": "call", "name": "Phone call" },
+          { "id": "text", "name": "Text message" },
+          { "id": "email", "name": "Email" }
+        ]
+      },
+      "feat": {
+        "label": "Features",
+        "many": true,
+        "options": [
+          {
+            "id": "contact",
+            "name": "Contact form",
+            "note": "Visitors send you a message from the site",
+            "hours": [2, 3]
+          },
+          {
+            "id": "gallery",
+            "name": "Photo gallery",
+            "note": "A grid of photos people can tap through",
+            "hours": [2, 4]
+          },
+          {
+            "id": "events",
+            "name": "Events calendar",
+            "note": "Upcoming meetings, services or classes",
+            "hours": [4, 8]
+          },
+          {
+            "id": "book",
+            "name": "Online booking",
+            "note": "People pick a time with you, using a tool like Square",
+            "hours": [2, 4],
+            "ongoing": "Card fees: charged per sale by the payment company, usually around 3%"
+          },
+          {
+            "id": "forms",
+            "name": "Sign-up or registration forms",
+            "note": "Collect names and details for an event or program",
+            "hours": [4, 8]
+          },
+          {
+            "id": "pay",
+            "name": "Take payments or donations",
+            "note": "Through a payment company like Square or Stripe",
+            "hours": [4, 8],
+            "ongoing": "Card fees: charged per sale by the payment company, usually around 3%"
+          },
+          {
+            "id": "edit",
+            "name": "Edit it yourself",
+            "note": "Change text and photos without calling me",
+            "hours": [8, 14]
+          },
+          {
+            "id": "blog",
+            "name": "News or blog posts",
+            "note": "Post updates that show newest first",
+            "hours": [4, 8]
+          },
+          {
+            "id": "news",
+            "name": "Email newsletter sign-up",
+            "note": "Visitors join your mailing list",
+            "hours": [1, 2],
+            "ongoing": "Mailing list: free for small lists with most services"
+          },
+          {
+            "id": "login",
+            "name": "Member logins",
+            "note": "Each person has their own account and password",
+            "hours": [12, 20]
+          },
+          {
+            "id": "admin",
+            "name": "Admin page",
+            "note": "A private page where you manage entries or members",
+            "hours": [8, 14]
+          },
+          {
+            "id": "reports",
+            "name": "Lists and reports",
+            "note": "Download a list of sign-ups, orders or members",
+            "hours": [4, 8]
+          },
+          {
+            "id": "import",
+            "name": "Bring in existing data",
+            "note": "Move in a spreadsheet or old records",
+            "hours": [3, 8]
+          },
+          {
+            "id": "connect",
+            "name": "Connect to other tools",
+            "note": "Like Google Sheets, a mailing list or your calendar",
+            "hours": [4, 10]
+          },
+          {
+            "id": "search",
+            "name": "Search",
+            "note": "Visitors search the site or your records",
+            "hours": [3, 6]
+          },
+          {
+            "id": "map",
+            "name": "Map and directions",
+            "note": "Show where to find you",
+            "hours": [0.5, 1]
+          },
+          {
+            "id": "lang",
+            "name": "A second language",
+            "note": "Every page also in another language",
+            "hours": [6, 12],
+            "per": "page"
+          }
+        ]
+      },
+      "look": {
+        "legend": "The look",
+        "label": "Look",
+        "start": "simple",
+        "options": [
+          {
+            "id": "simple",
+            "name": "Clean and simple",
+            "note": "A tidy, proven layout in your colors"
+          },
+          {
+            "id": "custom",
+            "name": "Custom look",
+            "note": "Designed around your logo, photos and style",
+            "hours": [6, 10],
+            "row": "Custom look design"
+          }
+        ]
+      },
+      "logo": {
+        "legend": "A logo",
+        "label": "Logo",
+        "many": true,
+        "options": [
+          {
+            "id": "logo",
+            "name": "I need a logo too",
+            "note": "A simple logo you can use anywhere",
+            "hours": [5, 8],
+            "row": "Logo"
+          }
+        ]
+      },
+      "words": {
+        "legend": "The words",
+        "label": "Words",
+        "start": "have",
+        "options": [
+          {
+            "id": "have",
+            "name": "I'll provide the words",
+            "note": "You send the text, I put it in place"
+          },
+          {
+            "id": "polish",
+            "name": "Polish my words",
+            "note": "You write it, I tidy it up and make it read well",
+            "hours": [0.3, 0.5],
+            "per": "page"
+          },
+          {
+            "id": "write",
+            "name": "Write it for me",
+            "note": "We talk, then I write it for you to approve",
+            "hours": [1, 1.5],
+            "per": "page"
+          }
+        ]
+      },
+      "photos": {
+        "legend": "The photos",
+        "label": "Photos",
+        "start": "mine",
+        "options": [
+          { "id": "mine", "name": "I have photos", "note": "Your own pictures and logo" },
+          {
+            "id": "stock",
+            "name": "Find photos for me",
+            "note": "Free, licensed stock photos that fit your project",
+            "hours": [1, 2]
+          }
+        ]
+      },
+      "current": {
+        "legend": "Your website today",
+        "label": "Current website",
+        "start": "none",
+        "options": [
+          {
+            "id": "none",
+            "name": "I don't have a website yet",
+            "ongoing": "Web address: about $10 to $20 a year, paid to the registrar"
+          },
+          {
+            "id": "replace",
+            "name": "Replace my old website",
+            "note": "I move over what's worth keeping",
+            "hours": [2, 4],
+            "asks": "url"
+          },
+          {
+            "id": "add",
+            "name": "Add to my current website",
+            "note": "Build alongside what you already have",
+            "hours": [1, 2],
+            "asks": "url"
+          }
+        ]
+      },
+      "domain": {
+        "legend": "Your web address",
+        "label": "Web address",
+        "start": "have",
+        "options": [
+          { "id": "have", "name": "I have a web address", "note": "Or I don't need one" },
+          {
+            "id": "need",
+            "name": "Help me get one",
+            "note": "We pick and register it together, in your name",
+            "hours": [0.5, 1],
+            "row": "Web address setup",
+            "ongoing": "Web address: about $10 to $20 a year, paid to the registrar"
+          }
+        ]
+      },
+      "care": {
+        "label": "After launch",
+        "start": "asneeded",
+        "options": [
+          {
+            "id": "self",
+            "name": "I'll make my own changes",
+            "note": "I'll show you how before we finish"
+          },
+          {
+            "id": "asneeded",
+            "name": "Ask Matt as needed",
+            "note": "Pay only when you need a change, at my hourly rate",
+            "ongoing": "Changes later: {rate} an hour, in 30-minute blocks"
+          },
+          {
+            "id": "plan",
+            "name": "Monthly care plan",
+            "note": "Updates, backups and up to 30 minutes of changes each month",
+            "ongoing": "Care plan: {carePlan} a month to me"
+          }
+        ]
+      },
+      "when": {
+        "label": "Timing",
+        "start": "flex",
+        "options": [
+          { "id": "flex", "name": "No rush", "note": "Fit it in when it works" },
+          {
+            "id": "date",
+            "name": "By a certain date",
+            "note": "Pick the date below",
+            "asks": "date"
+          },
+          {
+            "id": "rush",
+            "name": "Rush",
+            "note": "I need it sooner than usual, so I put it first in line",
+            "rush": true
+          }
+        ]
+      }
+    },
+    "budgets": [
+      { "value": "", "label": "Not sure yet" },
+      { "value": "1000", "label": "Under $1,000" },
+      { "value": "2500", "label": "$1,000 to $2,500" },
+      { "value": "5000", "label": "$2,500 to $5,000" },
+      { "value": "10000", "label": "$5,000 to $10,000" },
+      { "value": "99999", "label": "More than $10,000" }
+    ],
+    "how": [
+      {
+        "title": "Free first chat",
+        "text": "We talk through your idea, by phone or in person. No charge, no pressure."
+      },
+      {
+        "title": "Written quote",
+        "text": "I send what's included, the timeline and a firm price before any work starts."
+      },
+      {
+        "title": "Built in stages",
+        "text": "I check in along the way, so there are no surprises at the end."
+      },
+      {
+        "title": "Yours to keep",
+        "text": "Your domain and accounts are in your name. I never keep your passwords."
+      }
+    ]
+  },
+  "aiApps": {
+    "asOf": "2026-12",
+    "kicker": "AI for everyday life",
+    "title": "Which AI app is right for me?",
+    "lede": "You'll hear these called chatbots, AI assistants or AI models. They all mean about the same thing: an app you can talk or type to, and it answers. They can all chat, answer questions and help you write. Here's where each one shines.",
+    "note": "Most have a free version, and paid plans add more use and features. Prices change often, so we'll check the latest together before you sign up.",
+    "service": "HWSQIE6Y5M7UJ52NCRQP5RZL",
+    "apps": [
+      {
+        "name": "ChatGPT",
+        "by": "OpenAI",
+        "text": "The best-known all-rounder. Great for everyday questions, writing help, talking out loud and making pictures.",
+        "plan": "Free, or ChatGPT Plus at about $20 a month"
+      },
+      {
+        "name": "Claude",
+        "by": "Anthropic",
+        "text": "Clear, careful writing and explanations. Good at reading long documents, like a lease or a manual, and summing them up.",
+        "plan": "Free, or Claude Pro at about $20 a month"
+      },
+      {
+        "name": "Gemini",
+        "by": "Google",
+        "text": "Works with Gmail, Google Calendar, Maps and YouTube. A natural fit if you already use Google for everything.",
+        "plan": "Free, or Google AI Pro at about $20 a month"
+      },
+      {
+        "name": "Copilot",
+        "by": "Microsoft",
+        "text": "Built into Windows, Word, Excel and Outlook. A natural fit if you use Microsoft Office.",
+        "plan": "Free, or Microsoft 365 Premium at about $20 a month"
+      },
+      {
+        "name": "Perplexity",
+        "by": "Perplexity",
+        "text": "Research with the sources linked, so you can see where each answer came from.",
+        "plan": "Free, or Perplexity Pro at about $17 a month"
+      },
+      {
+        "name": "Meta AI",
+        "by": "Meta",
+        "text": "Already inside Facebook, Messenger, WhatsApp and Instagram. Handy for quick questions.",
+        "plan": "Free"
+      },
+      {
+        "name": "Apple Intelligence and Siri",
+        "by": "Apple",
+        "text": "Built into newer iPhones, iPads and Macs. Rewrites a text, sums up a long email and makes Siri more helpful.",
+        "plan": "Free on newer Apple devices"
+      }
+    ]
+  },
+  "agreement": {
+    "updated": "2026-12-13",
+    "title": "Client service agreement",
+    "lede": "This is the agreement between Andernet and each client. Read it here, or print a copy.",
+    "pdf": "/agreement/andernet-client-agreement.pdf",
+    "intro": "This agreement is between Andernet LLC (\"Andernet,\" \"I\" or \"me\"), an Iowa limited liability company owned by Matt Anderson, and the client named on the signed copy (\"you\"). It covers every visit until either of us ends it. If anything here is unclear, please ask me before you sign.",
+    "sections": [
+      {
+        "title": "Services",
+        "paragraphs": [
+          "I provide one-on-one tech help. That can include setting up AI tools (apps that answer questions and handle everyday tasks) for things like grocery lists, daily planning and news digests, helping you choose and sign up for apps or service plans, and making phones, tablets and computers simpler to use. We'll agree on what each visit covers when you book or when I arrive."
+        ]
+      },
+      {
+        "title": "Your accounts, passwords and payments",
+        "items": [
+          {
+            "text": "You enter your own passwords, PINs (the short codes that unlock a phone or card) and payment information. I never ask for, write down or store them."
+          },
+          {
+            "text": "You decide which apps, subscriptions and plans to buy. Their costs and terms are between you and the company that provides them."
+          }
+        ]
+      },
+      {
+        "title": "Confidentiality",
+        "paragraphs": [
+          "Anything personal I see during a visit, including messages, photos, documents and account details, stays confidential. I won't copy, keep or share it unless the law requires me to."
+        ]
+      },
+      {
+        "title": "Backups and data",
+        "paragraphs": [
+          "Changing devices, settings or accounts carries some risk of losing information. Please make a backup (a saved copy of your photos, contacts and files) before each visit, and I can show you how. I'm not responsible for lost or damaged data."
+        ]
+      },
+      {
+        "title": "No guarantee of results",
+        "paragraphs": [
+          "I'll do the work carefully and to the best of my ability, but I can't guarantee a particular result. I'm not responsible for how other companies' apps, devices, AI tools or services work, change or go down. AI tools can get things wrong, so please double-check anything important."
+        ]
+      },
+      {
+        "title": "Fees, payment and cancellation",
+        "items": [
+          {
+            "lead": "Rate:",
+            "text": "$60 per hour, billed in 30-minute increments, with a 30-minute minimum ($30)."
+          },
+          {
+            "lead": "Payment:",
+            "text": "due at the end of each visit through Square, a secure card reader and payment app."
+          },
+          {
+            "lead": "Cancellation:",
+            "text": "please cancel or reschedule at least 24 hours ahead. Late cancellations and missed visits may be charged $30."
+          }
+        ]
+      },
+      {
+        "title": "Limitation of liability",
+        "paragraphs": [
+          "If something goes wrong, my total liability for any claim is limited to what you paid for that visit. I'm not liable for indirect, incidental or consequential damages (losses that follow from a problem rather than the problem itself)."
+        ]
+      },
+      {
+        "title": "Termination",
+        "paragraphs": [
+          "Either of us can end this agreement at any time. You only pay for help I've already given."
+        ]
+      },
+      {
+        "title": "Governing law",
+        "paragraphs": ["This agreement is governed by Iowa law."]
+      }
+    ],
+    "signing": "By signing, you confirm you've read this agreement and agree to it. Thanks for trusting me with your tech."
+  }
+}

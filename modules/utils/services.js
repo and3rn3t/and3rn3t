@@ -12,6 +12,7 @@
 /** @typedef {{ id: string, variationId: string, name: string, description: string, priceCents: number, durationMinutes: number }} SquareService */
 /** @typedef {{ day: string, opens: string, closes: string }} SquareHours */
 /** @typedef {{ title: string, items: string[] }} Block */
+/** @typedef {{ href: string, label: string }} MoreLink - a page on this site that says more */
 
 export const SERVICES_PATH = '/services/';
 
@@ -114,7 +115,7 @@ export const daysOfRun = run =>
 /**
  * One service as a page shows it.
  * @param {SquareService} square
- * @param {{ slug?: string, intro?: string, blocks?: Block[] }} written
+ * @param {{ slug?: string, intro?: string, blocks?: Block[], link?: MoreLink }} written
  * @param {{ id: string, title: string }} group
  * @param {string} bookingServiceBase
  */
@@ -134,6 +135,7 @@ function serviceView(square, written, group, bookingServiceBase) {
         bookingUrl: `${bookingServiceBase}${square.id}`,
         intro: written.intro ?? '',
         blocks: written.blocks ?? [],
+        link: written.link ?? null,
         group: { id: group.id, title: group.title },
     };
 }
@@ -158,6 +160,7 @@ export function servicesView(square, written) {
             id: group.id,
             title: group.title,
             summary: group.summary,
+            link: group.link ?? null,
             services: group.services
                 .filter(id => squareById.has(id))
                 .map(id => {
@@ -172,7 +175,7 @@ export function servicesView(square, written) {
         }))
         .filter(group => group.services.length > 0);
 
-    const more = { id: 'more', title: 'More help', summary: '' };
+    const more = { id: 'more', title: 'More help', summary: '', link: null };
     const unplaced = square.services.filter(service => !placed.has(service.id));
     if (unplaced.length > 0) {
         groups.push({

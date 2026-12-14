@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>Which AI app is right for me? | Andernet</title>
+    <meta name="description" content="ChatGPT, Claude, Gemini, Copilot and more, in plain words: what each AI app is good at and what it costs." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://andernet.dev/ai-apps/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andernet" />
+    <meta property="og:url" content="https://andernet.dev/ai-apps/" />
+    <meta property="og:title" content="Which AI app is right for me? | Andernet" />
+    <meta property="og:description" content="ChatGPT, Claude, Gemini, Copilot and more, in plain words: what each AI app is good at and what it costs." />
+    <meta property="og:image" content="https://andernet.dev/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Which AI app is right for me? | Andernet" />
+    <meta name="twitter:description" content="ChatGPT, Claude, Gemini, Copilot and more, in plain words: what each AI app is good at and what it costs." />
+    <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/services.css" />
+
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled business-nav" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/services/" class="site-nav__logo business-nav__logo">andernet</a>
+        <div class="site-nav__actions">
+          <a class="link business-nav__phone" href="tel:+15639402624">(563) 940-2624</a>
+          <a class="button button--primary business-nav__book" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article services apps-page">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/services/">Services</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">AI apps</span>
+        </nav>
+
+        <header class="services-head">
+          <p class="eyebrow">AI for everyday life</p>
+          <h1 class="services-title">Which AI app is right for me?</h1>
+          <p class="services-lede">You&#39;ll hear these called chatbots, AI assistants or AI models. They all mean about the same thing: an app you can talk or type to, and it answers. They can all chat, answer questions and help you write. Here&#39;s where each one shines.</p>
+        </header>
+
+        <ul class="app-list">
+          <li class="app">
+            <h2 class="app__name">ChatGPT <span class="app__by">by OpenAI</span></h2>
+            <p class="app__text">The best-known all-rounder. Great for everyday questions, writing help, talking out loud and making pictures.</p>
+            <p class="app__plan">Free, or ChatGPT Plus at about $20 a month</p>
+          </li>
+          <li class="app">
+            <h2 class="app__name">Claude <span class="app__by">by Anthropic</span></h2>
+            <p class="app__text">Clear, careful writing and explanations. Good at reading long documents, like a lease or a manual, and summing them up.</p>
+            <p class="app__plan">Free, or Claude Pro at about $20 a month</p>
+          </li>
+          <li class="app">
+            <h2 class="app__name">Gemini <span class="app__by">by Google</span></h2>
+            <p class="app__text">Works with Gmail, Google Calendar, Maps and YouTube. A natural fit if you already use Google for everything.</p>
+            <p class="app__plan">Free, or Google AI Pro at about $20 a month</p>
+          </li>
+          <li class="app">
+            <h2 class="app__name">Copilot <span class="app__by">by Microsoft</span></h2>
+            <p class="app__text">Built into Windows, Word, Excel and Outlook. A natural fit if you use Microsoft Office.</p>
+            <p class="app__plan">Free, or Microsoft 365 Premium at about $20 a month</p>
+          </li>
+          <li class="app">
+            <h2 class="app__name">Perplexity <span class="app__by">by Perplexity</span></h2>
+            <p class="app__text">Research with the sources linked, so you can see where each answer came from.</p>
+            <p class="app__plan">Free, or Perplexity Pro at about $17 a month</p>
+          </li>
+          <li class="app">
+            <h2 class="app__name">Meta AI <span class="app__by">by Meta</span></h2>
+            <p class="app__text">Already inside Facebook, Messenger, WhatsApp and Instagram. Handy for quick questions.</p>
+            <p class="app__plan">Free</p>
+          </li>
+          <li class="app">
+            <h2 class="app__name">Apple Intelligence and Siri <span class="app__by">by Apple</span></h2>
+            <p class="app__text">Built into newer iPhones, iPads and Macs. Rewrites a text, sums up a long email and makes Siri more helpful.</p>
+            <p class="app__plan">Free on newer Apple devices</p>
+          </li>
+        </ul>
+
+        <p class="apps-note">Most have a free version, and paid plans add more use and features. Prices change often, so we&#39;ll check the latest together before you sign up. Prices as of December 2026.</p>
+
+        <section class="apps-next" aria-labelledby="apps-next-title">
+          <h2 class="services-section-title" id="apps-next-title">Not sure which one to pick?</h2>
+          <p>
+            That&rsquo;s what <a class="link" href="/services/get-started-with-an-ai-assistant/">Get started with an AI assistant</a> is
+            for. We pick the right app and plan for you, sign up together and try it out. You&#39;ll leave knowing how to ask it things.
+          </p>
+          <p class="service-cost">
+            <span class="service-cost__price">$60</span>
+            <span class="service-cost__time">1 hour</span>
+          </p>
+          <div class="services-actions">
+            <a class="button button--primary services-actions__book" href="https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/HWSQIE6Y5M7UJ52NCRQP5RZL">
+              Book this visit
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#arrow-right"></use></svg>
+            </a>
+            <p class="services-actions__other">
+              Or call <a class="link" href="tel:+15639402624">(563) 940-2624</a>
+              or email <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>.
+            </p>
+          </div>
+          <p class="services-note">
+            The Book buttons open my booking page on Square (squareup.com), where you pick a day and
+            a time.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer business-footer">
+      <div class="wrap business-footer__inner">
+        <div class="business-footer__contact">
+          <p class="business-footer__name">Andernet LLC</p>
+          <p>
+            <a class="link" href="tel:+15639402624">(563) 940-2624</a><br />
+            <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>
+          </p>
+          <p>In-home tech help in the Iowa and Illinois Quad Cities.</p>
+        </div>
+        <div class="business-footer__hours">
+          <p class="eyebrow">Hours</p>
+          <dl class="hours">
+              <div class="hours__row"><dt>Monday to Thursday</dt><dd>5 to 9 pm</dd></div>
+              <div class="hours__row"><dt>Friday</dt><dd>5 to 10 pm</dd></div>
+              <div class="hours__row"><dt>Saturday</dt><dd>10 am to 10 pm</dd></div>
+              <div class="hours__row"><dt>Sunday</dt><dd>11 am to 5 pm</dd></div>
+            </dl>
+        </div>
+        <ul class="business-footer__links">
+          <li><a class="link" href="/services/">Services and prices</a></li>
+          <li><a class="link" href="/services/#how-visits-work">How visits work</a></li>
+          <li><a class="link" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a></li>
+          <li><a class="link" href="/ai-apps/">Which AI app is right for me?</a></li>
+          <li><a class="link" href="/quote/">Plan a website or app</a></li>
+          <li><a class="link" href="/agreement/">Client agreement</a></li>
+          <li><a class="link" href="/">Matt Anderson&rsquo;s software projects</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/services-page.js"></script>
+  </body>
+</html>

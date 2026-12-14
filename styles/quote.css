@@ -1,0 +1,425 @@
+/*
+ * /quote/: the project form and its ballpark estimate (scripts/templates/business-pages.mjs).
+ * The page's frame and type are in services.css; the fields themselves are core.css's.
+ *
+ * The form reads top to bottom on a phone: the questions, the estimate, then the button, with the
+ * price riding along the bottom of the screen. From 64rem the estimate stays beside the questions.
+ */
+
+@layer sections {
+  /* --- The head: three steps, and the note a plain POST comes back to ---------- */
+  .quote-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+    padding: 0;
+    color: var(--muted);
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .quote-steps li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    counter-increment: step;
+  }
+
+  .quote-steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-full);
+    background: var(--accent-wash);
+    color: var(--text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .quote-notice {
+    display: none;
+    max-width: 46rem;
+    margin: 0 0 var(--space-8);
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--accent);
+    border-radius: var(--radius-lg);
+    background: var(--accent-wash);
+  }
+
+  .quote-notice:target {
+    display: block;
+  }
+
+  /* --- The form ---------------------------------------------------------------- */
+  .quote {
+    gap: var(--space-10);
+    margin-bottom: var(--space-16);
+  }
+
+  .quote__fields {
+    display: grid;
+    gap: var(--space-12);
+    min-width: 0;
+    max-width: 46rem;
+  }
+
+  .quote-section {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .quote-section__title {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  .quote-section__help,
+  .quote .field__help {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .quote .field__help {
+    font-size: var(--font-size-base);
+  }
+
+  .quote .field__label {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .quote .field__hint {
+    color: var(--muted);
+    font-weight: var(--font-weight-normal);
+  }
+
+  /* As large as the page's own text, and tall enough to tap */
+  .quote .input,
+  .quote .textarea {
+    min-height: 3rem;
+    font-size: inherit;
+  }
+
+  /* A field that only some choices call for (the store's products, the old site's address, the
+     date) shows once one of them is picked. In CSS, so it works before and without the script. */
+  .quote:not(:has([data-asks='products']:checked)) [data-asked='products'],
+  .quote:not(:has([data-asks='url']:checked)) [data-asked='url'],
+  .quote:not(:has([data-asks='date']:checked)) [data-asked='date'] {
+    display: none;
+  }
+
+  /* --- One question's choices -------------------------------------------------- */
+  .choices {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .choices__legend {
+    margin-bottom: var(--space-3);
+    padding: 0;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .choices__list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 40rem) {
+    .choices__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* The border is the control's edge, so it needs 3:1 against the surface, as a field's does */
+  .choice,
+  .stepper__button {
+    border: var(--border-width) solid color-mix(in srgb, var(--text) 55%, var(--surface-raised));
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .choice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .choice:hover,
+  .stepper__button:hover {
+    border-color: var(--text);
+  }
+
+  .choice:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+  }
+
+  .choice input {
+    width: 1.375rem;
+    height: 1.375rem;
+    margin: var(--space-1) 0 0;
+    accent-color: var(--accent);
+  }
+
+  .choice__text {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .choice__name {
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-snug);
+  }
+
+  .choice__note,
+  .choice__cost {
+    color: var(--muted);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+  }
+
+  .choice__cost {
+    grid-column: 2;
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* On the tinted background of a picked choice, the quieter text needs the full contrast */
+  .choice:has(input:checked) .choice__note,
+  .choice:has(input:checked) .choice__cost {
+    color: var(--text);
+  }
+
+  .includes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--font-size-base);
+  }
+
+  .includes__item {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    background: var(--surface-sunken);
+  }
+
+  /* --- A count, with a button on each side ------------------------------------- */
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .quote .stepper__input {
+    width: 6rem;
+    text-align: center;
+  }
+
+  .stepper__button {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border-radius: var(--radius-full);
+    font: inherit;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+  }
+
+  .stepper__button[hidden] {
+    display: none;
+  }
+
+  /* --- The estimate ------------------------------------------------------------ */
+  .estimate {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    max-width: 46rem;
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+    scroll-margin-top: calc(var(--nav-h) + var(--space-4));
+  }
+
+  .estimate__title {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-snug);
+  }
+
+  .estimate__price {
+    display: block;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  .estimate__facts,
+  .estimate__fine,
+  .estimate__warning {
+    margin: 0;
+  }
+
+  .estimate__facts b {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .estimate__rows,
+  .estimate__ongoing {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    list-style: none;
+  }
+
+  .estimate__rows {
+    padding-block: var(--space-3);
+    border-block: var(--border-width) solid var(--border);
+  }
+
+  .estimate__rows li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .estimate__cost {
+    flex-shrink: 0;
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .estimate__subtitle {
+    margin: 0;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .estimate__ongoing,
+  .estimate__fine {
+    color: var(--muted);
+  }
+
+  .estimate__fine {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+  }
+
+  .estimate__warning {
+    padding: var(--space-4);
+    border-radius: var(--radius-base);
+    background: var(--accent-wash);
+    font-size: var(--font-size-base);
+  }
+
+  .estimate__warning[hidden] {
+    display: none;
+  }
+
+  /* --- Sending, and what happens next ------------------------------------------ */
+  .quote__send {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 46rem;
+  }
+
+  .quote .form-status {
+    font-size: var(--font-size-base);
+  }
+
+  .quote-how {
+    max-width: 46rem;
+    margin-bottom: var(--space-12);
+  }
+
+  /* --- The price, along the bottom of a phone's screen ------------------------- */
+  .quote-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: var(--z-fixed);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--gutter) max(var(--space-3), env(safe-area-inset-bottom));
+    border-top: var(--border-width) solid var(--border-strong);
+    background: var(--surface-raised);
+    color: var(--text);
+    font-size: var(--font-size-base);
+    text-decoration: none;
+  }
+
+  .quote-bar b {
+    font-size: var(--font-size-xl);
+  }
+
+  .quote-bar[hidden] {
+    display: none;
+  }
+
+  /* Room for the bar under the last of the page, and under whatever the keyboard scrolls to */
+  @media (width < 64rem) {
+    html:has(.quote-bar:not([hidden])) {
+      scroll-padding-bottom: var(--space-20);
+    }
+
+    .quote-page:has(.quote-bar:not([hidden])) + .business-footer {
+      padding-bottom: var(--space-24);
+    }
+  }
+
+  /* --- From 64rem: the estimate stays beside the questions ---------------------- */
+  @media (min-width: 64rem) {
+    .quote {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      align-items: start;
+      column-gap: var(--space-12);
+    }
+
+    .quote__fields,
+    .quote__send {
+      grid-column: 1;
+    }
+
+    /* With many extras picked the list is taller than the screen, so it scrolls in place (and
+       takes keyboard focus to do it: tabindex in the markup) */
+    .estimate {
+      position: sticky;
+      top: calc(var(--nav-h) + var(--space-4));
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      max-height: calc(100dvh - var(--nav-h) - var(--space-8));
+      overflow-y: auto;
+    }
+
+    .quote-bar {
+      display: none;
+    }
+  }
+}

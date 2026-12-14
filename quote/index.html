@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Cascade layer order, lowest priority first. Layers are ordered by first appearance, so
+         this must come before any other style. Keep it identical to the statement at the top of
+         styles/core.css. -->
+    <style>
+      @layer scale, reset, tokens, base, components, sections, utilities;
+      /* Opts in to view transitions. Identical to VIEW_TRANSITION_CSS in scripts/templates/chrome.mjs
+         (a unit test checks); it must be inline, see the note there. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
+    <!-- Prerender a project or post page on hover. The policy lists its hash, so a change needs
+         `pnpm zone --only headers --apply`. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "where": { "href_matches": ["/projects/*", "/posts/*"] }, "eagerness": "moderate" }
+        ]
+      }
+    </script>
+    <!-- The theme before first paint: sets color-scheme through <html data-theme>, which the
+         design tokens in styles/core.css resolve with light-dark(). -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <title>Plan a website or app | Andernet</title>
+    <meta name="description" content="Tell me what you&#39;d like built and see a ballpark price as you go. No commitment, and the first conversation is free." />
+    <meta name="author" content="Matthew Anderson" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://andernet.dev/quote/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Matthew Anderson's Blog" href="/feed.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andernet" />
+    <meta property="og:url" content="https://andernet.dev/quote/" />
+    <meta property="og:title" content="Plan a website or app | Andernet" />
+    <meta property="og:description" content="Tell me what you&#39;d like built and see a ballpark price as you go. No commitment, and the first conversation is free." />
+    <meta property="og:image" content="https://andernet.dev/og/default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Plan a website or app | Andernet" />
+    <meta name="twitter:description" content="Tell me what you&#39;d like built and see a ballpark price as you go. No commitment, and the first conversation is free." />
+    <meta name="twitter:image" content="https://andernet.dev/og/default.png" />
+
+    <!-- Names a project's image and title for the transition between its card and its page.
+         A classic script in the head: it must listen before the page first renders. -->
+    <script src="/modules/page-transitions.js"></script>
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/core.css" />
+    <link rel="stylesheet" href="/styles/article.css" />
+    <link rel="stylesheet" href="/styles/services.css" />
+    <link rel="stylesheet" href="/styles/quote.css" />
+
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav class="site-nav scrolled business-nav" aria-label="Main navigation">
+      <div class="wrap site-nav__inner">
+        <a href="/services/" class="site-nav__logo business-nav__logo">andernet</a>
+        <div class="site-nav__actions">
+          <a class="link business-nav__phone" href="tel:+15639402624">(563) 940-2624</a>
+          <a class="button button--primary business-nav__book" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a>
+          <button
+            type="button"
+            class="icon-button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme (T)"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#moon"></use></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main id="main" class="article services quote-page">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/services/">Services</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Plan a project</span>
+        </nav>
+
+        <header class="services-head">
+          <p class="eyebrow">Custom apps and websites · Quad Cities</p>
+          <h1 class="services-title">Let&#39;s plan your project</h1>
+          <p class="services-lede">Tell me what you have in mind, and you&#39;ll see a ballpark price as you go. No commitment, and our first conversation is always free.</p>
+          <ol class="quote-steps">
+            <li>Fill this out</li>
+            <li>We talk it through</li>
+            <li>I send a written quote</li>
+          </ol>
+        </header>
+
+        <p class="quote-notice" id="request-sent">
+          Thanks! Your request was sent. I&rsquo;ll get back to you to set up our free first chat.
+        </p>
+
+        <form class="form quote" id="quote-form" action="https://formspree.io/f/xqagvdrq" method="POST">
+          <input type="hidden" name="_subject" value="Project request from andernet.dev" />
+          <input type="hidden" name="_next" value="https://andernet.dev/quote/#request-sent" />
+          <!-- Filled in by the page's script: the estimate, and the choices in plain words -->
+          <input type="hidden" name="estimate" id="quote-estimate-field" value="" />
+          <input type="hidden" name="summary" id="quote-summary-field" value="" />
+
+          <div class="quote__fields">
+            <section class="quote-section" aria-labelledby="quote-you-title">
+              <h2 class="quote-section__title" id="quote-you-title">About you</h2>
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="quote-name">Your name</label>
+                  <input type="text" id="quote-name" name="name" class="input" required autocomplete="name" maxlength="100" />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="quote-org">Business, club or church <span class="field__hint">(if any)</span></label>
+                  <input type="text" id="quote-org" name="org" class="input" autocomplete="organization" maxlength="150" />
+                </div>
+              </div>
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="quote-phone">Phone</label>
+                  <input type="tel" id="quote-phone" name="phone" class="input" autocomplete="tel" maxlength="40" />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="quote-email">Email</label>
+                  <input type="email" id="quote-email" name="email" class="input" autocomplete="email" maxlength="254" />
+                </div>
+              </div>
+              <p class="quote-section__help">A phone number or an email is all I need to get back to you.</p>
+              <fieldset class="choices">
+                <legend class="choices__legend">Best way to reach you</legend>
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="radio" name="reach" value="call" checked />
+                    <span class="choice__text">
+                      <span class="choice__name">Phone call</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="reach" value="text" />
+                    <span class="choice__text">
+                      <span class="choice__name">Text message</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="reach" value="email" />
+                    <span class="choice__text">
+                      <span class="choice__name">Email</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="quote-section" aria-labelledby="quote-type-title">
+              <h2 class="quote-section__title" id="quote-type-title">What would you like built?</h2>
+              <p class="quote-section__help">Pick the one closest to your idea. We can fine-tune it when we talk.</p>
+              <fieldset class="choices" aria-labelledby="quote-type-title">
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="radio" name="type" value="site" checked />
+                    <span class="choice__text">
+                      <span class="choice__name">Simple website</span>
+                      <span class="choice__note">Up to about 8 pages for a business, club or church</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="type" value="bigsite" />
+                    <span class="choice__text">
+                      <span class="choice__name">Bigger website</span>
+                      <span class="choice__note">9 to 30 pages, with more to organize</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="type" value="booking" />
+                    <span class="choice__text">
+                      <span class="choice__name">Booking or sign-up page</span>
+                      <span class="choice__note">One page where people book a time, register or sign up</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="type" value="store" data-asks="products" />
+                    <span class="choice__text">
+                      <span class="choice__name">Small online store</span>
+                      <span class="choice__note">Sell a handful of products or tickets online</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="type" value="app" />
+                    <span class="choice__text">
+                      <span class="choice__name">Small custom app</span>
+                      <span class="choice__note">A tool for something you do over and over, like a club roster or recipe book</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+              <p class="includes">
+                Every project includes:
+                <span class="includes__item">planning together</span>
+                <span class="includes__item">works on phones</span>
+                <span class="includes__item">easy-to-read text</span>
+                <span class="includes__item">testing</span>
+                <span class="includes__item">two rounds of changes</span>
+                <span class="includes__item">launch help</span>
+              </p>
+              <div class="field">
+                <label class="field__label" for="quote-idea">Tell me about your idea</label>
+                <textarea id="quote-idea" name="idea" class="textarea" rows="4" maxlength="3000" aria-describedby="quote-idea-example"></textarea>
+                <p class="field__help" id="quote-idea-example">For example: a simple site for our quilting club with meeting times, photos and a way to join.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="quote-who">Who will use it?</label>
+                <textarea id="quote-who" name="who" class="textarea" rows="4" maxlength="3000" aria-describedby="quote-who-example"></textarea>
+                <p class="field__help" id="quote-who-example">For example: members, new visitors, customers booking a time.</p>
+              </div>
+            </section>
+
+            <section class="quote-section" aria-labelledby="quote-size-title">
+              <h2 class="quote-section__title" id="quote-size-title">How big is it?</h2>
+              <div class="field">
+                <label class="field__label" for="quote-size" id="quote-size-label">Number of pages</label>
+                <div class="stepper">
+                  <button type="button" class="stepper__button" data-step="-1" aria-label="One fewer" aria-controls="quote-size" hidden>&minus;</button>
+                  <input type="number" id="quote-size" name="size" class="input stepper__input" inputmode="numeric" min="1" max="30" value="4" aria-describedby="quote-size-help" />
+                  <button type="button" class="stepper__button" data-step="1" aria-label="One more" aria-controls="quote-size" hidden>+</button>
+                </div>
+                <p class="field__help" id="quote-size-help">Home, About, Contact and a few more is typical.</p>
+              </div>
+              <div class="field" data-asked="products">
+                <label class="field__label" for="quote-products" id="quote-products-label">Number of products or ticket types</label>
+                <div class="stepper">
+                  <button type="button" class="stepper__button" data-step="-1" aria-label="One fewer" aria-controls="quote-products" hidden>&minus;</button>
+                  <input type="number" id="quote-products" name="products" class="input stepper__input" inputmode="numeric" min="1" max="100" value="5" aria-describedby="quote-products-help" />
+                  <button type="button" class="stepper__button" data-step="1" aria-label="One more" aria-controls="quote-products" hidden>+</button>
+                </div>
+                <p class="field__help" id="quote-products-help">Each one needs a photo, a price and a short description.</p>
+              </div>
+            </section>
+
+            <section class="quote-section" aria-labelledby="quote-feat-title">
+              <h2 class="quote-section__title" id="quote-feat-title">What should it do?</h2>
+              <p class="quote-section__help">Check everything you&#39;d like. Not sure? Leave it blank and we&#39;ll sort it out together.</p>
+              <fieldset class="choices" aria-labelledby="quote-feat-title">
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="contact" />
+                    <span class="choice__text">
+                      <span class="choice__name">Contact form</span>
+                      <span class="choice__note">Visitors send you a message from the site</span>
+                    </span>
+                    <span class="choice__cost">adds $150 to $225</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="gallery" />
+                    <span class="choice__text">
+                      <span class="choice__name">Photo gallery</span>
+                      <span class="choice__note">A grid of photos people can tap through</span>
+                    </span>
+                    <span class="choice__cost">adds $150 to $300</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="events" />
+                    <span class="choice__text">
+                      <span class="choice__name">Events calendar</span>
+                      <span class="choice__note">Upcoming meetings, services or classes</span>
+                    </span>
+                    <span class="choice__cost">adds $300 to $600</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="book" />
+                    <span class="choice__text">
+                      <span class="choice__name">Online booking</span>
+                      <span class="choice__note">People pick a time with you, using a tool like Square</span>
+                    </span>
+                    <span class="choice__cost">adds $150 to $300</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="forms" />
+                    <span class="choice__text">
+                      <span class="choice__name">Sign-up or registration forms</span>
+                      <span class="choice__note">Collect names and details for an event or program</span>
+                    </span>
+                    <span class="choice__cost">adds $300 to $600</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="pay" />
+                    <span class="choice__text">
+                      <span class="choice__name">Take payments or donations</span>
+                      <span class="choice__note">Through a payment company like Square or Stripe</span>
+                    </span>
+                    <span class="choice__cost">adds $300 to $600</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="edit" />
+                    <span class="choice__text">
+                      <span class="choice__name">Edit it yourself</span>
+                      <span class="choice__note">Change text and photos without calling me</span>
+                    </span>
+                    <span class="choice__cost">adds $600 to $1,050</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="blog" />
+                    <span class="choice__text">
+                      <span class="choice__name">News or blog posts</span>
+                      <span class="choice__note">Post updates that show newest first</span>
+                    </span>
+                    <span class="choice__cost">adds $300 to $600</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="news" />
+                    <span class="choice__text">
+                      <span class="choice__name">Email newsletter sign-up</span>
+                      <span class="choice__note">Visitors join your mailing list</span>
+                    </span>
+                    <span class="choice__cost">adds $75 to $150</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="login" />
+                    <span class="choice__text">
+                      <span class="choice__name">Member logins</span>
+                      <span class="choice__note">Each person has their own account and password</span>
+                    </span>
+                    <span class="choice__cost">adds $900 to $1,500</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="admin" />
+                    <span class="choice__text">
+                      <span class="choice__name">Admin page</span>
+                      <span class="choice__note">A private page where you manage entries or members</span>
+                    </span>
+                    <span class="choice__cost">adds $600 to $1,050</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="reports" />
+                    <span class="choice__text">
+                      <span class="choice__name">Lists and reports</span>
+                      <span class="choice__note">Download a list of sign-ups, orders or members</span>
+                    </span>
+                    <span class="choice__cost">adds $300 to $600</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="import" />
+                    <span class="choice__text">
+                      <span class="choice__name">Bring in existing data</span>
+                      <span class="choice__note">Move in a spreadsheet or old records</span>
+                    </span>
+                    <span class="choice__cost">adds $225 to $600</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="connect" />
+                    <span class="choice__text">
+                      <span class="choice__name">Connect to other tools</span>
+                      <span class="choice__note">Like Google Sheets, a mailing list or your calendar</span>
+                    </span>
+                    <span class="choice__cost">adds $300 to $750</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="search" />
+                    <span class="choice__text">
+                      <span class="choice__name">Search</span>
+                      <span class="choice__note">Visitors search the site or your records</span>
+                    </span>
+                    <span class="choice__cost">adds $225 to $450</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="map" />
+                    <span class="choice__text">
+                      <span class="choice__name">Map and directions</span>
+                      <span class="choice__note">Show where to find you</span>
+                    </span>
+                    <span class="choice__cost">adds $40 to $75</span>
+                  </label>
+                  <label class="choice">
+                    <input type="checkbox" name="feat" value="lang" />
+                    <span class="choice__text">
+                      <span class="choice__name">A second language</span>
+                      <span class="choice__note">Every page also in another language</span>
+                    </span>
+                    <span class="choice__cost">adds $450 to $900 a page</span>
+                  </label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="quote-section" aria-labelledby="quote-look-title">
+              <h2 class="quote-section__title" id="quote-look-title">How should it look?</h2>
+              <fieldset class="choices">
+                <legend class="choices__legend">The look</legend>
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="radio" name="look" value="simple" checked />
+                    <span class="choice__text">
+                      <span class="choice__name">Clean and simple</span>
+                      <span class="choice__note">A tidy, proven layout in your colors</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="look" value="custom" />
+                    <span class="choice__text">
+                      <span class="choice__name">Custom look</span>
+                      <span class="choice__note">Designed around your logo, photos and style</span>
+                    </span>
+                    <span class="choice__cost">adds $450 to $750</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset class="choices">
+                <legend class="choices__legend">A logo</legend>
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="checkbox" name="logo" value="logo" />
+                    <span class="choice__text">
+                      <span class="choice__name">I need a logo too</span>
+                      <span class="choice__note">A simple logo you can use anywhere</span>
+                    </span>
+                    <span class="choice__cost">adds $375 to $600</span>
+                  </label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="quote-section" aria-labelledby="quote-content-title">
+              <h2 class="quote-section__title" id="quote-content-title">Words and photos</h2>
+              <p class="quote-section__help">The words on your site are called content. Most projects move faster when you already have it, but I&#39;m happy to help.</p>
+              <fieldset class="choices">
+                <legend class="choices__legend">The words</legend>
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="radio" name="words" value="have" checked />
+                    <span class="choice__text">
+                      <span class="choice__name">I&#39;ll provide the words</span>
+                      <span class="choice__note">You send the text, I put it in place</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="words" value="polish" />
+                    <span class="choice__text">
+                      <span class="choice__name">Polish my words</span>
+                      <span class="choice__note">You write it, I tidy it up and make it read well</span>
+                    </span>
+                    <span class="choice__cost">adds $25 to $40 a page</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="words" value="write" />
+                    <span class="choice__text">
+                      <span class="choice__name">Write it for me</span>
+                      <span class="choice__note">We talk, then I write it for you to approve</span>
+                    </span>
+                    <span class="choice__cost">adds $75 to $115 a page</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset class="choices">
+                <legend class="choices__legend">The photos</legend>
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="radio" name="photos" value="mine" checked />
+                    <span class="choice__text">
+                      <span class="choice__name">I have photos</span>
+                      <span class="choice__note">Your own pictures and logo</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="photos" value="stock" />
+                    <span class="choice__text">
+                      <span class="choice__name">Find photos for me</span>
+                      <span class="choice__note">Free, licensed stock photos that fit your project</span>
+                    </span>
+                    <span class="choice__cost">adds $75 to $150</span>
+                  </label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="quote-section" aria-labelledby="quote-address-title">
+              <h2 class="quote-section__title" id="quote-address-title">Your web address</h2>
+              <p class="quote-section__help">A domain is your address on the web, like andernet.dev. It costs about $10 to $20 a year, paid to the company you register it with, not to me.</p>
+              <fieldset class="choices">
+                <legend class="choices__legend">Your website today</legend>
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="radio" name="current" value="none" checked />
+                    <span class="choice__text">
+                      <span class="choice__name">I don&#39;t have a website yet</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="current" value="replace" data-asks="url" />
+                    <span class="choice__text">
+                      <span class="choice__name">Replace my old website</span>
+                      <span class="choice__note">I move over what&#39;s worth keeping</span>
+                    </span>
+                    <span class="choice__cost">adds $150 to $300</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="current" value="add" data-asks="url" />
+                    <span class="choice__text">
+                      <span class="choice__name">Add to my current website</span>
+                      <span class="choice__note">Build alongside what you already have</span>
+                    </span>
+                    <span class="choice__cost">adds $75 to $150</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="field" data-asked="url">
+                  <label class="field__label" for="quote-url">Your current website</label>
+                  <input type="text" id="quote-url" name="url" class="input" inputmode="url" autocomplete="url" maxlength="300" />
+                </div>
+              <fieldset class="choices">
+                <legend class="choices__legend">Your web address</legend>
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="radio" name="domain" value="have" checked />
+                    <span class="choice__text">
+                      <span class="choice__name">I have a web address</span>
+                      <span class="choice__note">Or I don&#39;t need one</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="domain" value="need" />
+                    <span class="choice__text">
+                      <span class="choice__name">Help me get one</span>
+                      <span class="choice__note">We pick and register it together, in your name</span>
+                    </span>
+                    <span class="choice__cost">adds $40 to $75</span>
+                  </label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="quote-section" aria-labelledby="quote-care-title">
+              <h2 class="quote-section__title" id="quote-care-title">After it&#39;s live</h2>
+              <p class="quote-section__help">Websites need a little care, like updates and the odd text change. Hosting, the service that keeps your site online, is often free for small sites. I&#39;ll set you up with the cheapest option that fits.</p>
+              <fieldset class="choices" aria-labelledby="quote-care-title">
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="radio" name="care" value="self" />
+                    <span class="choice__text">
+                      <span class="choice__name">I&#39;ll make my own changes</span>
+                      <span class="choice__note">I&#39;ll show you how before we finish</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="care" value="asneeded" checked />
+                    <span class="choice__text">
+                      <span class="choice__name">Ask Matt as needed</span>
+                      <span class="choice__note">Pay only when you need a change, at my hourly rate</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="care" value="plan" />
+                    <span class="choice__text">
+                      <span class="choice__name">Monthly care plan</span>
+                      <span class="choice__note">Updates, backups and up to 30 minutes of changes each month</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="quote-section" aria-labelledby="quote-when-title">
+              <h2 class="quote-section__title" id="quote-when-title">Timing and budget</h2>
+              <fieldset class="choices" aria-labelledby="quote-when-title">
+                <div class="choices__list">
+                  <label class="choice">
+                    <input type="radio" name="when" value="flex" checked />
+                    <span class="choice__text">
+                      <span class="choice__name">No rush</span>
+                      <span class="choice__note">Fit it in when it works</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="when" value="date" data-asks="date" />
+                    <span class="choice__text">
+                      <span class="choice__name">By a certain date</span>
+                      <span class="choice__note">Pick the date below</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="when" value="rush" />
+                    <span class="choice__text">
+                      <span class="choice__name">Rush</span>
+                      <span class="choice__note">I need it sooner than usual, so I put it first in line</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="field" data-asked="date">
+                  <label class="field__label" for="quote-date">Needed by</label>
+                  <input type="date" id="quote-date" name="date" class="input" />
+                </div>
+              <div class="field">
+                <label class="field__label" for="quote-budget">What would you like to spend?</label>
+                <select id="quote-budget" name="budget" class="input">
+                  <option value="">Not sure yet</option>
+                  <option value="1000">Under $1,000</option>
+                  <option value="2500">$1,000 to $2,500</option>
+                  <option value="5000">$2,500 to $5,000</option>
+                  <option value="10000">$5,000 to $10,000</option>
+                  <option value="99999">More than $10,000</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="quote-likes">Websites or apps you like <span class="field__hint">(so I get a feel for your taste)</span></label>
+                <textarea id="quote-likes" name="likes" class="textarea" rows="4" maxlength="3000"></textarea>
+              </div>
+              <div class="field">
+                <label class="field__label" for="quote-notes">Anything else I should know?</label>
+                <textarea id="quote-notes" name="notes" class="textarea" rows="4" maxlength="3000"></textarea>
+              </div>
+            </section>
+          </div>
+
+          <aside class="estimate" id="estimate" aria-labelledby="estimate-title" tabindex="0">
+            <h2 class="estimate__title" id="estimate-title">Your ballpark estimate</h2>
+            <output class="estimate__price" id="estimate-price" role="status">$900 to $1,500</output>
+            <p class="estimate__facts">
+              About <b id="estimate-hours">12 to 20</b> hours. Ready in
+              <b id="estimate-weeks">about 3 weeks</b>.
+            </p>
+            <ul class="estimate__rows" id="estimate-rows">
+              <li><span>Simple website: planning, setup, testing and launch</span><span class="estimate__cost">$600 to $900</span></li>
+              <li><span>4 pages</span><span class="estimate__cost">$300 to $600</span></li>
+            </ul>
+            <h3 class="estimate__subtitle">Ongoing costs</h3>
+            <ul class="estimate__ongoing" id="estimate-ongoing">
+              <li>Hosting: often free for small sites; I&#39;ll recommend the cheapest fit</li>
+              <li>Web address: about $10 to $20 a year, paid to the registrar</li>
+              <li>Changes later: $75 an hour, in 30-minute blocks</li>
+            </ul>
+            <p class="estimate__warning" id="estimate-warning" hidden>
+              This comes in above the budget you picked. No worries! We can start with the
+              must-haves and add the rest later.
+            </p>
+            <p class="estimate__fine" id="estimate-fine">This is a ballpark, not a quote. It&#39;s based on $75 an hour and the choices above. Your written quote after we talk is the real price.</p>
+            <noscript>
+              <p class="estimate__fine">
+                This estimate is for the choices the page starts with. Send the form and
+                I&rsquo;ll work out yours.
+              </p>
+            </noscript>
+          </aside>
+
+          <div class="quote__send">
+            <!-- Honeypot: people never see it, bots fill it in -->
+            <div class="trap" aria-hidden="true">
+              <label for="quote-website-url">Leave this empty</label>
+              <input type="text" id="quote-website-url" name="_gotcha" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="form__actions">
+              <button type="submit" class="button button--primary services-actions__book" id="quote-submit">
+                <span class="button__label">Send my request</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons/sprite.svg#arrow-right"></use></svg>
+              </button>
+              <output class="form-status" id="quote-status" role="status"></output>
+              <!-- What the status says when the request can't be sent. Written here, so the
+                   script copies these links and never builds one from text. -->
+              <template id="quote-failed">
+                Your request couldn't be sent. Please try again, or
+                call <a class="link" href="tel:+15639402624">(563) 940-2624</a>
+              or email <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>.
+              </template>
+            </div>
+            <p class="services-actions__other">
+              No commitment, and our first conversation is always free. Rather talk? You can
+              call <a class="link" href="tel:+15639402624">(563) 940-2624</a>
+              or email <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>.
+            </p>
+          </div>
+        </form>
+
+        <section class="quote-how" aria-labelledby="quote-how-title">
+          <h2 class="services-section-title" id="quote-how-title">How it works</h2>
+          <ul class="visits__list">
+            <li><strong>Free first chat.</strong> We talk through your idea, by phone or in person. No charge, no pressure.</li>
+            <li><strong>Written quote.</strong> I send what&#39;s included, the timeline and a firm price before any work starts.</li>
+            <li><strong>Built in stages.</strong> I check in along the way, so there are no surprises at the end.</li>
+            <li><strong>Yours to keep.</strong> Your domain and accounts are in your name. I never keep your passwords.</li>
+          </ul>
+        </section>
+
+        <!-- On a phone the estimate is far down the page, so its price rides along at the bottom.
+             It needs the page's script to stay right, so it starts hidden. -->
+        <a class="quote-bar" id="quote-bar" href="#estimate" hidden>
+          <span>Ballpark estimate</span>
+          <b id="quote-bar-price">$900 to $1,500</b>
+        </a>
+
+        <script type="application/json" id="quote-config">{"pricing":{"rate":75,"hoursPerWeek":10,"carePlan":40,"rushPercent":25,"productHours":[0.2,0.35]},"ongoing":["Hosting: often free for small sites; I'll recommend the cheapest fit"],"types":[{"id":"site","name":"Simple website","note":"Up to about 8 pages for a business, club or church","base":[8,12],"per":[1,2],"unit":"pages","size":4,"min":1,"max":8,"help":"Home, About, Contact and a few more is typical."},{"id":"bigsite","name":"Bigger website","note":"9 to 30 pages, with more to organize","base":[12,18],"per":[1,1.75],"unit":"pages","size":12,"min":9,"max":30,"help":"Count each page a visitor can go to."},{"id":"booking","name":"Booking or sign-up page","note":"One page where people book a time, register or sign up","base":[5,8],"per":[1.5,2.5],"unit":"pages","size":1,"min":1,"max":4,"help":"Most booking pages are one page, plus a thank-you page."},{"id":"store","name":"Small online store","note":"Sell a handful of products or tickets online","base":[16,24],"per":[1,2],"unit":"pages","size":3,"min":1,"max":12,"help":"Pages besides the products themselves, like Home and About.","products":true,"asks":"products","ongoing":"Card fees: charged per sale by the payment company, usually around 3%"},{"id":"app","name":"Small custom app","note":"A tool for something you do over and over, like a club roster or recipe book","base":[18,28],"per":[3,5],"unit":"screens","size":4,"min":1,"max":25,"help":"A screen is one view, like a list, a detail page or a form. Saving your information is included."}],"groups":{"reach":{"legend":"Best way to reach you","label":"Best way to reach me","start":"call","options":[{"id":"call","name":"Phone call"},{"id":"text","name":"Text message"},{"id":"email","name":"Email"}]},"feat":{"label":"Features","many":true,"options":[{"id":"contact","name":"Contact form","note":"Visitors send you a message from the site","hours":[2,3]},{"id":"gallery","name":"Photo gallery","note":"A grid of photos people can tap through","hours":[2,4]},{"id":"events","name":"Events calendar","note":"Upcoming meetings, services or classes","hours":[4,8]},{"id":"book","name":"Online booking","note":"People pick a time with you, using a tool like Square","hours":[2,4],"ongoing":"Card fees: charged per sale by the payment company, usually around 3%"},{"id":"forms","name":"Sign-up or registration forms","note":"Collect names and details for an event or program","hours":[4,8]},{"id":"pay","name":"Take payments or donations","note":"Through a payment company like Square or Stripe","hours":[4,8],"ongoing":"Card fees: charged per sale by the payment company, usually around 3%"},{"id":"edit","name":"Edit it yourself","note":"Change text and photos without calling me","hours":[8,14]},{"id":"blog","name":"News or blog posts","note":"Post updates that show newest first","hours":[4,8]},{"id":"news","name":"Email newsletter sign-up","note":"Visitors join your mailing list","hours":[1,2],"ongoing":"Mailing list: free for small lists with most services"},{"id":"login","name":"Member logins","note":"Each person has their own account and password","hours":[12,20]},{"id":"admin","name":"Admin page","note":"A private page where you manage entries or members","hours":[8,14]},{"id":"reports","name":"Lists and reports","note":"Download a list of sign-ups, orders or members","hours":[4,8]},{"id":"import","name":"Bring in existing data","note":"Move in a spreadsheet or old records","hours":[3,8]},{"id":"connect","name":"Connect to other tools","note":"Like Google Sheets, a mailing list or your calendar","hours":[4,10]},{"id":"search","name":"Search","note":"Visitors search the site or your records","hours":[3,6]},{"id":"map","name":"Map and directions","note":"Show where to find you","hours":[0.5,1]},{"id":"lang","name":"A second language","note":"Every page also in another language","hours":[6,12],"per":"page"}]},"look":{"legend":"The look","label":"Look","start":"simple","options":[{"id":"simple","name":"Clean and simple","note":"A tidy, proven layout in your colors"},{"id":"custom","name":"Custom look","note":"Designed around your logo, photos and style","hours":[6,10],"row":"Custom look design"}]},"logo":{"legend":"A logo","label":"Logo","many":true,"options":[{"id":"logo","name":"I need a logo too","note":"A simple logo you can use anywhere","hours":[5,8],"row":"Logo"}]},"words":{"legend":"The words","label":"Words","start":"have","options":[{"id":"have","name":"I'll provide the words","note":"You send the text, I put it in place"},{"id":"polish","name":"Polish my words","note":"You write it, I tidy it up and make it read well","hours":[0.3,0.5],"per":"page"},{"id":"write","name":"Write it for me","note":"We talk, then I write it for you to approve","hours":[1,1.5],"per":"page"}]},"photos":{"legend":"The photos","label":"Photos","start":"mine","options":[{"id":"mine","name":"I have photos","note":"Your own pictures and logo"},{"id":"stock","name":"Find photos for me","note":"Free, licensed stock photos that fit your project","hours":[1,2]}]},"current":{"legend":"Your website today","label":"Current website","start":"none","options":[{"id":"none","name":"I don't have a website yet","ongoing":"Web address: about $10 to $20 a year, paid to the registrar"},{"id":"replace","name":"Replace my old website","note":"I move over what's worth keeping","hours":[2,4],"asks":"url"},{"id":"add","name":"Add to my current website","note":"Build alongside what you already have","hours":[1,2],"asks":"url"}]},"domain":{"legend":"Your web address","label":"Web address","start":"have","options":[{"id":"have","name":"I have a web address","note":"Or I don't need one"},{"id":"need","name":"Help me get one","note":"We pick and register it together, in your name","hours":[0.5,1],"row":"Web address setup","ongoing":"Web address: about $10 to $20 a year, paid to the registrar"}]},"care":{"label":"After launch","start":"asneeded","options":[{"id":"self","name":"I'll make my own changes","note":"I'll show you how before we finish"},{"id":"asneeded","name":"Ask Matt as needed","note":"Pay only when you need a change, at my hourly rate","ongoing":"Changes later: {rate} an hour, in 30-minute blocks"},{"id":"plan","name":"Monthly care plan","note":"Updates, backups and up to 30 minutes of changes each month","ongoing":"Care plan: {carePlan} a month to me"}]},"when":{"label":"Timing","start":"flex","options":[{"id":"flex","name":"No rush","note":"Fit it in when it works"},{"id":"date","name":"By a certain date","note":"Pick the date below","asks":"date"},{"id":"rush","name":"Rush","note":"I need it sooner than usual, so I put it first in line","rush":true}]}},"budgets":[{"value":"","label":"Not sure yet"},{"value":"1000","label":"Under $1,000"},{"value":"2500","label":"$1,000 to $2,500"},{"value":"5000","label":"$2,500 to $5,000"},{"value":"10000","label":"$5,000 to $10,000"},{"value":"99999","label":"More than $10,000"}]}</script>
+      </div>
+    </main>
+    <footer class="site-footer business-footer">
+      <div class="wrap business-footer__inner">
+        <div class="business-footer__contact">
+          <p class="business-footer__name">Andernet LLC</p>
+          <p>
+            <a class="link" href="tel:+15639402624">(563) 940-2624</a><br />
+            <a class="link" href="mailto:matt@andernet.dev">matt@andernet.dev</a>
+          </p>
+          <p>In-home tech help in the Iowa and Illinois Quad Cities.</p>
+        </div>
+        <div class="business-footer__hours">
+          <p class="eyebrow">Hours</p>
+          <dl class="hours">
+              <div class="hours__row"><dt>Monday to Thursday</dt><dd>5 to 9 pm</dd></div>
+              <div class="hours__row"><dt>Friday</dt><dd>5 to 10 pm</dd></div>
+              <div class="hours__row"><dt>Saturday</dt><dd>10 am to 10 pm</dd></div>
+              <div class="hours__row"><dt>Sunday</dt><dd>11 am to 5 pm</dd></div>
+            </dl>
+        </div>
+        <ul class="business-footer__links">
+          <li><a class="link" href="/services/">Services and prices</a></li>
+          <li><a class="link" href="/services/#how-visits-work">How visits work</a></li>
+          <li><a class="link" href="https://squareup.com/appointments/book/LXC10NRCCM80H">Book a visit</a></li>
+          <li><a class="link" href="/ai-apps/">Which AI app is right for me?</a></li>
+          <li><a class="link" href="/quote/">Plan a website or app</a></li>
+          <li><a class="link" href="/agreement/">Client agreement</a></li>
+          <li><a class="link" href="/">Matt Anderson&rsquo;s software projects</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script type="module" src="/modules/quote-page.js"></script>
+  </body>
+</html>
