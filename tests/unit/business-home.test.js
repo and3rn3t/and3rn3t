@@ -20,11 +20,19 @@ const STREET_ADDRESS =
     /\b\d{2,5} (?:[NSEW]\.? )?[A-Z][a-z]+ (?:[A-Z][a-z]+ )?(?:St|Street|Ave|Avenue|Dr|Drive|Rd|Road|Ln|Lane|Ct|Court|Blvd|Boulevard|Way|Pl|Place|Cir|Circle)\b/;
 const ADDRESS_FIELDS = /streetAddress|postalCode|address_line|latitude|longitude/i;
 
+/** The code inside the one `<script>` element the generator wrote, by position, not by a tag regex. */
+const scriptBody = element => {
+    const open = '<script>';
+    const close = '</script>';
+    expect(element.startsWith(open) && element.endsWith(close)).toBe(true);
+    return element.slice(open.length, -close.length);
+};
+
 /** Where a hash on the home sends the visitor, by running the head's script. */
 const redirectFor = (script, hash) => {
     let target = null;
     const location = { hash, replace: url => (target = url) };
-    new Function('location', script.replace(/<\/?script>/g, ''))(location);
+    new Function('location', scriptBody(script))(location);
     return target;
 };
 
@@ -120,8 +128,9 @@ describe("the portfolio's old anchors", () => {
         const portfolio = read('work/index.html');
         const sections = [...portfolio.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map(m => m[1]);
         const homeIds = new Set([...committed.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
-        const script = committed.match(/<script>if\(\/\^#[\s\S]*?<\/script>/)?.[0];
-        expect(script).toBeDefined();
+        const start = committed.indexOf('<script>if(/^#');
+        expect(start).toBeGreaterThan(-1);
+        const script = committed.slice(start, committed.indexOf('</script>', start) + 9);
         for (const id of sections.filter(each => !homeIds.has(each))) {
             expect(redirectFor(script, `#${id}`), id).toBe(`/work/#${id}`);
         }
