@@ -97,7 +97,7 @@ describe('llms.txt', () => {
     it('opens with the name as the only H1, then a summary block quote', () => {
         const lines = render().split('\n');
         expect(lines[0]).toBe('# Matthew Anderson');
-        expect(lines[2]).toMatch(/^> Engineer at Acme\. /);
+        expect(lines[2]).toMatch(/^> Engineer\. Side projects /);
         expect(lines.filter(line => line.startsWith('# '))).toHaveLength(1);
     });
 
@@ -111,11 +111,22 @@ describe('llms.txt', () => {
         );
     });
 
-    it('gives the work history and education with their years', () => {
+    it('gives the work history and education with their years, and never the employer', () => {
         const text = render();
-        expect(text).toContain('- Engineer, Acme, 2021 to present');
-        expect(text).toContain('- Analyst, Acme, 2013 to 2021');
+        expect(text).toContain('- Engineer, 2021 to present');
+        expect(text).toContain('- Analyst, 2013 to 2021');
         expect(text).toContain('- B.A., A University, 2009');
+        expect(text).not.toContain('Acme');
+    });
+
+    // The employer is named on the portfolio pages only (#565), and llms.txt has the business too
+    it('the committed file names no employer from experience-data.json', () => {
+        const committed = read('llms.txt');
+        const { experience } = JSON.parse(read('experience-data.json'));
+        for (const company of new Set(experience.map(job => job.company))) {
+            expect(committed, company).not.toContain(company);
+            expect(committed, company).not.toContain(company.split(' ')[0]);
+        }
     });
 
     it('has no summary role when no job is current', () => {
@@ -130,6 +141,15 @@ describe('llms.txt', () => {
             JSON.parse(read('data/services.json')),
             JSON.parse(read('services-data.json'))
         );
+
+        it('says in the summary that Matt owns the business, still without the employer', () => {
+            const summary = render({ business: view }).split('\n')[2];
+            expect(summary).toMatch(
+                /^> Engineer and the owner of Andernet LLC, in-home tech help in the /
+            );
+            expect(summary).toContain("This site is the business's home page and the portfolio");
+            expect(summary).not.toContain('Acme');
+        });
 
         it('lists every service with its price and page, and the way to book', () => {
             const text = render({ business: view });
