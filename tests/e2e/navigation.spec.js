@@ -12,7 +12,7 @@ test.use({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } });
 // Async sections (projects, stats, writing) change page height as they render; wait for them
 // so the scroll target doesn't move after the click.
 test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     await page.waitForLoadState('networkidle');
     await expect(page.locator('#projects-grid .work-card').first()).toBeVisible();
     await expect(page.locator('#blog-posts .post-row').first()).toBeVisible();

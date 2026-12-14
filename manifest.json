@@ -1,14 +1,14 @@
 {
-  "name": "Matthew Anderson | Software Engineer",
-  "short_name": "M. Anderson",
-  "description": "Software engineer at Deere & Company. Side projects in health tech, home automation, and data engineering.",
+  "name": "Andernet: tech help and software",
+  "short_name": "Andernet",
+  "description": "Patient tech help at home in the Iowa and Illinois Quad Cities, and Matthew Anderson's software portfolio.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#fbfbf8",
   "theme_color": "#fbfbf8",
   "orientation": "portrait-primary",
-  "categories": ["portfolio", "developer", "technology"],
+  "categories": ["business", "productivity", "technology"],
   "lang": "en-US",
   "dir": "ltr",
   "icons": [
@@ -39,16 +39,22 @@
   ],
   "shortcuts": [
     {
-      "name": "View Projects",
-      "short_name": "Projects",
-      "description": "Browse my project portfolio",
-      "url": "/#projects"
+      "name": "Services and prices",
+      "short_name": "Services",
+      "description": "What I help with, and what it costs",
+      "url": "/services/"
     },
     {
-      "name": "Contact",
-      "short_name": "Contact",
-      "description": "Get in touch",
-      "url": "/#contact"
+      "name": "Plan a website or app",
+      "short_name": "Plan a project",
+      "description": "See a ballpark price for a custom website or app",
+      "url": "/quote/"
+    },
+    {
+      "name": "Software projects",
+      "short_name": "Projects",
+      "description": "Browse my software portfolio",
+      "url": "/work/#projects"
     }
   ],
   "related_applications": [],

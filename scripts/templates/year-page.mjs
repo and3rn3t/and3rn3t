@@ -17,6 +17,7 @@ import {
   renderHead,
   renderNav,
   renderPagerLink,
+  PORTFOLIO,
 } from './chrome.mjs';
 import { yearPath } from './years.mjs';
 
@@ -167,13 +168,13 @@ export function renderYearPage({ review, projectPages, years, image }) {
         name: title,
         description,
         url: `${SITE}${yearPath(year)}`,
-        author: { '@type': 'Person', name: AUTHOR, url: SITE },
+        author: { '@type': 'Person', name: AUTHOR, url: `${SITE}${PORTFOLIO}` },
       },
     ],
   })}
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
-    ${renderNav({ backHref: '/', backLabel: 'Home' })}
+    ${renderNav({ backHref: PORTFOLIO, backLabel: 'Portfolio' })}
     <main id="main" class="article status year">
       <div class="wrap">
         <header class="status-head">

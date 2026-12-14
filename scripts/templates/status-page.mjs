@@ -7,7 +7,7 @@
  * Aggregates only: how the site performs, never who visits it.
  */
 
-import { PAGE_SCRIPTS, renderFooter, renderHead, renderNav } from './chrome.mjs';
+import { PAGE_SCRIPTS, renderFooter, renderHead, renderNav, PORTFOLIO } from './chrome.mjs';
 
 const NOTE_UPTIME =
   'A check every five minutes asks the site’s Worker for the home page and records whether it answered and how fast. The daily real-browser check below covers the path a visitor takes.';
@@ -25,7 +25,7 @@ export function renderStatusPage() {
   })}
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
-    ${renderNav({ backHref: '/', backLabel: 'Home' })}
+    ${renderNav({ backHref: PORTFOLIO, backLabel: 'Portfolio' })}
     <main id="main" class="article status" data-status-root>
       <div class="wrap">
         <header class="status-head">

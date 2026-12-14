@@ -17,13 +17,15 @@ const region = (html, name) => {
 const headOf = html => html.slice(0, html.indexOf('</head>'));
 
 describe('the shared head', () => {
-    const index = read('index.html');
+    const index = read('work/index.html');
 
-    it('is what index.html carries in its gen:head region', () => {
+    it('is what work/index.html carries in its gen:head region', () => {
         expect(region(index, 'head')).toBe(renderHeadBlocks());
     });
 
     it.each([
+        'index.html',
+        'work/index.html',
         'projects/health/index.html',
         'posts/how-this-site-works/index.html',
         'status/index.html',

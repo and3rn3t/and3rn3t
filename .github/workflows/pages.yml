@@ -72,6 +72,7 @@ jobs:
             /styles/
             /modules/
             /og/
+            /work/
             /posts/
             /projects/
             /status/
@@ -89,7 +90,7 @@ jobs:
       - name: Check published files
         run: |
           missing=0
-          for f in index.html 404.html offline.html main.js sw.js manifest.json \
+          for f in index.html work/index.html 404.html offline.html main.js sw.js manifest.json \
                    favicon.svg og/default.png icons/sprite.svg fonts/inter-variable.woff2 CNAME; do
             [ -e "$f" ] || { echo "::error::missing from deploy: $f"; missing=1; }
           done

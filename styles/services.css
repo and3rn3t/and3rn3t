@@ -1,8 +1,8 @@
 /*
- * The business pages: /services/, each service's page and the free class
- * (scripts/templates/services-page.mjs), and the AI app guide and the client agreement
- * (business-pages.mjs). The quote form adds quote.css. Chrome, tokens and primitives are in
- * core.css; the page shell is in article.css.
+ * The business pages: the home (scripts/templates/business-home.mjs), /services/, each
+ * service's page and the free class (services-page.mjs), and the AI app guide and the client
+ * agreement (business-pages.mjs). The quote form adds quote.css. Chrome, tokens and primitives are
+ * in core.css; the page shell is in article.css.
  *
  * These pages are read by clients, many of them older, so the type is a step larger than the rest
  * of the site, the buttons are taller, and nothing moves.
@@ -408,6 +408,118 @@
   .agreement__updated {
     color: var(--muted);
     font-size: var(--font-size-base);
+  }
+
+  /* --- The home: what I help with, in cards, and more ways to help ------------ */
+  .home-hero__next {
+    margin: 0;
+  }
+
+  .home-help,
+  .home-more {
+    max-width: 60rem;
+    margin-bottom: var(--space-12);
+  }
+
+  .home-groups {
+    display: grid;
+    gap: var(--space-5);
+    margin: var(--space-4) 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .home-groups {
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    }
+  }
+
+  .home-group {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .home-group__title {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-snug);
+  }
+
+  .home-group__summary,
+  .home-group__more {
+    margin: 0;
+  }
+
+  .home-group__summary {
+    color: var(--muted);
+  }
+
+  .home-group__services {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-group__services li {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .home-group__price {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .home-group__time {
+    color: var(--muted);
+    font-weight: var(--font-weight-normal);
+  }
+
+  .home-more__list {
+    display: grid;
+    gap: var(--space-5);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .home-more__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .home-more__list li {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--surface-sunken);
+  }
+
+  .home-more__list p {
+    margin: 0;
+  }
+
+  .home-more__link {
+    color: var(--text);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-snug);
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.2em;
+  }
+
+  .home-more__link:hover {
+    color: var(--accent);
   }
 
   /* --- The footer: how to reach the business, and when ------------------------ */

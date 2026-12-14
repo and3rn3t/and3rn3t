@@ -35,7 +35,7 @@ const stubFormspree = async (page, respond = ok) => {
 
 test.describe('with JavaScript', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         // The submit handler is attached by an optional module, started when #contact comes near
         // (or after main.js's 4 s fallback, which every test would otherwise wait out); wait for
         // it, or the form would fall back to a native POST.
@@ -370,11 +370,11 @@ test.describe('without JavaScript', () => {
         page,
         baseURL,
     }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('#contact-form')).toHaveAttribute('method', 'POST');
         await expect(page.locator('#contact-form [name="_next"]')).toHaveAttribute(
             'value',
-            'https://andernet.dev/#message-sent'
+            'https://andernet.dev/work/#message-sent'
         );
         await expect(page.locator('[data-copy]')).toBeHidden();
         await expect(page.locator('#message-sent')).toBeHidden();
@@ -385,7 +385,7 @@ test.describe('without JavaScript', () => {
             // What Formspree does: send the browser on to _next (here, our own page)
             return route.fulfill({
                 status: 303,
-                headers: { location: `${baseURL}/#message-sent` },
+                headers: { location: `${baseURL}/work/#message-sent` },
             });
         });
         await fill(page);
@@ -399,7 +399,7 @@ test.describe('without JavaScript', () => {
     });
 
     test('native validation still protects the form', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const requests = [];
         await page.route(FORMSPREE, route => {
             requests.push(route);

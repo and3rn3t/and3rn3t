@@ -8,6 +8,8 @@ import { icon } from '../../modules/utils/icon.js';
 import { reviewYears, yearPath } from './years.mjs';
 
 export const SITE = 'https://andernet.dev';
+/** The portfolio's home: /work/ since the business home took the site's root (#565). */
+export const PORTFOLIO = '/work/';
 export const AUTHOR = 'Matthew Anderson';
 /** JSON for an inline <script>: keep "<" from ever closing the tag. */
 export const jsonLd = data => JSON.stringify(data, null, 2).replaceAll('<', '\\u003c');
@@ -191,7 +193,7 @@ ${jsonLd(data)}
 export function renderNav({ backHref, backLabel }) {
   return `<nav class="site-nav scrolled" aria-label="Main navigation">
       <div class="wrap site-nav__inner">
-        <a href="/" class="site-nav__logo">@and3rn3t</a>
+        <a href="${PORTFOLIO}" class="site-nav__logo">@and3rn3t</a>
         <div class="site-nav__actions">
           <a class="link site-nav__back" href="${esc(backHref)}">${esc(backLabel)}</a>
           <button
@@ -247,7 +249,7 @@ export function renderFooter() {
             </span>
           </li>
           <li><a class="link" href="/status/">Status</a></li>${yearLink ? `\n          ${yearLink}` : ''}
-          <li><a class="link" href="/#projects">All projects</a></li>
+          <li><a class="link" href="${PORTFOLIO}#projects">All projects</a></li>
           <li>
             <a class="link" href="https://github.com/and3rn3t/and3rn3t" target="_blank" rel="noopener noreferrer">Source</a>
           </li>

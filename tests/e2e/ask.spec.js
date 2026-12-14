@@ -68,7 +68,7 @@ test.describe('off by default', () => {
         await withModel(page, {});
         const requested = [];
         page.on('request', request => requested.push(new URL(request.url()).pathname));
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForSelector('#projects .lead-card');
         await openPalette(page);
         await page.keyboard.type(QUESTION);
@@ -81,7 +81,7 @@ test.describe('off by default', () => {
         await withoutModel(page);
         const requested = [];
         page.on('request', request => requested.push(new URL(request.url()).pathname));
-        await page.goto('/?lab=ask');
+        await page.goto('/work/?lab=ask');
         await openPalette(page);
         await page.keyboard.type(QUESTION);
         await expect(page.locator('#search-results-status')).toHaveText(/No matches|result/);
@@ -91,7 +91,7 @@ test.describe('off by default', () => {
 
     test('a model that says it is unavailable: no option', async ({ page }) => {
         await withModel(page, { state: 'unavailable' });
-        await page.goto('/?lab=ask');
+        await page.goto('/work/?lab=ask');
         await openPalette(page);
         await page.keyboard.type(QUESTION);
         await expect(page.locator('#search-results-status')).toHaveText(/No matches|result/);
@@ -102,7 +102,7 @@ test.describe('off by default', () => {
 test.describe('with ?lab=ask and the API', () => {
     test('offers Ask for a sentence, not for a word or two', async ({ page }) => {
         await withModel(page, {});
-        await page.goto('/?lab=ask');
+        await page.goto('/work/?lab=ask');
         await openPalette(page);
         await page.keyboard.type('hea');
         await expect(page.locator('.palette-item').first()).toBeVisible();
@@ -116,7 +116,7 @@ test.describe('with ?lab=ask and the API', () => {
         page,
     }) => {
         await withModel(page, {});
-        await page.goto('/?lab=ask');
+        await page.goto('/work/?lab=ask');
         await openPalette(page);
         await page.keyboard.type(QUESTION);
         await expect(askItem(page)).toHaveCount(1);
@@ -143,7 +143,7 @@ test.describe('with ?lab=ask and the API', () => {
 
     test('a pick opens the real page', async ({ page }) => {
         await withModel(page, { picks: [POST_ID] });
-        await page.goto('/?lab=ask');
+        await page.goto('/work/?lab=ask');
         await openPalette(page);
         await page.keyboard.type(QUESTION);
         await expect(askItem(page)).toHaveCount(1);
@@ -155,7 +155,7 @@ test.describe('with ?lab=ask and the API', () => {
 
     test('an id the model made up is dropped, and the real one stays', async ({ page }) => {
         await withModel(page, { picks: ['project:made-up', PROJECT_ID, 'post:nope'] });
-        await page.goto('/?lab=ask');
+        await page.goto('/work/?lab=ask');
         await openPalette(page);
         await page.keyboard.type(QUESTION);
         await expect(askItem(page)).toHaveCount(1);
@@ -168,7 +168,7 @@ test.describe('with ?lab=ask and the API', () => {
 
     test('no pick means a plain search, and the note says so', async ({ page }) => {
         await withModel(page, { picks: [] });
-        await page.goto('/?lab=ask');
+        await page.goto('/work/?lab=ask');
         await openPalette(page);
         await page.keyboard.type('hello world today');
         await expect(askItem(page)).toHaveCount(1);
@@ -180,7 +180,7 @@ test.describe('with ?lab=ask and the API', () => {
 
     test('a model that fails says so and leaves the plain search', async ({ page }) => {
         await withModel(page, { fail: true });
-        await page.goto('/?lab=ask');
+        await page.goto('/work/?lab=ask');
         await openPalette(page);
         await page.keyboard.type(QUESTION);
         await expect(askItem(page)).toHaveCount(1);
@@ -191,7 +191,7 @@ test.describe('with ?lab=ask and the API', () => {
 
     test('typing again clears the answer and its note', async ({ page }) => {
         await withModel(page, {});
-        await page.goto('/?lab=ask');
+        await page.goto('/work/?lab=ask');
         await openPalette(page);
         await page.keyboard.type(QUESTION);
         await expect(askItem(page)).toHaveCount(1);
@@ -208,7 +208,7 @@ test.describe('with ?lab=ask and the API', () => {
         }) => {
             await page.addInitScript(value => localStorage.setItem('theme', value), theme);
             await withModel(page, {});
-            await page.goto('/?lab=ask');
+            await page.goto('/work/?lab=ask');
             await openPalette(page);
             await page.keyboard.type(QUESTION);
             await expect(askItem(page)).toHaveCount(1);

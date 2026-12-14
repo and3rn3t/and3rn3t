@@ -45,7 +45,7 @@ async function serveMarkdown(page, path) {
 }
 
 test.describe('off by default', () => {
-    for (const path of ['/', POST]) {
+    for (const path of ['/work/', POST]) {
         test(`${path} has no button and never loads the module`, async ({ page }) => {
             const requested = [];
             page.on('request', request => requested.push(new URL(request.url()).pathname));
@@ -59,7 +59,7 @@ test.describe('off by default', () => {
 });
 
 test.describe('with ?lab=agent-view', () => {
-    for (const path of ['/', POST]) {
+    for (const path of ['/work/', POST]) {
         test(`${path} shows the Markdown and the tools`, async ({ page }) => {
             await serveMarkdown(page, path);
             await page.goto(`${path}?lab=agent-view`);

@@ -39,6 +39,8 @@ export const PUBLISHED = [
   '/styles/',
   '/modules/',
   '/og/',
+  // The software portfolio; the business home is /index.html
+  '/work/',
   '/posts/',
   '/projects/',
   '/status/',

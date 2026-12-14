@@ -10,14 +10,15 @@
 import { escapeHtml } from '../../modules/utils/html.js';
 import { icon } from '../../modules/utils/icon.js';
 import { SERVICES_PATH } from '../../modules/utils/services.js';
+import { BUSINESS_CARD } from '../og-pages.mjs';
 import { SITE, renderHead } from './chrome.mjs';
 
 const esc = escapeHtml;
 
-/** Where the wordmark leads. The business home is /services/ until it moves to the site's root. */
-export const BUSINESS_HOME = SERVICES_PATH;
-/** Where the portfolio lives: the site's root until it moves to /work/. */
-export const PORTFOLIO_HOME = '/';
+/** Where the wordmark leads: the business home, at the site's root since #565 step 5. */
+export const BUSINESS_HOME = '/';
+/** Where the portfolio lives since the business took the root. */
+export const PORTFOLIO_HOME = '/work/';
 export const BUSINESS_ID = `${SITE}/#business`;
 
 export const QUOTE_PATH = '/quote/';
@@ -110,6 +111,7 @@ export function renderBusinessPage(
     siteName: view.business.name,
     robots: robotsFor(view),
     stylesheets: ['/styles/services.css', ...stylesheets],
+    image: `${SITE}${BUSINESS_CARD}`,
     ...head,
   })}
   <body>

@@ -36,10 +36,11 @@ describe('modules main.js needs before it can run', () => {
         }
     });
 
-    it('are all modulepreloaded by index.html, so none waits on its parent', () => {
-        const html = read('index.html');
+    // The page lives at /work/, so its paths are absolute: a relative one would load from /work/
+    it('are all modulepreloaded by work/index.html, so none waits on its parent', () => {
+        const html = read('work/index.html');
         for (const file of graph) {
-            expect(html, file).toContain(`<link rel="modulepreload" href="${file}" />`);
+            expect(html, file).toContain(`<link rel="modulepreload" href="/${file}" />`);
         }
     });
 });

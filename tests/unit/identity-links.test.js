@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 
-const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
+const html = readFileSync(resolve(process.cwd(), 'work/index.html'), 'utf8');
 const document = new JSDOM(html).window.document;
 const profiles = ['https://github.com/and3rn3t', 'https://linkedin.com/in/and3rn3t'];
 

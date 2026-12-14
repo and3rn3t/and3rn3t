@@ -61,6 +61,7 @@ test.describe('the report-only policy', () => {
             const posted = await withPolicy(page);
             await page.addInitScript(value => localStorage.setItem('theme', value), theme);
             for (const path of [
+                '/',
                 '/status/',
                 '/lab/',
                 `/year/${YEAR}/`,
@@ -78,7 +79,7 @@ test.describe('the report-only policy', () => {
                 await page.waitForTimeout(900);
             }
 
-            await page.goto('/');
+            await page.goto('/work/');
             await page.waitForSelector('#projects .lead-card');
             await page.evaluate(async () => {
                 for (let y = 0; y < document.body.scrollHeight; y += 700) {
@@ -115,7 +116,7 @@ test.describe('the report-only policy', () => {
             const posted = await withPolicy(page);
             const requested = [];
             page.on('request', request => requested.push(new URL(request.url()).pathname));
-            await page.goto('/');
+            await page.goto('/work/');
             await expect
                 .poll(() => requested.some(path => path.endsWith('/hero-worker.js')))
                 .toBe(true);
@@ -128,7 +129,7 @@ test.describe('the report-only policy', () => {
         page,
     }) => {
         const posted = await withPolicy(page);
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForTimeout(800);
         expect(posted).toHaveLength(0);
 
@@ -149,7 +150,7 @@ test.describe('the report-only policy', () => {
         page,
     }) => {
         const posted = await withPolicy(page);
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForTimeout(800);
         await page.evaluate(() => globalThis.trustedTypes.createPolicy('intruder', {}));
         await expect.poll(() => posted.length).toBeGreaterThan(0);
@@ -161,7 +162,7 @@ test.describe('the report-only policy', () => {
         page,
     }) => {
         const posted = await withPolicy(page);
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForTimeout(800);
         expect(posted).toHaveLength(0); // clean before we break it
 
@@ -178,6 +179,6 @@ test.describe('the report-only policy', () => {
         const parsed = scriptReport();
         expect(blockedSource(parsed.blockedUrl)).toBe('inline');
         // (On the real site the page is andernet.dev, so the Worker keeps it; here it is localhost.)
-        expect(new URL(parsed.documentUrl).pathname).toBe('/');
+        expect(new URL(parsed.documentUrl).pathname).toBe('/work/');
     });
 });

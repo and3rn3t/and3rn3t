@@ -27,8 +27,8 @@ test('the feed is served as Atom and linked from the page', async ({ page, reque
     expect(feed).toContain('<feed xmlns="http://www.w3.org/2005/Atom">');
 });
 
-test('the home page and the generated pages link the changelog', async ({ page }) => {
-    for (const from of ['/', '/status/']) {
+test('the portfolio and the generated pages link the changelog', async ({ page }) => {
+    for (const from of ['/work/', '/status/']) {
         await page.goto(from);
         await expect(
             page.locator('footer').getByRole('link', { name: 'Changelog' })

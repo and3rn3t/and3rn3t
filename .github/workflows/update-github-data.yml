@@ -59,7 +59,7 @@ jobs:
 
       # The OG cards only depend on a few fields of the data (repo names and star/fork
       # counts, language bytes, contribution total, each repo's language), the curated posts and
-      # projects, plus the generator and its inputs.
+      # projects, the business card's copy, plus the generator and its inputs.
       # Most days none of that changes, so skip the Chromium install and rendering.
       # The hash is committed so the next run can compare against it.
       - name: Check whether OG images need regenerating
@@ -86,6 +86,8 @@ jobs:
             cat posts-data.json projects-data.json
             # The year-in-review cards (data/years/, written by year-review.yml)
             cat data/years/*.json 2>/dev/null || true
+            # The business card: the business's name and kicker, and the home's title and line
+            jq -S '{business: {legalName: .business.legalName, kicker: .business.kicker}, home: {title: .home.title, cardLine: .home.cardLine}}' services-data.json
             cat scripts/generate-og.mjs scripts/og-card.mjs scripts/og-pages.mjs scripts/templates/years.mjs scripts/brand-mark.mjs \
                 modules/utils/projects.js modules/utils/html.js \
                 fonts/inter-variable.woff2 fonts/jetbrains-mono-500.woff2
@@ -194,7 +196,7 @@ jobs:
           # Everything generate-site.mjs writes from this data, matching the generated-files check
           # in quality.yml (tests/unit/generated-files.test.js keeps the two in step)
           git add github-data.json repo-health.json lighthouse-history.json README.md og/ .github/og-inputs.sha256 \
-            posts projects status lab year changelog data/changelog.json radar data/radar.json services data/services.json quote ai-apps agreement data/related.json audio data/webmentions-sent.json data/webmentions.json feed.xml sitemap.xml llms.txt search-index.json index.html 404.html images/projects \
+            posts projects status lab year changelog data/changelog.json radar data/radar.json services data/services.json quote ai-apps agreement data/related.json audio data/webmentions-sent.json data/webmentions.json feed.xml sitemap.xml llms.txt search-index.json index.html work/index.html 404.html images/projects \
             modules/wasm/hero-core.wasm
           if git diff --cached --quiet; then
             echo "No changes to GitHub data"

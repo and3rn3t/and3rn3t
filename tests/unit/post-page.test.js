@@ -55,8 +55,8 @@ describe('post page', () => {
         expect(article['@type']).toBe('BlogPosting');
         expect(article.datePublished).toBe('2026-03-04');
         expect(article.keywords).toBe('CSS, <i>x</i>');
-        // The author is the Person the home page describes, not a second one with the same name
-        expect(article.author['@id']).toBe('https://andernet.dev/#person');
+        // The author is the Person the portfolio describes, not a second one with the same name
+        expect(article.author['@id']).toBe('https://andernet.dev/work/#person');
         expect(crumbs['@type']).toBe('BreadcrumbList');
         expect(crumbs.itemListElement.at(-1).item).toBe('https://andernet.dev/posts/a-post/');
     });
@@ -114,9 +114,9 @@ describe('404 page', () => {
     it('says what happened and offers the way home', () => {
         expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
         expect(html).toContain('href="/"');
-        expect(html).toContain('href="/#projects"');
-        expect(html).toContain('href="/#writing"');
-        expect(html).toContain('href="/#contact"');
+        expect(html).toContain('href="/services/"');
+        expect(html).toContain('href="/work/#projects"');
+        expect(html).toContain('href="/work/#writing"');
     });
 });
 

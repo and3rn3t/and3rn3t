@@ -4,7 +4,7 @@
  */
 
 import { icon } from '../../modules/utils/icon.js';
-import { PAGE_SCRIPTS, renderFooter, renderHead, renderNav } from './chrome.mjs';
+import { PAGE_SCRIPTS, PORTFOLIO, renderFooter, renderHead, renderNav } from './chrome.mjs';
 
 /** @returns {string} a complete HTML document */
 export function renderNotFoundPage() {
@@ -33,9 +33,9 @@ export function renderNotFoundPage() {
             <a class="button button--primary" href="/">${icon('arrow-left')} Back to the home page</a>
           </div>
           <ul class="not-found__links">
-            <li><a class="link" href="/#projects">Selected work</a></li>
-            <li><a class="link" href="/#writing">Writing</a></li>
-            <li><a class="link" href="/#contact">Contact</a></li>
+            <li><a class="link" href="/services/">Tech help: services and prices</a></li>
+            <li><a class="link" href="${PORTFOLIO}#projects">Software projects</a></li>
+            <li><a class="link" href="${PORTFOLIO}#writing">Writing</a></li>
           </ul>
         </section>
       </div>

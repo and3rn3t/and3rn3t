@@ -166,7 +166,7 @@ describe('what the site publishes for agents', () => {
 
     // The Markdown an agent gets follows the source, so the page must come before the dialogs
     it('the home page puts its content ahead of the dialogs', () => {
-        const html = read('index.html');
+        const html = read('work/index.html');
         const firstDialog = html.indexOf('<dialog');
         expect(firstDialog).toBeGreaterThan(html.indexOf('</main>'));
         expect(firstDialog).toBeGreaterThan(html.indexOf('</footer>'));

@@ -25,6 +25,8 @@ quote/
 ai-apps/
 agreement/
 audio/
+# The business home; work/index.html is only partly generated, so Prettier keeps checking it
+index.html
 404.html
 search-index.json
 

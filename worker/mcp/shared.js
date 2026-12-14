@@ -132,6 +132,7 @@ export const OUTPUT = {
         role: maybeText,
         about: text,
         site: text,
+        business: text,
         llms_txt: text,
         github: text,
         linkedin: text,

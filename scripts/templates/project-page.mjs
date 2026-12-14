@@ -17,6 +17,7 @@ import {
   renderHead,
   renderNav,
   renderPagerLink,
+  PORTFOLIO,
 } from './chrome.mjs';
 import { renderHealthSlot, renderMedia } from './projects.mjs';
 import { projectCardPath } from '../og-pages.mjs';
@@ -64,14 +65,24 @@ export function renderProjectPage({ view, prev, next, image, related = [] }) {
       codeRepository: view.htmlUrl,
       programmingLanguage: view.language,
       keywords: view.technologies.join(', '),
-      author: { '@type': 'Person', name: AUTHOR, url: SITE, '@id': `${SITE}/#person` },
+      author: {
+        '@type': 'Person',
+        name: AUTHOR,
+        url: `${SITE}${PORTFOLIO}`,
+        '@id': `${SITE}${PORTFOLIO}#person`,
+      },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE}/#projects` },
+        { '@type': 'ListItem', position: 1, name: 'Portfolio', item: `${SITE}${PORTFOLIO}` },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Projects',
+          item: `${SITE}${PORTFOLIO}#projects`,
+        },
         { '@type': 'ListItem', position: 3, name: view.displayName, item: url },
       ],
     },
@@ -137,13 +148,13 @@ export function renderProjectPage({ view, prev, next, image, related = [] }) {
   })}
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
-    ${renderNav({ backHref: '/#projects', backLabel: 'All projects' })}
+    ${renderNav({ backHref: `${PORTFOLIO}#projects`, backLabel: 'All projects' })}
     <main id="main" class="article">
       <div class="wrap">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href="${PORTFOLIO}">Portfolio</a>
           <span aria-hidden="true">/</span>
-          <a href="/#projects">Projects</a>
+          <a href="${PORTFOLIO}#projects">Projects</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${esc(view.displayName)}</span>
         </nav>

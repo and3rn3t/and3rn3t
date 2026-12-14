@@ -41,7 +41,7 @@ test.describe('startup budgets', () => {
         page,
     }) => {
         await recordAtReady(page);
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.__atReady);
         const atReady = await page.evaluate(() => globalThis.__atReady);
 
@@ -52,7 +52,7 @@ test.describe('startup budgets', () => {
 
     test('the optional features are not part of getting ready', async ({ page }) => {
         await recordAtReady(page);
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.__atReady);
         const atReady = (await page.evaluate(() => globalThis.__atReady)).map(([name]) => name);
 
@@ -74,7 +74,7 @@ test.describe('startup budgets', () => {
     });
 
     test('everything still starts: no feature is lost by deferring it', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(
             () => {
                 const managers = globalThis.appState?.managers ?? {};
@@ -94,7 +94,7 @@ test.describe('startup budgets', () => {
                 }
             }).observe({ type: 'layout-shift', buffered: true });
         });
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForTimeout(6000); // past the longest deferral
         const settled = await scripts(page);
         expect(settled.length).toBeLessThanOrEqual(28);
@@ -103,7 +103,7 @@ test.describe('startup budgets', () => {
     });
 
     test('a page with no hash never loads the legacy-link redirect', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForTimeout(3000);
         expect((await scripts(page)).some(([name]) => name.endsWith('/legacy-links.js'))).toBe(
             false
@@ -121,7 +121,7 @@ test.describe('shortcuts used before their module has loaded', () => {
 
     test('Ctrl+K loads the palette and then opens it', async ({ page }) => {
         await delay(page, 'command-palette.js');
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         expect(await page.evaluate(() => Boolean(globalThis.appState.managers.palette))).toBe(
             false
@@ -140,7 +140,7 @@ test.describe('shortcuts used before their module has loaded', () => {
 
     test('the search button in the nav loads the palette and then opens it', async ({ page }) => {
         await delay(page, 'command-palette.js');
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         await page.locator('.site-nav__search').click();
         await expect(page.locator('#global-search-modal')).toHaveAttribute('open', '', {
@@ -150,7 +150,7 @@ test.describe('shortcuts used before their module has loaded', () => {
 
     test('? loads keyboard help and then opens it', async ({ page }) => {
         await delay(page, 'keyboard-help.js');
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         await page.evaluate(() => document.activeElement?.blur()); // no field has focus (a click on the body's centre can land in the contact form)
         await page.keyboard.press('?');
@@ -163,7 +163,7 @@ test.describe('shortcuts used before their module has loaded', () => {
         page,
     }) => {
         await delay(page, 'keyboard-help.js');
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         expect(await page.evaluate(() => Boolean(globalThis.appState.managers.keyboardHelp))).toBe(
             false
@@ -182,7 +182,7 @@ test.describe('shortcuts used before their module has loaded', () => {
     test('the g prefix survives the module loading between the two keys', async ({ page }) => {
         // Short enough that the module arrives inside the 1.2 s window after the g
         await delay(page, 'keyboard-help.js', 300);
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         await page.evaluate(() => document.activeElement?.blur());
 
@@ -196,7 +196,7 @@ test.describe('shortcuts used before their module has loaded', () => {
     });
 
     test('the g prefix expires, so a later c does nothing', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         await page.evaluate(() => document.activeElement?.blur());
         await page.keyboard.press('g');
@@ -207,7 +207,7 @@ test.describe('shortcuts used before their module has loaded', () => {
     });
 
     test('g is left alone while the palette is open', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.managers?.palette);
         await page.keyboard.press('Control+k');
         await expect(page.locator('#global-search-modal')).toHaveAttribute('open', '');
@@ -222,7 +222,7 @@ test.describe('shortcuts used before their module has loaded', () => {
         page,
     }) => {
         await delay(page, 'keyboard-help.js');
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.managers?.palette);
         expect(await page.evaluate(() => Boolean(globalThis.appState.managers.keyboardHelp))).toBe(
             false
@@ -245,7 +245,7 @@ test.describe('shortcuts used before their module has loaded', () => {
         page,
     }) => {
         await delay(page, 'keyboard-help.js', 1200);
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.managers?.palette);
         await page.evaluate(() => document.activeElement?.blur());
 
@@ -265,7 +265,7 @@ test.describe('shortcuts used before their module has loaded', () => {
         page,
     }) => {
         await delay(page, 'keyboard-help.js');
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         await page.evaluate(() => document.activeElement?.blur());
         await page.keyboard.press('?');
@@ -274,7 +274,7 @@ test.describe('shortcuts used before their module has loaded', () => {
 
     test('a shortcut typed in a text field is left alone', async ({ page }) => {
         await delay(page, 'command-palette.js');
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         await page.locator('#contact-form [name="name"]').scrollIntoViewIfNeeded();
         await page.locator('#contact-form [name="name"]').fill('a/b?');
@@ -288,12 +288,12 @@ test.describe('legacy links still redirect', () => {
     test('#post/<slug> and #project/<slug> load the redirect when they are used', async ({
         page,
     }) => {
-        await page.goto('/#project/health');
+        await page.goto('/work/#project/health');
         await page.waitForURL('**/projects/health/');
     });
 
     test('a hash set after the page loads is handled too', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         await page.evaluate(() => {
             globalThis.location.hash = '#project/homehub';
@@ -307,7 +307,7 @@ test.describe('features that wait for their section', () => {
     // would start the contact form's script at the first idle moment whatever the page showed.
     test('the contact form is not loaded just because the browser is idle', async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 });
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         await page.waitForTimeout(1500); // many idle periods, well inside the 4 s fallback
         const loaded = (await scripts(page)).some(([name]) => name.endsWith('/contact-form.js'));
@@ -322,7 +322,7 @@ test.describe('features that wait for their section', () => {
     test('and it does load once the section is near, without waiting out the fallback', async ({
         page,
     }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.isInitialized);
         const started = Date.now();
         await page.locator('#contact').scrollIntoViewIfNeeded();
@@ -336,7 +336,7 @@ test.describe('features that wait for their section', () => {
         page,
     }) => {
         await page.setViewportSize({ width: 390, height: 600 });
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState.managers.contactForm, undefined, {
             timeout: 10000,
         });

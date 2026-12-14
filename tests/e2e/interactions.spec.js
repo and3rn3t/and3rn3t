@@ -6,7 +6,7 @@
 import { test, expect } from './fixtures.js';
 
 test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     // Keyboard shortcuts (?, g h) are wired by the keyboard-help manager, which
     // initializes after several deferred dynamic imports. Wait for it so key
     // presses aren't dropped before the listeners attach.

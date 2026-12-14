@@ -1,13 +1,13 @@
 /**
  * The keyboard help dialog (#404): `?` toggles it, typing and modifier keys never do, another
  * open dialog keeps its keys, and the close button and a backdrop click close it. The markup is
- * the real dialog from index.html, so a renamed id fails here.
+ * the real dialog from work/index.html, so a renamed id fails here.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const INDEX = readFileSync(join(import.meta.dirname, '../../index.html'), 'utf8');
+const INDEX = readFileSync(join(import.meta.dirname, '../../work/index.html'), 'utf8');
 const DIALOG = INDEX.match(/<dialog class="help" id="keyboard-help"[\s\S]*?<\/dialog>/)[0];
 
 describe('keyboard help', () => {

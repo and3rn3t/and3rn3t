@@ -5,7 +5,7 @@ import { test, expect, settled } from './fixtures.js';
 
 test.describe('About', () => {
     test('the facts come from the current role', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const facts = page.locator('#about-facts .facts');
         await expect(facts).toContainText('Software Engineer');
         await expect(facts).toContainText('Deere & Company');
@@ -13,7 +13,7 @@ test.describe('About', () => {
     });
 
     test('lists the tools as tags', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('#about .about__aside .tag').first()).toBeVisible();
         expect(await page.locator('#about .about__aside .tag').count()).toBeGreaterThan(3);
     });
@@ -21,7 +21,7 @@ test.describe('About', () => {
 
 test.describe('the GitHub band', () => {
     test('fills in two real numbers and a chart', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const contributions = page.locator('[data-stat="contributions"]');
         const active = page.locator('[data-stat="active-repos"]');
         await expect(contributions).toHaveText(/^[\d,]+$/);
@@ -46,14 +46,14 @@ test.describe('the GitHub band', () => {
             ];
             await route.fulfill({ response, json: data });
         });
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('[data-stat="active-repos"]')).toHaveText('1');
     });
 
     test('is hidden, rather than blank, when the data cannot be had', async ({ page }) => {
         await page.route('**/github-data.json', route => route.abort());
         await page.route('https://api.github.com/**', route => route.abort());
-        await page.goto('/');
+        await page.goto('/work/');
         // The API client retries with backoff before giving up, so this takes a few seconds
         await expect(page.locator('#github-band')).toBeHidden({ timeout: 20_000 });
     });
@@ -65,7 +65,7 @@ test.describe('the GitHub band', () => {
             data.contributions = null; // the calendar is unavailable, the repositories are not
             await route.fulfill({ response, json: data });
         });
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('[data-stat="active-repos"]')).toHaveText(/^\d+$/);
         await expect(page.locator('[data-stat="contributions"]')).toHaveText('\u2014');
         await expect(page.locator('#contribution-graph')).toBeHidden();
@@ -81,7 +81,7 @@ test.describe('the GitHub band', () => {
             data.contributions = null;
             await route.fulfill({ response, json: data });
         });
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('#github-band')).toBeVisible();
         await expect(page.locator('[data-stat="active-repos"]')).toHaveText('0');
         await expect(page.locator('[data-stat="contributions"]')).toHaveText('\u2014');
@@ -94,7 +94,7 @@ test.describe('the GitHub band', () => {
         // visible caption for screen readers, so it must be true of both.
         for (const width of [390, 1280]) {
             await page.setViewportSize({ width, height: 900 });
-            await page.goto('/');
+            await page.goto('/work/');
             await page.waitForSelector('.contrib__grid', { state: 'attached' });
             const label = await page.locator('.contrib__grid').getAttribute('aria-label');
             expect(label, `at ${width}px`).not.toMatch(/year|\d+ weeks|[\d,]{3,}/i);
@@ -114,7 +114,7 @@ test.describe('the GitHub band', () => {
                 await new Promise(resolve => setTimeout(resolve, 1200));
                 await route.continue();
             });
-            await page.goto('/', { waitUntil: 'domcontentloaded' });
+            await page.goto('/work/', { waitUntil: 'domcontentloaded' });
             const height = () =>
                 page.evaluate(() =>
                     Math.round(
@@ -141,7 +141,7 @@ test.describe('the GitHub band', () => {
                 }
             }).observe({ type: 'layout-shift', buffered: true });
         });
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('[data-stat="contributions"]')).toHaveText(/^[\d,]+$/);
         await page.waitForTimeout(500);
         expect(await page.evaluate(() => window.__shifts)).toEqual([]);
@@ -151,7 +151,7 @@ test.describe('the GitHub band', () => {
         test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
         test('shows the last 20 weeks, and says so', async ({ page }) => {
-            await page.goto('/');
+            await page.goto('/work/');
             // attached, not visible: on a phone the first cells are the hidden older weeks
             await page.waitForSelector('#contribution-graph .contrib__cell', { state: 'attached' });
             const visibleColumns = await page.evaluate(() => {
@@ -167,7 +167,7 @@ test.describe('the GitHub band', () => {
     });
 
     test('shows the whole year on a wide screen, and says so', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         // attached, not visible: on a phone the first cells are the hidden older weeks
         await page.waitForSelector('#contribution-graph .contrib__cell', { state: 'attached' });
         const columns = await page.evaluate(
@@ -186,7 +186,7 @@ test.describe('the GitHub band', () => {
 
 test.describe('Experience', () => {
     test('the current role is open; the others are folded', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('.job--current .job__more')).toHaveAttribute('open');
         const folded = page.locator('.job:not(.job--current) .job__more');
         expect(await folded.count()).toBeGreaterThan(0);
@@ -194,14 +194,14 @@ test.describe('Experience', () => {
     });
 
     test('a folded job opens to its highlights and technologies', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const job = page.locator('.job:not(.job--current) .job__more').first();
         await job.locator('summary').click();
         await expect(job.locator('.job__highlights')).toBeVisible();
     });
 
     test('company and school line up from row to row', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const lefts = await page
             .locator('.job__company, .edu-row__school')
             .evaluateAll(els => els.map(el => Math.round(el.getBoundingClientRect().left)));
@@ -210,7 +210,7 @@ test.describe('Experience', () => {
     });
 
     test('links to the résumé', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('#experience a[href="/resume.pdf"]')).toBeVisible();
     });
 });
@@ -227,7 +227,7 @@ async function clickOnSpot(page, locator) {
 
 test.describe('Writing', () => {
     test('is a row per post, newest first', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const dates = await page
             .locator('#blog-posts .post-row__date')
             .evaluateAll(els => els.map(el => el.getAttribute('datetime')));
@@ -236,7 +236,7 @@ test.describe('Writing', () => {
     });
 
     test('the whole row opens the post, not only its title', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const row = page.locator('#blog-posts .post-row').first();
         await clickOnSpot(page, row.locator('.post-row__summary'));
         await page.waitForURL(/\/posts\/[^/]+\/$/);
@@ -247,7 +247,7 @@ test.describe('Writing', () => {
     // when the row's click handler (in blog.js) had not loaded yet by the time the test clicked.
     test('opens the post even before blog.js has loaded', async ({ page }) => {
         await page.route('**/modules/blog.js', route => route.abort());
-        await page.goto('/');
+        await page.goto('/work/');
         await clickOnSpot(page, page.locator('#blog-posts .post-row__summary').first());
         await page.waitForURL(/\/posts\/[^/]+\/$/);
     });
@@ -256,14 +256,14 @@ test.describe('Writing', () => {
         test.use({ javaScriptEnabled: false });
 
         test('clicking anywhere on a row opens the post', async ({ page }) => {
-            await page.goto('/');
+            await page.goto('/work/');
             await clickOnSpot(page, page.locator('#blog-posts .post-row__date').first());
             await page.waitForURL(/\/posts\/[^/]+\/$/);
         });
     });
 
     test('keyboard focus shows a ring around the whole row it covers', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const row = page.locator('#blog-posts .post-row').first();
         await row.locator('.post-row__title a').focus();
         await page.keyboard.press('Shift+Tab'); // move off and back so :focus-visible applies

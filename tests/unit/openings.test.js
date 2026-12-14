@@ -3,7 +3,7 @@
  * whatever the reader's device is set to.
  */
 import { describe, expect, it } from 'vitest';
-import { formatOpening, openingLine } from '../../modules/utils/openings.js';
+import { formatOpening, openingLine, soonestOpening } from '../../modules/utils/openings.js';
 
 // Sunday, December 13, 2026, 9 pm in Chicago
 const NOW = Date.parse('2026-12-14T03:00:00Z');
@@ -41,5 +41,24 @@ describe('openingLine', () => {
         expect(openingLine({ next: null }, NOW)).toBeNull();
         expect(openingLine(undefined, NOW)).toBeNull();
         expect(openingLine({ next: 'x' }, NOW)).toBeNull();
+    });
+});
+
+describe('soonestOpening', () => {
+    it('is the soonest start of any service that has not passed', () => {
+        const services = {
+            a: {
+                next: '2026-12-14T02:00:00Z',
+                starts: ['2026-12-14T02:00:00Z', '2026-12-16T00:00:00Z'],
+            },
+            b: { next: '2026-12-15T00:00:00Z', starts: ['2026-12-15T00:00:00Z'] },
+            c: { next: null, starts: [] },
+        };
+        expect(soonestOpening(services, NOW)).toEqual({ next: '2026-12-15T00:00:00Z' });
+    });
+
+    it('is no opening when there is none', () => {
+        expect(soonestOpening({}, NOW)).toEqual({ next: null });
+        expect(soonestOpening(undefined, NOW)).toEqual({ next: null });
     });
 });

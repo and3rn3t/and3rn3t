@@ -2,7 +2,8 @@
  * Deep-link e2e tests
  *
  * Loading the page with #post/<slug> or #project/<slug> must reach the right view
- * without throwing (navigation.js used to run querySelector on these hashes).
+ * without throwing (navigation.js used to run querySelector on these hashes). The old links point at
+ * the root, which is now the business home: it sends them on to /work/, which sends them on.
  */
 import { test, expect } from './fixtures.js';
 

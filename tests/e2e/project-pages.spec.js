@@ -133,7 +133,7 @@ test('names the image and title for the card-to-page transition, and does not sh
     await expect(page.locator('.project-hero')).toHaveAttribute('data-vt', 'media');
     await expect(page.locator('#project-modal')).toHaveCount(0);
 
-    await page.goto('/');
+    await page.goto('/work/');
     const card = page.locator('.lead-card[data-project="health"]');
     await expect(card).toHaveAttribute('data-page', 'health');
     await expect(card.locator('[data-vt="media"]')).toHaveCount(1);
@@ -284,7 +284,7 @@ test.describe('card-to-page transition names', () => {
     const recorded = page => page.evaluate(() => JSON.parse(sessionStorage.getItem('vt') ?? '[]'));
 
     test('are given for the morph, then taken off again', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page
             .locator('.lead-card[data-project="health"] a[href="/projects/health/"]')
             .first()
@@ -305,7 +305,7 @@ test.describe('card-to-page transition names', () => {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
 
-        await page.goto('/');
+        await page.goto('/work/');
         const links = page.locator('#projects [data-project] a[href^="/projects/"]');
         const first = await links.nth(0).getAttribute('href');
         const second = (
@@ -328,7 +328,7 @@ test.describe('card-to-page transition names', () => {
     });
 
     test('are cleared when a page comes back from the back/forward cache', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page.evaluate(() => {
             document.querySelector('[data-vt="media"]').style.viewTransitionName = 'project-media';
         });

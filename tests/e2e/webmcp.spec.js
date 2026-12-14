@@ -38,7 +38,7 @@ const call = (page, name, input = {}) =>
 test.describe('a browser with WebMCP', () => {
     test.beforeEach(async ({ page }) => {
         await page.addInitScript(withModelContext);
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.__tools.size >= 5, null, { timeout: 10000 });
     });
 
@@ -168,7 +168,7 @@ test.describe('a browser without WebMCP', () => {
     test('is never sent the module', async ({ page }) => {
         const requested = [];
         page.on('request', request => requested.push(new URL(request.url()).pathname));
-        await page.goto('/');
+        await page.goto('/work/');
         await page
             .waitForFunction(() => Boolean(globalThis.appState?.managers?.views), null, {
                 timeout: 10000,

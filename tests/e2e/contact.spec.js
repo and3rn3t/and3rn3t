@@ -9,7 +9,7 @@ import { test, expect } from './fixtures.js';
 test('the message form is shown on its own, with no tabs and no captcha script', async ({
     page,
 }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     await expect(page.locator('#contact-panel-message')).toBeVisible();
     await expect(page.locator('#contact-form')).toBeVisible();
     await expect(page.locator('#contact [role="tablist"]')).toHaveCount(0);
@@ -19,7 +19,7 @@ test('the message form is shown on its own, with no tabs and no captcha script',
 });
 
 test('an old #guestbook link lands on the message form', async ({ page }) => {
-    await page.goto('/#guestbook');
+    await page.goto('/work/#guestbook');
     await expect(page.locator('#guestbook')).toBeInViewport();
     await expect(page.locator('#guestbook #contact-form')).toBeVisible();
 });
