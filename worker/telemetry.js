@@ -37,6 +37,8 @@ const ROUTES = new Set([
     '/client-error',
     '/webmention',
     '/webmentions',
+    '/services',
+    '/openings',
 ]);
 
 /**

@@ -371,13 +371,22 @@ pnpm zone --apply      # only when asked; `--only tls` limits it to one group
   quote form, the AI app guide and the agreement (next bullet). Two files are joined by Square's item id
   (`servicesView`):
   - `data/services.json` is what Square holds: each service's name, description, price and length, and the hours, phone
-    and email. **A price changes in Square, never here.** It was read from Square by hand on 2026-12-13; a sync from the
-    Worker replaces that. It must never hold the street address or coordinates of the Square location (a visit is at
+    and email. **A price changes in Square, never here.** The daily data workflow copies it from the Worker's
+    `/api/services` (`scripts/sync-services.mjs`, which refuses an answer with a place field and moves `asOf` only
+    when something else changed), so a price changed in Square is on the site within a day. It must never hold the street address or coordinates of the Square location (a visit is at
     the client's home; the pages give a service area), and a unit test fails if it does.
   - `services-data.json` is written here: each page's slug, the groups, the longer copy ("What we'll do", "Before I
     come"), the visit rules and the free class.
   - A service Square has and nobody has written about is still shown, under "More help" with Square's words; a write-up
     for a service Square dropped is left out. The generator prints both.
+  - **Square in the Worker** (`worker/square.js`): the five-minute cron reads the catalog (hourly) and each service's
+    openings for the next two weeks into KV snapshots; `GET /api/services` and `GET /api/openings` serve them (503
+    until the first read), and `modules/services-page.js` writes "Next opening: Tuesday at 6 pm" into each service's
+    hidden `.service-next` line (`modules/utils/openings.js`, in Chicago time). Only what `toLocation`/`toService`/
+    `toStarts` allow leaves the file: never the address, coordinates or team member ids. It needs the Worker secrets
+    `SQUARE_APP_ID`, `SQUARE_APP_SECRET`, `SQUARE_REFRESH_TOKEN` (`node scripts/square-auth.mjs --reuse --put`, read-only
+    scopes); without them, on a Preview, or on a Version URL (`previewEnv` drops them) it does nothing. GitHub holds no
+    Square secret. The access token lives in memory only, never in KV, which Previews can read.
   - Booking always finishes on Square's page: a Book link is `bookingServiceBase` plus the item id (not the variation
     id, which lands on the service list). Nothing on the site writes to Square.
   - `published: false` in `services-data.json` keeps the pages `noindex` and out of the sitemap until the business home

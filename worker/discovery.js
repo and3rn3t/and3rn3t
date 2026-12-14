@@ -305,6 +305,46 @@ export const openApi = () => ({
                 },
             },
         },
+        '/services': {
+            get: {
+                operationId: 'listServices',
+                summary:
+                    "Andernet LLC's bookable services (in-home tech help in the Quad Cities): name, price, length, and the business hours",
+                description:
+                    'Read from Square, the source of truth, about once an hour. Prices are in US cents. Book a service on Square: https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/<id>. The pages are https://andernet.dev/services/.',
+                responses: {
+                    200: {
+                        description:
+                            '{ asOf, location: { id, name, timezone, phone, email, description, hours: [{ day, opens, closes }] }, services: [{ id, variationId, name, description, priceCents, durationMinutes }] }',
+                        content: jsonBody({ type: 'object' }),
+                    },
+                    503: {
+                        description: 'Not read from Square yet',
+                        content: jsonBody(errorSchema),
+                    },
+                },
+            },
+        },
+        '/openings': {
+            get: {
+                operationId: 'listOpenings',
+                summary:
+                    'The next open start times of each Andernet service, over the next two weeks',
+                description:
+                    'Read from Square every five minutes. Keyed by the service id from /services; a service missing from the list could not be checked, and an empty list means no opening in that time. Times are UTC (RFC 3339); the business is in America/Chicago. Booking finishes on Square.',
+                responses: {
+                    200: {
+                        description:
+                            '{ asOf, timezone, days, services: { <id>: { next, starts: [time] } } }',
+                        content: jsonBody({ type: 'object' }),
+                    },
+                    503: {
+                        description: 'Not read from Square yet',
+                        content: jsonBody(errorSchema),
+                    },
+                },
+            },
+        },
         '/client-error': {
             post: {
                 operationId: 'reportClientError',

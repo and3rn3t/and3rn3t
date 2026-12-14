@@ -183,6 +183,10 @@ id      = "a35cba6980164bfea60443492b852a8a"
 
 # Secrets set via wrangler secret put:
 #   wrangler secret put GH_TOKEN          (fine-grained PAT: public repositories, read-only, no extra permissions)
+#   SQUARE_APP_ID, SQUARE_APP_SECRET, SQUARE_REFRESH_TOKEN: Andernet's Square grant, read-only
+#     (worker/square.js). `node scripts/square-auth.mjs --put` authorizes and sets all three;
+#     `--reuse --put` sets them from the refresh token already in .dev.vars.
+#     Production only: a Preview never gets them, and worker/preview.js drops them on a Version URL.
 
 # ── Previews (#421): one per pull request, `wrangler preview --name pr-<n>` in preview.yml ────────
 # A Preview inherits none of the bindings above: each is declared again here. Its Durable Objects

@@ -25,6 +25,8 @@
  * Secrets / env vars (set via `wrangler secret put`):
  *   GH_TOKEN — a fine-grained PAT (public repositories, read-only, no extra permissions) that
  *   boosts the GitHub rate limit to 5000/h
+ *   SQUARE_APP_ID, SQUARE_APP_SECRET, SQUARE_REFRESH_TOKEN — Andernet's read-only Square grant,
+ *   for /services and /openings (square.js; `node scripts/square-auth.mjs` makes them)
  *
  * Workers-compatible: uses only standard fetch + Response; no Node built-ins.
  */
@@ -42,6 +44,7 @@ import { handlePresenceRequest } from './presence.js';
 import { runProbe } from './probe.js';
 import { loadStats, refreshStats } from './stats.js';
 import { readSnapshot, writeSnapshot } from './snapshot.js';
+import { handleOpenings, handleServices, refreshSquare } from './square.js';
 import { clientKind, log, nameRootSpan, recordRequest, routeLabel } from './telemetry.js';
 import { isRangedPath, serveRanged } from './ranges.js';
 import { claimsSignature, classifySignature } from './web-bot-auth.js';
@@ -137,7 +140,12 @@ export default {
         await runProbe(env);
         // One day of status history into D1, if one is due (#418); it never throws
         await rollUp(env);
-        await Promise.allSettled([refreshActivity(env), refreshStats(env)]).then(results => {
+        await Promise.allSettled([
+            refreshActivity(env),
+            refreshStats(env),
+            // Andernet's services and their openings (square.js); does nothing without the secrets
+            refreshSquare(env),
+        ]).then(results => {
             for (const result of results) {
                 if (result.status === 'rejected') {
                     console.warn(
@@ -193,6 +201,8 @@ const ROUTES = new Map([
     ['/views', handleViewsRequest],
     ['/webmention', handleWebmention],
     ['/webmentions', handleWebmentions],
+    ['/services', handleServices],
+    ['/openings', handleOpenings],
 ]);
 
 /** The deployed version's tag, else the start of its id, else null (local dev has none). */

@@ -91,3 +91,53 @@ for (const theme of ['light', 'dark']) {
         });
     }
 }
+
+test.describe('the next opening, from the Worker', () => {
+    const IPHONE = 'EJOUANBCK2RQ7LTCJGT3IEI7';
+    const PHOTOS = 'UJ4F3WYPHIE72UZL7VZUJM4N';
+    // Midnight UTC three days ahead: 6 pm in Chicago (7 in summer) two or three days on, a weekday name
+    const soon = () => {
+        const day = new Date();
+        day.setUTCDate(day.getUTCDate() + 3);
+        day.setUTCHours(0, 0, 0, 0);
+        return day.toISOString();
+    };
+
+    const answer = (page, body, status = 200) =>
+        page.route(/\/api\/openings$/, route =>
+            route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+        );
+
+    test('shows under each service that has one, and nothing for one that is fully booked', async ({
+        page,
+    }) => {
+        await answer(page, {
+            timezone: 'America/Chicago',
+            services: {
+                [IPHONE]: { next: soon(), starts: [soon()] },
+                [PHOTOS]: { next: null, starts: [] },
+            },
+        });
+        await page.goto('/services/');
+        const iphone = page.locator(`.service-next[data-service="${IPHONE}"]`);
+        await expect(iphone).toHaveText(/^Next opening: [A-Z][a-z]+day at [67] pm$/);
+        await expect(page.locator(`.service-next[data-service="${PHOTOS}"]`)).toBeHidden();
+
+        // Readable in both themes
+        for (const scheme of ['light', 'dark']) {
+            await page.emulateMedia({ colorScheme: scheme });
+            const results = await new AxeBuilder({ page }).include('.service-list').analyze();
+            expect(results.violations, scheme).toEqual([]);
+        }
+
+        await page.goto('/services/iphone-made-easy/');
+        await expect(page.locator('.services-head .service-next')).toHaveText(/^Next opening: /);
+    });
+
+    test('leaves the page as it is when the Worker has no answer', async ({ page }) => {
+        await answer(page, { error: 'unavailable' }, 503);
+        await page.goto('/services/');
+        await expect(page.locator('.service-row').first()).toBeVisible();
+        await expect(page.locator('.service-next:visible')).toHaveCount(0);
+    });
+});

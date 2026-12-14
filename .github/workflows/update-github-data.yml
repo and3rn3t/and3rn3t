@@ -175,6 +175,12 @@ jobs:
       - name: Copy the verified Webmentions
         run: node scripts/update-webmentions.mjs
 
+      # Andernet's services (#565): what Square holds, from the Worker's /api/services, so a price
+      # changed in Square is on the site within a day. GitHub holds no Square secret: only the Worker
+      # does. A missing or odd answer leaves data/services.json as it is.
+      - name: Copy the services from Square
+        run: node scripts/sync-services.mjs
+
       - name: Pre-render index.html
         run: node scripts/generate-site.mjs
 
@@ -188,7 +194,7 @@ jobs:
           # Everything generate-site.mjs writes from this data, matching the generated-files check
           # in quality.yml (tests/unit/generated-files.test.js keeps the two in step)
           git add github-data.json repo-health.json lighthouse-history.json README.md og/ .github/og-inputs.sha256 \
-            posts projects status lab year changelog data/changelog.json radar data/radar.json services quote ai-apps agreement data/related.json audio data/webmentions-sent.json data/webmentions.json feed.xml sitemap.xml llms.txt search-index.json index.html 404.html images/projects \
+            posts projects status lab year changelog data/changelog.json radar data/radar.json services data/services.json quote ai-apps agreement data/related.json audio data/webmentions-sent.json data/webmentions.json feed.xml sitemap.xml llms.txt search-index.json index.html 404.html images/projects \
             modules/wasm/hero-core.wasm
           if git diff --cached --quiet; then
             echo "No changes to GitHub data"

@@ -222,6 +222,13 @@
     }
   }
 
+  /* "Next opening: Tuesday at 6 pm", written by modules/services-page.js */
+  .service-next {
+    margin: var(--space-2) 0 0;
+    color: var(--accent-strong);
+    font-weight: var(--font-weight-semibold);
+  }
+
   /* --- One service's page ------------------------------------------------------ */
   .service-cost {
     display: flex;
