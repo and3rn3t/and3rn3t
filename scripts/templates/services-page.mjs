@@ -83,7 +83,7 @@ const offerFor = service => ({
 });
 
 /** The business, with every service as an offer. No street address: visits are at the client's home. */
-function businessData(view) {
+export function businessData(view) {
   const { business } = view;
   return {
     '@context': 'https://schema.org',
@@ -92,7 +92,7 @@ function businessData(view) {
     name: business.name,
     legalName: business.legalName,
     description: business.description,
-    url: `${SITE}${SERVICES_PATH}`,
+    url: `${SITE}/`,
     telephone: business.phone,
     email: business.email,
     founder: { '@type': 'Person', name: business.owner },
@@ -163,7 +163,7 @@ function renderGroup(group) {
         </section>`;
 }
 
-function renderClassCard({ freeClass }) {
+export function renderClassCard({ freeClass }) {
   return `
         <section class="class-card" aria-labelledby="class-title">
           <p class="eyebrow">${esc(freeClass.price)} &middot; ${esc(freeClass.duration)}</p>

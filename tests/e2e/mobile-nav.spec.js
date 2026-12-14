@@ -17,14 +17,14 @@ const isOpen = page =>
     page.evaluate(() => document.getElementById('nav-menu').matches(':popover-open'));
 
 test('closed mobile menu does not cover the page', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     for (const y of [200, 400, 700]) {
         expect(await menuAt(page, y)).toBe(false);
     }
 });
 
 test('mobile menu opens, and a link tap closes it', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     await page.locator('#mobile-menu').tap();
     const link = page.locator('#nav-menu a[href="#projects"]');
     await expect(link).toBeVisible();
@@ -51,7 +51,7 @@ test.describe('menu button accessibility', () => {
     test('aria-controls points at the menu, and the browser reports whether it is open', async ({
         page,
     }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const controls = await toggle(page).getAttribute('aria-controls');
         expect(await page.locator(`#${controls}`).count()).toBe(1);
         expect(controls).toBe('nav-menu');
@@ -80,7 +80,7 @@ test.describe('menu button accessibility', () => {
     });
 
     test('Escape closes the menu and returns focus to the button', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await toggle(page).tap();
         await expect.poll(() => isOpen(page)).toBe(true);
 
@@ -91,7 +91,7 @@ test.describe('menu button accessibility', () => {
     });
 
     test('a tap outside the menu closes it', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await toggle(page).tap();
         await expect.poll(() => isOpen(page)).toBe(true);
 
@@ -102,7 +102,7 @@ test.describe('menu button accessibility', () => {
     });
 
     test('Escape does nothing while the menu is closed', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page.locator('body').press('Escape');
         expect(await isOpen(page)).toBe(false);
         await expect(toggle(page)).not.toBeFocused();
@@ -115,7 +115,7 @@ test.describe('before and without the script', () => {
         page,
     }) => {
         await page.route('**/main.js', route => route.abort());
-        await page.goto('/');
+        await page.goto('/work/');
         await page.locator('#mobile-menu').tap();
         await expect.poll(() => isOpen(page)).toBe(true);
         await expect(page.locator('#nav-menu a[href="#projects"]')).toBeVisible();
@@ -126,7 +126,7 @@ test.describe('before and without the script', () => {
     test.describe('with JavaScript off', () => {
         test.use({ javaScriptEnabled: false });
         test('the narrow screen can still open the menu', async ({ page }) => {
-            await page.goto('/');
+            await page.goto('/work/');
             await page.locator('#mobile-menu').tap();
             await expect(page.locator('#nav-menu a[href="#projects"]')).toBeVisible();
         });
@@ -134,7 +134,7 @@ test.describe('before and without the script', () => {
 });
 
 test('widening the window to the desktop bar leaves nothing open', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     await page.locator('#mobile-menu').tap();
     await expect.poll(() => isOpen(page)).toBe(true);
     await page.setViewportSize({ width: 1024, height: 768 });
@@ -161,7 +161,7 @@ test.describe('a browser without popover', () => {
     test('the fallback module is fetched, and runs the menu as before', async ({ page }) => {
         const requested = [];
         page.on('request', request => requested.push(new URL(request.url()).pathname));
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
         expect(requested).toContain('/modules/menu-fallback.js');
         await toggle(page).tap();
@@ -177,7 +177,7 @@ test.describe('a browser without popover', () => {
 test('a browser with popover never fetches the fallback', async ({ page }) => {
     const requested = [];
     page.on('request', request => requested.push(new URL(request.url()).pathname));
-    await page.goto('/');
+    await page.goto('/work/');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1500);
     expect(requested).not.toContain('/modules/menu-fallback.js');

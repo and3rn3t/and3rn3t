@@ -192,15 +192,17 @@ describe('the pages', () => {
         expect(JSON.stringify(square)).not.toMatch(/address|coordinates|latitude/i);
     });
 
-    it('asks search engines to leave the pages out until they are announced', () => {
-        expect(view.published).toBe(false);
+    it('lets search engines index the pages once the business is announced, and not before', () => {
+        expect(view.published).toBe(true);
         for (const html of pages) {
-            expect(html).toContain('<meta name="robots" content="noindex, follow" />');
+            expect(html).toContain(
+                '<meta name="robots" content="index, follow, max-image-preview:large" />'
+            );
         }
-        const announced = renderServicesPage(servicesView(square, { ...written, published: true }));
-        expect(announced).toContain(
-            '<meta name="robots" content="index, follow, max-image-preview:large" />'
+        const unannounced = renderServicesPage(
+            servicesView(square, { ...written, published: false })
         );
+        expect(unannounced).toContain('<meta name="robots" content="noindex, follow" />');
     });
 
     it("carries the business's name, not the portfolio's, on its share card", () => {

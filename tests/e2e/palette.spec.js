@@ -7,7 +7,7 @@
 import { test, expect } from './fixtures.js';
 
 test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     // Wait for the command palette manager to register its global shortcut.
     // appState is exposed very early, but the palette is initialized after many
     // deferred dynamic imports — waiting only for appState races the keypress.

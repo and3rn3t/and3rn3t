@@ -42,7 +42,7 @@ test.describe('prerender on hover', () => {
         cdp.on('Preload.prerenderStatusUpdated', event => attempts.push(event.key.url));
         await cdp.send('Preload.enable');
 
-        await page.goto('/');
+        await page.goto('/work/');
         const link = page.locator('a[href^="/projects/"]').first();
         const href = await link.getAttribute('href');
 

@@ -14,6 +14,7 @@ import {
   renderHead,
   renderNav,
   renderPagerLink,
+  PORTFOLIO,
 } from './chrome.mjs';
 import { WEBMENTION_ENDPOINT, renderMentions } from './mentions.mjs';
 import { renderListen } from './podcast.mjs';
@@ -65,15 +66,20 @@ export function renderPostPage({
       keywords: tags.join(', '),
       inLanguage: 'en-US',
       // The same @id as the Person on the home page, so the two read as one entity
-      author: { '@type': 'Person', name: AUTHOR, url: SITE, '@id': `${SITE}/#person` },
-      publisher: { '@id': `${SITE}/#person` },
+      author: {
+        '@type': 'Person',
+        name: AUTHOR,
+        url: `${SITE}${PORTFOLIO}`,
+        '@id': `${SITE}${PORTFOLIO}#person`,
+      },
+      publisher: { '@id': `${SITE}${PORTFOLIO}#person` },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: 'Writing', item: `${SITE}/#writing` },
+        { '@type': 'ListItem', position: 1, name: 'Portfolio', item: `${SITE}${PORTFOLIO}` },
+        { '@type': 'ListItem', position: 2, name: 'Writing', item: `${SITE}${PORTFOLIO}#writing` },
         { '@type': 'ListItem', position: 3, name: post.title, item: url },
       ],
     },
@@ -106,13 +112,13 @@ export function renderPostPage({
   <body>
     <div class="reading-progress" aria-hidden="true"></div>
     <a href="#main" class="skip-link">Skip to main content</a>
-    ${renderNav({ backHref: '/#writing', backLabel: 'All posts' })}
+    ${renderNav({ backHref: `${PORTFOLIO}#writing`, backLabel: 'All posts' })}
     <main id="main" class="article">
       <div class="wrap">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href="${PORTFOLIO}">Portfolio</a>
           <span aria-hidden="true">/</span>
-          <a href="/#writing">Writing</a>
+          <a href="${PORTFOLIO}#writing">Writing</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">${esc(post.title)}</span>
         </nav>

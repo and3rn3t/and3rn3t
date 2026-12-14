@@ -6,7 +6,7 @@
  */
 
 import { escapeHtml } from '../../modules/utils/html.js';
-import { PAGE_SCRIPTS, renderFooter, renderHead, renderNav } from './chrome.mjs';
+import { PAGE_SCRIPTS, renderFooter, renderHead, renderNav, PORTFOLIO } from './chrome.mjs';
 
 const esc = escapeHtml;
 
@@ -60,7 +60,7 @@ export function renderLabPage(experiments) {
   })}
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
-    ${renderNav({ backHref: '/', backLabel: 'Home' })}
+    ${renderNav({ backHref: PORTFOLIO, backLabel: 'Portfolio' })}
     <main id="main" class="article lab" data-lab-root>
       <div class="wrap">
         <header class="lab-head">

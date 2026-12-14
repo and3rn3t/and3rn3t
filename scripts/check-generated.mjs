@@ -28,6 +28,7 @@ export const GENERATED_PATHS = [
   'llms.txt',
   'search-index.json',
   'index.html',
+  'work/index.html',
   '404.html',
   'images',
   // Built from assembly/hero-sim.ts by `pnpm build:wasm`; the check rebuilds it

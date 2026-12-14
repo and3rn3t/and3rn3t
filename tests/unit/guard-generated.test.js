@@ -36,6 +36,7 @@ describe('guard-generated hook', () => {
         '/repo/feed.xml',
         '/repo/llms.txt',
         '/repo/404.html',
+        '/repo/index.html',
         '/repo/github-data.json',
         '/repo/images/projects/health-cover-light.svg',
     ])('blocks a hand edit of %s and names the source', file => {
@@ -58,23 +59,29 @@ describe('guard-generated hook', () => {
         }
     });
 
-    it('blocks an index.html edit inside a gen: block but not outside it', () => {
-        const read = reader({ '/repo/index.html': INDEX });
+    it('blocks a work/index.html edit inside a gen: block but not outside it', () => {
+        const read = reader({ '/repo/work/index.html': INDEX });
         expect(
-            blockedReason(call('/repo/index.html', { old_string: 'generated card' }), read)
+            blockedReason(call('/repo/work/index.html', { old_string: 'generated card' }), read)
         ).toContain('generated part');
         expect(
-            blockedReason(call('/repo/index.html', { old_string: 'Hand written footer' }), read)
+            blockedReason(
+                call('/repo/work/index.html', { old_string: 'Hand written footer' }),
+                read
+            )
         ).toBeNull();
         expect(
-            blockedReason(call('/repo/index.html', { old_string: '<h1>Hand written</h1>' }), read)
+            blockedReason(
+                call('/repo/work/index.html', { old_string: '<h1>Hand written</h1>' }),
+                read
+            )
         ).toBeNull();
     });
 
     it('checks every edit of a MultiEdit', () => {
-        const read = reader({ '/repo/index.html': INDEX });
+        const read = reader({ '/repo/work/index.html': INDEX });
         const edits = [{ old_string: 'Hand written footer' }, { old_string: 'generated card' }];
-        expect(blockedReason(call('/repo/index.html', { edits }), read)).toContain(
+        expect(blockedReason(call('/repo/work/index.html', { edits }), read)).toContain(
             'generated part'
         );
     });
@@ -93,7 +100,9 @@ describe('guard-generated hook', () => {
     });
 
     it('never blocks because it could not read the file, or for a missing path', () => {
-        expect(blockedReason(call('/repo/index.html', { old_string: 'x' }), reader({}))).toBeNull();
+        expect(
+            blockedReason(call('/repo/work/index.html', { old_string: 'x' }), reader({}))
+        ).toBeNull();
         expect(blockedReason({ root, tool_input: {} })).toBeNull();
     });
 });

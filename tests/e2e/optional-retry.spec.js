@@ -22,7 +22,7 @@ async function dropFirst(page, path) {
 
 /** Wait for the idle preload to have tried, and failed, to load `manager`. */
 async function afterFailedPreload(page, seen, manager) {
-    await page.goto('/');
+    await page.goto('/work/');
     await expect.poll(() => seen.dropped).toBe(1);
     await page.waitForTimeout(300); // the failed import settles and is forgotten
     expect(

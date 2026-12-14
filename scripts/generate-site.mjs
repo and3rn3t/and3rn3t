@@ -1,7 +1,8 @@
 /**
  * Generate the site's pre-rendered content from its data files.
  *
- *   index.html               - the project cards, jobs, education, facts and post rows
+ *   work/index.html          - the portfolio home: project cards, jobs, education, facts, post rows
+ *   index.html               - the business home (scripts/templates/business-home.mjs)
  *                              are written between <!-- gen:NAME --> markers, so the page
  *                              reads fine before (or without) JavaScript
  *   projects/<slug>/index.html - one page per curated project: its write-up, at a URL that
@@ -10,7 +11,8 @@
  *                              canonical, Open Graph, BlogPosting JSON-LD)
  *   404.html                 - the not-found page, on the same head, nav and footer
  *   feed.xml                 - RSS feed (links and ids point at the post pages)
- *   sitemap.xml              - the "Blog Posts" block is rewritten; the rest is left alone
+ *   sitemap.xml              - the "Blog Posts" block (and the business pages once published) is
+ *                              rewritten; the rest is left alone
  *   llms.txt                 - the projects, posts and work history as a Markdown link list,
  *                              for language models and agents (https://llmstxt.org)
  *   search-index.json        - every post's and project's words, for the palette's search (#408)
@@ -33,7 +35,7 @@ import { fileURLToPath } from 'node:url';
 import { escapeHtml } from '../modules/utils/html.js';
 import { projectPages, projectView, selectProjects } from '../modules/utils/projects.js';
 import { renderEducation, renderFacts, renderJobs } from './templates/experience.mjs';
-import { AUTHOR, SITE, renderHeadBlocks, renderYearLink } from './templates/chrome.mjs';
+import { AUTHOR, PORTFOLIO, SITE, renderHeadBlocks, renderYearLink } from './templates/chrome.mjs';
 import { renderCover } from './templates/cover.mjs';
 import { postCardPath } from './og-pages.mjs';
 import { renderLlmsTxt } from './templates/llms.mjs';
@@ -59,6 +61,7 @@ import {
   renderQuotePage,
 } from './templates/business-pages.mjs';
 import { servicesView } from '../modules/utils/services.js';
+import { renderBusinessHome } from './templates/business-home.mjs';
 import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
 import { relatedLinks } from './templates/related.mjs';
 import { buildSearchIndex } from './search-index.mjs';
@@ -203,6 +206,23 @@ const businessView = servicesView(readRoot('data/services.json'), readRoot('serv
   write('ai-apps', renderAiAppsPage(view, pages.aiApps));
   write('agreement', renderAgreementPage(view, pages.agreement));
   console.log('  wrote quote/, ai-apps/ and agreement/');
+
+  // The business home, at the root (#565 step 5). The portfolio's old anchors are sent on to
+  // /work/: its sections, what its own links point at (/#projects and the like), and the contact
+  // form's /#message-sent, less any id the business home uses itself.
+  const ids = html => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]));
+  const homeCopy = read('services-data.json').home;
+  const homeIds = ids(renderBusinessHome(view, homeCopy));
+  const portfolio = readFileSync(join(ROOT, 'work', 'index.html'), 'utf8');
+  const sections = [...portfolio.matchAll(/<section[^>]*\sid="([^"]+)"/g)].map(match => match[1]);
+  const linked = [...portfolio.matchAll(/href="#([a-z][a-z0-9-]*)"/g)].map(match => match[1]);
+  const anchors = [...new Set([...sections, ...linked, 'message-sent'])]
+    .filter(id => id !== 'main' && !homeIds.has(id))
+    .sort();
+  writeFileSync(join(ROOT, 'index.html'), renderBusinessHome(view, homeCopy, anchors));
+  console.log(
+    `  wrote index.html (the business home; ${anchors.length} portfolio anchors sent to /work/)`
+  );
 }
 
 // ── feed.xml ─────────────────────────────────────────────────────────────────
@@ -229,7 +249,7 @@ writeFileSync(
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>${AUTHOR} — Writing</title>
-    <link>${SITE}/#writing</link>
+    <link>${SITE}${PORTFOLIO}#writing</link>
     <description>Technical posts on health tech, IoT, data engineering, and whatever else captures my attention.</description>
     <language>en-us</language>
     <lastBuildDate>${rfc822(posts[0].date)}</lastBuildDate>
@@ -269,7 +289,32 @@ const urls = posts
 `
   )
   .join('\n');
-writeFileSync(sitemapPath, `${sitemap.slice(0, from)}${start}${urls}\n${sitemap.slice(to)}`);
+// The business pages, once they are announced (published in services-data.json, #565)
+const businessPaths = businessView.published
+  ? [
+      '/services/',
+      ...businessView.services.map(service => service.path),
+      businessView.freeClass.path,
+      '/quote/',
+      '/ai-apps/',
+      '/agreement/',
+    ]
+  : [];
+const businessUrls = businessPaths
+  .map(
+    path => `  <url>
+    <loc>${SITE}${path}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>${path === '/services/' ? '0.9' : '0.7'}</priority>
+  </url>
+`
+  )
+  .join('\n');
+const businessBlock = businessUrls ? `\n  <!-- Business Pages -->\n${businessUrls}` : '';
+writeFileSync(
+  sitemapPath,
+  `${sitemap.slice(0, from)}${start}${urls}${businessBlock}\n${sitemap.slice(to)}`
+);
 console.log('  wrote sitemap.xml');
 
 // ── index.html (pre-rendered sections) ───────────────────────────────────────
@@ -285,7 +330,7 @@ function fillBlock(html, name, content) {
   const from = html.indexOf(open);
   const to = html.indexOf(close);
   if (from === -1 || to === -1 || to < from) {
-    throw new Error(`index.html is missing the ${open} / ${close} markers`);
+    throw new Error(`work/index.html is missing the ${open} / ${close} markers`);
   }
   const indent = html.slice(html.lastIndexOf('\n', from) + 1, from);
   // An empty block keeps its two markers on adjacent lines, the way Prettier leaves them
@@ -413,7 +458,8 @@ writeFileSync(
 );
 console.log('  wrote llms.txt');
 
-const indexPath = join(ROOT, 'index.html');
+// The portfolio's home, at /work/ since the business home took / (#565)
+const indexPath = join(ROOT, 'work', 'index.html');
 let index = readFileSync(indexPath, 'utf8');
 index = fillBlock(index, 'head', renderHeadBlocks());
 index = fillBlock(index, 'lead', lead);
@@ -426,7 +472,7 @@ index = fillBlock(index, 'writing', renderPostRows(posts));
 index = fillBlock(index, 'year', renderYearLink(years));
 writeFileSync(indexPath, index);
 console.log(
-  `  wrote index.html (${counts.lead} lead, ${counts.cards} cards, ${counts.more} in the list, ` +
+  `  wrote work/index.html (${counts.lead} lead, ${counts.cards} cards, ${counts.more} in the list, ` +
     `${posts.length} posts)`
 );
 

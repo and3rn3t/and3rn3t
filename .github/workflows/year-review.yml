@@ -94,7 +94,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add data/years og/ year sitemap.xml index.html \
+          git add data/years og/ year sitemap.xml work/index.html \
             posts projects status lab 404.html
           if git diff --cached --quiet; then
             echo "Nothing changed"

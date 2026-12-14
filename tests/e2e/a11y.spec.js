@@ -22,7 +22,7 @@ function contrast(foreground, background) {
 
 test.describe('Accessibility — main page', () => {
     test('has no critical axe violations on initial load', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         // The app is up, and nothing is still animating in
         await page.waitForFunction(() => globalThis.appState?.isInitialized === true);
         await settled(page);
@@ -42,7 +42,7 @@ test.describe('Accessibility — main page', () => {
             page,
         }) => {
             await page.addInitScript(t => localStorage.setItem('theme', t), theme);
-            await page.goto('/');
+            await page.goto('/work/');
             await page.waitForSelector('#projects .lead-card');
             await settled(page);
 
@@ -73,7 +73,7 @@ test.describe('Accessibility — main page', () => {
     for (const theme of ['light', 'dark']) {
         test(`buttons stay readable on hover in the ${theme} theme`, async ({ page }) => {
             await page.addInitScript(t => localStorage.setItem('theme', t), theme);
-            await page.goto('/');
+            await page.goto('/work/');
             await page.waitForSelector('#projects .lead-card');
 
             const buttons = {
@@ -109,7 +109,7 @@ test.describe('Accessibility — main page', () => {
             page,
         }) => {
             await page.addInitScript(t => localStorage.setItem('theme', t), theme);
-            await page.goto('/');
+            await page.goto('/work/');
             await page.locator('#contact').scrollIntoViewIfNeeded(); // starts the form's module
             await page.waitForFunction(() => Boolean(globalThis.appState?.managers?.contactForm));
             await page.locator('#submit-button').click();
@@ -131,7 +131,7 @@ test.describe('Accessibility — main page', () => {
             page,
         }) => {
             await page.addInitScript(t => localStorage.setItem('theme', t), theme);
-            await page.goto('/');
+            await page.goto('/work/');
             await page.locator('#github-band').scrollIntoViewIfNeeded();
             await page.waitForSelector('.contrib__grid', { state: 'attached' });
             const results = await new AxeBuilder({ page })
@@ -145,7 +145,7 @@ test.describe('Accessibility — main page', () => {
     test('the chart is an image with a text caption, and the caption stays readable', async ({
         page,
     }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page.locator('#github-band').scrollIntoViewIfNeeded();
         await page.waitForSelector('.contrib__grid', { state: 'attached' });
         // role=img is on the grid, not the figure: on the figure it would hide the caption
@@ -158,7 +158,7 @@ test.describe('Accessibility — main page', () => {
         page,
     }) => {
         await page.setViewportSize({ width: 1280, height: 800 });
-        await page.goto('/');
+        await page.goto('/work/');
         const button = page.getByRole('button', { name: 'Search the site' });
         await expect(button).toBeVisible();
         // The only text a visitor can read in it is "Search"; the shortcut is generated content
@@ -175,7 +175,7 @@ test.describe('Accessibility — main page', () => {
             Object.defineProperty(globalThis.navigator, 'platform', { get: () => 'MacIntel' });
         });
         await page.setViewportSize({ width: 1280, height: 800 });
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.managers?.palette);
         await expect(page.locator('.site-nav__search')).toHaveAttribute('data-shortcut', '⌘K');
         const hint = await page
@@ -185,7 +185,7 @@ test.describe('Accessibility — main page', () => {
     });
 
     test('command palette modal is accessible when open', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         // Ensure the palette manager has attached its global shortcut before pressing.
         await page
             .waitForFunction(() => Boolean(globalThis.appState?.managers?.palette), {

@@ -1,6 +1,7 @@
 /**
- * Which share cards the site has besides og/default.png: one per post, and one per project page
- * that has no screenshot card of its own (images/projects/<name>-og.jpg). scripts/generate-og.mjs
+ * Which share cards the site has besides og/default.png: one per post, one per project page
+ * that has no screenshot card of its own (images/projects/<name>-og.jpg), one per year in review,
+ * and the business pages' card, which never names the day job as the portfolio card does. scripts/generate-og.mjs
  * renders them; the post and project templates use a card only when its file exists, so a new
  * page shows the default card until the daily data workflow has rendered its own.
  *
@@ -24,6 +25,8 @@ export function cardDate(iso) {
 
 /** Where a post's card lives, as a site path. */
 export const postCardPath = slug => `/og/posts/${slug}.png`;
+/** The business pages' card, as a site path: every business page shares it. */
+export const BUSINESS_CARD = '/og/business.png';
 /** Where a project page's card lives, as a site path. */
 export const projectCardPath = pageSlug => `/og/projects/${pageSlug}.png`;
 
@@ -77,5 +80,14 @@ export function pageCards(root) {
       address: `andernet.dev/year/${year}/`,
     });
   }
+  // The business pages' card (services-data.json): the business, the home's title and one line
+  const { business, home } = read('services-data.json');
+  cards.push({
+    path: BUSINESS_CARD,
+    kicker: `${business.legalName} · ${business.kicker}`.toUpperCase(),
+    title: home.title,
+    description: home.cardLine,
+    address: 'andernet.dev',
+  });
   return cards;
 }

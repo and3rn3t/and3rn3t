@@ -105,8 +105,8 @@ flowchart LR
     gen{{pnpm generate:site}}
 
     subgraph out["Generated, committed"]
-        pages["posts/ projects/ status/ lab/<br/>year/ changelog/ radar/ 404.html"]
-        idx["index.html gen: blocks"]
+        pages["posts/ projects/ status/ lab/<br/>year/ changelog/ radar/ 404.html<br/>index.html (business home) services/ quote/ ai-apps/ agreement/"]
+        idx["work/index.html gen: blocks"]
         feeds["feed.xml, sitemap.xml, llms.txt"]
         covers[images/projects/*-cover-*.svg]
     end
@@ -131,7 +131,7 @@ for another, and none is imported statically from `main.js`. `tests/e2e/budgets.
 
 ```mermaid
 sequenceDiagram
-    participant HTML as index.html
+    participant HTML as work/index.html
     participant Main as main.js
     participant Mods as modules/*
     participant API as Worker /api

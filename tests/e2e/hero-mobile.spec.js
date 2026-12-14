@@ -32,7 +32,7 @@ const heroStats = page =>
     }));
 
 test("the field starts on a 4-core phone, at a touch screen's pixel ratio", async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
         timeout: 15000,
     });
@@ -49,7 +49,7 @@ test("the field starts on a 4-core phone, at a touch screen's pixel ratio", asyn
 test('the field runs in a worker, off the main thread, where the browser can', async ({ page }) => {
     const requested = [];
     page.on('request', request => requested.push(new URL(request.url()).pathname));
-    await page.goto('/');
+    await page.goto('/work/');
     await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
         timeout: 15000,
     });
@@ -64,7 +64,7 @@ test('without OffscreenCanvas the field runs on the page, and the canvas stays a
     await page.addInitScript(() => {
         delete globalThis.HTMLCanvasElement.prototype.transferControlToOffscreen;
     });
-    await page.goto('/');
+    await page.goto('/work/');
     await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
         timeout: 15000,
     });
@@ -79,7 +79,7 @@ test('without OffscreenCanvas the field runs on the page, and the canvas stays a
 test('a tap on the hero does not throw, and the field keeps running', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto('/');
+    await page.goto('/work/');
     await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
         timeout: 15000,
     });
@@ -104,7 +104,7 @@ test('a device too slow for the field halves it, then gives the static glow back
                 callback(clock);
             }, 4);
     });
-    await page.goto('/');
+    await page.goto('/work/');
     await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
         timeout: 15000,
     });

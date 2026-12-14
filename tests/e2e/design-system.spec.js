@@ -14,7 +14,7 @@ test.describe('cascade layers', () => {
     test("the home page's phone scale is a step tighter than the desktop scale", async ({
         page,
     }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         expect(await rootVar(page, '--space-10')).toBe('2rem');
         expect(await rootVar(page, '--space-8')).toBe('1.5rem');
         expect(await rootVar(page, '--space-24')).toBe('5rem');
@@ -33,7 +33,7 @@ test('the home page needs no stylesheet but core, home, contact and dialogs', as
     page.on('request', request => {
         if (request.resourceType() === 'stylesheet') sheets.push(new URL(request.url()).pathname);
     });
-    await page.goto('/');
+    await page.goto('/work/');
     await page.waitForLoadState('networkidle');
     expect(sheets.sort()).toEqual([
         '/styles/contact.css',
@@ -59,7 +59,13 @@ test.describe('a display cutout (a notched phone held sideways)', () => {
             return [style.paddingLeft, style.paddingRight];
         });
 
-    for (const path of ['/', '/projects/health/', '/posts/how-this-site-works/', '/404.html']) {
+    for (const path of [
+        '/',
+        '/work/',
+        '/projects/health/',
+        '/posts/how-this-site-works/',
+        '/404.html',
+    ]) {
         test(`${path} keeps its content out of the cutout`, async ({ page, context }) => {
             await page.setViewportSize({ width: 844, height: 390 });
             await page.goto(path);
@@ -79,7 +85,7 @@ test.describe('a display cutout (a notched phone held sideways)', () => {
 });
 
 test('the layer order is declared before any layer is used', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     const first = await page.evaluate(() => document.querySelector('head style').textContent);
     expect(first).toMatch(/@layer scale, reset, tokens, base, components, sections, utilities;/);
 });
@@ -87,7 +93,7 @@ test('the layer order is declared before any layer is used', async ({ page }) =>
 test.describe('theme', () => {
     test('sets <html data-theme> before first paint, from the saved choice', async ({ page }) => {
         await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
-        await page.goto('/', { waitUntil: 'commit' });
+        await page.goto('/work/', { waitUntil: 'commit' });
         // The head script runs before the body exists, so the attribute is there at commit
         await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
         // color-scheme comes from the stylesheet, which is render-blocking: it resolves once
@@ -99,13 +105,13 @@ test.describe('theme', () => {
 
     test('follows the OS when nothing is saved', async ({ page }) => {
         await page.emulateMedia({ colorScheme: 'dark' });
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     });
 
     test('the toggle flips data-theme and the semantic colours follow', async ({ page }) => {
         await page.addInitScript(() => localStorage.setItem('theme', 'light'));
-        await page.goto('/');
+        await page.goto('/work/');
         const background = () =>
             page.evaluate(() => getComputedStyle(document.querySelector('.intro')).backgroundColor);
         expect(await background()).toBe('rgb(251, 251, 248)'); // --surface, light
@@ -124,7 +130,7 @@ test.describe('home sections', () => {
     // Every home section is built from .section and .section-heading*, which core.css owns. If
     // those rules go missing the sections fall back to browser defaults and nothing else fails.
     test('keep the design system spacing, hairline and heading type', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const sections = await page.locator('main section.section').count();
         expect(sections).toBeGreaterThanOrEqual(5);
 
@@ -167,7 +173,7 @@ test.describe('home sections', () => {
 
 test.describe('navigation chrome', () => {
     test('the search button opens the command palette', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => Boolean(globalThis.appState?.managers?.palette));
         await page.locator('.site-nav__search').click();
         await expect(page.locator('#global-search-modal')).toHaveAttribute('open', '');
@@ -177,7 +183,7 @@ test.describe('navigation chrome', () => {
     // A CSS scroll timeline (core.css `nav-rule`), not a class that a script toggles: the hairline
     // fills in over the first few rem of scrolling, and is there whatever the scroll position was
     test('the nav gets a border as the page scrolls, with no script', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const border = () =>
             page.locator('#navbar').evaluate(el => getComputedStyle(el).borderBottomColor);
         const alpha = colour => Number(colour.match(/[\d.]+/g)[3] ?? 1);
@@ -196,7 +202,7 @@ test.describe('navigation chrome', () => {
     });
 
     test('the same line is there after a reload part-way down the page', async ({ page }) => {
-        await page.goto('/#projects');
+        await page.goto('/work/#projects');
         await page.waitForSelector('#projects .lead-card');
         await page.waitForFunction(() => globalThis.scrollY > 300);
         const colour = await page
@@ -219,7 +225,7 @@ test.describe('navigation chrome', () => {
 test.describe('lead project card', () => {
     test('shows the screenshot for the current theme and names what it shows', async ({ page }) => {
         await page.addInitScript(() => localStorage.setItem('theme', 'light'));
-        await page.goto('/');
+        await page.goto('/work/');
         const lead = page.locator('.lead-card[data-project="health"]');
         await expect(lead).toBeVisible();
 
@@ -240,7 +246,7 @@ test.describe('lead project card', () => {
         page,
         request,
     }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const urls = await page
             .locator('.lead-card picture')
             .evaluateAll(pictures =>
@@ -259,7 +265,7 @@ test.describe('lead project card', () => {
     });
 
     test('leads to its project page', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const lead = page.locator('.lead-card[data-project="health"]');
 
         const open = lead.locator('a[href="/projects/health/"]').first();
@@ -282,7 +288,7 @@ test.describe('images', () => {
                 if (request.url().includes('/images/projects/')) requested.push(request.url());
             });
             await page.addInitScript(t => localStorage.setItem('theme', t), theme);
-            await page.goto('/');
+            await page.goto('/work/');
             // Bring every card into view so every lazy image that is going to load, loads
             for (const card of await page.locator('#projects [data-project]').all()) {
                 await card.scrollIntoViewIfNeeded();

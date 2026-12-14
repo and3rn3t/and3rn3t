@@ -22,7 +22,7 @@ function contrast(foreground, background) {
 const channels = colour => colour.match(/[\d.]+/g).map(Number);
 
 const ready = async page => {
-    await page.goto('/');
+    await page.goto('/work/');
     await page.waitForFunction(
         () => globalThis.appState?.managers?.palette && globalThis.appState?.managers?.keyboardHelp
     );

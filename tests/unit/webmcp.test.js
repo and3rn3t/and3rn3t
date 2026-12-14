@@ -15,7 +15,7 @@ import {
 } from '../../modules/webmcp.js';
 
 // jsdom replaces URL, so build the path with join rather than fileURLToPath(new URL(...))
-const indexHtml = readFileSync(join(import.meta.dirname, '..', '..', 'index.html'), 'utf8');
+const indexHtml = readFileSync(join(import.meta.dirname, '..', '..', 'work', 'index.html'), 'utf8');
 
 const PROJECTS = {
     projects: [
@@ -307,7 +307,7 @@ describe('draft_contact_message', () => {
         );
     });
 
-    // The tool refuses what the form would refuse: the limits must match index.html
+    // The tool refuses what the form would refuse: the limits must match work/index.html
     it("uses the limits of the page's own form", () => {
         const attribute = (id, name) => {
             const tag =

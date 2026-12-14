@@ -32,7 +32,7 @@ test.describe('without the flag', () => {
     test('the page never loads the GPU module', async ({ page }) => {
         const requested = [];
         page.on('request', request => requested.push(new URL(request.url()).pathname));
-        await page.goto('/');
+        await page.goto('/work/');
         await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
             timeout: 15000,
         });
@@ -47,7 +47,7 @@ test.describe('with ?hero=gpu in a browser that has no usable adapter', () => {
         await page.addInitScript(() => {
             if (navigator.gpu) navigator.gpu.requestAdapter = async () => null;
         });
-        await page.goto('/?hero=gpu');
+        await page.goto('/work/?hero=gpu');
         await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
             timeout: 15000,
         });
@@ -80,7 +80,7 @@ test.describe('with ?hero=gpu on an adapter that cannot present to a canvas', ()
                 throw new DOMException('no swapchain', 'InvalidStateError');
             };
         });
-        await page.goto('/?hero=gpu');
+        await page.goto('/work/?hero=gpu');
         await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
             timeout: 15000,
         });
@@ -109,7 +109,7 @@ test.describe('with a GPU', () => {
                 }
             });
             await page.addInitScript(t => localStorage.setItem('theme', t), theme);
-            await page.goto('/?hero=gpu');
+            await page.goto('/work/?hero=gpu');
             await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
                 timeout: 15000,
             });
@@ -136,7 +136,7 @@ test.describe('with a GPU', () => {
     }
 
     test('draws the number of particles it is asked for, up to a million', async ({ page }) => {
-        await page.goto('/?hero=gpu&particles=250000');
+        await page.goto('/work/?hero=gpu&particles=250000');
         await page.waitForFunction(() => globalThis.appState?.managers?.heroCanvas, null, {
             timeout: 15000,
         });
@@ -155,19 +155,19 @@ test.describe('the hero seed', () => {
         });
 
     test('is 0, the field the site always drew, on a plain visit', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         await ready(page);
         expect(await seedOf(page)).toBe(0);
     });
 
     test('?seed= picks a picture, and the daily switch picks the UTC day', async ({ page }) => {
-        await page.goto('/?seed=flow');
+        await page.goto('/work/?seed=flow');
         await ready(page);
         const flow = await seedOf(page);
         expect(flow).toBeGreaterThan(0);
 
         await page.addInitScript(() => localStorage.setItem('lab', 'hero-seed'));
-        await page.goto('/');
+        await page.goto('/work/');
         await ready(page);
         expect(await seedOf(page)).toBe(Math.floor(Date.now() / 86_400_000) + 1);
     });
@@ -179,12 +179,12 @@ test.describe('the hero seed', () => {
                 problems.push(message.text().slice(0, 300));
             }
         });
-        await page.goto('/?hero=gpu&seed=flow');
+        await page.goto('/work/?hero=gpu&seed=flow');
         await ready(page);
         const stats = await page.evaluate(() => globalThis.appState.managers.heroCanvas.stats?.());
         test.skip(stats?.kind !== 'gpu', 'no WebGPU adapter here (CI has none)');
         const wasm = await page
-            .goto('/?seed=flow')
+            .goto('/work/?seed=flow')
             .then(() => ready(page).then(() => seedOf(page)));
         expect(stats.seed).toBe(wasm);
         expect(problems).toEqual([]);
@@ -218,11 +218,11 @@ test.describe('HDR (the `hero-hdr` switch)', () => {
 
     test('stays off unless asked for, even on an HDR display', async ({ page }) => {
         await pretendHdr(page);
-        expect((await gpuStats(page, '/?hero=gpu')).hdr).toBe(false);
+        expect((await gpuStats(page, '/work/?hero=gpu')).hdr).toBe(false);
     });
 
     test('stays off on an ordinary display even when asked for', async ({ page }) => {
-        expect((await gpuStats(page, '/?lab=hero-gpu,hero-hdr')).hdr).toBe(false);
+        expect((await gpuStats(page, '/work/?lab=hero-gpu,hero-hdr')).hdr).toBe(false);
     });
 
     test('on an HDR display it draws into a float canvas with extended tone mapping, no error', async ({
@@ -235,7 +235,7 @@ test.describe('HDR (the `hero-hdr` switch)', () => {
             }
         });
         await pretendHdr(page);
-        const stats = await gpuStats(page, '/?lab=hero-gpu,hero-hdr&particles=20000');
+        const stats = await gpuStats(page, '/work/?lab=hero-gpu,hero-hdr&particles=20000');
         // A browser that cannot keep the tone mapping must say so by falling back, not draw clamped
         test.skip(!stats.hdr, 'this browser does not keep extended tone mapping');
         const config = await page.evaluate(() => {

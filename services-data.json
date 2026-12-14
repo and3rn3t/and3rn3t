@@ -1,5 +1,5 @@
 {
-  "published": false,
+  "published": true,
   "business": {
     "name": "Andernet",
     "legalName": "Andernet LLC",
@@ -11,6 +11,13 @@
     "cities": ["Bettendorf", "Davenport", "Moline", "Rock Island"],
     "bookingUrl": "https://squareup.com/appointments/book/LXC10NRCCM80H",
     "bookingServiceBase": "https://book.squareup.com/appointments/ylsuad6bjuj3s8/location/LXC10NRCCM80H/services/"
+  },
+  "home": {
+    "title": "Friendly tech help, right at home",
+    "description": "Patient, friendly tech help in the Iowa and Illinois Quad Cities: phones, computers, AI apps and custom software, at your home and at your pace. See the prices and book a visit.",
+    "helpTitle": "What I can help with",
+    "moreTitle": "More ways I can help",
+    "cardLine": "Phones, computers and AI apps, at your home and at your pace. Call (563) 940-2624."
   },
   "visits": [
     {
@@ -80,7 +87,10 @@
       "id": "ai",
       "title": "AI for everyday life",
       "summary": "AI apps (programs you can talk or type to, and they answer like a helpful friend) can take small chores off your plate.",
-      "link": { "href": "/ai-apps/", "label": "Which AI app is right for me?" },
+      "link": {
+        "href": "/ai-apps/",
+        "label": "Which AI app is right for me?"
+      },
       "services": [
         "HWSQIE6Y5M7UJ52NCRQP5RZL",
         "THS4WFQCAIP7Z6EW24JD7REH",
@@ -446,7 +456,10 @@
       "id": "YU2JHRXD3PLP5IJJ534UOO2R",
       "slug": "custom-app-or-website",
       "intro": "Have an idea for a website or a simple app? I build software, and I'd love to help you bring yours to life.",
-      "link": { "href": "/quote/", "label": "Plan your project and see a ballpark price" },
+      "link": {
+        "href": "/quote/",
+        "label": "Plan your project and see a ballpark price"
+      },
       "blocks": [
         {
           "title": "How it works",

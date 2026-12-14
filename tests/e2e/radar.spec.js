@@ -20,8 +20,8 @@ test('the page draws the radar and lists every blip by number', async ({ page })
     );
 });
 
-test('the home page and the generated pages link the radar', async ({ page }) => {
-    for (const from of ['/', '/changelog/']) {
+test('the portfolio and the generated pages link the radar', async ({ page }) => {
+    for (const from of ['/work/', '/changelog/']) {
         await page.goto(from);
         await expect(
             page.locator('footer').getByRole('link', { name: 'Tech radar' })

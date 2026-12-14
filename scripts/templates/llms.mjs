@@ -4,7 +4,7 @@
  * same data as the pages, so it can't drift from them.
  */
 
-import { AUTHOR, SITE } from './chrome.mjs';
+import { AUTHOR, PORTFOLIO, SITE } from './chrome.mjs';
 
 /** One line of Markdown text: no line breaks, and no brackets that would end a link label. */
 const line = text => String(text).replaceAll(/\s+/g, ' ').trim();
@@ -30,6 +30,7 @@ function renderBusiness(view) {
 
 ${line(view.business.legalName)} is Matt's in-home tech help business in the ${line(view.business.area)}: phones, computers, AI apps and custom software. Prices come from Square, where every visit is booked: [book a visit](${view.business.bookingUrl}), call ${view.business.phoneDisplay} or email ${view.business.email}. The MCP server's \`list_services\`, \`get_service\` and \`find_openings\` tools answer the same questions, with open times.
 
+- [Andernet LLC](${SITE}/): the business home page, the site's front door
 - [Services and prices](${SITE}/services/): every service, how visits work, the hours
 ${serviceLines.join('\n')}
 - [${label(view.freeClass.name)}](${SITE}${view.freeClass.path}): ${line(view.freeClass.summary)}
@@ -97,7 +98,7 @@ ${business ? renderBusiness(business) : ''}## Contact
 
 ## Optional
 
-- [Home page](${SITE}/): the same content, laid out for people
+- [Portfolio](${SITE}${PORTFOLIO}): the same content, laid out for people
 - [RSS feed](${SITE}/feed.xml): the posts, in full
 - [Podcast feed](${SITE}/posts/podcast.xml): generated readings of the posts (text-to-speech, not my voice)
 - [Status](${SITE}/status/): live uptime, API speed, Web Vitals and crawler traffic for this site (aggregates only)

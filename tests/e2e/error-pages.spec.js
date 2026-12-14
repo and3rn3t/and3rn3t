@@ -17,9 +17,9 @@ test.describe('404 page', () => {
         await expect(page.locator('h1')).toContainText('nothing at this address');
         await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
         for (const [name, href] of [
-            ['Selected work', '/#projects'],
-            ['Writing', '/#writing'],
-            ['Contact', '/#contact'],
+            ['Tech help: services and prices', '/services/'],
+            ['Software projects', '/work/#projects'],
+            ['Writing', '/work/#writing'],
         ]) {
             await expect(page.locator('.not-found').getByRole('link', { name })).toHaveAttribute(
                 'href',
@@ -28,7 +28,7 @@ test.describe('404 page', () => {
         }
         await page.getByRole('link', { name: /Back to the home page/ }).click();
         await page.waitForURL(/\/$/);
-        await expect(page.locator('#home, .intro').first()).toBeVisible();
+        await expect(page.locator('.home-hero')).toBeVisible();
     });
 
     test('works from a deep address: every asset URL is absolute', async ({ page }) => {

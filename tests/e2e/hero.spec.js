@@ -4,7 +4,7 @@
 import { test, expect } from './fixtures.js';
 
 test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
 });
 
 test('the intro names the person and says what they build', async ({ page }) => {

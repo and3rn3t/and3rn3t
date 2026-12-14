@@ -9,7 +9,7 @@
 
 import { escapeHtml } from '../../modules/utils/html.js';
 import { cardDate } from '../og-pages.mjs';
-import { AUTHOR, PAGE_SCRIPTS, renderFooter, renderHead, renderNav } from './chrome.mjs';
+import { AUTHOR, PAGE_SCRIPTS, renderFooter, renderHead, renderNav, PORTFOLIO } from './chrome.mjs';
 import { QUADRANTS, RINGS } from '../update-radar.mjs';
 
 const esc = escapeHtml;
@@ -182,7 +182,7 @@ export function renderRadarPage(radar) {
   })}
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
-    ${renderNav({ backHref: '/', backLabel: 'Home' })}
+    ${renderNav({ backHref: PORTFOLIO, backLabel: 'Portfolio' })}
     <main id="main" class="article radar">
       <div class="wrap">
         <header class="radar-head">

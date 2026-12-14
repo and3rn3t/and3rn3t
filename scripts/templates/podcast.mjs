@@ -5,7 +5,7 @@
  */
 
 import { escapeHtml } from '../../modules/utils/html.js';
-import { AUTHOR, SITE } from './chrome.mjs';
+import { AUTHOR, PORTFOLIO, SITE } from './chrome.mjs';
 
 const esc = escapeHtml;
 
@@ -65,7 +65,7 @@ export function renderPodcastFeed(posts, manifest) {
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
   <channel>
     <title>${xml(`${AUTHOR}, read aloud`)}</title>
-    <link>${SITE}/#writing</link>
+    <link>${SITE}${PORTFOLIO}#writing</link>
     <atom:link href="${SITE}${PODCAST_PATH}" rel="self" type="application/rss+xml"/>
     <description>Generated readings of the posts on andernet.dev: health tech, IoT, data engineering and how the site itself is built. The voice is text-to-speech, not mine; each episode links to the post.</description>
     <language>en-us</language>
@@ -80,7 +80,7 @@ export function renderPodcastFeed(posts, manifest) {
     <image>
       <url>${SITE}${PODCAST_IMAGE}</url>
       <title>${xml(`${AUTHOR}, read aloud`)}</title>
-      <link>${SITE}/#writing</link>
+      <link>${SITE}${PORTFOLIO}#writing</link>
     </image>
     <itunes:category text="Technology"/>
     <itunes:explicit>false</itunes:explicit>

@@ -71,3 +71,17 @@ export function openingLine(opening, now = Date.now(), timeZone = BUSINESS_TIMEZ
     const when = formatOpening(opening.next, now, timeZone);
     return when ? `Next opening: ${when}` : null;
 }
+
+/**
+ * The soonest opening of any service that has not passed, as an opening of its own.
+ * @param {Record<string, { next?: string | null, starts?: string[] }>} services - /api/openings' services
+ * @param {number} [now]
+ * @returns {{ next: string | null }}
+ */
+export function soonestOpening(services, now = Date.now()) {
+    const times = Object.values(services ?? {})
+        .flatMap(opening => opening?.starts ?? (opening?.next ? [opening.next] : []))
+        .filter(start => Date.parse(start) > now)
+        .sort((a, b) => Date.parse(a) - Date.parse(b));
+    return { next: times[0] ?? null };
+}

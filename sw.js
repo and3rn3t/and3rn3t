@@ -17,7 +17,14 @@ const NAVIGATION_TIMEOUT_MS = 3000;
 // with a redirected response, so a cached redirect would break the offline page. GitHub Pages
 // serves both forms.
 const PRECACHE_ASSETS = [
+    // The business home and what it loads beyond the shared files
     '/',
+    '/styles/article.css',
+    '/styles/services.css',
+    '/modules/services-page.js',
+    '/modules/utils/openings.js',
+    // The portfolio
+    '/work/',
     '/styles/core.css',
     '/styles/home.css',
     '/styles/contact.css',

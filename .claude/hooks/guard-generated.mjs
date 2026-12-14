@@ -3,7 +3,7 @@
  * PreToolUse hook: stop Edit / MultiEdit / Write from hand-editing generated files.
  *
  * `pnpm generate:site` rewrites these from the data files and templates, and CI fails on a diff, so
- * a hand edit is lost on the next run (or fails the build). Whole files are blocked; `index.html`
+ * a hand edit is lost on the next run (or fails the build). Whole files are blocked; `work/index.html`
  * and `sitemap.xml` are only partly generated, so an edit is blocked only when the text it replaces
  * sits inside a generated region. Running the generator from Bash is not guarded.
  *
@@ -100,6 +100,11 @@ export const GENERATED = [
     source: '`scripts/generate-site.mjs` (covers for projects without a screenshot)',
   },
   {
+    test: p => p === 'index.html',
+    source:
+      '`services-data.json` (its `home` copy) or `scripts/templates/business-home.mjs` (the business home)',
+  },
+  {
     test: p => p === 'lighthouse-history.json',
     source: '`scripts/update-lighthouse-history.mjs` (the daily data workflow runs it)',
   },
@@ -115,7 +120,7 @@ export const GENERATED = [
 
 /** Files that are generated only between markers: the regions to protect, as [start, end) offsets. */
 export const PARTLY_GENERATED = {
-  'index.html': text => {
+  'work/index.html': text => {
     const regions = [];
     for (const match of text.matchAll(/<!-- gen:(\w+) -->[\s\S]*?<!-- \/gen:\1 -->/g)) {
       regions.push([match.index, match.index + match[0].length]);

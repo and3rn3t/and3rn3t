@@ -23,7 +23,7 @@ async function crowd(page, count) {
 test.describe('"N here now"', () => {
     test('appears beside the edge receipt when two or more pages are open', async ({ page }) => {
         await crowd(page, 3);
-        await page.goto('/');
+        await page.goto('/work/');
         const presence = page.locator('[data-presence]');
         await expect(presence).toHaveText('· 3 here now');
         await expect(presence).toBeVisible();
@@ -32,14 +32,14 @@ test.describe('"N here now"', () => {
 
     test('is not there when you are the only one: one page is not "here now"', async ({ page }) => {
         await crowd(page, 1);
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('[data-edge-receipt]')).toContainText('Served from');
         await expect(page.locator('[data-presence]')).toBeHidden();
     });
 
     test('follows the count as pages come and go', async ({ page }) => {
         const seen = await crowd(page, 2);
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('[data-presence]')).toHaveText('· 2 here now');
         seen.sockets[0].send(JSON.stringify({ count: 5 }));
         await expect(page.locator('[data-presence]')).toHaveText('· 5 here now');
@@ -52,7 +52,7 @@ test.describe('"N here now"', () => {
         page,
     }) => {
         const seen = await crowd(page, 4);
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('[data-presence]')).toHaveText('· 4 here now');
         expect(seen.opened).toBe(1);
 
@@ -67,14 +67,14 @@ test.describe('"N here now"', () => {
 
     test('leaves the footer as it was when the socket is refused', async ({ page }) => {
         await page.routeWebSocket(PRESENCE, ws => ws.close({ code: 1008, reason: 'no' }));
-        await page.goto('/');
+        await page.goto('/work/');
         await expect(page.locator('[data-edge-receipt]')).toContainText('Served from');
         await expect(page.locator('[data-presence]')).toBeHidden();
     });
 
     test('shows on a post page too', async ({ page }) => {
         await crowd(page, 2);
-        await page.goto('/');
+        await page.goto('/work/');
         const href = await page.locator('a[href^="/posts/"]').first().getAttribute('href');
         await page.goto(href);
         await expect(page.locator('[data-presence]')).toHaveText('· 2 here now');
@@ -86,7 +86,7 @@ test.describe('"N here now"', () => {
         }) => {
             await page.addInitScript(value => localStorage.setItem('theme', value), theme);
             await crowd(page, 3);
-            await page.goto('/');
+            await page.goto('/work/');
             await expect(page.locator('[data-presence]')).toHaveText('· 3 here now');
             const results = await new AxeBuilder({ page })
                 .include('.site-footer')

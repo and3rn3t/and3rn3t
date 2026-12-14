@@ -10,7 +10,7 @@ import AxeBuilder from '@axe-core/playwright';
 const SLUG = 'lidar-gait-analysis-iphone';
 
 test('writing cards link to the post pages', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     const link = page.locator(`#blog-posts a[href="/posts/${SLUG}/"]`);
     await expect(link).toBeVisible();
     await link.click();
@@ -69,7 +69,7 @@ test('post page does not load the legacy stylesheet', async ({ page }) => {
 });
 
 test('the pager chains every post, newest to oldest', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     const slugs = await page
         .locator('#blog-posts [data-slug]')
         .evaluateAll(rows => rows.map(row => row.dataset.slug));

@@ -7,7 +7,7 @@ import { test, expect } from './fixtures.js';
 test('shows the lead card, the grid and the compact list, with nothing hidden', async ({
     page,
 }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     await expect(page.locator('#projects .lead-card')).toBeVisible();
 
     const cards = page.locator('#projects-grid .work-card');
@@ -23,7 +23,7 @@ test('shows the lead card, the grid and the compact list, with nothing hidden', 
 });
 
 test('every project with a write-up links to its own page', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     const hrefs = await page
         .locator('#projects [data-project] a[href^="/projects/"]')
         .evaluateAll(links => [...new Set(links.map(link => link.getAttribute('href')))]);
@@ -40,7 +40,7 @@ test('every project with a write-up links to its own page', async ({ page }) => 
 });
 
 test('a project card opens its page and the pager brings you back', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     const card = page.locator('#projects .lead-card');
     const title = card.locator('a[href^="/projects/"]').first();
     const href = await title.getAttribute('href');
@@ -57,7 +57,7 @@ test.describe('on a phone', () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
     test('cards stack in one column; there is no sideways carousel', async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
         const cards = await page.locator('#projects-grid .work-card').evaluateAll(els =>
             els.map(el => {
                 const { left, width, top } = el.getBoundingClientRect();

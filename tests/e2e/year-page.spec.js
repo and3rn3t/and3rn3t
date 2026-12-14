@@ -29,8 +29,8 @@ test('the page shows the year, its totals and a cell for every day', async ({ pa
     await expect(page.locator('#months-title ~ .meter-list > li')).toHaveCount(12);
 });
 
-test('the home page and the generated pages link the newest year', async ({ page }) => {
-    for (const from of ['/', '/status/']) {
+test('the portfolio and the generated pages link the newest year', async ({ page }) => {
+    for (const from of ['/work/', '/status/']) {
         await page.goto(from);
         await expect(
             page.locator('footer').getByRole('link', { name: `${year} in review` })

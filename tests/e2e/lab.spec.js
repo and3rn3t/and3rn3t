@@ -9,7 +9,7 @@ import { test, expect } from './fixtures.js';
 test('the default page does not load the GPU hero', async ({ page }) => {
     const requested = [];
     page.on('request', request => requested.push(new URL(request.url()).pathname));
-    await page.goto('/');
+    await page.goto('/work/');
     await page.waitForLoadState('networkidle');
     expect(requested).not.toContain('/modules/hero-gpu.js');
 });

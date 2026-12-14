@@ -18,7 +18,7 @@ test('a project page fills its health line from repo-health.json', async ({ page
 });
 
 test('the project cards fill their lines once the section is near', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     await page.locator('#projects').scrollIntoViewIfNeeded();
     const filled = page.locator('#projects [data-health]:not(:empty)');
     await expect(filled.first()).toBeVisible();

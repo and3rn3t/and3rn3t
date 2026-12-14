@@ -260,7 +260,7 @@ test.describe('the status page', () => {
         page,
     }) => {
         await page.setViewportSize({ width: 375, height: 800 });
-        await page.goto('/');
+        await page.goto('/work/');
         await page.locator('.site-footer a[href="/status/"]').first().click();
         await expect(page).toHaveURL(/\/status\/$/);
         await expect(page.locator('[data-verdict-label]')).toHaveText('Responding');

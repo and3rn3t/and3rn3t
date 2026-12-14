@@ -8,7 +8,7 @@ test.describe('JavaScript disabled', () => {
     test.use({ javaScriptEnabled: false });
 
     test.beforeEach(async ({ page }) => {
-        await page.goto('/');
+        await page.goto('/work/');
     });
 
     test('every project is visible, in all three shapes', async ({ page }) => {
@@ -80,7 +80,7 @@ test.describe('JavaScript disabled', () => {
 });
 
 test('a project card reaches its page with a click', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/work/');
     const link = page
         .locator('#projects [data-project="health"] a[href="/projects/health/"]')
         .first();
@@ -100,7 +100,7 @@ test('a project stays linked when newer data no longer stars its repo', async ({
         );
         await route.fulfill({ response, json: data });
     });
-    await page.goto('/');
+    await page.goto('/work/');
 
     const link = page
         .locator('#projects [data-project="apple-music-dj"] a[href^="/projects/"]')

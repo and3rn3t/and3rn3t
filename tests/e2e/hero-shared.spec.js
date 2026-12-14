@@ -59,7 +59,7 @@ test.describe('off by default', () => {
         const seen = await room(page);
         const requested = [];
         page.on('request', request => requested.push(new URL(request.url()).pathname));
-        await page.goto('/');
+        await page.goto('/work/');
         await heroReady(page);
         await page.waitForTimeout(2500); // past the idle callbacks
         await overHero(page);
@@ -73,7 +73,7 @@ test.describe('with ?lab=hero-shared', () => {
         page,
     }) => {
         const seen = await room(page);
-        await page.goto('/?lab=hero-shared');
+        await page.goto('/work/?lab=hero-shared');
         await heroReady(page);
         await expect.poll(() => seen.received).toContain('share');
         expect(seen.opened).toBe(1);
@@ -84,7 +84,7 @@ test.describe('with ?lab=hero-shared', () => {
         page,
     }) => {
         const seen = await room(page);
-        await page.goto('/?lab=hero-shared');
+        await page.goto('/work/?lab=hero-shared');
         await heroReady(page);
         await expect.poll(() => seen.received).toContain('share');
         await overHero(page, 0.5, 0.5);
@@ -96,7 +96,7 @@ test.describe('with ?lab=hero-shared', () => {
 
     test('sends nothing while you are the only one who opted in', async ({ page }) => {
         const seen = await room(page, { count: 3, sharing: 1 });
-        await page.goto('/?lab=hero-shared');
+        await page.goto('/work/?lab=hero-shared');
         await heroReady(page);
         await expect.poll(() => seen.received).toContain('share');
         await overHero(page, 0.3, 0.3);
@@ -107,7 +107,7 @@ test.describe('with ?lab=hero-shared', () => {
 
     test("pulls the hero toward another visitor's gust", async ({ page }) => {
         const seen = await room(page);
-        await page.goto('/?lab=hero-shared');
+        await page.goto('/work/?lab=hero-shared');
         await heroReady(page);
         // The socket opens before modules/hero-share.js has loaded (it waits for an idle moment);
         // its "share" is the sign it is listening, so a message sent earlier would be lost
@@ -120,7 +120,7 @@ test.describe('with ?lab=hero-shared', () => {
 
     test('a refusal from a full room stops it taking part', async ({ page }) => {
         const seen = await room(page);
-        await page.goto('/?lab=hero-shared');
+        await page.goto('/work/?lab=hero-shared');
         await heroReady(page);
         // The socket opens before modules/hero-share.js has loaded (it waits for an idle moment);
         // its "share" is the sign it is listening, so a message sent earlier would be lost

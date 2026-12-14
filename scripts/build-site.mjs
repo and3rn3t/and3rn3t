@@ -134,7 +134,14 @@ export function buildSite(root = ROOT) {
   const files = publishedFiles(root);
   const leaked = files.filter(file => NEVER.some(pattern => pattern.test(file)));
   if (leaked.length > 0) throw new Error(`should not be published: ${leaked.join(', ')}`);
-  for (const required of ['index.html', '404.html', 'offline.html', 'sw.js', 'main.js']) {
+  for (const required of [
+    'index.html',
+    'work/index.html',
+    '404.html',
+    'offline.html',
+    'sw.js',
+    'main.js',
+  ]) {
     if (!files.includes(required)) throw new Error(`missing from the site: ${required}`);
   }
 

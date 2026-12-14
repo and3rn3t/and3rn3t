@@ -19,6 +19,7 @@ import { chromium } from '@playwright/test';
 
 export const DEFAULT_URLS = [
   'https://andernet.dev/',
+  'https://andernet.dev/work/',
   'https://andernet.dev/posts/making-a-portfolio-agent-ready/',
   'https://andernet.dev/status/',
 ];

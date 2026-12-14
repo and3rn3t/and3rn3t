@@ -342,9 +342,11 @@ describe('all three pages', () => {
     );
 
     it.each(Object.entries(pages))(
-        '%s is left out of search until the business is announced',
+        '%s is indexed now the business is announced, under its own name',
         (file, html) => {
-            expect(html).toContain('<meta name="robots" content="noindex, follow" />');
+            expect(html).toContain(
+                '<meta name="robots" content="index, follow, max-image-preview:large" />'
+            );
             expect(html).toContain('<meta property="og:site_name" content="Andernet" />');
         }
     );

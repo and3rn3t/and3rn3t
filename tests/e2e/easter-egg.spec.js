@@ -21,7 +21,7 @@ const SEQUENCE = [
 
 /** The module starts when the browser is idle; press the code until it answers. */
 async function openTerminal(page) {
-    await page.goto('/');
+    await page.goto('/work/');
     await page.evaluate(() => document.activeElement?.blur());
     await expect
         .poll(
