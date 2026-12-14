@@ -22,7 +22,7 @@
 
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
@@ -40,6 +40,16 @@ export const SCOPES = [
   'MERCHANT_PROFILE_READ',
 ];
 const SQUARE_VERSION = '2026-11-18';
+
+/** .dev.vars as it is now, or '' when there is none (read, not checked first: no gap between the two). */
+function readDevVars() {
+  try {
+    return readFileSync(DEV_VARS, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return '';
+    throw error;
+  }
+}
 
 /** KEY=value lines, as wrangler reads .dev.vars (quotes taken off). */
 export function parseVars(text) {
@@ -109,8 +119,7 @@ async function main() {
   const prefix = sandbox ? 'SQUARE_SANDBOX_' : 'SQUARE_';
   const base = sandbox ? 'https://connect.squareupsandbox.com' : 'https://connect.squareup.com';
 
-  const fileText = existsSync(DEV_VARS) ? readFileSync(DEV_VARS, 'utf8') : '';
-  const vars = { ...parseVars(fileText), ...process.env };
+  const vars = { ...parseVars(readDevVars()), ...process.env };
   const appId = vars[`${prefix}APP_ID`];
   const appSecret = vars[`${prefix}APP_SECRET`];
   if (!appId || !appSecret) {
@@ -135,7 +144,8 @@ async function main() {
   console.log(`\nReading works: ${locations.length} location(s) visible.`);
 
   if (!reuse) {
-    writeFileSync(DEV_VARS, setVar(fileText, `${prefix}REFRESH_TOKEN`, refreshToken));
+    // Read again: the browser step can take minutes, and the file may have been edited meanwhile
+    writeFileSync(DEV_VARS, setVar(readDevVars(), `${prefix}REFRESH_TOKEN`, refreshToken));
     console.log(`Saved ${prefix}REFRESH_TOKEN in .dev.vars.`);
   }
 
