@@ -26,7 +26,7 @@ const OPENAPI_TYPE = 'application/vnd.oai.openapi+json;version=3.1';
 // Quoted (as a JSON string, which is valid YAML): the text has ": " in it, which a plain YAML
 // scalar cannot contain, and a skill loader that parses the front matter would reject the file
 const SKILL_DESCRIPTION =
-    "Read Matthew Anderson's portfolio (andernet.dev): projects, writing, work history and recent GitHub activity. Use when you need facts about Matthew Anderson or any project on the site.";
+    "Read Matthew Anderson's portfolio (andernet.dev): projects, writing, work history and recent GitHub activity, and the services, prices and open times of Andernet LLC, Matthew's Quad Cities tech help business. Use when you need facts about Matthew Anderson, a project on the site, or Andernet's services.";
 
 export const SKILL_MD = `---
 name: ${SKILL_NAME}
@@ -35,7 +35,7 @@ description: ${JSON.stringify(SKILL_DESCRIPTION)}
 
 # andernet.dev
 
-Matthew Anderson's portfolio. Everything on it is public and read-only.
+Matthew Anderson's portfolio, and the services of Andernet LLC, Matthew's tech help business. Everything on it is public and read-only.
 
 ## Easiest: the MCP server
 
@@ -51,6 +51,12 @@ Connect an MCP client to \`${SITE_ORIGIN}/mcp\` (Streamable HTTP, no authenticat
 - \`get_site_stats\`: how the site and API are doing (latency, errors, uptime, Web Vitals, crawler traffic)
 - \`recent_changes\` (optional \`limit\`, \`section\`): what changed on the site, one line per merged pull request
 - \`get_stack\` (optional \`quadrant\`, \`ring\`): the tech radar: what Matthew builds with, read from the dependency files of the public repositories
+
+Andernet LLC, Matt's in-home tech help business in the Iowa and Illinois Quad Cities (prices from Square; booking always finishes on Square's page, never through these tools):
+
+- \`list_services\` (optional \`group\`): every service with its price, length and booking link, plus the hours, phone, email, visit rules and the free monthly class
+- \`get_service\` (\`service\`: a name, a word of it, a slug or an id): one service in full, with its next open times when known
+- \`find_openings\` (optional \`service\`): the next open start times over two weeks, refreshed every five minutes, in UTC and in words in Chicago time
 
 Prompts (starting points a person picks in the client; each tells the model which tools to use):
 
@@ -69,7 +75,7 @@ Every result is an object, returned as \`structuredContent\` (each tool advertis
 
 - \`${SITE_ORIGIN}/llms.txt\`: a one-page guide that links every project and post
 - Any page as Markdown: request it with \`Accept: text/markdown\`
-- \`${SITE_ORIGIN}/api/openapi.json\`: the small REST API (page views, activity)
+- \`${SITE_ORIGIN}/api/openapi.json\`: the small REST API (page views, activity, services, openings)
 `;
 
 const CORS = { 'Access-Control-Allow-Origin': '*' };
@@ -105,7 +111,7 @@ export const serverCard = () => ({
         icons: SERVER_ICONS,
     },
     description:
-        "Read-only tools over Matthew Anderson's portfolio: projects, posts, work history and recent GitHub activity.",
+        "Read-only tools over Matthew Anderson's portfolio (projects, posts, work history and recent GitHub activity) and Andernet LLC's services, prices and open times.",
     homepage: `${SITE_ORIGIN}/`,
     transport: { type: 'streamable-http', endpoint: `${SITE_ORIGIN}/mcp` },
     authentication: { required: false },
@@ -125,6 +131,9 @@ export const serverCard = () => ({
         'get_site_stats',
         'recent_changes',
         'get_stack',
+        'list_services',
+        'get_service',
+        'find_openings',
     ],
 });
 
@@ -135,7 +144,7 @@ export const skillsIndex = async () => ({
             name: SKILL_NAME,
             type: 'skill-md',
             description:
-                "Read Matthew Anderson's portfolio: projects, writing, work history and recent GitHub activity.",
+                "Read Matthew Anderson's portfolio (projects, writing, work history, recent GitHub activity) and Andernet LLC's services and open times.",
             url: `${SITE_ORIGIN}${SKILL_PATH}`,
             digest: await sha256Digest(SKILL_MD),
         },

@@ -17,14 +17,39 @@ const years = ({ startDate, endDate, current }) => {
 };
 
 /**
+ * Andernet LLC's section: the services with their prices and pages, and how to book. Never the
+ * employer (the business pages never name it), and booking finishes on Square.
+ * @param {object} view - servicesView()
+ */
+function renderBusiness(view) {
+  const serviceLines = view.services.map(
+    service =>
+      `- [${label(service.name)}](${SITE}${service.path}): ${line(service.summary)} (${service.price}, ${service.duration})`
+  );
+  return `## Andernet LLC
+
+${line(view.business.legalName)} is Matt's in-home tech help business in the ${line(view.business.area)}: phones, computers, AI apps and custom software. Prices come from Square, where every visit is booked: [book a visit](${view.business.bookingUrl}), call ${view.business.phoneDisplay} or email ${view.business.email}. The MCP server's \`list_services\`, \`get_service\` and \`find_openings\` tools answer the same questions, with open times.
+
+- [Services and prices](${SITE}/services/): every service, how visits work, the hours
+${serviceLines.join('\n')}
+- [${label(view.freeClass.name)}](${SITE}${view.freeClass.path}): ${line(view.freeClass.summary)}
+- [Plan a website or app](${SITE}/quote/): a project form with a ballpark price
+- [Which AI app is right for me?](${SITE}/ai-apps/): seven AI apps compared in plain words
+- [Client agreement](${SITE}/agreement/): the terms every visit follows
+
+`;
+}
+
+/**
  * @param {object} args
  * @param {object[]} args.projects - project views that have a page, in display order
  * @param {object[]} args.posts - newest first
  * @param {object[]} args.experience - experience-data.json's `experience`
  * @param {object[]} args.education - experience-data.json's `education`
+ * @param {object | null} [args.business] - servicesView(), once the business pages are published
  * @returns {string} the file's contents
  */
-export function renderLlmsTxt({ projects, posts, experience, education }) {
+export function renderLlmsTxt({ projects, posts, experience, education, business = null }) {
   const now = experience.find(job => job.current);
   const role = now ? `${now.role} at ${now.company}. ` : '';
 
@@ -64,7 +89,7 @@ ${projectLines.join('\n')}
 
 ${postLines.join('\n')}
 
-## Contact
+${business ? renderBusiness(business) : ''}## Contact
 
 - [Email](mailto:and3rn3t@icloud.com): the most direct way to get in touch
 - [GitHub](https://github.com/and3rn3t): source for every project here

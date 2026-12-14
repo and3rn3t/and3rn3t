@@ -10,7 +10,7 @@ import { SITE_ORIGIN } from './site-data.js';
 // Bump it (minor) whenever a tool is added, removed or changes its schema: clients can keep a server's
 // tool list until its version changes, and a new tool at the same version may never reach them
 // (tests/worker/mcp.test.js pins the two together).
-export const SERVER_VERSION = '1.5.0';
+export const SERVER_VERSION = '1.6.0';
 // The mark a client shows beside the server's name: the green "agent" tile that
 // scripts/brand-mark.mjs draws (`pnpm build:brand`). PNG first, since SVG support is optional.
 export const SERVER_ICONS = [

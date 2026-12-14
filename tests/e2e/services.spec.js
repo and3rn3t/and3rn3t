@@ -141,3 +141,40 @@ test.describe('the next opening, from the Worker', () => {
         await expect(page.locator('.service-next:visible')).toHaveCount(0);
     });
 });
+
+test.describe('a browser with WebMCP', () => {
+    test('is offered the three business tools on the services page, and they read the real data', async ({
+        page,
+    }) => {
+        await page.addInitScript(() => {
+            globalThis.__tools = new Map();
+            Object.defineProperty(document, 'modelContext', {
+                configurable: true,
+                value: {
+                    async registerTool(tool) {
+                        globalThis.__tools.set(tool.name, tool);
+                    },
+                },
+            });
+        });
+        await page.goto('/services/');
+        await page.waitForFunction(() => globalThis.__tools.size >= 3, null, { timeout: 10000 });
+        expect(await page.evaluate(() => [...globalThis.__tools.keys()])).toEqual([
+            'list_services',
+            'find_openings',
+            'open_booking',
+        ]);
+        const listed = await page.evaluate(() =>
+            globalThis.__tools.get('list_services').execute({})
+        );
+        expect(listed.services.length).toBe(await page.locator('.service-row').count());
+    });
+
+    test('a browser without WebMCP is never sent the module', async ({ page }) => {
+        const requested = [];
+        page.on('request', request => requested.push(new URL(request.url()).pathname));
+        await page.goto('/services/');
+        await page.waitForLoadState('networkidle');
+        expect(requested).not.toContain('/modules/webmcp-services.js');
+    });
+});

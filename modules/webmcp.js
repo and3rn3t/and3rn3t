@@ -10,9 +10,11 @@
  * @author Matthew Anderson
  */
 
-import { debug } from './debug.js';
 import { loadJSON } from './utils/data.js';
 import { projectView } from './utils/projects.js';
+import { findModelContext, registerTools } from './utils/webmcp-register.js';
+
+export { findModelContext };
 
 const MAX_RESULTS = 8;
 
@@ -24,16 +26,6 @@ export const FIELD_LIMITS = {
     subject: { min: 3, max: 200 },
     message: { min: 10, max: 5000 },
 };
-
-/**
- * @param {Document} [doc]
- * @param {Navigator} [nav]
- * @returns {object | null} the browser's ModelContext: `document.modelContext`, or
- *   `navigator.modelContext` in builds that still put it there
- */
-export function findModelContext(doc = globalThis.document, nav = globalThis.navigator) {
-    return doc?.modelContext ?? nav?.modelContext ?? null;
-}
 
 /**
  * Projects, posts and sections matching every word of a query, best first. A match in a title
@@ -307,27 +299,8 @@ export function createTools({ doc, load, navigate, theme }) {
  * @param {EventTarget} [lifetime] - gets "pagehide"
  * @returns {Promise<string[]>} the names of the tools that registered
  */
-export async function registerWebMcp(modelContext, deps, lifetime = globalThis) {
-    const controller = new AbortController();
-    // pagehide also fires when the page enters the back/forward cache, and Back then restores this
-    // same document without running main.js again: only a page that is really going takes them back
-    const onPageHide = event => {
-        if (event.persisted) return;
-        controller.abort();
-        lifetime.removeEventListener('pagehide', onPageHide);
-    };
-    lifetime.addEventListener('pagehide', onPageHide);
-    const registered = [];
-    for (const tool of createTools(deps)) {
-        try {
-            await modelContext.registerTool(tool, { signal: controller.signal });
-            registered.push(tool.name);
-        } catch (error) {
-            // A name already taken, or a browser that refuses: the rest are still worth offering
-            debug.warn(`[WebMCP] ${tool.name} not registered:`, error);
-        }
-    }
-    return registered;
+export function registerWebMcp(modelContext, deps, lifetime = globalThis) {
+    return registerTools(modelContext, createTools(deps), lifetime);
 }
 
 /** The real dependencies: this page, its published data, and the app's theme manager. */

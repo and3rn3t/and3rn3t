@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { renderLlmsTxt } from '../../scripts/templates/llms.mjs';
 import { PUBLISHED } from '../../scripts/site-files.mjs';
+import { servicesView } from '../../modules/utils/services.js';
 
 // jsdom replaces URL, so build the path with join rather than fileURLToPath(new URL(...))
 const read = file => readFileSync(join(import.meta.dirname, '..', '..', file), 'utf8');
@@ -122,6 +123,31 @@ describe('llms.txt', () => {
             experience: [{ role: 'Analyst', company: 'Acme', endDate: '2021' }],
         });
         expect(text.split('\n')[2]).toMatch(/^> Side projects /);
+    });
+
+    describe('the Andernet LLC section', () => {
+        const view = servicesView(
+            JSON.parse(read('data/services.json')),
+            JSON.parse(read('services-data.json'))
+        );
+
+        it('lists every service with its price and page, and the way to book', () => {
+            const text = render({ business: view });
+            const section = text.slice(text.indexOf('## Andernet LLC'), text.indexOf('## Contact'));
+            for (const service of view.services) {
+                expect(section).toContain(`(https://andernet.dev${service.path})`);
+                expect(section).toContain(service.price);
+            }
+            expect(section).toContain(view.business.bookingUrl);
+            expect(section).toContain('(https://andernet.dev/quote/)');
+            // The business never names the employer, even in a file that also has the work history
+            expect(section).not.toMatch(/Deere|VitalSense|Acme/);
+        });
+
+        it('waits for the switch: the committed file has it only once the pages are published', () => {
+            expect(render().includes('## Andernet LLC')).toBe(false);
+            expect(read('llms.txt').includes('## Andernet LLC')).toBe(view.published);
+        });
     });
 
     it('the committed file lists every project page and post page', () => {

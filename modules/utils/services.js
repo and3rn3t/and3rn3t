@@ -212,3 +212,25 @@ export function servicesView(square, written) {
             .map(service => service.slug),
     };
 }
+
+/**
+ * The service matching an id, a page slug or a name, ignoring case; else the one service whose name
+ * contains it. Null when nothing, or more than one, matches. For the MCP and WebMCP tools.
+ * @param {{ id: string, slug: string, name: string }[]} services - from servicesView
+ * @param {unknown} wanted
+ */
+export function findService(services, wanted) {
+    const key = String(wanted ?? '')
+        .trim()
+        .toLowerCase();
+    if (!key) return null;
+    const exact = services.find(
+        service =>
+            service.id.toLowerCase() === key ||
+            service.slug === key ||
+            service.name.toLowerCase() === key
+    );
+    if (exact) return exact;
+    const partial = services.filter(service => service.name.toLowerCase().includes(key));
+    return partial.length === 1 ? partial[0] : null;
+}

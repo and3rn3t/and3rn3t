@@ -54,10 +54,22 @@ const BODY_TERMS = [
  * @param {{ projects: Array<{ name: string, displayName?: string, technologies?: string[] }> }} projectsData
  * @param {{ posts: Array<{ title: string, date: string }> }} postsData
  * @param {{ experience: Array<{ company: string, current?: boolean }> }} experienceData
+ * @param {{ services: Array<{ name: string, priceCents: number }> }} [servicesData] - data/services.json
  * @returns {Case[]}
  */
-export function buildCases(projectsData, postsData, experienceData) {
+export function buildCases(projectsData, postsData, experienceData, servicesData) {
   const cases = [];
+
+  // Andernet LLC's prices (#565): a paid service, asked for by name, answered from Square's price
+  const priced = servicesData?.services?.find(service => service.priceCents > 0);
+  if (priced) {
+    cases.push({
+      id: 'service-price',
+      question: `How much does the Andernet service "${priced.name}" cost? Answer with the price only.`,
+      expectAll: [`$${priced.priceCents / 100}`],
+      tools: ['list_services', 'get_service'],
+    });
+  }
 
   const current =
     experienceData.experience.find(job => job.current) ?? experienceData.experience[0];
@@ -356,12 +368,13 @@ async function main() {
     ?.slice('--only='.length)
     .split(',');
 
-  const [projects, posts, experience] = await Promise.all([
+  const [projects, posts, experience, services] = await Promise.all([
     loadJson(base, '/projects-data.json'),
     loadJson(base, '/posts-data.json'),
     loadJson(base, '/experience-data.json'),
+    loadJson(base, '/data/services.json'),
   ]);
-  const cases = buildCases(projects, posts, experience).filter(
+  const cases = buildCases(projects, posts, experience, services).filter(
     testCase => !only || only.includes(testCase.id)
   );
   const skillResults = only ? [] : await runSkillChecks(base);

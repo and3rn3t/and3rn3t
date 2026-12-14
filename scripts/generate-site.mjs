@@ -175,9 +175,11 @@ console.log('  wrote lab/index.html');
 }
 
 // ── services/ (data/services.json from Square, services-data.json written here) ─────────────
+const readRoot = file => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
+const businessView = servicesView(readRoot('data/services.json'), readRoot('services-data.json'));
 {
-  const read = file => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
-  const view = servicesView(read('data/services.json'), read('services-data.json'));
+  const read = readRoot;
+  const view = businessView;
   const dir = join(ROOT, 'services');
   // Start clean, so a service that left Square leaves no page behind
   rmSync(dir, { recursive: true, force: true });
@@ -405,6 +407,8 @@ writeFileSync(
     posts,
     experience: experienceData.experience,
     education: experienceData.education,
+    // The business section waits for the switch, like the sitemap (published in services-data.json)
+    business: businessView.published ? businessView : null,
   })
 );
 console.log('  wrote llms.txt');
