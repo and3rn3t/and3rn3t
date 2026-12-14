@@ -48,11 +48,18 @@ ${serviceLines.join('\n')}
  * @param {object[]} args.experience - experience-data.json's `experience`
  * @param {object[]} args.education - experience-data.json's `education`
  * @param {object | null} [args.business] - servicesView(), once the business pages are published
- * @returns {string} the file's contents
+ * @returns {string} the file's contents. It never names an employer: the business section shares the
+ *   file, and the employer belongs to the portfolio pages only (#565)
  */
 export function renderLlmsTxt({ projects, posts, experience, education, business = null }) {
   const now = experience.find(job => job.current);
-  const role = now ? `${now.role} at ${now.company}. ` : '';
+  const owner = business
+    ? ` and the owner of ${line(business.business.legalName)}, in-home tech help in the ${line(business.business.area)}`
+    : '';
+  const role = now ? `${line(now.role)}${owner}. ` : '';
+  const site = business
+    ? "This site is the business's home page and the portfolio"
+    : 'This site is the portfolio';
 
   const projectLines = projects.map(
     view => `- [${label(view.displayName)}](${SITE}${view.pageUrl}): ${line(view.description)}`
@@ -61,16 +68,14 @@ export function renderLlmsTxt({ projects, posts, experience, education, business
     post =>
       `- [${label(post.title)}](${SITE}/posts/${post.slug}/): ${line(post.summary)} (${post.date})`
   );
-  const jobLines = experience.map(
-    job => `- ${line(job.role)}, ${line(job.company)}, ${years(job)}`
-  );
+  const jobLines = experience.map(job => `- ${line(job.role)}, ${years(job)}`);
   const schoolLines = education.map(
     school => `- ${line(school.degree)}, ${line(school.institution)}, ${years(school)}`
   );
 
   return `# ${AUTHOR}
 
-> ${role}Side projects in health tech, home automation and data tools. This site is the portfolio: a write-up of each project, a few technical posts, and a work history.
+> ${role}Side projects in health tech, home automation and data tools. ${site}: a write-up of each project, a few technical posts, and a work history.
 
 Every page on this site is also available as Markdown: request it with \`Accept: text/markdown\`.
 
