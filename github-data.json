@@ -3,82 +3,11 @@
     "login": "and3rn3t",
     "name": "Matthew Anderson",
     "html_url": "https://github.com/and3rn3t",
-    "public_repos": 55,
+    "public_repos": 54,
     "followers": 2,
     "created_at": "2021-07-13T15:01:44Z"
   },
   "repositories": [
-    {
-      "id": 1491999483,
-      "name": "swim-tracker",
-      "full_name": "and3rn3t/swim-tracker",
-      "description": null,
-      "html_url": "https://github.com/and3rn3t/swim-tracker",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 77,
-      "pushed_at": "2026-12-13T02:56:54Z",
-      "updated_at": "2026-12-12T03:08:15Z",
-      "created_at": "2026-12-11T00:26:35Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1047636691,
-      "name": "health",
-      "full_name": "and3rn3t/health",
-      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
-      "html_url": "https://github.com/and3rn3t/health",
-      "homepage": "https://health.andernet.dev",
-      "language": "TypeScript",
-      "topics": [
-        "ai",
-        "caregiver",
-        "cloudflare-workers",
-        "fall-detection",
-        "featured",
-        "gait-analysis",
-        "health",
-        "healthkit",
-        "lidar",
-        "react",
-        "swift",
-        "swiftui",
-        "typescript",
-        "wellness"
-      ],
-      "stargazers_count": 5,
-      "forks_count": 1,
-      "open_issues_count": 7,
-      "pushed_at": "2026-12-13T02:48:20Z",
-      "updated_at": "2026-11-10T23:01:35Z",
-      "created_at": "2025-08-30T21:38:34Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1332356750,
-      "name": "fastlane",
-      "full_name": "and3rn3t/fastlane",
-      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
-      "html_url": "https://github.com/and3rn3t/fastlane",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "featured"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 6,
-      "pushed_at": "2026-12-13T02:03:39Z",
-      "updated_at": "2026-11-07T21:34:27Z",
-      "created_at": "2026-08-12T18:59:03Z",
-      "fork": false,
-      "archived": false
-    },
     {
       "id": 1047182978,
       "name": "homehub",
@@ -108,29 +37,9 @@
       "stargazers_count": 2,
       "forks_count": 1,
       "open_issues_count": 50,
-      "pushed_at": "2026-12-13T01:04:30Z",
+      "pushed_at": "2026-12-15T01:21:39Z",
       "updated_at": "2026-11-10T23:01:51Z",
       "created_at": "2025-08-29T22:05:27Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1070938222,
-      "name": "dbt",
-      "full_name": "and3rn3t/dbt",
-      "description": "Data science/analytics workspace — Python analysis, dbt transforms, and notebooks.",
-      "html_url": "https://github.com/and3rn3t/dbt",
-      "homepage": null,
-      "language": "Python",
-      "topics": [
-        "inactive"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-12T12:43:29Z",
-      "updated_at": "2026-11-07T21:34:23Z",
-      "created_at": "2025-10-06T16:32:10Z",
       "fork": false,
       "archived": false
     },
@@ -146,37 +55,84 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "open_issues_count": 5,
-      "pushed_at": "2026-12-12T09:54:12Z",
+      "pushed_at": "2026-12-15T01:01:56Z",
       "updated_at": "2026-11-11T16:23:16Z",
       "created_at": "2026-07-02T21:26:10Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
+      "id": 1332356750,
+      "name": "fastlane",
+      "full_name": "and3rn3t/fastlane",
+      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
+      "html_url": "https://github.com/and3rn3t/fastlane",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "featured"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 5,
+      "pushed_at": "2026-12-15T00:37:10Z",
+      "updated_at": "2026-11-07T21:34:27Z",
+      "created_at": "2026-08-12T18:59:03Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1289483809,
+      "name": "workspace-tools",
+      "full_name": "and3rn3t/workspace-tools",
+      "description": "Matt's GitHub workspace index — shared conventions, baseline tooling, and cross-repo consistency scripts for and3rn3t repos.",
+      "html_url": "https://github.com/and3rn3t/workspace-tools",
+      "homepage": null,
       "language": "JavaScript",
       "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
+        "github-actions",
+        "meta",
+        "tooling",
+        "workspace"
       ],
       "stargazers_count": 0,
-      "forks_count": 3,
-      "open_issues_count": 25,
-      "pushed_at": "2026-12-12T05:06:42Z",
-      "updated_at": "2026-12-07T02:28:22Z",
-      "created_at": "2021-07-29T15:36:40Z",
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-14T23:03:27Z",
+      "updated_at": "2026-11-07T21:39:37Z",
+      "created_at": "2026-07-04T20:11:00Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1102030320,
+      "name": "minecraft",
+      "full_name": "and3rn3t/minecraft",
+      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
+      "html_url": "https://github.com/and3rn3t/minecraft",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "arm64",
+        "docker",
+        "docker-compose",
+        "featured",
+        "flask",
+        "home-server",
+        "minecraft",
+        "minecraft-server",
+        "python",
+        "raspberry-pi",
+        "rcon",
+        "react",
+        "self-hosted"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 6,
+      "pushed_at": "2026-12-14T22:42:20Z",
+      "updated_at": "2026-11-07T21:40:35Z",
+      "created_at": "2025-11-22T17:31:12Z",
       "fork": false,
       "archived": false
     },
@@ -210,9 +166,149 @@
       "stargazers_count": 1,
       "forks_count": 0,
       "open_issues_count": 4,
-      "pushed_at": "2026-12-12T03:21:23Z",
+      "pushed_at": "2026-12-14T20:42:00Z",
       "updated_at": "2026-11-10T23:01:52Z",
       "created_at": "2026-04-16T22:47:09Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1193029111,
+      "name": "ai-template-repo",
+      "full_name": "and3rn3t/ai-template-repo",
+      "description": "Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.",
+      "html_url": "https://github.com/and3rn3t/ai-template-repo",
+      "homepage": null,
+      "language": "Makefile",
+      "topics": [
+        "ai-assisted-development",
+        "claude",
+        "template"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-14T12:42:18Z",
+      "updated_at": "2026-11-07T21:39:34Z",
+      "created_at": "2026-03-26T19:58:01Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1150200899,
+      "name": "weather-app",
+      "full_name": "and3rn3t/weather-app",
+      "description": "Feature-rich SwiftUI weather app for iOS 26 (Liquid Glass) with an Android companion. Open-Meteo forecasts, NWS alerts, RainViewer radar, widgets, SwiftData favorites.",
+      "html_url": "https://github.com/and3rn3t/weather-app",
+      "homepage": null,
+      "language": "Swift",
+      "topics": [
+        "android",
+        "fastlane",
+        "ios",
+        "ios26",
+        "jetpack-compose",
+        "kotlin",
+        "liquid-glass",
+        "open-meteo",
+        "swift",
+        "swift-charts",
+        "swiftdata",
+        "swiftui",
+        "weather",
+        "weather-app",
+        "widgetkit",
+        "xcode"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "open_issues_count": 44,
+      "pushed_at": "2026-12-14T09:15:33Z",
+      "updated_at": "2026-11-08T20:33:19Z",
+      "created_at": "2026-02-05T02:05:57Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1074099968,
+      "name": "catastrophe",
+      "full_name": "and3rn3t/catastrophe",
+      "description": "CATastrophe: A Mischief Simulator (Experimenting with Unreal Engine)",
+      "html_url": "https://github.com/and3rn3t/catastrophe",
+      "homepage": null,
+      "language": "C++",
+      "topics": [
+        "cpp",
+        "gamedev",
+        "unreal-engine"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-14T08:43:22Z",
+      "updated_at": "2026-11-10T23:01:34Z",
+      "created_at": "2025-10-11T06:29:44Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 3,
+      "open_issues_count": 27,
+      "pushed_at": "2026-12-14T08:08:16Z",
+      "updated_at": "2026-12-07T02:28:22Z",
+      "created_at": "2021-07-29T15:36:40Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1047636691,
+      "name": "health",
+      "full_name": "and3rn3t/health",
+      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
+      "html_url": "https://github.com/and3rn3t/health",
+      "homepage": "https://health.andernet.dev",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "caregiver",
+        "cloudflare-workers",
+        "fall-detection",
+        "featured",
+        "gait-analysis",
+        "health",
+        "healthkit",
+        "lidar",
+        "react",
+        "swift",
+        "swiftui",
+        "typescript",
+        "wellness"
+      ],
+      "stargazers_count": 5,
+      "forks_count": 1,
+      "open_issues_count": 8,
+      "pushed_at": "2026-12-14T05:35:48Z",
+      "updated_at": "2026-11-10T23:01:35Z",
+      "created_at": "2025-08-30T21:38:34Z",
       "fork": false,
       "archived": false
     },
@@ -240,64 +336,9 @@
       "stargazers_count": 1,
       "forks_count": 0,
       "open_issues_count": 28,
-      "pushed_at": "2026-12-12T00:51:35Z",
+      "pushed_at": "2026-12-14T02:39:45Z",
       "updated_at": "2026-11-07T21:40:09Z",
       "created_at": "2026-10-18T15:34:10Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1102030320,
-      "name": "minecraft",
-      "full_name": "and3rn3t/minecraft",
-      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
-      "html_url": "https://github.com/and3rn3t/minecraft",
-      "homepage": null,
-      "language": "Python",
-      "topics": [
-        "arm64",
-        "docker",
-        "docker-compose",
-        "featured",
-        "flask",
-        "home-server",
-        "minecraft",
-        "minecraft-server",
-        "python",
-        "raspberry-pi",
-        "rcon",
-        "react",
-        "self-hosted"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 5,
-      "pushed_at": "2026-12-11T16:50:54Z",
-      "updated_at": "2026-11-07T21:40:35Z",
-      "created_at": "2025-11-22T17:31:12Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1289483809,
-      "name": "workspace-tools",
-      "full_name": "and3rn3t/workspace-tools",
-      "description": "Matt's GitHub workspace index — shared conventions, baseline tooling, and cross-repo consistency scripts for and3rn3t repos.",
-      "html_url": "https://github.com/and3rn3t/workspace-tools",
-      "homepage": null,
-      "language": "JavaScript",
-      "topics": [
-        "github-actions",
-        "meta",
-        "tooling",
-        "workspace"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-12-11T04:51:41Z",
-      "updated_at": "2026-11-07T21:39:37Z",
-      "created_at": "2026-07-04T20:11:00Z",
       "fork": false,
       "archived": false
     },
@@ -332,9 +373,29 @@
       "stargazers_count": 2,
       "forks_count": 3,
       "open_issues_count": 41,
-      "pushed_at": "2026-12-11T00:35:33Z",
+      "pushed_at": "2026-12-14T01:13:14Z",
       "updated_at": "2026-11-21T15:55:51Z",
       "created_at": "2026-02-25T01:47:38Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1070938222,
+      "name": "dbt",
+      "full_name": "and3rn3t/dbt",
+      "description": "Data science/analytics workspace — Python analysis, dbt transforms, and notebooks.",
+      "html_url": "https://github.com/and3rn3t/dbt",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "inactive"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-12T12:43:29Z",
+      "updated_at": "2026-11-07T21:34:23Z",
+      "created_at": "2025-10-06T16:32:10Z",
       "fork": false,
       "archived": false
     },
@@ -362,28 +423,6 @@
       "archived": false
     },
     {
-      "id": 1193029111,
-      "name": "ai-template-repo",
-      "full_name": "and3rn3t/ai-template-repo",
-      "description": "Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.",
-      "html_url": "https://github.com/and3rn3t/ai-template-repo",
-      "homepage": null,
-      "language": "Makefile",
-      "topics": [
-        "ai-assisted-development",
-        "claude",
-        "template"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 0,
-      "pushed_at": "2026-12-10T07:03:36Z",
-      "updated_at": "2026-11-07T21:39:34Z",
-      "created_at": "2026-03-26T19:58:01Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1093825727,
       "name": "silas",
       "full_name": "and3rn3t/silas",
@@ -399,7 +438,7 @@
       ],
       "stargazers_count": 0,
       "forks_count": 0,
-      "open_issues_count": 7,
+      "open_issues_count": 6,
       "pushed_at": "2026-12-09T13:42:44Z",
       "updated_at": "2026-11-07T21:40:52Z",
       "created_at": "2025-11-10T22:25:39Z",
@@ -430,41 +469,6 @@
       "pushed_at": "2026-12-09T11:23:11Z",
       "updated_at": "2026-11-07T21:40:41Z",
       "created_at": "2025-11-25T17:59:56Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1150200899,
-      "name": "weather-app",
-      "full_name": "and3rn3t/weather-app",
-      "description": "Feature-rich SwiftUI weather app for iOS 26 (Liquid Glass) with an Android companion. Open-Meteo forecasts, NWS alerts, RainViewer radar, widgets, SwiftData favorites.",
-      "html_url": "https://github.com/and3rn3t/weather-app",
-      "homepage": null,
-      "language": "Swift",
-      "topics": [
-        "android",
-        "fastlane",
-        "ios",
-        "ios26",
-        "jetpack-compose",
-        "kotlin",
-        "liquid-glass",
-        "open-meteo",
-        "swift",
-        "swift-charts",
-        "swiftdata",
-        "swiftui",
-        "weather",
-        "weather-app",
-        "widgetkit",
-        "xcode"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 0,
-      "open_issues_count": 44,
-      "pushed_at": "2026-12-07T09:16:21Z",
-      "updated_at": "2026-11-08T20:33:19Z",
-      "created_at": "2026-02-05T02:05:57Z",
       "fork": false,
       "archived": false
     },
@@ -533,28 +537,6 @@
       "pushed_at": "2026-12-05T11:04:42Z",
       "updated_at": "2026-11-07T21:39:56Z",
       "created_at": "2026-03-26T20:37:33Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1074099968,
-      "name": "catastrophe",
-      "full_name": "and3rn3t/catastrophe",
-      "description": "CATastrophe: A Mischief Simulator (Experimenting with Unreal Engine)",
-      "html_url": "https://github.com/and3rn3t/catastrophe",
-      "homepage": null,
-      "language": "C++",
-      "topics": [
-        "cpp",
-        "gamedev",
-        "unreal-engine"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 0,
-      "pushed_at": "2026-12-04T17:26:11Z",
-      "updated_at": "2026-11-10T23:01:34Z",
-      "created_at": "2025-10-11T06:29:44Z",
       "fork": false,
       "archived": false
     },
@@ -1301,1120 +1283,794 @@
   ],
   "events": [
     {
-      "id": "23259479121",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(meet): swims as compact rows, totals in one line, splits behind a tap",
-          "head": {
-            "ref": "feat/meet-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T02:56:52Z"
-    },
-    {
-      "id": "23259317783",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(meet): swims as compact rows, totals in one line, splits behind a tap",
-          "head": {
-            "ref": "feat/meet-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T02:48:13Z"
-    },
-    {
-      "id": "23259084267",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(meet): swims as compact rows, totals in one line, splits behind a tap",
-          "head": {
-            "ref": "feat/meet-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T02:48:13Z"
-    },
-    {
-      "id": "23258754590",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(meets): compact rows by season, the latest meet first, and the schedule folded",
-          "head": {
-            "ref": "feat/meets-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T02:41:10Z"
-    },
-    {
-      "id": "23258696023",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(meets): compact rows by season, the latest meet first, and the schedule folded",
-          "head": {
-            "ref": "feat/meets-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T02:34:20Z"
-    },
-    {
-      "id": "23258433296",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(meets): compact rows by season, the latest meet first, and the schedule folded",
-          "head": {
-            "ref": "feat/meets-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T02:34:20Z"
-    },
-    {
-      "id": "23258092715",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(points): ranked rows on a phone, and one line for an incomplete IM score",
-          "head": {
-            "ref": "feat/points-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T02:27:06Z"
-    },
-    {
-      "id": "23257740271",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(points): ranked rows on a phone, and one line for an incomplete IM score",
-          "head": {
-            "ref": "feat/points-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T02:17:23Z"
-    },
-    {
-      "id": "23257638693",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(points): ranked rows on a phone, and one line for an incomplete IM score",
-          "head": {
-            "ref": "feat/points-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T02:17:23Z"
-    },
-    {
-      "id": "29975100543",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "ref": "feat/138-phone-shell",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-12T14:09:51Z"
-    },
-    {
-      "id": "23256845929",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Standards: the verdict leads, and both tables have phone rows",
-          "head": {
-            "ref": "feat/standards-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T02:00:44Z"
-    },
-    {
-      "id": "23256643391",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Standards: the verdict leads, and both tables have phone rows",
-          "head": {
-            "ref": "feat/standards-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T01:56:10Z"
-    },
-    {
-      "id": "23256638559",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Standards: the verdict leads, and both tables have phone rows",
-          "head": {
-            "ref": "feat/standards-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T01:56:10Z"
-    },
-    {
-      "id": "23256217374",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Events: compact rows on a phone, colour only for news",
-          "head": {
-            "ref": "feat/events-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T01:47:05Z"
-    },
-    {
-      "id": "23256033271",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Events: compact rows on a phone, colour only for news",
-          "head": {
-            "ref": "feat/events-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T01:42:16Z"
-    },
-    {
-      "id": "23255984241",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Events: compact rows on a phone, colour only for news",
-          "head": {
-            "ref": "feat/events-rows"
-          }
-        }
-      },
-      "created_at": "2026-12-13T01:42:16Z"
-    },
-    {
-      "id": "23254786914",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "The hero time rolls only the digits that change",
-          "head": {
-            "ref": "feat/rolling-digits"
-          }
-        }
-      },
-      "created_at": "2026-12-13T01:17:10Z"
-    },
-    {
-      "id": "23254287029",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "The hero time rolls only the digits that change",
-          "head": {
-            "ref": "feat/rolling-digits"
-          }
-        }
-      },
-      "created_at": "2026-12-13T01:07:18Z"
-    },
-    {
-      "id": "23253754273",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Remember each swimmer's place, copy a time, recent days by name",
-          "head": {
-            "ref": "feat/remember-copy-relative"
-          }
-        }
-      },
-      "created_at": "2026-12-13T00:56:44Z"
-    },
-    {
-      "id": "23253474641",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Remember each swimmer's place, copy a time, recent days by name",
-          "head": {
-            "ref": "feat/remember-copy-relative"
-          }
-        }
-      },
-      "created_at": "2026-12-13T00:48:20Z"
-    },
-    {
-      "id": "23253337064",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Remember each swimmer's place, copy a time, recent days by name",
-          "head": {
-            "ref": "feat/remember-copy-relative"
-          }
-        }
-      },
-      "created_at": "2026-12-13T00:48:20Z"
-    },
-    {
-      "id": "23252686651",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Focus on a picked swim; sentence builders into domain",
-          "head": {
-            "ref": "feat/focus-dim"
-          }
-        }
-      },
-      "created_at": "2026-12-13T00:35:36Z"
-    },
-    {
-      "id": "23252686635",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Wide screens: one-row header, no inner scroll, table edge cue, aligned times, tab titles",
-          "head": {
-            "ref": "fix/wide-layout-bugs"
-          }
-        }
-      },
-      "created_at": "2026-12-13T00:35:36Z"
-    },
-    {
-      "id": "23250582716",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Focus on a picked swim; sentence builders into domain",
-          "head": {
-            "ref": "feat/focus-dim"
-          }
-        }
-      },
-      "created_at": "2026-12-12T23:54:47Z"
-    },
-    {
-      "id": "23250560010",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Focus on a picked swim; sentence builders into domain",
-          "head": {
-            "ref": "feat/focus-dim"
-          }
-        }
-      },
-      "created_at": "2026-12-12T23:54:47Z"
-    },
-    {
-      "id": "29964303998",
+      "id": "30188002572",
       "type": "PushEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
         "commits": [
           {
-            "sha": "6f5c530b05dd40a18f899b08b6f56e31150e2e7f",
-            "message": "test(visual): baselines for emphasis, insets and badge kinds (#137)\n\nRegenerated on Linux by the Visual workflow (update) on this branch.\nNothing else in this commit.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+            "sha": "8be4b5ab0bc00ba4a02aee89668d632c09d40973",
+            "message": "feat: business home at /, portfolio moves to /work/ (#565 step 5)\n\n- index.html is now Andernet LLC's home, generated by\n  scripts/templates/business-home.mjs from services-data.json's `home`:\n  services by group with prices, the soonest opening of any service,\n  how visits work, the free class, the quote form and the AI app guide\n- The portfolio moves to work/index.html with absolute asset paths;\n  portfolio templates link it as PORTFOLIO. /projects/ and /posts/ keep\n  their URLs\n- An inline head script on the home sends the portfolio's old anchors\n  and the legacy #post/ and #project/ links on to /work/\n- published: true: business pages are indexed and in the sitemap\n- og/business.png for every business page (og/default.png names the\n  employer); manifest renamed, shortcuts repointed\n- /work/ registered in PUBLISHED, the workflows, check-generated, the\n  guard hook, build-site and the service worker precache\n- Tests repointed to /work/, new unit and e2e tests for the home\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
           }
         ],
-        "ref": "refs/heads/feat/137-emphasis"
+        "ref": "refs/heads/feat/business-home"
       },
-      "created_at": "2026-12-12T05:09:25Z"
+      "created_at": "2026-12-14T02:21:31Z"
     },
     {
-      "id": "23249043214",
-      "type": "PullRequestEvent",
+      "id": "30184334318",
+      "type": "CreateEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
-        "pull_request": {
-          "title": "Wide screens: one-row header, no inner scroll, table edge cue, aligned times, tab titles",
-          "head": {
-            "ref": "fix/wide-layout-bugs"
-          }
-        }
+        "ref": "feat/square-worker",
+        "ref_type": "branch"
       },
-      "created_at": "2026-12-12T23:23:48Z"
+      "created_at": "2026-12-14T01:34:39Z"
     },
     {
-      "id": "23248962632",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Wide screens: one-row header, no inner scroll, table edge cue, aligned times, tab titles",
-          "head": {
-            "ref": "fix/wide-layout-bugs"
-          }
-        }
-      },
-      "created_at": "2026-12-12T23:23:48Z"
-    },
-    {
-      "id": "23248542181",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Glossary: one list of terms, a tap on a word, and \"Words we use\"",
-          "head": {
-            "ref": "feat/glossary"
-          }
-        }
-      },
-      "created_at": "2026-12-12T23:15:52Z"
-    },
-    {
-      "id": "23248542171",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Phone budgets: 44 px targets, tables that hide width, explanation caps",
-          "head": {
-            "ref": "test/hierarchy-budgets"
-          }
-        }
-      },
-      "created_at": "2026-12-12T23:15:51Z"
-    },
-    {
-      "id": "23248293449",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Phone budgets: 44 px targets, tables that hide width, explanation caps",
-          "head": {
-            "ref": "test/hierarchy-budgets"
-          }
-        }
-      },
-      "created_at": "2026-12-12T23:02:08Z"
-    },
-    {
-      "id": "23248289661",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Glossary: one list of terms, a tap on a word, and \"Words we use\"",
-          "head": {
-            "ref": "feat/glossary"
-          }
-        }
-      },
-      "created_at": "2026-12-12T23:09:26Z"
-    },
-    {
-      "id": "23248193713",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Glossary: one list of terms, a tap on a word, and \"Words we use\"",
-          "head": {
-            "ref": "feat/glossary"
-          }
-        }
-      },
-      "created_at": "2026-12-12T23:09:26Z"
-    },
-    {
-      "id": "23247797182",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "Phone budgets: 44 px targets, tables that hide width, explanation caps",
-          "head": {
-            "ref": "test/hierarchy-budgets"
-          }
-        }
-      },
-      "created_at": "2026-12-12T23:02:08Z"
-    },
-    {
-      "id": "23247291322",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:42Z"
-    },
-    {
-      "id": "23247290688",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:41Z"
-    },
-    {
-      "id": "23247289984",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:40Z"
-    },
-    {
-      "id": "23247289280",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:40Z"
-    },
-    {
-      "id": "23247289015",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:39Z"
-    },
-    {
-      "id": "23247270294",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:20Z"
-    },
-    {
-      "id": "23247270140",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:19Z"
-    },
-    {
-      "id": "23247269986",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:19Z"
-    },
-    {
-      "id": "23247269802",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:19Z"
-    },
-    {
-      "id": "23247269671",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:19Z"
-    },
-    {
-      "id": "23247269631",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:19Z"
-    },
-    {
-      "id": "23247269546",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:19Z"
-    },
-    {
-      "id": "23247269459",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:19Z"
-    },
-    {
-      "id": "23247269415",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:19Z"
-    },
-    {
-      "id": "23247269381",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:19Z"
-    },
-    {
-      "id": "23247269283",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:19Z"
-    },
-    {
-      "id": "23247269157",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:18Z"
-    },
-    {
-      "id": "23247269037",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:18Z"
-    },
-    {
-      "id": "23247268910",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T22:52:18Z"
-    },
-    {
-      "id": "23246412901",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: Splits name and logo, share links with iMessage previews, result cards",
-          "head": {
-            "ref": "feat/splits-sharing"
-          }
-        }
-      },
-      "created_at": "2026-12-12T22:36:22Z"
-    },
-    {
-      "id": "23245727082",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: Splits name and logo, share links with iMessage previews, result cards",
-          "head": {
-            "ref": "feat/splits-sharing"
-          }
-        }
-      },
-      "created_at": "2026-12-12T22:23:22Z"
-    },
-    {
-      "id": "23245699674",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: Splits name and logo, share links with iMessage previews, result cards",
-          "head": {
-            "ref": "feat/splits-sharing"
-          }
-        }
-      },
-      "created_at": "2026-12-12T22:23:22Z"
-    },
-    {
-      "id": "29956274022",
+      "id": "30182121442",
       "type": "PushEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
         "commits": [
           {
-            "sha": "adfd7b4e28b7e280adf0e86d8d7b41c7a52ab3a0",
-            "message": "feat(ask): head_to_head puts the brothers side by side, with no winner (#151)\n\nEach brother's best in one event at each age, or in each season, and the\nages and seasons where both have a time. It says \"no overlapping age yet\"\nwhen there is none (most events, until Silas reaches 14), and that grade\nis not recorded yet. There is no winner or difference field; the note and\nthe headline carry the tone rule from #30 and #68.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+            "sha": "39e33c8ce74c9ef181d2d31e7c86f6bb224d86e7",
+            "message": "fix(quote): write the \"couldn't be sent\" message into the page\n\nThe script built the phone and email links from the page's data block, which\nCodeQL reads as DOM text turned into HTML (js/xss-through-dom). The message\nand its links are now a <template> the generator writes, and the script\ncopies it. The data block no longer carries contact details.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/feat/business-pages"
+      },
+      "created_at": "2026-12-14T01:05:20Z"
+    },
+    {
+      "id": "23462815549",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): add history snapshots from 2026-11-08 to 2026-12-14",
+          "head": {
+            "ref": "chore/workspace-history-dec"
+          }
+        }
+      },
+      "created_at": "2026-12-14T23:03:25Z"
+    },
+    {
+      "id": "23462779862",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): add history snapshots from 2026-11-08 to 2026-12-14",
+          "head": {
+            "ref": "chore/workspace-history-dec"
+          }
+        }
+      },
+      "created_at": "2026-12-14T23:02:29Z"
+    },
+    {
+      "id": "23462765318",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): swim-tracker gets no branch protection",
+          "head": {
+            "ref": "chore/swim-tracker-no-protection"
+          }
+        }
+      },
+      "created_at": "2026-12-14T23:02:58Z"
+    },
+    {
+      "id": "23462755059",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): swim-tracker gets no branch protection",
+          "head": {
+            "ref": "chore/swim-tracker-no-protection"
+          }
+        }
+      },
+      "created_at": "2026-12-11T04:51:42Z"
+    },
+    {
+      "id": "23462713543",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): add history snapshots from 2026-11-08 to 2026-12-14",
+          "head": {
+            "ref": "chore/workspace-history-dec"
+          }
+        }
+      },
+      "created_at": "2026-12-14T23:02:29Z"
+    },
+    {
+      "id": "23462606536",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): match swim-tracker's GitHub description, homepage and topics",
+          "head": {
+            "ref": "chore/swim-tracker-github-metadata"
+          }
+        }
+      },
+      "created_at": "2026-12-14T23:01:25Z"
+    },
+    {
+      "id": "23462548313",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): match swim-tracker's GitHub description, homepage and topics",
+          "head": {
+            "ref": "chore/swim-tracker-github-metadata"
+          }
+        }
+      },
+      "created_at": "2026-12-14T23:00:51Z"
+    },
+    {
+      "id": "30166504749",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "d572e0cb6e8666a87fb2d5c8e7cbfad65993ccaa",
+            "message": "Merge pull request #569 from and3rn3t/feat/square-worker\n\nfeat(square): services and openings from Square, through the Worker"
           }
         ],
         "ref": "refs/heads/main"
       },
-      "created_at": "2026-12-12T03:29:08Z"
+      "created_at": "2026-12-14T01:45:42Z"
     },
     {
-      "id": "23244428001",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "test(visual): every team's logo in the frozen data",
-          "head": {
-            "ref": "test/visual-team-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T22:01:00Z"
-    },
-    {
-      "id": "23244295454",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "test(visual): every team's logo in the frozen data",
-          "head": {
-            "ref": "test/visual-team-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:58:32Z"
-    },
-    {
-      "id": "23244289988",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "test(visual): every team's logo in the frozen data",
-          "head": {
-            "ref": "test/visual-team-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:58:32Z"
-    },
-    {
-      "id": "29954879631",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "ref": "test/view-coverage-146",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-12T03:10:21Z"
-    },
-    {
-      "id": "23243817503",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: logos for every club",
-          "head": {
-            "ref": "feat/club-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:47:57Z"
-    },
-    {
-      "id": "23243809819",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: logos for every club",
-          "head": {
-            "ref": "feat/club-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:50:04Z"
-    },
-    {
-      "id": "23243691195",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: logos for every club",
-          "head": {
-            "ref": "feat/club-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:47:57Z"
-    },
-    {
-      "id": "23242736700",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {},
-      "created_at": "2026-12-12T21:30:52Z"
-    },
-    {
-      "id": "23242650764",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: logos for every school; Lane Four is Bettendorf Aquatics",
-          "head": {
-            "ref": "feat/school-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:29:16Z"
-    },
-    {
-      "id": "23242638043",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: logos for every school; Lane Four is Bettendorf Aquatics",
-          "head": {
-            "ref": "feat/school-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:27:09Z"
-    },
-    {
-      "id": "23242532987",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: logos for every school; Lane Four is Bettendorf Aquatics",
-          "head": {
-            "ref": "feat/school-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:27:09Z"
-    },
-    {
-      "id": "23241555811",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: team and school logos",
-          "head": {
-            "ref": "feat/team-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:10:06Z"
-    },
-    {
-      "id": "23241135085",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: team and school logos",
-          "head": {
-            "ref": "feat/team-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:02:30Z"
-    },
-    {
-      "id": "23241119782",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: team and school logos",
-          "head": {
-            "ref": "feat/team-logos"
-          }
-        }
-      },
-      "created_at": "2026-12-12T21:02:30Z"
-    },
-    {
-      "id": "29950936262",
+      "id": "30163313544",
       "type": "DeleteEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
-        "ref": "feat/136-numeral-face",
+        "ref": "renovate/agents-0.x",
         "ref_type": "branch"
       },
-      "created_at": "2026-12-12T04:56:33Z"
+      "created_at": "2026-12-14T01:09:12Z"
     },
     {
-      "id": "23240098497",
+      "id": "30161100570",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/agent-services",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T02:00:05Z"
+    },
+    {
+      "id": "30158615957",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/business-pages",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T01:08:52Z"
+    },
+    {
+      "id": "30157325767",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "renovate/vite-and-vitest",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T01:15:32Z"
+    },
+    {
+      "id": "30143192996",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/services-pages",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-13T21:49:36Z"
+    },
+    {
+      "id": "30110459120",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-12T03:11:55Z"
+    },
+    {
+      "id": "30110458149",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "4d9d5c98051a40264c376dfc345f6854e3999874",
+            "message": "Merge pull request #563 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-12"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-12T03:11:54Z"
+    },
+    {
+      "id": "30099917171",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/business-home",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T02:27:28Z"
+    },
+    {
+      "id": "30099915648",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "c0d133a8563152696b7abf2799333f206ea0454b",
+            "message": "Merge pull request #571 from and3rn3t/feat/business-home\n\nfeat: business home at /, portfolio moves to /work/ (#565 step 5)"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-14T02:27:27Z"
+    },
+    {
+      "id": "30095284417",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "a4532731e7c3527c14c56a749117b8e4f86a943e",
+            "message": "fix(sync-services): write only the fields the pages use\n\nThe sync wrote the Worker's location object as it came, so any extra field\nin the answer would have reached data/services.json. The file is now rebuilt\nfield by field from the checked answer (pickServices).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/feat/square-worker"
+      },
+      "created_at": "2026-12-14T01:42:01Z"
+    },
+    {
+      "id": "30094687774",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "85ff553e6e8d72ce9de4c1b5ba5b349b602bac6d",
+            "message": "fix(square-auth): read .dev.vars again just before writing it\n\nThe helper read the file at the start and wrote it back after the browser\nstep, which can take minutes, so an edit made meanwhile would be lost\n(CodeQL js/file-system-race). It now reads the file without an existsSync\ncheck first, and reads it again right before the write.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/feat/square-worker"
+      },
+      "created_at": "2026-12-14T01:37:23Z"
+    },
+    {
+      "id": "23341540221",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-14",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-14T03:11:59Z"
+    },
+    {
+      "id": "23339962989",
       "type": "IssueCommentEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {},
-      "created_at": "2026-12-12T20:44:37Z"
+      "created_at": "2026-12-14T02:48:25Z"
     },
     {
-      "id": "23240098394",
+      "id": "23339962741",
       "type": "IssuesEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {},
-      "created_at": "2026-12-12T20:44:38Z"
+      "created_at": "2026-12-14T02:48:26Z"
     },
     {
-      "id": "23240023119",
+      "id": "23339616308",
       "type": "PullRequestEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
         "pull_request": {
-          "title": "Upcoming meets, a source-per-file data layout, and the boys' older swims",
+          "title": "fix(llms): keep the employer out of llms.txt",
           "head": {
-            "ref": "data-sources"
+            "ref": "fix/llms-no-employer"
           }
         }
       },
-      "created_at": "2026-12-12T20:43:17Z"
+      "created_at": "2026-12-14T02:43:15Z"
     },
     {
-      "id": "29949282838",
+      "id": "23339502837",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(llms): keep the employer out of llms.txt",
+          "head": {
+            "ref": "fix/llms-no-employer"
+          }
+        }
+      },
+      "created_at": "2026-12-14T02:40:52Z"
+    },
+    {
+      "id": "23339461247",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(llms): keep the employer out of llms.txt",
+          "head": {
+            "ref": "fix/llms-no-employer"
+          }
+        }
+      },
+      "created_at": "2026-12-14T02:40:52Z"
+    },
+    {
+      "id": "23338569446",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat: business home at /, portfolio moves to /work/ (#565 step 5)",
+          "head": {
+            "ref": "feat/business-home"
+          }
+        }
+      },
+      "created_at": "2026-12-14T02:27:26Z"
+    },
+    {
+      "id": "23338188692",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat: business home at /, portfolio moves to /work/ (#565 step 5)",
+          "head": {
+            "ref": "feat/business-home"
+          }
+        }
+      },
+      "created_at": "2026-12-14T02:21:47Z"
+    },
+    {
+      "id": "23336720007",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(agents): Andernet services in MCP, WebMCP and llms.txt",
+          "head": {
+            "ref": "feat/agent-services"
+          }
+        }
+      },
+      "created_at": "2026-12-14T02:00:03Z"
+    },
+    {
+      "id": "23336548269",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(agents): Andernet services in MCP, WebMCP and llms.txt",
+          "head": {
+            "ref": "feat/agent-services"
+          }
+        }
+      },
+      "created_at": "2026-12-14T01:56:26Z"
+    },
+    {
+      "id": "23336488663",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(agents): Andernet services in MCP, WebMCP and llms.txt",
+          "head": {
+            "ref": "feat/agent-services"
+          }
+        }
+      },
+      "created_at": "2026-12-14T01:56:26Z"
+    },
+    {
+      "id": "23335789678",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(square): services and openings from Square, through the Worker",
+          "head": {
+            "ref": "feat/square-worker"
+          }
+        }
+      },
+      "created_at": "2026-12-14T01:45:40Z"
+    },
+    {
+      "id": "23335455695",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(square): services and openings from Square, through the Worker",
+          "head": {
+            "ref": "feat/square-worker"
+          }
+        }
+      },
+      "created_at": "2026-12-14T01:34:40Z"
+    },
+    {
+      "id": "23335071835",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(square): services and openings from Square, through the Worker",
+          "head": {
+            "ref": "feat/square-worker"
+          }
+        }
+      },
+      "created_at": "2026-12-14T01:34:40Z"
+    },
+    {
+      "id": "23333375865",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(business): quote form, AI app guide and client agreement",
+          "head": {
+            "ref": "feat/business-pages"
+          }
+        }
+      },
+      "created_at": "2026-12-14T01:08:49Z"
+    },
+    {
+      "id": "23333363428",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(business): quote form, AI app guide and client agreement",
+          "head": {
+            "ref": "feat/business-pages"
+          }
+        }
+      },
+      "created_at": "2026-12-14T01:01:20Z"
+    },
+    {
+      "id": "23332891638",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(business): quote form, AI app guide and client agreement",
+          "head": {
+            "ref": "feat/business-pages"
+          }
+        }
+      },
+      "created_at": "2026-12-14T01:01:20Z"
+    },
+    {
+      "id": "30072793038",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "9b9be32165d518f21d3bf6a442f6ac2da462952a",
+            "message": "Merge pull request #566 from and3rn3t/feat/services-pages\n\nfeat(services): business pages at /services/ from Square's catalog"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-13T21:49:34Z"
+    },
+    {
+      "id": "30071356712",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "06f44e8c87f53700e2b4b38f495dc6371fe9da63",
+            "message": "Merge pull request #564 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-13"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-13T03:12:44Z"
+    },
+    {
+      "id": "30071183073",
       "type": "CreateEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
-        "ref": "feat/135-token-layer",
+        "ref": "automation/update-github-data",
         "ref_type": "branch"
       },
-      "created_at": "2026-12-12T04:36:47Z"
+      "created_at": "2026-12-13T03:10:39Z"
     },
     {
-      "id": "23239631294",
+      "id": "23321081584",
       "type": "PullRequestEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
         "pull_request": {
-          "title": "Upcoming meets, a source-per-file data layout, and the boys' older swims",
+          "title": "feat(services): business pages at /services/ from Square's catalog",
           "head": {
-            "ref": "data-sources"
+            "ref": "feat/services-pages"
           }
         }
       },
-      "created_at": "2026-12-12T20:35:14Z"
+      "created_at": "2026-12-13T21:49:33Z"
     },
     {
-      "id": "23239563712",
+      "id": "23320929536",
       "type": "PullRequestEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
         "pull_request": {
-          "title": "Upcoming meets, a source-per-file data layout, and the boys' older swims",
+          "title": "feat(services): business pages at /services/ from Square's catalog",
           "head": {
-            "ref": "data-sources"
+            "ref": "feat/services-pages"
           }
         }
       },
-      "created_at": "2026-12-12T20:35:14Z"
+      "created_at": "2026-12-13T21:45:27Z"
     },
     {
-      "id": "29947895516",
-      "type": "CreateEvent",
+      "id": "23320833087",
+      "type": "PullRequestEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
-        "ref": "feat/137-emphasis",
-        "ref_type": "branch"
+        "pull_request": {
+          "title": "feat(services): business pages at /services/ from Square's catalog",
+          "head": {
+            "ref": "feat/services-pages"
+          }
+        }
       },
-      "created_at": "2026-12-12T05:07:05Z"
+      "created_at": "2026-12-13T21:45:27Z"
     },
     {
-      "id": "29944948467",
+      "id": "23320832797",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(services): business pages at /services/ from Square's catalog",
+          "head": {
+            "ref": "feat/services-pages"
+          }
+        }
+      },
+      "created_at": "2026-12-13T21:45:27Z"
+    },
+    {
+      "id": "23320813885",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {},
+      "created_at": "2026-12-13T21:45:09Z"
+    },
+    {
+      "id": "23320813712",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {},
+      "created_at": "2026-12-13T21:45:09Z"
+    },
+    {
+      "id": "23320813569",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {},
+      "created_at": "2026-12-13T21:45:09Z"
+    },
+    {
+      "id": "30046903481",
       "type": "DeleteEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
-        "ref": "perf/bundle-split",
+        "ref": "automation/update-github-data",
         "ref_type": "branch"
       },
-      "created_at": "2026-12-12T03:41:57Z"
+      "created_at": "2026-12-13T03:12:45Z"
     },
     {
-      "id": "29940671061",
+      "id": "29994265974",
       "type": "CreateEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/workspace-tools"
       },
       "payload": {
-        "ref": "feat/head-to-head-151",
+        "ref": "chore/swim-tracker-no-protection",
         "ref_type": "branch"
       },
-      "created_at": "2026-12-12T03:25:50Z"
+      "created_at": "2026-12-11T04:51:42Z"
+    },
+    {
+      "id": "29988195937",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "ref": "chore/template-sources-consolidated",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-11T04:50:27Z"
+    },
+    {
+      "id": "23260214535",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-13",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-13T03:12:43Z"
+    },
+    {
+      "id": "23260117832",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-13",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-13T03:10:41Z"
     },
     {
       "id": "29939400433",
@@ -2429,110 +2085,523 @@
       "created_at": "2026-12-12T03:09:47Z"
     },
     {
-      "id": "23231588752",
+      "id": "23182155045",
       "type": "PullRequestEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
         "pull_request": {
-          "title": "feat(events): the event page redesign: best time as hero, chart on the first screen (#140)",
+          "title": "chore: update GitHub data - 2026-12-12",
           "head": {
-            "ref": "feat/140-event-page"
+            "ref": "automation/update-github-data"
           }
         }
       },
-      "created_at": "2026-12-12T18:19:01Z"
+      "created_at": "2026-12-12T03:11:53Z"
     },
     {
-      "id": "23231588359",
+      "id": "23182034805",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-12",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-12T03:09:48Z"
+    },
+    {
+      "id": "29844649942",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "b480b07d0cb1cfe9de5a6f0400a5f72bc997f44b",
+            "message": "Merge pull request #2 from and3rn3t/chore/declare-swim-tracker\n\nchore(workspace): declare swim-tracker and add it to the project index"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-11T04:49:29Z"
+    },
+    {
+      "id": "23058625224",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): swim-tracker gets no branch protection",
+          "head": {
+            "ref": "chore/swim-tracker-no-protection"
+          }
+        }
+      },
+      "created_at": "2026-12-11T04:51:42Z"
+    },
+    {
+      "id": "23058450029",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): declare swim-tracker and add it to the project index",
+          "head": {
+            "ref": "chore/declare-swim-tracker"
+          }
+        }
+      },
+      "created_at": "2026-12-11T04:49:28Z"
+    },
+    {
+      "id": "23058445334",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): declare swim-tracker and add it to the project index",
+          "head": {
+            "ref": "chore/declare-swim-tracker"
+          }
+        }
+      },
+      "created_at": "2026-12-11T04:48:54Z"
+    },
+    {
+      "id": "23058407271",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): declare swim-tracker and add it to the project index",
+          "head": {
+            "ref": "chore/declare-swim-tracker"
+          }
+        }
+      },
+      "created_at": "2026-12-11T04:48:54Z"
+    },
+    {
+      "id": "23050855431",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-11",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-11T03:13:37Z"
+    },
+    {
+      "id": "23050696061",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-11",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-11T03:11:31Z"
+    },
+    {
+      "id": "22910740893",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-10",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-10T03:11:53Z"
+    },
+    {
+      "id": "22910595065",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-10",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-10T03:09:50Z"
+    },
+    {
+      "id": "22770660796",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-09",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-09T03:13:07Z"
+    },
+    {
+      "id": "22770482184",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-09",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-09T03:10:48Z"
+    },
+    {
+      "id": "22630774704",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-08",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:11:44Z"
+    },
+    {
+      "id": "22630721496",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-08",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:09:37Z"
+    },
+    {
+      "id": "22630696601",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "test(unit): keyboard-help, lab-page and currently (#404, part 2 of 3)",
+          "head": {
+            "ref": "test/modules-part2-404"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:10:45Z"
+    },
+    {
+      "id": "22630600968",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-08",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:09:37Z"
+    },
+    {
+      "id": "22630574589",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "test(unit): keyboard-help, lab-page and currently (#404, part 2 of 3)",
+          "head": {
+            "ref": "test/modules-part2-404"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:08:15Z"
+    },
+    {
+      "id": "22630491712",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "test(unit): keyboard-help, lab-page and currently (#404, part 2 of 3)",
+          "head": {
+            "ref": "test/modules-part2-404"
+          }
+        }
+      },
+      "created_at": "2026-12-08T03:08:15Z"
+    },
+    {
+      "id": "22629964737",
       "type": "IssuesEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {},
-      "created_at": "2026-12-12T18:19:03Z"
+      "created_at": "2026-12-08T03:01:39Z"
     },
     {
-      "id": "29937747392",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "ref": "feat/138-phone-shell",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-12T05:59:07Z"
-    },
-    {
-      "id": "23228569403",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(events): the event page redesign: best time as hero, chart on the first screen (#140)",
-          "head": {
-            "ref": "feat/140-event-page"
-          }
-        }
-      },
-      "created_at": "2026-12-12T17:27:40Z"
-    },
-    {
-      "id": "23228508570",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(events): the event page redesign: best time as hero, chart on the first screen (#140)",
-          "head": {
-            "ref": "feat/140-event-page"
-          }
-        }
-      },
-      "created_at": "2026-12-12T17:27:40Z"
-    },
-    {
-      "id": "29930876630",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/swim-tracker"
-      },
-      "payload": {
-        "ref": "feat/137-emphasis",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-12T05:19:45Z"
-    },
-    {
-      "id": "23225133562",
+      "id": "22629964298",
       "type": "IssueCommentEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {},
-      "created_at": "2026-12-12T16:31:37Z"
+      "created_at": "2026-12-08T03:01:38Z"
     },
     {
-      "id": "23224830791",
+      "id": "22629090881",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {},
+      "created_at": "2026-12-08T02:50:49Z"
+    },
+    {
+      "id": "22629090240",
       "type": "PullRequestEvent",
       "repo": {
-        "name": "and3rn3t/swim-tracker"
+        "name": "and3rn3t/and3rn3t"
       },
       "payload": {
         "pull_request": {
-          "title": "ci: faster pull requests and a faster done gate",
+          "title": "feat(stats): publish visits referred by AI answer engines (#543)",
           "head": {
-            "ref": "ci/faster-checks"
+            "ref": "feat/ai-referrals-543"
           }
         }
       },
-      "created_at": "2026-12-12T16:20:28Z"
+      "created_at": "2026-12-08T02:50:46Z"
+    },
+    {
+      "id": "22628971836",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(stats): publish visits referred by AI answer engines (#543)",
+          "head": {
+            "ref": "feat/ai-referrals-543"
+          }
+        }
+      },
+      "created_at": "2026-12-08T02:48:18Z"
+    },
+    {
+      "id": "22628966545",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(ci): an on-demand check that the AI Gateway route works",
+          "head": {
+            "ref": "feat/ai-gateway-check"
+          }
+        }
+      },
+      "created_at": "2026-12-08T02:49:04Z"
+    },
+    {
+      "id": "22628962960",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(ci): an on-demand check that the AI Gateway route works",
+          "head": {
+            "ref": "feat/ai-gateway-check"
+          }
+        }
+      },
+      "created_at": "2026-12-08T02:42:51Z"
+    },
+    {
+      "id": "22628905325",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(stats): publish visits referred by AI answer engines (#543)",
+          "head": {
+            "ref": "feat/ai-referrals-543"
+          }
+        }
+      },
+      "created_at": "2026-12-08T02:48:18Z"
+    },
+    {
+      "id": "22628577593",
+      "type": "IssueCommentEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {},
+      "created_at": "2026-12-08T02:44:08Z"
+    },
+    {
+      "id": "22628575890",
+      "type": "IssueCommentEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {},
+      "created_at": "2026-12-08T02:44:06Z"
+    },
+    {
+      "id": "22628575317",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {},
+      "created_at": "2026-12-08T02:44:07Z"
+    },
+    {
+      "id": "22628474728",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(ci): an on-demand check that the AI Gateway route works",
+          "head": {
+            "ref": "feat/ai-gateway-check"
+          }
+        }
+      },
+      "created_at": "2026-12-08T02:42:51Z"
+    },
+    {
+      "id": "22628474530",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(ci): an on-demand check that the AI Gateway route works",
+          "head": {
+            "ref": "feat/ai-gateway-check"
+          }
+        }
+      },
+      "created_at": "2026-12-08T02:42:51Z"
+    },
+    {
+      "id": "22628474311",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(ci): an on-demand check that the AI Gateway route works",
+          "head": {
+            "ref": "feat/ai-gateway-check"
+          }
+        }
+      },
+      "created_at": "2026-12-08T02:42:51Z"
+    },
+    {
+      "id": "22628474072",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(ci): an on-demand check that the AI Gateway route works",
+          "head": {
+            "ref": "feat/ai-gateway-check"
+          }
+        }
+      },
+      "created_at": "2026-12-08T02:42:51Z"
+    },
+    {
+      "id": "22628473161",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(ci): an on-demand check that the AI Gateway route works",
+          "head": {
+            "ref": "feat/ai-gateway-check"
+          }
+        }
+      },
+      "created_at": "2026-12-08T02:42:51Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2546,7 +2615,7 @@
     "homehub"
   ],
   "contributions": {
-    "total": 5490,
+    "total": 5787,
     "weeks": [
       {
         "days": [
@@ -3694,7 +3763,7 @@
           {
             "date": "2026-07-07",
             "count": 101,
-            "level": 3
+            "level": 2
           },
           {
             "date": "2026-07-08",
@@ -4235,7 +4304,7 @@
           {
             "date": "2026-10-12",
             "count": 51,
-            "level": 2
+            "level": 1
           },
           {
             "date": "2026-10-13",
@@ -4425,7 +4494,7 @@
           {
             "date": "2026-11-15",
             "count": 50,
-            "level": 2
+            "level": 1
           },
           {
             "date": "2026-11-16",
@@ -4561,8 +4630,8 @@
           },
           {
             "date": "2026-12-10",
-            "count": 149,
-            "level": 4
+            "count": 150,
+            "level": 3
           },
           {
             "date": "2026-12-11",
@@ -4571,8 +4640,8 @@
           },
           {
             "date": "2026-12-12",
-            "count": 114,
-            "level": 3
+            "count": 180,
+            "level": 4
           }
         ]
       },
@@ -4580,6 +4649,16 @@
         "days": [
           {
             "date": "2026-12-13",
+            "count": 204,
+            "level": 4
+          },
+          {
+            "date": "2026-12-14",
+            "count": 80,
+            "level": 2
+          },
+          {
+            "date": "2026-12-15",
             "count": 0,
             "level": 0
           }
@@ -4588,14 +4667,14 @@
     ]
   },
   "languageBytes": {
-    "TypeScript": 11467714,
-    "HTML": 9780217,
+    "TypeScript": 10091777,
+    "HTML": 10066345,
     "Swift": 4473277,
-    "JavaScript": 3937082,
-    "Python": 3450417,
+    "JavaScript": 4171085,
+    "Python": 3435069,
     "Shell": 1024319,
     "R": 618546,
-    "CSS": 511990,
+    "CSS": 455705,
     "Kotlin": 301050,
     "C++": 202428,
     "PowerShell": 78381,
@@ -4610,6 +4689,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-13T03:09:05Z",
-  "totalRepos": 55
+  "lastUpdated": "2026-12-15T03:09:23Z",
+  "totalRepos": 54
 }

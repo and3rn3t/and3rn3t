@@ -50,12 +50,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
-### 🌐 [health](https://github.com/and3rn3t/health)
+### 🌐 [homehub](https://github.com/and3rn3t/homehub)
 
-> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
+> iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.
 >
-> **Tech:** TypeScript, ai, caregiver
-> 🔗 [Live](https://health.andernet.dev)
+> **Tech:** TypeScript, arlo, cloudflare-pages
+> 🔗 [Live](https://homehub.andernet.dev)
 
 ### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
 
@@ -63,12 +63,11 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 >
 > **Tech:** TypeScript
 
-### 🌐 [homehub](https://github.com/and3rn3t/homehub)
+### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
 
-> iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.
+> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
 >
-> **Tech:** TypeScript, arlo, cloudflare-pages
-> 🔗 [Live](https://homehub.andernet.dev)
+> **Tech:** Python, arm64, docker
 
 ### 🌐 [guess](https://github.com/and3rn3t/guess)
 
@@ -77,11 +76,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 > **Tech:** TypeScript, akinator, bayesian
 > 🔗 [Live](https://andernator.com)
 
-### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
+### 🌐 [health](https://github.com/and3rn3t/health)
 
-> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
+> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
 >
-> **Tech:** Python, arm64, docker
+> **Tech:** TypeScript, ai, caregiver
+> 🔗 [Live](https://health.andernet.dev)
 
 ### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
 
