@@ -5,8 +5,15 @@
   <link href="https://andernet.dev/changelog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://andernet.dev/changelog/" rel="alternate" type="text/html"/>
   <id>https://andernet.dev/changelog/</id>
-  <updated>2026-12-08T00:00:00Z</updated>
+  <updated>2026-12-14T00:00:00Z</updated>
   <author><name>Matthew Anderson</name><uri>https://andernet.dev</uri></author>
+  <entry>
+    <title>Added: Business home at /, portfolio moves to /work/ (#565 step 5)</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/571"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/571</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
   <entry>
     <title>Added: Publish visits referred by AI answer engines</title>
     <link href="https://github.com/and3rn3t/and3rn3t/pull/551"/>
@@ -347,13 +354,6 @@
     <title>Added: A share card for every post and project page</title>
     <link href="https://github.com/and3rn3t/and3rn3t/pull/443"/>
     <id>https://github.com/and3rn3t/and3rn3t/pull/443</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Serve the site from the Worker as static assets</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/440"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/440</id>
     <updated>2026-12-06T00:00:00Z</updated>
     <category term="added"/>
   </entry>
