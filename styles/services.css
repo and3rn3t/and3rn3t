@@ -283,7 +283,8 @@
 
   /* --- How visits work, where and when ---------------------------------------- */
   .visits,
-  .where {
+  .where,
+  .home-about {
     max-width: 46rem;
     margin-bottom: var(--space-12);
   }

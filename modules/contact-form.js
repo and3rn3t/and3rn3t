@@ -12,7 +12,7 @@
 
 import { debug } from './debug.js';
 
-const FALLBACK_EMAIL = 'and3rn3t@icloud.com';
+const FALLBACK_EMAIL = 'matt@andernet.dev';
 const SEND_TIMEOUT_MS = 15000;
 
 // What each failed check means to a visitor, by field. The first one that applies is shown.

@@ -96,6 +96,8 @@ export function businessData(view) {
     telephone: business.phone,
     email: business.email,
     founder: { '@type': 'Person', name: business.owner },
+    // The business's own profiles elsewhere, so search engines tie them to this page
+    ...(business.facebookUrl ? { sameAs: [business.facebookUrl] } : {}),
     areaServed: areaServed(view),
     openingHoursSpecification: business.hours.map(run => ({
       '@type': 'OpeningHoursSpecification',
