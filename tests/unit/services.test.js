@@ -142,9 +142,14 @@ describe('the services, joined', () => {
     });
 
     it('leaves out a write-up for a service Square no longer sells', () => {
-        const fewer = servicesView({ ...square, services: square.services.slice(1) }, written);
-        expect(fewer.unsold).toEqual([written.services[0].slug]);
-        expect(fewer.services.map(s => s.id)).not.toContain(square.services[0].id);
+        const removed = written.services[0];
+        expect(square.services.map(s => s.id)).toContain(removed.id);
+        const fewer = servicesView(
+            { ...square, services: square.services.filter(s => s.id !== removed.id) },
+            written
+        );
+        expect(fewer.unsold).toEqual([removed.slug]);
+        expect(fewer.services.map(s => s.id)).not.toContain(removed.id);
     });
 
     it('states the cancellation rule Matt chose: 24 hours', () => {
