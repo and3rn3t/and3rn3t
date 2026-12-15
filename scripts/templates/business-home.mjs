@@ -65,8 +65,23 @@ function renderGroupCard(group) {
 }
 
 /**
+ * Who comes to the door: a few lines about Matt, so a first-time visitor knows who they are
+ * booking. Left out when services-data.json's `home` has no `about`.
+ * @param {{ title: string, paragraphs: string[] } | undefined} about
+ * @returns {string}
+ */
+function renderAbout(about) {
+  if (!about?.paragraphs?.length) return '';
+  return `
+        <section class="home-about" aria-labelledby="about-title">
+          <h2 class="services-section-title" id="about-title">${esc(about.title)}</h2>
+          ${about.paragraphs.map(text => `<p>${esc(text)}</p>`).join('\n          ')}
+        </section>`;
+}
+
+/**
  * @param {ReturnType<typeof import('../../modules/utils/services.js').servicesView>} view
- * @param {{ title: string, description: string, helpTitle: string, moreTitle: string }} home - services-data.json's `home`
+ * @param {{ title: string, description: string, helpTitle: string, moreTitle: string, about?: { title: string, paragraphs: string[] } }} home - services-data.json's `home`
  *   (its `cardLine` is the share card's, scripts/og-pages.mjs)
  * @param {string[]} [anchors] - the portfolio home's ids, sent on to /work/
  * @returns {string} a complete HTML document
@@ -102,7 +117,7 @@ export function renderBusinessHome(view, home, anchors = []) {
             <a class="link" href="${SERVICES_PATH}">Every service, what it includes and what it costs</a>
           </p>
         </section>
-${renderClassCard(view)}
+${renderClassCard(view)}${renderAbout(home.about)}
         <section class="visits" aria-labelledby="visits-title">
           <h2 class="services-section-title" id="visits-title">How visits work</h2>
           <ul class="visits__list">

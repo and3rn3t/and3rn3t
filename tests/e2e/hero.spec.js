@@ -28,7 +28,7 @@ test('one primary action leads to the work, and the other ways to reach out are 
         '/resume.pdf',
         'https://github.com/and3rn3t',
         'https://linkedin.com/in/and3rn3t',
-        'mailto:and3rn3t@icloud.com',
+        'mailto:matt@andernet.dev',
     ]);
 });
 

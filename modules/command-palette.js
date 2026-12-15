@@ -21,7 +21,7 @@ import { lab } from './capabilities.js';
 
 const optionId = index => `palette-option-${index}`;
 
-const EMAIL = 'and3rn3t@icloud.com';
+const EMAIL = 'matt@andernet.dev';
 const GITHUB = 'https://github.com/and3rn3t';
 
 class CommandPalette {

@@ -79,7 +79,11 @@ function renderBusinessFooter(view) {
           <li><a class="link" href="${esc(business.bookingUrl)}">Book a visit</a></li>
           <li><a class="link" href="${AI_APPS_PATH}">Which AI app is right for me?</a></li>
           <li><a class="link" href="${QUOTE_PATH}">Plan a website or app</a></li>
-          <li><a class="link" href="${AGREEMENT_PATH}">Client agreement</a></li>
+          <li><a class="link" href="${AGREEMENT_PATH}">Client agreement</a></li>${
+            business.facebookUrl
+              ? `\n          <li><a class="link" href="${esc(business.facebookUrl)}" rel="me">Andernet on Facebook</a></li>`
+              : ''
+          }
           <li><a class="link" href="${PORTFOLIO_HOME}">${esc(business.owner)}&rsquo;s software projects</a></li>
         </ul>
       </div>

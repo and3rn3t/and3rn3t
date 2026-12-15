@@ -258,7 +258,7 @@ test.describe('with JavaScript', () => {
                 await expect(status).toHaveAttribute('data-state', 'error');
                 await expect(status.locator('a')).toHaveAttribute(
                     'href',
-                    'mailto:and3rn3t@icloud.com'
+                    'mailto:matt@andernet.dev'
                 );
 
                 // Nothing is lost, and it can be tried again
@@ -282,7 +282,7 @@ test.describe('with JavaScript', () => {
             await copy.click();
             await expect(copy).toHaveText('Copied');
             expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-                'and3rn3t@icloud.com'
+                'matt@andernet.dev'
             );
             // ...and goes back to saying Copy
             await page.clock.runFor(2000);
@@ -317,7 +317,7 @@ test.describe('with JavaScript', () => {
             });
             await page.locator('[data-copy]').click();
             expect(await page.evaluate(() => String(globalThis.getSelection()))).toBe(
-                'and3rn3t@icloud.com'
+                'matt@andernet.dev'
             );
         });
     });
