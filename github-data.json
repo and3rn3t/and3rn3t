@@ -9,6 +9,33 @@
   },
   "repositories": [
     {
+      "id": 1104071420,
+      "name": "net-traffic",
+      "full_name": "and3rn3t/net-traffic",
+      "description": "Unifying network information on a RPi 5",
+      "html_url": "https://github.com/and3rn3t/net-traffic",
+      "homepage": "",
+      "language": "HTML",
+      "topics": [
+        "cloudflare-workers",
+        "featured",
+        "networking",
+        "raspberry-pi",
+        "react",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 5,
+      "pushed_at": "2026-12-16T02:54:40Z",
+      "updated_at": "2026-11-07T21:40:41Z",
+      "created_at": "2025-11-25T17:59:56Z",
+      "fork": false,
+      "archived": false
+    },
+    {
       "id": 1047182978,
       "name": "homehub",
       "full_name": "and3rn3t/homehub",
@@ -36,28 +63,10 @@
       ],
       "stargazers_count": 2,
       "forks_count": 1,
-      "open_issues_count": 50,
-      "pushed_at": "2026-12-15T01:21:39Z",
+      "open_issues_count": 47,
+      "pushed_at": "2026-12-15T22:49:26Z",
       "updated_at": "2026-11-10T23:01:51Z",
       "created_at": "2025-08-29T22:05:27Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1287619779,
-      "name": ".github",
-      "full_name": "and3rn3t/.github",
-      "description": null,
-      "html_url": "https://github.com/and3rn3t/.github",
-      "homepage": null,
-      "language": null,
-      "topics": [],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 5,
-      "pushed_at": "2026-12-15T01:01:56Z",
-      "updated_at": "2026-11-11T16:23:16Z",
-      "created_at": "2026-07-02T21:26:10Z",
       "fork": false,
       "archived": false
     },
@@ -74,65 +83,10 @@
       ],
       "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 5,
-      "pushed_at": "2026-12-15T00:37:10Z",
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-15T12:36:44Z",
       "updated_at": "2026-11-07T21:34:27Z",
       "created_at": "2026-08-12T18:59:03Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1289483809,
-      "name": "workspace-tools",
-      "full_name": "and3rn3t/workspace-tools",
-      "description": "Matt's GitHub workspace index — shared conventions, baseline tooling, and cross-repo consistency scripts for and3rn3t repos.",
-      "html_url": "https://github.com/and3rn3t/workspace-tools",
-      "homepage": null,
-      "language": "JavaScript",
-      "topics": [
-        "github-actions",
-        "meta",
-        "tooling",
-        "workspace"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 0,
-      "pushed_at": "2026-12-14T23:03:27Z",
-      "updated_at": "2026-11-07T21:39:37Z",
-      "created_at": "2026-07-04T20:11:00Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1102030320,
-      "name": "minecraft",
-      "full_name": "and3rn3t/minecraft",
-      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
-      "html_url": "https://github.com/and3rn3t/minecraft",
-      "homepage": null,
-      "language": "Python",
-      "topics": [
-        "arm64",
-        "docker",
-        "docker-compose",
-        "featured",
-        "flask",
-        "home-server",
-        "minecraft",
-        "minecraft-server",
-        "python",
-        "raspberry-pi",
-        "rcon",
-        "react",
-        "self-hosted"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 6,
-      "pushed_at": "2026-12-14T22:42:20Z",
-      "updated_at": "2026-11-07T21:40:35Z",
-      "created_at": "2025-11-22T17:31:12Z",
       "fork": false,
       "archived": false
     },
@@ -165,32 +119,86 @@
       ],
       "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 4,
-      "pushed_at": "2026-12-14T20:42:00Z",
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-15T07:47:41Z",
       "updated_at": "2026-11-10T23:01:52Z",
       "created_at": "2026-04-16T22:47:09Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1193029111,
-      "name": "ai-template-repo",
-      "full_name": "and3rn3t/ai-template-repo",
-      "description": "Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.",
-      "html_url": "https://github.com/and3rn3t/ai-template-repo",
-      "homepage": null,
-      "language": "Makefile",
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
       "topics": [
-        "ai-assisted-development",
-        "claude",
-        "template"
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
       ],
       "stargazers_count": 0,
+      "forks_count": 3,
+      "open_issues_count": 24,
+      "pushed_at": "2026-12-15T05:08:05Z",
+      "updated_at": "2026-12-07T02:28:22Z",
+      "created_at": "2021-07-29T15:36:40Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1287619779,
+      "name": ".github",
+      "full_name": "and3rn3t/.github",
+      "description": null,
+      "html_url": "https://github.com/and3rn3t/.github",
+      "homepage": null,
+      "language": null,
+      "topics": [],
+      "stargazers_count": 0,
       "forks_count": 0,
-      "open_issues_count": 0,
-      "pushed_at": "2026-12-14T12:42:18Z",
-      "updated_at": "2026-11-07T21:39:34Z",
-      "created_at": "2026-03-26T19:58:01Z",
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-15T03:52:49Z",
+      "updated_at": "2026-11-11T16:23:16Z",
+      "created_at": "2026-07-02T21:26:10Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1424525098,
+      "name": "apple-shortcuts-doctor",
+      "full_name": "and3rn3t/apple-shortcuts-doctor",
+      "description": "Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.",
+      "html_url": "https://github.com/and3rn3t/apple-shortcuts-doctor",
+      "homepage": "https://www.npmjs.com/package/shortcuts-doctor",
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "apple-shortcuts",
+        "cli",
+        "ios",
+        "macos",
+        "nodejs",
+        "privacy",
+        "security",
+        "shortcuts",
+        "static-analysis",
+        "typescript"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 23,
+      "pushed_at": "2026-12-15T03:37:07Z",
+      "updated_at": "2026-11-07T21:40:09Z",
+      "created_at": "2026-10-18T15:34:10Z",
       "fork": false,
       "archived": false
     },
@@ -222,10 +230,90 @@
       ],
       "stargazers_count": 2,
       "forks_count": 0,
-      "open_issues_count": 44,
-      "pushed_at": "2026-12-14T09:15:33Z",
+      "open_issues_count": 40,
+      "pushed_at": "2026-12-15T03:36:32Z",
       "updated_at": "2026-11-08T20:33:19Z",
       "created_at": "2026-02-05T02:05:57Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1102030320,
+      "name": "minecraft",
+      "full_name": "and3rn3t/minecraft",
+      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
+      "html_url": "https://github.com/and3rn3t/minecraft",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "arm64",
+        "docker",
+        "docker-compose",
+        "featured",
+        "flask",
+        "home-server",
+        "minecraft",
+        "minecraft-server",
+        "python",
+        "raspberry-pi",
+        "rcon",
+        "react",
+        "self-hosted"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 3,
+      "pushed_at": "2026-12-15T03:36:21Z",
+      "updated_at": "2026-11-07T21:40:35Z",
+      "created_at": "2025-11-22T17:31:12Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1288624692,
+      "name": "eslint-config",
+      "full_name": "and3rn3t/eslint-config",
+      "description": "Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).",
+      "html_url": "https://github.com/and3rn3t/eslint-config",
+      "homepage": null,
+      "language": "JavaScript",
+      "topics": [
+        "eslint",
+        "react",
+        "shared-config",
+        "typescript"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-15T03:34:05Z",
+      "updated_at": "2026-11-07T21:40:19Z",
+      "created_at": "2026-07-03T19:42:39Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1156702820,
+      "name": "jonah",
+      "full_name": "and3rn3t/jonah",
+      "description": "Personal portfolio for Jonah (GitHub Spark template).",
+      "html_url": "https://github.com/and3rn3t/jonah",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "cloudflare-workers",
+        "portfolio",
+        "react",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-15T03:32:51Z",
+      "updated_at": "2026-11-09T06:17:04Z",
+      "created_at": "2026-02-13T00:28:34Z",
       "fork": false,
       "archived": false
     },
@@ -244,38 +332,92 @@
       ],
       "stargazers_count": 0,
       "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-12-14T08:43:22Z",
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-15T03:31:54Z",
       "updated_at": "2026-11-10T23:01:34Z",
       "created_at": "2025-10-11T06:29:44Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
+      "id": 1166214014,
+      "name": "apple-music-dj",
+      "full_name": "and3rn3t/apple-music-dj",
+      "description": "AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.",
+      "html_url": "https://github.com/and3rn3t/apple-music-dj",
+      "homepage": "https://clawhub.ai/and3rn3t/skills/apple-music-dj",
+      "language": "Python",
+      "topics": [
+        "agent-skill",
+        "agent-skills",
+        "ai-dj",
+        "apple-music",
+        "claude-code",
+        "claude-skill",
+        "clawhub",
+        "cli",
+        "featured",
+        "music",
+        "music-discovery",
+        "music-recommendation",
+        "musickit",
+        "openclaw",
+        "playlist",
+        "playlist-generator",
+        "python",
+        "spotify-to-apple-music"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 3,
+      "open_issues_count": 40,
+      "pushed_at": "2026-12-15T03:31:21Z",
+      "updated_at": "2026-11-21T15:55:51Z",
+      "created_at": "2026-02-25T01:47:38Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1289483809,
+      "name": "workspace-tools",
+      "full_name": "and3rn3t/workspace-tools",
+      "description": "Matt's GitHub workspace index — shared conventions, baseline tooling, and cross-repo consistency scripts for and3rn3t repos.",
+      "html_url": "https://github.com/and3rn3t/workspace-tools",
+      "homepage": null,
       "language": "JavaScript",
       "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
+        "github-actions",
+        "meta",
+        "tooling",
+        "workspace"
       ],
       "stargazers_count": 0,
-      "forks_count": 3,
-      "open_issues_count": 27,
-      "pushed_at": "2026-12-14T08:08:16Z",
-      "updated_at": "2026-12-07T02:28:22Z",
-      "created_at": "2021-07-29T15:36:40Z",
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-14T23:03:27Z",
+      "updated_at": "2026-11-07T21:39:37Z",
+      "created_at": "2026-07-04T20:11:00Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1193029111,
+      "name": "ai-template-repo",
+      "full_name": "and3rn3t/ai-template-repo",
+      "description": "Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.",
+      "html_url": "https://github.com/and3rn3t/ai-template-repo",
+      "homepage": null,
+      "language": "Makefile",
+      "topics": [
+        "ai-assisted-development",
+        "claude",
+        "template"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-14T12:42:18Z",
+      "updated_at": "2026-11-07T21:39:34Z",
+      "created_at": "2026-03-26T19:58:01Z",
       "fork": false,
       "archived": false
     },
@@ -313,73 +455,6 @@
       "archived": false
     },
     {
-      "id": 1424525098,
-      "name": "apple-shortcuts-doctor",
-      "full_name": "and3rn3t/apple-shortcuts-doctor",
-      "description": "Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.",
-      "html_url": "https://github.com/and3rn3t/apple-shortcuts-doctor",
-      "homepage": "https://www.npmjs.com/package/shortcuts-doctor",
-      "language": "TypeScript",
-      "topics": [
-        "agent-skills",
-        "apple-shortcuts",
-        "cli",
-        "ios",
-        "macos",
-        "nodejs",
-        "privacy",
-        "security",
-        "shortcuts",
-        "static-analysis",
-        "typescript"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 28,
-      "pushed_at": "2026-12-14T02:39:45Z",
-      "updated_at": "2026-11-07T21:40:09Z",
-      "created_at": "2026-10-18T15:34:10Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1166214014,
-      "name": "apple-music-dj",
-      "full_name": "and3rn3t/apple-music-dj",
-      "description": "AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.",
-      "html_url": "https://github.com/and3rn3t/apple-music-dj",
-      "homepage": "https://clawhub.ai/and3rn3t/skills/apple-music-dj",
-      "language": "Python",
-      "topics": [
-        "agent-skill",
-        "agent-skills",
-        "ai-dj",
-        "apple-music",
-        "claude-code",
-        "claude-skill",
-        "clawhub",
-        "cli",
-        "featured",
-        "music",
-        "music-discovery",
-        "music-recommendation",
-        "musickit",
-        "openclaw",
-        "playlist",
-        "playlist-generator",
-        "python",
-        "spotify-to-apple-music"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 3,
-      "open_issues_count": 41,
-      "pushed_at": "2026-12-14T01:13:14Z",
-      "updated_at": "2026-11-21T15:55:51Z",
-      "created_at": "2026-02-25T01:47:38Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1070938222,
       "name": "dbt",
       "full_name": "and3rn3t/dbt",
@@ -396,29 +471,6 @@
       "pushed_at": "2026-12-12T12:43:29Z",
       "updated_at": "2026-11-07T21:34:23Z",
       "created_at": "2025-10-06T16:32:10Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1288624692,
-      "name": "eslint-config",
-      "full_name": "and3rn3t/eslint-config",
-      "description": "Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).",
-      "html_url": "https://github.com/and3rn3t/eslint-config",
-      "homepage": null,
-      "language": "JavaScript",
-      "topics": [
-        "eslint",
-        "react",
-        "shared-config",
-        "typescript"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 4,
-      "pushed_at": "2026-12-10T23:31:33Z",
-      "updated_at": "2026-11-07T21:40:19Z",
-      "created_at": "2026-07-03T19:42:39Z",
       "fork": false,
       "archived": false
     },
@@ -442,58 +494,6 @@
       "pushed_at": "2026-12-09T13:42:44Z",
       "updated_at": "2026-11-07T21:40:52Z",
       "created_at": "2025-11-10T22:25:39Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1104071420,
-      "name": "net-traffic",
-      "full_name": "and3rn3t/net-traffic",
-      "description": "Unifying network information on a RPi 5",
-      "html_url": "https://github.com/and3rn3t/net-traffic",
-      "homepage": "",
-      "language": "HTML",
-      "topics": [
-        "cloudflare-workers",
-        "featured",
-        "networking",
-        "raspberry-pi",
-        "react",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 7,
-      "pushed_at": "2026-12-09T11:23:11Z",
-      "updated_at": "2026-11-07T21:40:41Z",
-      "created_at": "2025-11-25T17:59:56Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1156702820,
-      "name": "jonah",
-      "full_name": "and3rn3t/jonah",
-      "description": "Personal portfolio for Jonah (GitHub Spark template).",
-      "html_url": "https://github.com/and3rn3t/jonah",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "cloudflare-workers",
-        "portfolio",
-        "react",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-07T07:45:43Z",
-      "updated_at": "2026-11-09T06:17:04Z",
-      "created_at": "2026-02-13T00:28:34Z",
       "fork": false,
       "archived": false
     },
@@ -1282,6 +1282,523 @@
     }
   ],
   "events": [
+    {
+      "id": "30295696436",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/homehub"
+      },
+      "payload": {
+        "ref": "dependabot/npm_and_yarn/npm_and_yarn-9f0afab319",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:35:25Z"
+    },
+    {
+      "id": "30295624848",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/apple-shortcuts-doctor"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "88669289b41a653fa4b4c9d93cfe76d72f5545a5",
+            "message": "chore(deps): update dependency wrangler to v4.173.1 (#122)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:34:39Z"
+    },
+    {
+      "id": "30295410624",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "a10632b4110b563960d5c0a9f8be8528191be9c4",
+            "message": "chore(deps): update dependency @playwright/test to v1.66.0 (#315)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:32:30Z"
+    },
+    {
+      "id": "30295349715",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/catastrophe"
+      },
+      "payload": {
+        "ref": "dependabot/github_actions/streetsidesoftware/cspell-action-10",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:31:55Z"
+    },
+    {
+      "id": "30295216549",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/.github"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "b958b183877b255ed856ff1a4c395aa390294500",
+            "message": "chore(deps): pin and3rn3t/.github action to 8a80886 (#26)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:30:46Z"
+    },
+    {
+      "id": "30294931897",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "ref": "renovate/vite-and-vitest",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:35:42Z"
+    },
+    {
+      "id": "30294788815",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/homehub"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "b15604bca2d9ac65e1e26a49832da260eb07c87c",
+            "message": "Merge branch 'main' into renovate/vite-and-vitest"
+          }
+        ],
+        "ref": "refs/heads/renovate/vite-and-vitest"
+      },
+      "created_at": "2026-12-15T03:34:27Z"
+    },
+    {
+      "id": "30294753067",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/weather-app"
+      },
+      "payload": {
+        "ref": "dependabot/gradle/android-app/gradle-wrapper-9.9.4",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:34:09Z"
+    },
+    {
+      "id": "30294550320",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "renovate/playwright",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:32:32Z"
+    },
+    {
+      "id": "30294454881",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/apple-shortcuts-doctor"
+      },
+      "payload": {
+        "ref": "dependabot/npm_and_yarn/npm_and_yarn-678b280d76",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:31:43Z"
+    },
+    {
+      "id": "30294407330",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "a32b961ad0c054b5419e50d335bcf8a922c130bd",
+            "message": "fix(deps): update ruff to v0.17.7 (#178)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:31:20Z"
+    },
+    {
+      "id": "30294368985",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/.github"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "146d39f17b0b431f8bdc3726b5226545cd0ce43e",
+            "message": "chore(deps): update reviewdog/action-actionlint action to v1.85.1 (#29)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:31:02Z"
+    },
+    {
+      "id": "30293229649",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "f9179f606b31eb281ccd71e1cd21f0737908a0e7",
+            "message": "chore: update GitHub data, featured projects, and OG images - 2026-12-15"
+          }
+        ],
+        "ref": "refs/heads/automation/update-github-data"
+      },
+      "created_at": "2026-12-15T03:11:19Z"
+    },
+    {
+      "id": "30292988191",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "0292682473e06ac2e385b0cac1a227e0b32f92d5",
+            "message": "chore(db): regenerate DB types for migrations 0045-0049\n\nThe generated types had fallen behind migrations 0045-0049. db-checks\nonly runs when migrations change, so this surfaced on this PR. Output\ntaken verbatim from the generator's CI run.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/perf/d1-row-reads"
+      },
+      "created_at": "2026-12-15T03:19:03Z"
+    },
+    {
+      "id": "30249231736",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "ad8d52a2f7c05ded4d40a359eeeb5979d0bfa27c",
+            "message": "chore(deps): update cloudflare (#71)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:32:14Z"
+    },
+    {
+      "id": "30249133201",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/.github"
+      },
+      "payload": {
+        "ref": "renovate/reviewdog-action-actionlint-1.x",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:31:04Z"
+    },
+    {
+      "id": "30248338699",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "4da3db88af2bf9742db8dfb402db193ad7fae444",
+            "message": "Merge pull request #579 from and3rn3t/feat/client-ready-polish\n\nfeat(business): add About me and Facebook link; use business email on /work/"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:22:34Z"
+    },
+    {
+      "id": "30234100076",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "fix/llms-no-employer",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T02:40:45Z"
+    },
+    {
+      "id": "30232069392",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/business-home",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T02:21:21Z"
+    },
+    {
+      "id": "30229024543",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/agent-services",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T01:56:25Z"
+    },
+    {
+      "id": "30224613161",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "95a6b5b0c4a8cdbc42a5fa13daeae62747afde46",
+            "message": "Merge pull request #560 from and3rn3t/renovate/vite-and-vitest\n\nchore(deps): update dependency vite to v8.4.2"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-14T01:15:30Z"
+    },
+    {
+      "id": "30221790624",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "ref": "chore/swim-tracker-github-metadata",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T23:00:50Z"
+    },
+    {
+      "id": "30210475665",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T03:11:58Z"
+    },
+    {
+      "id": "30207172052",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/services-pages",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-13T21:45:26Z"
+    },
+    {
+      "id": "30202462636",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/square-worker",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T01:45:43Z"
+    },
+    {
+      "id": "30201889675",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "ef69f637cc3d0c1a7eef264bd0ad1c75b17ede74",
+            "message": "Merge pull request #572 from and3rn3t/fix/llms-no-employer\n\nfix(llms): keep the employer out of llms.txt"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-14T02:43:16Z"
+    },
+    {
+      "id": "30199938109",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "02a096129de2a3a132bcb0e8aa4c9a5212d85f28",
+            "message": "test: read the redirect script by position, not with a tag regex\n\nCodeQL js/bad-tag-filter (alert #42) flagged the helper that stripped\n<script> tags with a regex.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/feat/business-home"
+      },
+      "created_at": "2026-12-14T02:24:22Z"
+    },
+    {
+      "id": "23489065237",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-14",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-15T03:52:44Z"
+    },
+    {
+      "id": "23488809905",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/.github"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(renovate): automerge green patch bumps in review-manually groups",
+          "head": {
+            "ref": "chore/renovate-automerge-group-patches"
+          }
+        }
+      },
+      "created_at": "2026-12-15T03:49:39Z"
+    },
+    {
+      "id": "23487072005",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "perf(d1): cut rows read by stats and data-quality counts",
+          "head": {
+            "ref": "perf/d1-row-reads"
+          }
+        }
+      },
+      "created_at": "2026-12-15T03:27:27Z"
+    },
+    {
+      "id": "23486982710",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "perf(d1): cut rows read by stats and data-quality counts",
+          "head": {
+            "ref": "perf/d1-row-reads"
+          }
+        }
+      },
+      "created_at": "2026-12-15T03:17:28Z"
+    },
+    {
+      "id": "23486555746",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(business): add About me and Facebook link; use business email on /work/",
+          "head": {
+            "ref": "feat/client-ready-polish"
+          }
+        }
+      },
+      "created_at": "2026-12-15T03:22:33Z"
+    },
+    {
+      "id": "23486501952",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(business): add About me and Facebook link; use business email on /work/",
+          "head": {
+            "ref": "feat/client-ready-polish"
+          }
+        }
+      },
+      "created_at": "2026-12-15T03:19:44Z"
+    },
+    {
+      "id": "23486320266",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(business): add About me and Facebook link; use business email on /work/",
+          "head": {
+            "ref": "feat/client-ready-polish"
+          }
+        }
+      },
+      "created_at": "2026-12-15T03:19:44Z"
+    },
+    {
+      "id": "23486120341",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "perf(d1): cut rows read by stats and data-quality counts",
+          "head": {
+            "ref": "perf/d1-row-reads"
+          }
+        }
+      },
+      "created_at": "2026-12-15T03:17:28Z"
+    },
     {
       "id": "30188002572",
       "type": "PushEvent",
@@ -2083,525 +2600,6 @@
         "ref_type": "branch"
       },
       "created_at": "2026-12-12T03:09:47Z"
-    },
-    {
-      "id": "23182155045",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-12",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-12T03:11:53Z"
-    },
-    {
-      "id": "23182034805",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-12",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-12T03:09:48Z"
-    },
-    {
-      "id": "29844649942",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "b480b07d0cb1cfe9de5a6f0400a5f72bc997f44b",
-            "message": "Merge pull request #2 from and3rn3t/chore/declare-swim-tracker\n\nchore(workspace): declare swim-tracker and add it to the project index"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-11T04:49:29Z"
-    },
-    {
-      "id": "23058625224",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(workspace): swim-tracker gets no branch protection",
-          "head": {
-            "ref": "chore/swim-tracker-no-protection"
-          }
-        }
-      },
-      "created_at": "2026-12-11T04:51:42Z"
-    },
-    {
-      "id": "23058450029",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(workspace): declare swim-tracker and add it to the project index",
-          "head": {
-            "ref": "chore/declare-swim-tracker"
-          }
-        }
-      },
-      "created_at": "2026-12-11T04:49:28Z"
-    },
-    {
-      "id": "23058445334",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(workspace): declare swim-tracker and add it to the project index",
-          "head": {
-            "ref": "chore/declare-swim-tracker"
-          }
-        }
-      },
-      "created_at": "2026-12-11T04:48:54Z"
-    },
-    {
-      "id": "23058407271",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(workspace): declare swim-tracker and add it to the project index",
-          "head": {
-            "ref": "chore/declare-swim-tracker"
-          }
-        }
-      },
-      "created_at": "2026-12-11T04:48:54Z"
-    },
-    {
-      "id": "23050855431",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-11",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-11T03:13:37Z"
-    },
-    {
-      "id": "23050696061",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-11",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-11T03:11:31Z"
-    },
-    {
-      "id": "22910740893",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-10",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-10T03:11:53Z"
-    },
-    {
-      "id": "22910595065",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-10",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-10T03:09:50Z"
-    },
-    {
-      "id": "22770660796",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-09",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-09T03:13:07Z"
-    },
-    {
-      "id": "22770482184",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-09",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-09T03:10:48Z"
-    },
-    {
-      "id": "22630774704",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-08",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-08T03:11:44Z"
-    },
-    {
-      "id": "22630721496",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-08",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-08T03:09:37Z"
-    },
-    {
-      "id": "22630696601",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "test(unit): keyboard-help, lab-page and currently (#404, part 2 of 3)",
-          "head": {
-            "ref": "test/modules-part2-404"
-          }
-        }
-      },
-      "created_at": "2026-12-08T03:10:45Z"
-    },
-    {
-      "id": "22630600968",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-08",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-08T03:09:37Z"
-    },
-    {
-      "id": "22630574589",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "test(unit): keyboard-help, lab-page and currently (#404, part 2 of 3)",
-          "head": {
-            "ref": "test/modules-part2-404"
-          }
-        }
-      },
-      "created_at": "2026-12-08T03:08:15Z"
-    },
-    {
-      "id": "22630491712",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "test(unit): keyboard-help, lab-page and currently (#404, part 2 of 3)",
-          "head": {
-            "ref": "test/modules-part2-404"
-          }
-        }
-      },
-      "created_at": "2026-12-08T03:08:15Z"
-    },
-    {
-      "id": "22629964737",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T03:01:39Z"
-    },
-    {
-      "id": "22629964298",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T03:01:38Z"
-    },
-    {
-      "id": "22629090881",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T02:50:49Z"
-    },
-    {
-      "id": "22629090240",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(stats): publish visits referred by AI answer engines (#543)",
-          "head": {
-            "ref": "feat/ai-referrals-543"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:50:46Z"
-    },
-    {
-      "id": "22628971836",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(stats): publish visits referred by AI answer engines (#543)",
-          "head": {
-            "ref": "feat/ai-referrals-543"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:48:18Z"
-    },
-    {
-      "id": "22628966545",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(ci): an on-demand check that the AI Gateway route works",
-          "head": {
-            "ref": "feat/ai-gateway-check"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:49:04Z"
-    },
-    {
-      "id": "22628962960",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(ci): an on-demand check that the AI Gateway route works",
-          "head": {
-            "ref": "feat/ai-gateway-check"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:42:51Z"
-    },
-    {
-      "id": "22628905325",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(stats): publish visits referred by AI answer engines (#543)",
-          "head": {
-            "ref": "feat/ai-referrals-543"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:48:18Z"
-    },
-    {
-      "id": "22628577593",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T02:44:08Z"
-    },
-    {
-      "id": "22628575890",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T02:44:06Z"
-    },
-    {
-      "id": "22628575317",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-08T02:44:07Z"
-    },
-    {
-      "id": "22628474728",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(ci): an on-demand check that the AI Gateway route works",
-          "head": {
-            "ref": "feat/ai-gateway-check"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:42:51Z"
-    },
-    {
-      "id": "22628474530",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(ci): an on-demand check that the AI Gateway route works",
-          "head": {
-            "ref": "feat/ai-gateway-check"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:42:51Z"
-    },
-    {
-      "id": "22628474311",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(ci): an on-demand check that the AI Gateway route works",
-          "head": {
-            "ref": "feat/ai-gateway-check"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:42:51Z"
-    },
-    {
-      "id": "22628474072",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(ci): an on-demand check that the AI Gateway route works",
-          "head": {
-            "ref": "feat/ai-gateway-check"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:42:51Z"
-    },
-    {
-      "id": "22628473161",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(ci): an on-demand check that the AI Gateway route works",
-          "head": {
-            "ref": "feat/ai-gateway-check"
-          }
-        }
-      },
-      "created_at": "2026-12-08T02:42:51Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2615,7 +2613,7 @@
     "homehub"
   ],
   "contributions": {
-    "total": 5787,
+    "total": 5982,
     "weeks": [
       {
         "days": [
@@ -4654,11 +4652,16 @@
           },
           {
             "date": "2026-12-14",
-            "count": 80,
-            "level": 2
+            "count": 149,
+            "level": 3
           },
           {
             "date": "2026-12-15",
+            "count": 126,
+            "level": 3
+          },
+          {
+            "date": "2026-12-16",
             "count": 0,
             "level": 0
           }
@@ -4667,14 +4670,14 @@
     ]
   },
   "languageBytes": {
-    "TypeScript": 10091777,
-    "HTML": 10066345,
+    "TypeScript": 10095047,
+    "HTML": 10068740,
     "Swift": 4473277,
-    "JavaScript": 4171085,
+    "JavaScript": 4172260,
     "Python": 3435069,
     "Shell": 1024319,
     "R": 618546,
-    "CSS": 455705,
+    "CSS": 455720,
     "Kotlin": 301050,
     "C++": 202428,
     "PowerShell": 78381,
@@ -4689,6 +4692,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-15T03:09:23Z",
+  "lastUpdated": "2026-12-16T03:07:02Z",
   "totalRepos": 54
 }
