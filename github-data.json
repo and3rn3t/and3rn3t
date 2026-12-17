@@ -9,6 +9,91 @@
   },
   "repositories": [
     {
+      "id": 1156702820,
+      "name": "jonah",
+      "full_name": "and3rn3t/jonah",
+      "description": "Personal portfolio for Jonah (GitHub Spark template).",
+      "html_url": "https://github.com/and3rn3t/jonah",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "cloudflare-workers",
+        "portfolio",
+        "react",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-17T01:03:24Z",
+      "updated_at": "2026-11-09T06:17:04Z",
+      "created_at": "2026-02-13T00:28:34Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1102030320,
+      "name": "minecraft",
+      "full_name": "and3rn3t/minecraft",
+      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
+      "html_url": "https://github.com/and3rn3t/minecraft",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "arm64",
+        "docker",
+        "docker-compose",
+        "featured",
+        "flask",
+        "home-server",
+        "minecraft",
+        "minecraft-server",
+        "python",
+        "raspberry-pi",
+        "rcon",
+        "react",
+        "self-hosted"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 3,
+      "pushed_at": "2026-12-17T00:15:07Z",
+      "updated_at": "2026-11-07T21:40:35Z",
+      "created_at": "2025-11-22T17:31:12Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 3,
+      "open_issues_count": 25,
+      "pushed_at": "2026-12-16T22:53:20Z",
+      "updated_at": "2026-12-07T02:28:22Z",
+      "created_at": "2021-07-29T15:36:40Z",
+      "fork": false,
+      "archived": false
+    },
+    {
       "id": 1104071420,
       "name": "net-traffic",
       "full_name": "and3rn3t/net-traffic",
@@ -28,10 +113,28 @@
       ],
       "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 5,
-      "pushed_at": "2026-12-16T02:54:40Z",
+      "open_issues_count": 4,
+      "pushed_at": "2026-12-16T22:28:41Z",
       "updated_at": "2026-11-07T21:40:41Z",
       "created_at": "2025-11-25T17:59:56Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1287619779,
+      "name": ".github",
+      "full_name": "and3rn3t/.github",
+      "description": null,
+      "html_url": "https://github.com/and3rn3t/.github",
+      "homepage": null,
+      "language": null,
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-16T20:52:31Z",
+      "updated_at": "2026-11-11T16:23:16Z",
+      "created_at": "2026-07-02T21:26:10Z",
       "fork": false,
       "archived": false
     },
@@ -63,8 +166,8 @@
       ],
       "stargazers_count": 2,
       "forks_count": 1,
-      "open_issues_count": 47,
-      "pushed_at": "2026-12-15T22:49:26Z",
+      "open_issues_count": 46,
+      "pushed_at": "2026-12-16T19:12:36Z",
       "updated_at": "2026-11-10T23:01:51Z",
       "created_at": "2025-08-29T22:05:27Z",
       "fork": false,
@@ -123,52 +226,6 @@
       "pushed_at": "2026-12-15T07:47:41Z",
       "updated_at": "2026-11-10T23:01:52Z",
       "created_at": "2026-04-16T22:47:09Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
-      "language": "JavaScript",
-      "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 3,
-      "open_issues_count": 24,
-      "pushed_at": "2026-12-15T05:08:05Z",
-      "updated_at": "2026-12-07T02:28:22Z",
-      "created_at": "2021-07-29T15:36:40Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1287619779,
-      "name": ".github",
-      "full_name": "and3rn3t/.github",
-      "description": null,
-      "html_url": "https://github.com/and3rn3t/.github",
-      "homepage": null,
-      "language": null,
-      "topics": [],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-12-15T03:52:49Z",
-      "updated_at": "2026-11-11T16:23:16Z",
-      "created_at": "2026-07-02T21:26:10Z",
       "fork": false,
       "archived": false
     },
@@ -238,38 +295,6 @@
       "archived": false
     },
     {
-      "id": 1102030320,
-      "name": "minecraft",
-      "full_name": "and3rn3t/minecraft",
-      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
-      "html_url": "https://github.com/and3rn3t/minecraft",
-      "homepage": null,
-      "language": "Python",
-      "topics": [
-        "arm64",
-        "docker",
-        "docker-compose",
-        "featured",
-        "flask",
-        "home-server",
-        "minecraft",
-        "minecraft-server",
-        "python",
-        "raspberry-pi",
-        "rcon",
-        "react",
-        "self-hosted"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 3,
-      "pushed_at": "2026-12-15T03:36:21Z",
-      "updated_at": "2026-11-07T21:40:35Z",
-      "created_at": "2025-11-22T17:31:12Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1288624692,
       "name": "eslint-config",
       "full_name": "and3rn3t/eslint-config",
@@ -289,31 +314,6 @@
       "pushed_at": "2026-12-15T03:34:05Z",
       "updated_at": "2026-11-07T21:40:19Z",
       "created_at": "2026-07-03T19:42:39Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1156702820,
-      "name": "jonah",
-      "full_name": "and3rn3t/jonah",
-      "description": "Personal portfolio for Jonah (GitHub Spark template).",
-      "html_url": "https://github.com/and3rn3t/jonah",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "cloudflare-workers",
-        "portfolio",
-        "react",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-12-15T03:32:51Z",
-      "updated_at": "2026-11-09T06:17:04Z",
-      "created_at": "2026-02-13T00:28:34Z",
       "fork": false,
       "archived": false
     },
@@ -1283,6 +1283,598 @@
   ],
   "events": [
     {
+      "id": "30351381918",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/.github"
+      },
+      "payload": {
+        "ref": "chore/renovate-automerge-group-patches",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:49:28Z"
+    },
+    {
+      "id": "30349799182",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/net-traffic"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "ffce8906575cc90c6dfeeea900f2c350906eff1f",
+            "message": "chore(deps): update dependency requests to v2.34.2 (#133)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:33:37Z"
+    },
+    {
+      "id": "30349741310",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/minecraft"
+      },
+      "payload": {
+        "ref": "renovate/vite-and-vitest",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:33:04Z"
+    },
+    {
+      "id": "30349731884",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/minecraft"
+      },
+      "payload": {
+        "ref": "dependabot/npm_and_yarn/web/cross-spawn-7.1.2",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:32:58Z"
+    },
+    {
+      "id": "30349721365",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/jonah"
+      },
+      "payload": {
+        "ref": "dependabot/npm_and_yarn/npm_and_yarn-de2f253b46",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:32:52Z"
+    },
+    {
+      "id": "30349652215",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "ref": "renovate/cloudflare",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:32:15Z"
+    },
+    {
+      "id": "30349567779",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/apple-shortcuts-doctor"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "055ce7ef78350c4353a3531563af8facb9d1a282",
+            "message": "chore(deps): update dependency @playwright/test to v1.66.0 (#121)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:31:32Z"
+    },
+    {
+      "id": "30348264786",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/client-ready-polish",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:18:32Z"
+    },
+    {
+      "id": "30347979115",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "ref": "renovate/react",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:35:42Z"
+    },
+    {
+      "id": "30347779476",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/net-traffic"
+      },
+      "payload": {
+        "ref": "renovate/tanstack-query-monorepo",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:33:33Z"
+    },
+    {
+      "id": "30347768244",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/net-traffic"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "63d1bb4df38379d05bc363d1561f3ff182735c55",
+            "message": "chore(deps): update dependency redis to v5.3.1 (#130)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:33:26Z"
+    },
+    {
+      "id": "30347752459",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/net-traffic"
+      },
+      "payload": {
+        "ref": "renovate/react-grid-layout-2.x-lockfile",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:33:16Z"
+    },
+    {
+      "id": "30347749274",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/net-traffic"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "a9b8494d0ae83fa43315e6486a16584c35944893",
+            "message": "chore(deps): update dependency react-grid-layout to v2.3.0 (#127)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:33:14Z"
+    },
+    {
+      "id": "30347607671",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/apple-shortcuts-doctor"
+      },
+      "payload": {
+        "ref": "renovate/playwright",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:31:34Z"
+    },
+    {
+      "id": "30347599676",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/apple-shortcuts-doctor"
+      },
+      "payload": {
+        "ref": "renovate/vite-and-vitest",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:31:28Z"
+    },
+    {
+      "id": "30347598103",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/apple-shortcuts-doctor"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "b5e119377c88cb523474e3312773ce4ebd05f1f2",
+            "message": "chore(deps): update vite & vitest (#93)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:31:26Z"
+    },
+    {
+      "id": "30347561540",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/.github"
+      },
+      "payload": {
+        "ref": "renovate/treosh-lighthouse-ci-action-13.x",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:30:59Z"
+    },
+    {
+      "id": "30339989395",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "1b456d5fa92c65c07f6d9ce4355a419db90eb99a",
+            "message": "chore(deps): update dependency vite to v7.3.8 (#78)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:35:41Z"
+    },
+    {
+      "id": "30339891953",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/apple-shortcuts-doctor"
+      },
+      "payload": {
+        "ref": "renovate/cloudflare",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:34:40Z"
+    },
+    {
+      "id": "30339621260",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/eslint-config"
+      },
+      "payload": {
+        "ref": "renovate/typescript-eslint",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:32:00Z"
+    },
+    {
+      "id": "30339620158",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/eslint-config"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "10a32af8b2c0c8f5f385517001daaa62c2639f6d",
+            "message": "chore(deps): update dependency typescript-eslint to v8.75.0 (#19)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:31:59Z"
+    },
+    {
+      "id": "30339593107",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/apple-shortcuts-doctor"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "b12646de918ce2296dd384ac0526c879f59ec54b",
+            "message": "chore(deps): bump cross-spawn (#126)\n\nBumps the npm_and_yarn group with 1 update in the / directory: [cross-spawn](https://github.com/moxystudio/node-cross-spawn).\n\n\nUpdates `cross-spawn` from 7.0.6 to 7.1.2\n- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)\n- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)\n\n---\nupdated-dependencies:\n- dependency-name: cross-spawn\n  dependency-version: 7.1.2\n  dependency-type: indirect\n  dependency-group: npm_and_yarn\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:31:41Z"
+    },
+    {
+      "id": "30339404102",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/.github"
+      },
+      "payload": {
+        "ref": "chore/renovate-automerge-group-patches",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:52:50Z"
+    },
+    {
+      "id": "30339398250",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:52:46Z"
+    },
+    {
+      "id": "30339228360",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "perf/d1-row-reads",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:27:29Z"
+    },
+    {
+      "id": "30338275273",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "perf/d1-row-reads",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:17:09Z"
+    },
+    {
+      "id": "30338046845",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/weather-app"
+      },
+      "payload": {
+        "ref": "dependabot/gradle/android-app/com.android.application-9.5.3",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:36:30Z"
+    },
+    {
+      "id": "30338042886",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "ref": "renovate/typescript-eslint",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:36:26Z"
+    },
+    {
+      "id": "30337910332",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/homehub"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "51636f8da91f28fe56ebd31cadb494cd5699144d",
+            "message": "Merge branch 'main' into renovate/cloudflare"
+          }
+        ],
+        "ref": "refs/heads/renovate/cloudflare"
+      },
+      "created_at": "2026-12-15T03:34:23Z"
+    },
+    {
+      "id": "30337874678",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/weather-app"
+      },
+      "payload": {
+        "ref": "dependabot/gradle/android-app/kotlin-e7e9d26c00",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:33:50Z"
+    },
+    {
+      "id": "30337873018",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/weather-app"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "289e73c386eb55a21d8b6e0ab2f6db9500f84328",
+            "message": "deps(deps): bump the kotlin group in /android-app with 2 updates (#155)\n\nBumps the kotlin group in /android-app with 2 updates: [org.jetbrains.kotlin.android](https://github.com/JetBrains/kotlin) and [org.jetbrains.kotlin.plugin.compose](https://github.com/JetBrains/kotlin).\n\n\nUpdates `org.jetbrains.kotlin.android` from 2.4.10 to 2.4.21\n- [Release notes](https://github.com/JetBrains/kotlin/releases)\n- [Changelog](https://github.com/JetBrains/kotlin/blob/master/ChangeLog.md)\n- [Commits](https://github.com/JetBrains/kotlin/compare/v2.4.10...v2.4.21)\n\nUpdates `org.jetbrains.kotlin.plugin.compose` from 2.4.10 to 2.4.21\n- [Release notes](https://github.com/JetBrains/kotlin/releases)\n- [Changelog](https://github.com/JetBrains/kotlin/blob/master/ChangeLog.md)\n- [Commits](https://github.com/JetBrains/kotlin/compare/v2.4.10...v2.4.21)\n\n---\nupdated-dependencies:\n- dependency-name: org.jetbrains.kotlin.android\n  dependency-version: 2.4.21\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: kotlin\n- dependency-name: org.jetbrains.kotlin.plugin.compose\n  dependency-version: 2.4.21\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: kotlin\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:33:49Z"
+    },
+    {
+      "id": "30337864841",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/net-traffic"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "a1712d003122566b57ca25f97004c5ff7d897cdc",
+            "message": "chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#136)\n\nBumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.\n- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)\n- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)\n\n---\nupdated-dependencies:\n- dependency-name: cross-spawn\n  dependency-version: 7.1.2\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:33:43Z"
+    },
+    {
+      "id": "30337860131",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/net-traffic"
+      },
+      "payload": {
+        "ref": "renovate/requests-2.x",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-15T03:33:39Z"
+    },
+    {
+      "id": "30337675376",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "76ec9c15af9c9bcaee8adcb5d71d5e9cda302168",
+            "message": "chore(deps): update dependency @playwright/test to v1.66.0 (#575)\n\nThis PR contains the following updates:\n\n| Package | Change |\n[Age](https://docs.renovatebot.com/merge-confidence/) |\n[Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [@playwright/test](https://playwright.dev)\n([source](https://redirect.github.com/microsoft/playwright)) | [`1.65.2`\n→\n`1.66.0`](https://renovatebot.com/diffs/npm/@playwright%2ftest/1.65.2/1.66.0)\n|\n![age](https://developer.mend.io/api/mc/badges/age/npm/@playwright%2ftest/1.66.0?slim=true)\n|\n![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@playwright%2ftest/1.65.2/1.66.0?slim=true)\n|\n\n---\n\n### Release Notes\n\n<details>\n<summary>microsoft/playwright (@&#8203;playwright/test)</summary>\n\n###\n[`v1.66.0`](https://redirect.github.com/microsoft/playwright/releases/tag/v1.66.0)\n\n[Compare\nSource](https://redirect.github.com/microsoft/playwright/compare/v1.65.2...v1.66.0)\n\n#### 🔁 More control over retries\n\n\n[testConfig.retries](https://playwright.dev/docs/api/class-testconfig#test-config-retries),\n[testProject.retries](https://playwright.dev/docs/api/class-testproject#test-project-retries)\nand the `retries` option of\n[test.describe.configure()](https://playwright.dev/docs/api/class-test#test-describe-configure)\nnow accept a list of rules that set the number of retries based on the\nerror message. The largest matching `count` applies, and the latest\nfailed attempt decides which rules match:\n\n```js\n// playwright.config.ts\nimport { defineConfig } from '@playwright/test';\n\nexport default defineConfig({\n  retries: [\n    { count: 1 },\n    { count: 3, condition: /Target crashed|worker process exited unexpectedly/ },\n  ],\n});\n```\n\nNew `'deferred'` value for\n[testConfig.retryStrategy](https://playwright.dev/docs/api/class-testconfig#test-config-retry-strategy)\nqueues retries after tests that have not yet run. Unlike `'isolated'`,\ndeferred retries can run in parallel, up to the configured worker limit:\n\n```js\n// playwright.config.ts\nimport { defineConfig } from '@playwright/test';\n\nexport default defineConfig({\n  retries: 2,\n  retryStrategy: 'deferred',\n});\n```\n\nLearn more about [conditional\nretries](https://playwright.dev/docs/test-retries#conditional-retries)\nand [retry\nstrategies](https://playwright.dev/docs/test-retries#retry-strategy).\n\n#### 🌐 Project-specific web servers\n\nNew\n[testProject.webServer](https://playwright.dev/docs/api/class-testproject#test-project-web-server)\nstarts a server only when its project, or a project that depends on it,\nis selected. Servers configured at the top level still start for the\nwhole run:\n\n```js\n// playwright.config.ts\nimport { defineConfig } from '@playwright/test';\n\nexport default defineConfig({\n  projects: [\n    {\n      name: 'local',\n      webServer: {\n        command: 'npm run start',\n        url: 'http://localhost:3000',\n        reuseExistingServer: !process.env.CI,\n      },\n      use: { baseURL: 'http://localhost:3000' },\n    },\n    {\n      name: 'production',\n      use: { baseURL: 'https://production.example' },\n    },\n  ],\n});\n```\n\nRunning `npx playwright test --project=production` does not start the\nlocal server. Project servers start after `globalSetup` and stop before\n`globalTeardown`; they are not available in those hooks.\n\n#### 👀 Locate only visible elements\n\nNew\n[testOptions.locateOnlyVisible](https://playwright.dev/docs/api/class-testoptions#test-options-locate-only-visible)\nmakes locators find only\n[visible](https://playwright.dev/docs/actionability#visible) elements.\nIt also makes\n[locator.first()](https://playwright.dev/docs/api/class-locator#locator-first),\n[locator.last()](https://playwright.dev/docs/api/class-locator#locator-last)\nand\n[locator.nth()](https://playwright.dev/docs/api/class-locator#locator-nth)\nselect among visible elements. Explicit visibility filters take\nprecedence.\n\n```js\ntest.use({ locateOnlyVisible: true });\n\ntest('visible items', async ({ page }) => {\n  await page.setContent('<div hidden>One</div><div>Two</div><div>Three</div>');\n  await expect(page.locator('div')).toHaveCount(2);\n  await expect(page.locator('div').first()).toHaveText('Two');\n});\n```\n\nThe option is also available as\n[`locateOnlyVisible`](https://playwright.dev/docs/api/class-browser#browser-new-context-option-locate-only-visible)\nand\n[`locateOnlyVisible`](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-persistent-context-option-locate-only-visible).\nIt defaults to `false`.\n\n#### 🔌 Connect to a browser profile\n\n\n[browserType.connectOverCDP()](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp)\nnow accepts `extension://` URLs to connect through the [Playwright\nExtension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm).\nThe browser opens the extension's connect page, where you select the\ntabs to share:\n\n```js\nconst browser = await chromium.connectOverCDP('extension://chrome', {\n  timeout: 120_000,\n});\nconst context = browser.contexts()[0];\nconsole.log(context.pages().map(page => page.url()));\n```\n\nUse `extension://chrome/Profile 1` to choose another profile. New\n`remote-debugging://` URLs connect to a browser with remote debugging\nenabled, for example `remote-debugging://msedge`. Both forms accept a\nURL-encoded `userDataDir` query parameter for a non-default user data\ndirectory.\n\n#### 🎬 MP4 recordings in Chromium\n\n\n[screencast.start()](https://playwright.dev/docs/api/class-screencast#screencast-start)\nnow records AV1 video in an MP4 file when the path ends in `.mp4`.\nChromium uses its built-in encoder, without an external FFmpeg process:\n\n```js\nawait page.screencast.start({ path: 'video.mp4' });\nawait page.goto('https://example.com');\nawait page.screencast.stop();\n```\n\nMP4 recording is Chromium-only. Use `.webm` for VP9 recording in any\nbrowser. The\n[`quality`](https://playwright.dev/docs/api/class-screencast#screencast-start-option-quality)\noption does not apply to MP4 recordings.\n\n#### New APIs\n\n##### Browser connections\n\n- New\n[`launchOptions`](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-option-launch-options)\npasses browser launch options to a server that launches a browser for\neach connection. The server ignores options that it does not allow.\n- New\n[`allowedHosts`](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-server-option-allowed-hosts)\nsets the `Host` header values that the browser server accepts, for\nexample when connecting through a reverse proxy.\n\n##### Pages and locators\n\n- New\n[`background`](https://playwright.dev/docs/api/class-browsercontext#browser-context-new-page-option-background)\nopens a page without selecting it or bringing it to the front.\n-\n[page.getByLabel()](https://playwright.dev/docs/api/class-page#page-get-by-label),\n[frame.getByLabel()](https://playwright.dev/docs/api/class-frame#frame-get-by-label)\nand\n[locator.getByLabel()](https://playwright.dev/docs/api/class-locator#locator-get-by-label)\nnow support associated labels on form-associated custom elements.\n\n##### Reports and test information\n\n- The HTML report and Trace Viewer now have a **Blink** mode that\nalternates between expected and actual images to help inspect screenshot\nmismatches.\n- The [JUnit\nreporter](https://playwright.dev/docs/test-reporters#junit-reporter) now\nsupports `addFileAttribute` and `fileRoot` options to include test file\npaths in the report.\n- New\n[fullProject.workers](https://playwright.dev/docs/api/class-fullproject#full-project-workers)\nexposes the project's worker limit as a number, with percentages\nresolved.\n- New\n[fullProject.webServer](https://playwright.dev/docs/api/class-fullproject#full-project-web-server)\nexposes the project's web server settings as an array.\n- New\n[testInfo.locks](https://playwright.dev/docs/api/class-testinfo#test-info-locks)\nlists locks declared for a test, including inherited locks. It does not\nindicate whether a lock is currently held.\n\n#### Breaking Changes ⚠️\n\n-\n[locator.waitForFunction()](https://playwright.dev/docs/api/class-locator#locator-wait-for-function)\nnow waits for a promise returned by the predicate before checking its\nvalue. An async predicate that resolves to `false` keeps waiting instead\nof succeeding immediately, and a rejected promise now fails the call.\n- [Aria snapshots](https://playwright.dev/docs/aria-snapshots) now\ninclude `[required]` for controls with native `required` or\n`aria-required=\"true\"`. This can require updates to snapshot\nexpectations. Accessible names of `<option>` and `<optgroup>` elements\nnow use their `label` attribute when present.\n- AI-mode aria snapshots now shorten link URLs relative to the\ndocument's base URI where possible, and include `/baseURI` on iframe\nnodes. Resolve printed links against the corresponding document's\n`document.baseURI`, rather than treating every link as an absolute URL.\n- Cookies added with a `url` now use the RFC 6265 default path, without\nits final slash. For example, `https://example.com/api/login` produces a\ncookie with path `/api` instead of `/api/`. Set `path` and `domain`\nexplicitly if you need a specific scope.\n\n#### Announcements\n\n- [Google\nChrome](https://playwright.dev/docs/browsers#google-chrome--microsoft-edge)\ncan now be installed on Linux arm64 with `npx playwright install\nchrome`.\n\n#### Browser Versions\n\n- Chromium 160.0.8195.19\n- Mozilla Firefox 162.0\n- WebKit 27.2\n\nThis version was also tested against the following stable channels:\n\n- Google Chrome 159\n- Microsoft Edge 159\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (in timezone America/New_York)\n\n- Branch creation\n  - \"before 6am on Monday\"\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you\nare satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the\nrebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update\nagain.\n\n---\n\n- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check\nthis box\n\n---\n\nThis PR was generated by [Mend Renovate](https://mend.io/renovate/).\nView the [repository job\nlog](https://developer.mend.io/github/and3rn3t/and3rn3t).\n\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMC4xIiwibGFiZWxzIjpbXSwidGFyZ2V0QnJhbmNoIjoibWFpbiIsInVwZGF0ZWRJblZlciI6IjQ1LjMwLjEifQ==-->\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:31:08Z"
+    },
+    {
+      "id": "30337661595",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/.github"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "4f90723d9017369483391be17ce929cb7b160839",
+            "message": "chore(deps): update treosh/lighthouse-ci-action action to v13 (#28)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-15T03:30:57Z"
+    },
+    {
+      "id": "30334522869",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "ref": "chore/swim-tracker-github-metadata",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T23:01:27Z"
+    },
+    {
+      "id": "30321632763",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "0c6005d548580ae3d31b27b3897b80d357979d32",
+            "message": "Merge pull request #4 from and3rn3t:chore/swim-tracker-github-metadata\n\nchore(workspace): match swim-tracker's GitHub description, homepage and topics"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-14T23:01:26Z"
+    },
+    {
+      "id": "30314183888",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "ref": "chore/workspace-history-dec",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-14T23:03:28Z"
+    },
+    {
+      "id": "30314180939",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "32722d73c488d3fd78120099fed4b804ac9ee06e",
+            "message": "Merge pull request #5 from and3rn3t/chore/workspace-history-dec\n\nchore(workspace): add history snapshots from 2026-11-08 to 2026-12-14"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-14T23:03:26Z"
+    },
+    {
+      "id": "30314127679",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "e51a7f7b735417497f21363ebe8c6215211f910f",
+            "message": "Merge pull request #3 from and3rn3t/chore/swim-tracker-no-protection\n\nchore(workspace): swim-tracker gets no branch protection"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-14T23:02:59Z"
+    },
+    {
+      "id": "23633157800",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-16",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-16T03:10:46Z"
+    },
+    {
+      "id": "23632994424",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-16",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-16T03:08:38Z"
+    },
+    {
       "id": "30295696436",
       "type": "DeleteEvent",
       "repo": {
@@ -1997,609 +2589,6 @@
         "ref_type": "branch"
       },
       "created_at": "2026-12-14T02:00:05Z"
-    },
-    {
-      "id": "30158615957",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/business-pages",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T01:08:52Z"
-    },
-    {
-      "id": "30157325767",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "renovate/vite-and-vitest",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T01:15:32Z"
-    },
-    {
-      "id": "30143192996",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/services-pages",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-13T21:49:36Z"
-    },
-    {
-      "id": "30110459120",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-12T03:11:55Z"
-    },
-    {
-      "id": "30110458149",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "4d9d5c98051a40264c376dfc345f6854e3999874",
-            "message": "Merge pull request #563 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-12"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-12T03:11:54Z"
-    },
-    {
-      "id": "30099917171",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/business-home",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T02:27:28Z"
-    },
-    {
-      "id": "30099915648",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "c0d133a8563152696b7abf2799333f206ea0454b",
-            "message": "Merge pull request #571 from and3rn3t/feat/business-home\n\nfeat: business home at /, portfolio moves to /work/ (#565 step 5)"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-14T02:27:27Z"
-    },
-    {
-      "id": "30095284417",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "a4532731e7c3527c14c56a749117b8e4f86a943e",
-            "message": "fix(sync-services): write only the fields the pages use\n\nThe sync wrote the Worker's location object as it came, so any extra field\nin the answer would have reached data/services.json. The file is now rebuilt\nfield by field from the checked answer (pickServices).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/feat/square-worker"
-      },
-      "created_at": "2026-12-14T01:42:01Z"
-    },
-    {
-      "id": "30094687774",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "85ff553e6e8d72ce9de4c1b5ba5b349b602bac6d",
-            "message": "fix(square-auth): read .dev.vars again just before writing it\n\nThe helper read the file at the start and wrote it back after the browser\nstep, which can take minutes, so an edit made meanwhile would be lost\n(CodeQL js/file-system-race). It now reads the file without an existsSync\ncheck first, and reads it again right before the write.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/feat/square-worker"
-      },
-      "created_at": "2026-12-14T01:37:23Z"
-    },
-    {
-      "id": "23341540221",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-14",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-14T03:11:59Z"
-    },
-    {
-      "id": "23339962989",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-14T02:48:25Z"
-    },
-    {
-      "id": "23339962741",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-14T02:48:26Z"
-    },
-    {
-      "id": "23339616308",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(llms): keep the employer out of llms.txt",
-          "head": {
-            "ref": "fix/llms-no-employer"
-          }
-        }
-      },
-      "created_at": "2026-12-14T02:43:15Z"
-    },
-    {
-      "id": "23339502837",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(llms): keep the employer out of llms.txt",
-          "head": {
-            "ref": "fix/llms-no-employer"
-          }
-        }
-      },
-      "created_at": "2026-12-14T02:40:52Z"
-    },
-    {
-      "id": "23339461247",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(llms): keep the employer out of llms.txt",
-          "head": {
-            "ref": "fix/llms-no-employer"
-          }
-        }
-      },
-      "created_at": "2026-12-14T02:40:52Z"
-    },
-    {
-      "id": "23338569446",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: business home at /, portfolio moves to /work/ (#565 step 5)",
-          "head": {
-            "ref": "feat/business-home"
-          }
-        }
-      },
-      "created_at": "2026-12-14T02:27:26Z"
-    },
-    {
-      "id": "23338188692",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: business home at /, portfolio moves to /work/ (#565 step 5)",
-          "head": {
-            "ref": "feat/business-home"
-          }
-        }
-      },
-      "created_at": "2026-12-14T02:21:47Z"
-    },
-    {
-      "id": "23336720007",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(agents): Andernet services in MCP, WebMCP and llms.txt",
-          "head": {
-            "ref": "feat/agent-services"
-          }
-        }
-      },
-      "created_at": "2026-12-14T02:00:03Z"
-    },
-    {
-      "id": "23336548269",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(agents): Andernet services in MCP, WebMCP and llms.txt",
-          "head": {
-            "ref": "feat/agent-services"
-          }
-        }
-      },
-      "created_at": "2026-12-14T01:56:26Z"
-    },
-    {
-      "id": "23336488663",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(agents): Andernet services in MCP, WebMCP and llms.txt",
-          "head": {
-            "ref": "feat/agent-services"
-          }
-        }
-      },
-      "created_at": "2026-12-14T01:56:26Z"
-    },
-    {
-      "id": "23335789678",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(square): services and openings from Square, through the Worker",
-          "head": {
-            "ref": "feat/square-worker"
-          }
-        }
-      },
-      "created_at": "2026-12-14T01:45:40Z"
-    },
-    {
-      "id": "23335455695",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(square): services and openings from Square, through the Worker",
-          "head": {
-            "ref": "feat/square-worker"
-          }
-        }
-      },
-      "created_at": "2026-12-14T01:34:40Z"
-    },
-    {
-      "id": "23335071835",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(square): services and openings from Square, through the Worker",
-          "head": {
-            "ref": "feat/square-worker"
-          }
-        }
-      },
-      "created_at": "2026-12-14T01:34:40Z"
-    },
-    {
-      "id": "23333375865",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(business): quote form, AI app guide and client agreement",
-          "head": {
-            "ref": "feat/business-pages"
-          }
-        }
-      },
-      "created_at": "2026-12-14T01:08:49Z"
-    },
-    {
-      "id": "23333363428",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(business): quote form, AI app guide and client agreement",
-          "head": {
-            "ref": "feat/business-pages"
-          }
-        }
-      },
-      "created_at": "2026-12-14T01:01:20Z"
-    },
-    {
-      "id": "23332891638",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(business): quote form, AI app guide and client agreement",
-          "head": {
-            "ref": "feat/business-pages"
-          }
-        }
-      },
-      "created_at": "2026-12-14T01:01:20Z"
-    },
-    {
-      "id": "30072793038",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "9b9be32165d518f21d3bf6a442f6ac2da462952a",
-            "message": "Merge pull request #566 from and3rn3t/feat/services-pages\n\nfeat(services): business pages at /services/ from Square's catalog"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-13T21:49:34Z"
-    },
-    {
-      "id": "30071356712",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "06f44e8c87f53700e2b4b38f495dc6371fe9da63",
-            "message": "Merge pull request #564 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-13"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-13T03:12:44Z"
-    },
-    {
-      "id": "30071183073",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-13T03:10:39Z"
-    },
-    {
-      "id": "23321081584",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(services): business pages at /services/ from Square's catalog",
-          "head": {
-            "ref": "feat/services-pages"
-          }
-        }
-      },
-      "created_at": "2026-12-13T21:49:33Z"
-    },
-    {
-      "id": "23320929536",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(services): business pages at /services/ from Square's catalog",
-          "head": {
-            "ref": "feat/services-pages"
-          }
-        }
-      },
-      "created_at": "2026-12-13T21:45:27Z"
-    },
-    {
-      "id": "23320833087",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(services): business pages at /services/ from Square's catalog",
-          "head": {
-            "ref": "feat/services-pages"
-          }
-        }
-      },
-      "created_at": "2026-12-13T21:45:27Z"
-    },
-    {
-      "id": "23320832797",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat(services): business pages at /services/ from Square's catalog",
-          "head": {
-            "ref": "feat/services-pages"
-          }
-        }
-      },
-      "created_at": "2026-12-13T21:45:27Z"
-    },
-    {
-      "id": "23320813885",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-13T21:45:09Z"
-    },
-    {
-      "id": "23320813712",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-13T21:45:09Z"
-    },
-    {
-      "id": "23320813569",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-13T21:45:09Z"
-    },
-    {
-      "id": "30046903481",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-13T03:12:45Z"
-    },
-    {
-      "id": "29994265974",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "ref": "chore/swim-tracker-no-protection",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-11T04:51:42Z"
-    },
-    {
-      "id": "29988195937",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "ref": "chore/template-sources-consolidated",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-11T04:50:27Z"
-    },
-    {
-      "id": "23260214535",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-13",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-13T03:12:43Z"
-    },
-    {
-      "id": "23260117832",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-13",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-13T03:10:41Z"
-    },
-    {
-      "id": "29939400433",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-12T03:09:47Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2613,7 +2602,7 @@
     "homehub"
   ],
   "contributions": {
-    "total": 5982,
+    "total": 6084,
     "weeks": [
       {
         "days": [
@@ -4657,11 +4646,16 @@
           },
           {
             "date": "2026-12-15",
-            "count": 126,
-            "level": 3
+            "count": 175,
+            "level": 4
           },
           {
             "date": "2026-12-16",
+            "count": 53,
+            "level": 2
+          },
+          {
+            "date": "2026-12-17",
             "count": 0,
             "level": 0
           }
@@ -4671,7 +4665,7 @@
   },
   "languageBytes": {
     "TypeScript": 10095047,
-    "HTML": 10068740,
+    "HTML": 10069123,
     "Swift": 4473277,
     "JavaScript": 4172260,
     "Python": 3435069,
@@ -4692,6 +4686,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-16T03:07:02Z",
+  "lastUpdated": "2026-12-17T03:07:00Z",
   "totalRepos": 54
 }

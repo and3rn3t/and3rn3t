@@ -2,20 +2,6 @@
   "runs": [
     {
       "date": "2026-10-02",
-      "runId": 37066184120,
-      "sha": "7b035ba",
-      "workflow": "lighthouse.yml",
-      "formFactor": "desktop",
-      "performance": 95,
-      "accessibility": 100,
-      "bestPractices": 96,
-      "seo": 100,
-      "lcpMs": 1129,
-      "cls": 0.029,
-      "tbtMs": 35
-    },
-    {
-      "date": "2026-10-02",
       "runId": 37066664410,
       "sha": "306ea75",
       "workflow": "lighthouse.yml",
@@ -2797,6 +2783,34 @@
       "bestPractices": 100,
       "seo": 92,
       "lcpMs": 2011,
+      "cls": 0.016,
+      "tbtMs": 0
+    },
+    {
+      "date": "2026-12-16",
+      "runId": 49707784078,
+      "sha": "e6ea88f",
+      "workflow": "deploy-site.yml",
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 96,
+      "bestPractices": 100,
+      "seo": 92,
+      "lcpMs": 562,
+      "cls": 0.013,
+      "tbtMs": 0
+    },
+    {
+      "date": "2026-12-16",
+      "runId": 49707784078,
+      "sha": "e6ea88f",
+      "workflow": "deploy-site.yml",
+      "formFactor": "mobile",
+      "performance": 97,
+      "accessibility": 96,
+      "bestPractices": 100,
+      "seo": 92,
+      "lcpMs": 2282,
       "cls": 0.016,
       "tbtMs": 0
     }
