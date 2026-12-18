@@ -50,18 +50,6 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
-### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
-
-> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
->
-> **Tech:** Python, arm64, docker
-
-### 🖥️ [net-traffic](https://github.com/and3rn3t/net-traffic)
-
-> Unifying network information on a RPi 5
->
-> **Tech:** HTML, cloudflare-workers, networking
-
 ### 🌐 [homehub](https://github.com/and3rn3t/homehub)
 
 > iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.
@@ -69,18 +57,24 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 > **Tech:** TypeScript, arlo, cloudflare-pages
 > 🔗 [Live](https://homehub.andernet.dev)
 
-### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
+### 🖥️ [net-traffic](https://github.com/and3rn3t/net-traffic)
 
-> A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
+> Unifying network information on a RPi 5
 >
-> **Tech:** TypeScript
+> **Tech:** HTML, cloudflare-workers, networking
 
-### 🌐 [guess](https://github.com/and3rn3t/guess)
+### 🌐 [health](https://github.com/and3rn3t/health)
 
-> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
+> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
 >
-> **Tech:** TypeScript, akinator, bayesian
-> 🔗 [Live](https://andernator.com)
+> **Tech:** TypeScript, ai, caregiver
+> 🔗 [Live](https://health.andernet.dev)
+
+### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
+
+> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
+>
+> **Tech:** Python, arm64, docker
 
 ### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
 
@@ -89,12 +83,18 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 > **Tech:** Python, agent-skill, agent-skills
 > 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
 
-### 🌐 [health](https://github.com/and3rn3t/health)
+### 🌐 [guess](https://github.com/and3rn3t/guess)
 
-> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
+> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
 >
-> **Tech:** TypeScript, ai, caregiver
-> 🔗 [Live](https://health.andernet.dev)
+> **Tech:** TypeScript, akinator, bayesian
+> 🔗 [Live](https://andernator.com)
+
+### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
+
+> A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
+>
+> **Tech:** TypeScript
 
 <!-- FEATURED-PROJECTS:END -->
 
