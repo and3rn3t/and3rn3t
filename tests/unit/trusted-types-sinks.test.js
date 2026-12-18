@@ -1,5 +1,5 @@
 /**
- * The site's own code reaches no Trusted Types sink with a plain string (AGENTS.md, "Trusted Types").
+ * The site's own code reaches no Trusted Types sink with a plain string (.claude/rules/edge-and-zone.md, "Trusted Types").
  * tests/e2e/csp-report.spec.js proves that for what a local browser runs; this reads the source, so
  * a sink that only runs on https (the service worker's register()) or only in some browsers is
  * caught too. It is a pattern check, not a parser: when it flags a line that is fine, wrap it the

@@ -225,4 +225,4 @@ flowchart LR
 ```
 
 `pages.yml` is a dispatch-only GitHub Pages rollback, kept until two weeks after the 2026-12-05 cut-over (#414).
-D1 migrations are never run by the deploy: apply them by hand first (see Webmentions in `AGENTS.md`).
+D1 migrations are never run by the deploy: apply them by hand first (see Webmentions in `.claude/rules/worker.md`).
