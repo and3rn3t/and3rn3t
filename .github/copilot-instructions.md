@@ -11,7 +11,7 @@ and completion tools most often get wrong.
   `globalThis`, not `window` or `self` (ESLint enforces it).
 - **Design tokens, no hardcoded values** (`pnpm lint:css`): `--space-*`, `--font-size-*`,
   `--font-weight-*`, `--letter-spacing-*`, `--line-height-*` and the colour tokens. The full list and
-  the Stylelint rules are in [`AGENTS.md`](../AGENTS.md) under **CSS**.
+  the Stylelint rules are in [`.claude/rules/css.md`](../.claude/rules/css.md).
 - **Icons** come from the SVG sprite: add one in `scripts/build-icons.mjs`, run
   `pnpm build:icons`, render it with `icon('name')` from `modules/utils/icon.js`.
 - **Escape anything interpolated into `innerHTML`** with `escapeHtml()` and validate URLs with

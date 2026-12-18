@@ -1,6 +1,8 @@
 # CLAUDE.md — and3rn3t portfolio
 
-**Read `AGENTS.md` first — it is the single source of truth for stack, commands, and conventions.** `docs/ARCHITECTURE.md` has Mermaid diagrams of the routing, content pipeline, MCP server, crons and deploy. This file only holds Claude-specific additions.
+@AGENTS.md
+
+`AGENTS.md` (imported above) is the single source of truth for stack, commands, and conventions; area rules in `.claude/rules/` load when you touch matching files. `docs/ARCHITECTURE.md` has Mermaid diagrams of the routing, content pipeline, MCP server, crons and deploy. This file only holds Claude-specific additions.
 
 ## Claude-specific notes
 
@@ -12,4 +14,4 @@
 
 ## CSS
 
-Use the design-system tokens, never raw values: `--space-*` for padding, margin and gap, `--font-size-*`, `--line-height-*`, `--font-weight-*`, `--letter-spacing-*`, and the colour tokens (`--surface`, `--text`, `--accent`, …). The full list with values, and exactly what `pnpm lint:css` fails, is in `AGENTS.md` under **CSS**: read it before writing CSS. `pnpm validate` also runs `check:refs` (broken or unpublished file references) and `check:copy` (gendered pronouns in the site's own words).
+Use the design-system tokens, never raw values: `--space-*` for padding, margin and gap, `--font-size-*`, `--line-height-*`, `--font-weight-*`, `--letter-spacing-*`, and the colour tokens (`--surface`, `--text`, `--accent`, …). The full list with values, and exactly what `pnpm lint:css` fails, is in `.claude/rules/css.md`, which loads when you touch a CSS file: read it before writing CSS anywhere else. `pnpm validate` also runs `check:refs` (broken or unpublished file references) and `check:copy` (gendered pronouns in the site's own words).

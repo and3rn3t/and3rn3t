@@ -1,4 +1,4 @@
-// Enforces the design-token rules in AGENTS.md (Conventions > CSS).
+// Enforces the design-token rules in .claude/rules/css.md.
 //
 // A "raw length" is a number with a px/rem/em unit. It is allowed only inside clamp(),
 // max(), min() or env() (fluid type and safe-area insets), never at the top level of the
@@ -12,7 +12,7 @@ const rawLength = '(?<![\\w.])\\d*\\.?\\d+(?:px|rem|em)\\b';
 const topLevelRawLength = `/^(?:${allowedCall}|calc\\(|\\)|[^()])*?${rawLength}/`;
 
 const message =
-  'Use a design-system token (var(--space-*), --font-size-*, --font-weight-*, --letter-spacing-*, --line-height-*). See AGENTS.md > CSS.';
+  'Use a design-system token (var(--space-*), --font-size-*, --font-weight-*, --letter-spacing-*, --line-height-*). See .claude/rules/css.md.';
 
 /** @type {import('stylelint').Config} */
 export default {

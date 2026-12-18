@@ -265,6 +265,6 @@ export function renderFooter() {
  * Everything a generated page needs to run: the theme toggle. Cloudflare Web Analytics is not
  * here: the zone's automatic setup injects its beacon into every page at the edge, and a beacon
  * tag of our own would be read first by that script and send its reports with our token instead
- * of the zone's (see AGENTS.md, "Web Analytics").
+ * of the zone's (see .claude/rules/edge-and-zone.md, "Web Analytics").
  */
 export const PAGE_SCRIPTS = `<script type="module" src="/modules/post-page.js"></script>`;

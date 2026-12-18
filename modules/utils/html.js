@@ -35,7 +35,7 @@ export function safeUrl(url) {
     }
 }
 
-// ── Trusted Types (AGENTS.md, "Trusted Types"): every first-party innerHTML and script src goes through here.
+// ── Trusted Types (.claude/rules/edge-and-zone.md, "Trusted Types"): every first-party innerHTML and script src goes through here.
 // createHTML passes markup through, so callers build it from escapeHtml'd data; createScriptURL is a real
 // allowlist. Without Trusted Types the helpers return the plain string.
 

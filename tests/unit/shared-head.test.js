@@ -44,7 +44,7 @@ describe('the shared head', () => {
     });
 
     // Cloudflare injects its Web Analytics beacon at the edge, and that script reads the first
-    // [data-cf-beacon] on the page: a tag of our own takes its place (AGENTS.md, "Web Analytics")
+    // [data-cf-beacon] on the page: a tag of our own takes its place (.claude/rules/edge-and-zone.md, "Web Analytics")
     it.each([
         'index.html',
         'projects/health/index.html',
