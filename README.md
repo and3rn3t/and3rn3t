@@ -50,6 +50,19 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
+### 🌐 [guess](https://github.com/and3rn3t/guess)
+
+> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
+>
+> **Tech:** TypeScript, akinator, bayesian
+> 🔗 [Live](https://andernator.com)
+
+### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
+
+> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
+>
+> **Tech:** Python, arm64, docker
+
 ### 🌐 [homehub](https://github.com/and3rn3t/homehub)
 
 > iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.
@@ -70,11 +83,11 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 > **Tech:** TypeScript, ai, caregiver
 > 🔗 [Live](https://health.andernet.dev)
 
-### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
+### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
 
-> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
+> A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
 >
-> **Tech:** Python, arm64, docker
+> **Tech:** TypeScript
 
 ### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
 
@@ -82,19 +95,6 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 >
 > **Tech:** Python, agent-skill, agent-skills
 > 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
-
-### 🌐 [guess](https://github.com/and3rn3t/guess)
-
-> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
->
-> **Tech:** TypeScript, akinator, bayesian
-> 🔗 [Live](https://andernator.com)
-
-### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
-
-> A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
->
-> **Tech:** TypeScript
 
 <!-- FEATURED-PROJECTS:END -->
 
