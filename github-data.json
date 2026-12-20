@@ -3,36 +3,120 @@
     "login": "and3rn3t",
     "name": "Matthew Anderson",
     "html_url": "https://github.com/and3rn3t",
-    "public_repos": 54,
+    "public_repos": 55,
     "followers": 2,
     "created_at": "2021-07-13T15:01:44Z"
   },
   "repositories": [
     {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
-      "language": "JavaScript",
+      "id": 1104071420,
+      "name": "net-traffic",
+      "full_name": "and3rn3t/net-traffic",
+      "description": "Unifying network information on a RPi 5",
+      "html_url": "https://github.com/and3rn3t/net-traffic",
+      "homepage": "",
+      "language": "HTML",
       "topics": [
         "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
+        "featured",
+        "networking",
+        "raspberry-pi",
+        "react",
+        "tailwindcss",
+        "typescript",
+        "vite"
       ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 3,
+      "pushed_at": "2026-12-20T02:16:27Z",
+      "updated_at": "2026-11-07T21:40:41Z",
+      "created_at": "2025-11-25T17:59:56Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1503728688,
+      "name": "rattle",
+      "full_name": "and3rn3t/rattle",
+      "description": null,
+      "html_url": "https://github.com/and3rn3t/rattle",
+      "homepage": null,
+      "language": "Rust",
+      "topics": [],
       "stargazers_count": 0,
-      "forks_count": 3,
-      "open_issues_count": 26,
-      "pushed_at": "2026-12-19T03:01:52Z",
-      "updated_at": "2026-12-07T02:28:22Z",
-      "created_at": "2021-07-29T15:36:40Z",
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-20T01:46:30Z",
+      "updated_at": "2026-12-20T01:15:26Z",
+      "created_at": "2026-12-19T21:51:42Z",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "id": 1047182978,
+      "name": "homehub",
+      "full_name": "and3rn3t/homehub",
+      "description": "iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.",
+      "html_url": "https://github.com/and3rn3t/homehub",
+      "homepage": "https://homehub.andernet.dev",
+      "language": "TypeScript",
+      "topics": [
+        "arlo",
+        "cloudflare-pages",
+        "cloudflare-workers",
+        "dashboard",
+        "featured",
+        "home-automation",
+        "iot",
+        "mqtt",
+        "philips-hue",
+        "pwa",
+        "react",
+        "react19",
+        "smart-home",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 1,
+      "open_issues_count": 47,
+      "pushed_at": "2026-12-20T00:41:18Z",
+      "updated_at": "2026-11-10T23:01:51Z",
+      "created_at": "2025-08-29T22:05:27Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1102030320,
+      "name": "minecraft",
+      "full_name": "and3rn3t/minecraft",
+      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
+      "html_url": "https://github.com/and3rn3t/minecraft",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "arm64",
+        "docker",
+        "docker-compose",
+        "featured",
+        "flask",
+        "home-server",
+        "minecraft",
+        "minecraft-server",
+        "python",
+        "raspberry-pi",
+        "rcon",
+        "react",
+        "self-hosted"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 3,
+      "pushed_at": "2026-12-19T22:24:06Z",
+      "updated_at": "2026-11-07T21:40:35Z",
+      "created_at": "2025-11-22T17:31:12Z",
       "fork": false,
       "archived": false
     },
@@ -66,41 +150,94 @@
       "stargazers_count": 1,
       "forks_count": 0,
       "open_issues_count": 2,
-      "pushed_at": "2026-12-19T02:03:05Z",
+      "pushed_at": "2026-12-19T22:04:36Z",
       "updated_at": "2026-11-10T23:01:52Z",
       "created_at": "2026-04-16T22:47:09Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1102030320,
-      "name": "minecraft",
-      "full_name": "and3rn3t/minecraft",
-      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
-      "html_url": "https://github.com/and3rn3t/minecraft",
-      "homepage": null,
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 3,
+      "open_issues_count": 26,
+      "pushed_at": "2026-12-19T21:57:38Z",
+      "updated_at": "2026-12-07T02:28:22Z",
+      "created_at": "2021-07-29T15:36:40Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1166214014,
+      "name": "apple-music-dj",
+      "full_name": "and3rn3t/apple-music-dj",
+      "description": "AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.",
+      "html_url": "https://github.com/and3rn3t/apple-music-dj",
+      "homepage": "https://clawhub.ai/and3rn3t/skills/apple-music-dj",
       "language": "Python",
       "topics": [
-        "arm64",
-        "docker",
-        "docker-compose",
+        "agent-skill",
+        "agent-skills",
+        "ai-dj",
+        "apple-music",
+        "claude-code",
+        "claude-skill",
+        "clawhub",
+        "cli",
         "featured",
-        "flask",
-        "home-server",
-        "minecraft",
-        "minecraft-server",
+        "music",
+        "music-discovery",
+        "music-recommendation",
+        "musickit",
+        "openclaw",
+        "playlist",
+        "playlist-generator",
         "python",
-        "raspberry-pi",
-        "rcon",
-        "react",
-        "self-hosted"
+        "spotify-to-apple-music"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 3,
+      "open_issues_count": 39,
+      "pushed_at": "2026-12-19T21:39:36Z",
+      "updated_at": "2026-11-21T15:55:51Z",
+      "created_at": "2026-02-25T01:47:38Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1332356750,
+      "name": "fastlane",
+      "full_name": "and3rn3t/fastlane",
+      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
+      "html_url": "https://github.com/and3rn3t/fastlane",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "featured"
       ],
       "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 3,
-      "pushed_at": "2026-12-19T01:08:05Z",
-      "updated_at": "2026-11-07T21:40:35Z",
-      "created_at": "2025-11-22T17:31:12Z",
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-19T21:13:10Z",
+      "updated_at": "2026-11-07T21:34:27Z",
+      "created_at": "2026-08-12T18:59:03Z",
       "fork": false,
       "archived": false
     },
@@ -116,71 +253,159 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "open_issues_count": 5,
-      "pushed_at": "2026-12-18T23:40:10Z",
+      "pushed_at": "2026-12-19T18:21:51Z",
       "updated_at": "2026-11-11T16:23:16Z",
       "created_at": "2026-07-02T21:26:10Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1047182978,
-      "name": "homehub",
-      "full_name": "and3rn3t/homehub",
-      "description": "iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.",
-      "html_url": "https://github.com/and3rn3t/homehub",
-      "homepage": "https://homehub.andernet.dev",
-      "language": "TypeScript",
+      "id": 1175514361,
+      "name": "remote",
+      "full_name": "and3rn3t/remote",
+      "description": "Building a Denon AVR remote to tinker with Denon API",
+      "html_url": "https://github.com/and3rn3t/remote",
+      "homepage": "",
+      "language": "Swift",
       "topics": [
-        "arlo",
-        "cloudflare-pages",
-        "cloudflare-workers",
-        "dashboard",
-        "featured",
+        "denon",
         "home-automation",
-        "iot",
-        "mqtt",
-        "philips-hue",
-        "pwa",
-        "react",
-        "react19",
-        "smart-home",
-        "tailwindcss",
-        "typescript",
-        "vite"
+        "ios",
+        "swift",
+        "xcode"
       ],
-      "stargazers_count": 2,
-      "forks_count": 1,
-      "open_issues_count": 49,
-      "pushed_at": "2026-12-18T23:12:00Z",
-      "updated_at": "2026-11-10T23:01:51Z",
-      "created_at": "2025-08-29T22:05:27Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-19T15:18:09Z",
+      "updated_at": "2026-11-07T21:40:46Z",
+      "created_at": "2026-03-07T20:16:37Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1104071420,
-      "name": "net-traffic",
-      "full_name": "and3rn3t/net-traffic",
-      "description": "Unifying network information on a RPi 5",
-      "html_url": "https://github.com/and3rn3t/net-traffic",
-      "homepage": "",
+      "id": 1069400923,
+      "name": "cats",
+      "full_name": "and3rn3t/cats",
+      "description": "Cat Game",
+      "html_url": "https://github.com/and3rn3t/cats",
+      "homepage": null,
+      "language": "JavaScript",
+      "topics": [
+        "inactive"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-19T15:17:41Z",
+      "updated_at": "2026-11-05T20:10:50Z",
+      "created_at": "2025-10-03T21:56:24Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1070938222,
+      "name": "dbt",
+      "full_name": "and3rn3t/dbt",
+      "description": "Data science/analytics workspace — Python analysis, dbt transforms, and notebooks.",
+      "html_url": "https://github.com/and3rn3t/dbt",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "inactive"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-19T15:17:30Z",
+      "updated_at": "2026-11-07T21:34:23Z",
+      "created_at": "2025-10-06T16:32:10Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1147455263,
+      "name": "r-data",
+      "full_name": "and3rn3t/r-data",
+      "description": null,
+      "html_url": "https://github.com/and3rn3t/r-data",
+      "homepage": null,
       "language": "HTML",
       "topics": [
-        "cloudflare-workers",
-        "featured",
-        "networking",
-        "raspberry-pi",
-        "react",
-        "tailwindcss",
-        "typescript",
-        "vite"
+        "inactive"
       ],
-      "stargazers_count": 1,
+      "stargazers_count": 0,
       "forks_count": 0,
-      "open_issues_count": 3,
-      "pushed_at": "2026-12-18T21:17:28Z",
-      "updated_at": "2026-11-07T21:40:41Z",
-      "created_at": "2025-11-25T17:59:56Z",
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-19T15:17:19Z",
+      "updated_at": "2026-11-07T21:34:41Z",
+      "created_at": "2026-02-01T19:13:57Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1193055292,
+      "name": "test-project",
+      "full_name": "and3rn3t/test-project",
+      "description": "Template test bed that mirrors the ai-template-repo structure.",
+      "html_url": "https://github.com/and3rn3t/test-project",
+      "homepage": null,
+      "language": "Makefile",
+      "topics": [
+        "template",
+        "testing"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-19T15:17:10Z",
+      "updated_at": "2026-11-07T21:39:56Z",
+      "created_at": "2026-03-26T20:37:33Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1289483809,
+      "name": "workspace-tools",
+      "full_name": "and3rn3t/workspace-tools",
+      "description": "Matt's GitHub workspace index — shared conventions, baseline tooling, and cross-repo consistency scripts for and3rn3t repos.",
+      "html_url": "https://github.com/and3rn3t/workspace-tools",
+      "homepage": null,
+      "language": "JavaScript",
+      "topics": [
+        "github-actions",
+        "meta",
+        "tooling",
+        "workspace"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-19T15:16:48Z",
+      "updated_at": "2026-11-07T21:39:37Z",
+      "created_at": "2026-07-04T20:11:00Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1193029111,
+      "name": "ai-template-repo",
+      "full_name": "and3rn3t/ai-template-repo",
+      "description": "Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.",
+      "html_url": "https://github.com/and3rn3t/ai-template-repo",
+      "homepage": null,
+      "language": "Makefile",
+      "topics": [
+        "ai-assisted-development",
+        "claude",
+        "template"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "pushed_at": "2026-12-19T15:16:20Z",
+      "updated_at": "2026-11-07T21:39:34Z",
+      "created_at": "2026-03-26T19:58:01Z",
       "fork": false,
       "archived": false
     },
@@ -218,29 +443,6 @@
       "archived": false
     },
     {
-      "id": 1289483809,
-      "name": "workspace-tools",
-      "full_name": "and3rn3t/workspace-tools",
-      "description": "Matt's GitHub workspace index — shared conventions, baseline tooling, and cross-repo consistency scripts for and3rn3t repos.",
-      "html_url": "https://github.com/and3rn3t/workspace-tools",
-      "homepage": null,
-      "language": "JavaScript",
-      "topics": [
-        "github-actions",
-        "meta",
-        "tooling",
-        "workspace"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-12-18T20:08:53Z",
-      "updated_at": "2026-11-07T21:39:37Z",
-      "created_at": "2026-07-04T20:11:00Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1424525098,
       "name": "apple-shortcuts-doctor",
       "full_name": "and3rn3t/apple-shortcuts-doctor",
@@ -271,48 +473,6 @@
       "archived": false
     },
     {
-      "id": 1193029111,
-      "name": "ai-template-repo",
-      "full_name": "and3rn3t/ai-template-repo",
-      "description": "Canonical AI-assisted dev template (CLAUDE.md, AGENTS.md, Copilot/Cursor configs) — baseline for new repos.",
-      "html_url": "https://github.com/and3rn3t/ai-template-repo",
-      "homepage": null,
-      "language": "Makefile",
-      "topics": [
-        "ai-assisted-development",
-        "claude",
-        "template"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-12-18T18:39:06Z",
-      "updated_at": "2026-11-07T21:39:34Z",
-      "created_at": "2026-03-26T19:58:01Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1332356750,
-      "name": "fastlane",
-      "full_name": "and3rn3t/fastlane",
-      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
-      "html_url": "https://github.com/and3rn3t/fastlane",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "featured"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-18T17:56:14Z",
-      "updated_at": "2026-11-07T21:34:27Z",
-      "created_at": "2026-08-12T18:59:03Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1288624692,
       "name": "eslint-config",
       "full_name": "and3rn3t/eslint-config",
@@ -332,43 +492,6 @@
       "pushed_at": "2026-12-17T22:36:11Z",
       "updated_at": "2026-11-07T21:40:19Z",
       "created_at": "2026-07-03T19:42:39Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1166214014,
-      "name": "apple-music-dj",
-      "full_name": "and3rn3t/apple-music-dj",
-      "description": "AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.",
-      "html_url": "https://github.com/and3rn3t/apple-music-dj",
-      "homepage": "https://clawhub.ai/and3rn3t/skills/apple-music-dj",
-      "language": "Python",
-      "topics": [
-        "agent-skill",
-        "agent-skills",
-        "ai-dj",
-        "apple-music",
-        "claude-code",
-        "claude-skill",
-        "clawhub",
-        "cli",
-        "featured",
-        "music",
-        "music-discovery",
-        "music-recommendation",
-        "musickit",
-        "openclaw",
-        "playlist",
-        "playlist-generator",
-        "python",
-        "spotify-to-apple-music"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 3,
-      "open_issues_count": 41,
-      "pushed_at": "2026-12-17T21:05:35Z",
-      "updated_at": "2026-11-21T15:55:51Z",
-      "created_at": "2026-02-25T01:47:38Z",
       "fork": false,
       "archived": false
     },
@@ -455,26 +578,6 @@
       "archived": false
     },
     {
-      "id": 1070938222,
-      "name": "dbt",
-      "full_name": "and3rn3t/dbt",
-      "description": "Data science/analytics workspace — Python analysis, dbt transforms, and notebooks.",
-      "html_url": "https://github.com/and3rn3t/dbt",
-      "homepage": null,
-      "language": "Python",
-      "topics": [
-        "inactive"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-12T12:43:29Z",
-      "updated_at": "2026-11-07T21:34:23Z",
-      "created_at": "2025-10-06T16:32:10Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1093825727,
       "name": "silas",
       "full_name": "and3rn3t/silas",
@@ -520,51 +623,6 @@
       "archived": false
     },
     {
-      "id": 1193055292,
-      "name": "test-project",
-      "full_name": "and3rn3t/test-project",
-      "description": "Template test bed that mirrors the ai-template-repo structure.",
-      "html_url": "https://github.com/and3rn3t/test-project",
-      "homepage": null,
-      "language": "Makefile",
-      "topics": [
-        "template",
-        "testing"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-05T11:04:42Z",
-      "updated_at": "2026-11-07T21:39:56Z",
-      "created_at": "2026-03-26T20:37:33Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1175514361,
-      "name": "remote",
-      "full_name": "and3rn3t/remote",
-      "description": "Building a Denon AVR remote to tinker with Denon API",
-      "html_url": "https://github.com/and3rn3t/remote",
-      "homepage": "",
-      "language": "Swift",
-      "topics": [
-        "denon",
-        "home-automation",
-        "ios",
-        "swift",
-        "xcode"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 3,
-      "pushed_at": "2026-11-13T04:25:22Z",
-      "updated_at": "2026-11-07T21:40:46Z",
-      "created_at": "2026-03-07T20:16:37Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1376614095,
       "name": "birds",
       "full_name": "and3rn3t/birds",
@@ -580,26 +638,6 @@
       "updated_at": "2026-11-07T21:40:14Z",
       "created_at": "2026-09-19T01:50:31Z",
       "fork": true,
-      "archived": false
-    },
-    {
-      "id": 1147455263,
-      "name": "r-data",
-      "full_name": "and3rn3t/r-data",
-      "description": null,
-      "html_url": "https://github.com/and3rn3t/r-data",
-      "homepage": null,
-      "language": "HTML",
-      "topics": [
-        "inactive"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-11-07T21:34:38Z",
-      "updated_at": "2026-11-07T21:34:41Z",
-      "created_at": "2026-02-01T19:13:57Z",
-      "fork": false,
       "archived": false
     },
     {
@@ -619,26 +657,6 @@
       "pushed_at": "2026-11-07T21:34:11Z",
       "updated_at": "2026-11-07T21:34:14Z",
       "created_at": "2026-02-11T14:25:05Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1069400923,
-      "name": "cats",
-      "full_name": "and3rn3t/cats",
-      "description": "Cat Game",
-      "html_url": "https://github.com/and3rn3t/cats",
-      "homepage": null,
-      "language": "JavaScript",
-      "topics": [
-        "inactive"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-11-05T21:18:49Z",
-      "updated_at": "2026-11-05T20:10:50Z",
-      "created_at": "2025-10-03T21:56:24Z",
       "fork": false,
       "archived": false
     },
@@ -1282,6 +1300,330 @@
     }
   ],
   "events": [
+    {
+      "id": "24117301626",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Add a pipeline diagram, a glossary and a prebuilt compiler path to the demo kit",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T01:46:31Z"
+    },
+    {
+      "id": "24116236555",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Add a pipeline diagram, a glossary and a prebuilt compiler path to the demo kit",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T01:23:53Z"
+    },
+    {
+      "id": "24115815443",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Add AnTT exercises, a guide to its output, and CI for the demo",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T01:14:58Z"
+    },
+    {
+      "id": "24114905384",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Add AnTT exercises, a guide to its output, and CI for the demo",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T00:56:02Z"
+    },
+    {
+      "id": "24112776974",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Add a demo kit for trying Rattle and AnTT",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T00:13:34Z"
+    },
+    {
+      "id": "24112591769",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Add a demo kit for trying Rattle and AnTT",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T00:10:03Z"
+    },
+    {
+      "id": "24105345778",
+      "type": "WatchEvent",
+      "repo": {
+        "name": "anthropics/rattle"
+      },
+      "payload": {},
+      "created_at": "2026-12-19T21:51:50Z"
+    },
+    {
+      "id": "24105340356",
+      "type": "ForkEvent",
+      "repo": {
+        "name": "anthropics/rattle"
+      },
+      "payload": {},
+      "created_at": "2026-12-19T21:51:42Z"
+    },
+    {
+      "id": "30677464045",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "ref": "claude/project-thread-nkcgyq",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-18T18:23:16Z"
+    },
+    {
+      "id": "30663990697",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/ai-template-repo"
+      },
+      "payload": {
+        "ref": "claude/claude-md-import",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-18T18:34:26Z"
+    },
+    {
+      "id": "30659111332",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "65f1cec8f05168e4a37400cd9c008a30b6e1f05e",
+            "message": "fix(tools): skip linked git worktrees when listing repos (#6)\n\nSibling worktrees such as and3rn3t-404 (git worktree add ../and3rn3t-404) have a\n.git file, not a folder. listRepos and the four standalone scanners counted each\none as its own repo, so doctor, sync, drift, health and the dashboard checked\nthe portfolio 17 times over.\n\n\nClaude-Session: https://claude.ai/code/session_01PqtYvHMXDzSLDHPRHyoH6L\n\nCo-authored-by: Claude <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-18T18:26:32Z"
+    },
+    {
+      "id": "24082813338",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/cats"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): grant contents:write to the release-drafter caller",
+          "head": {
+            "ref": "fix/release-drafter-permissions"
+          }
+        }
+      },
+      "created_at": "2026-12-19T15:17:41Z"
+    },
+    {
+      "id": "24082802917",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/dbt"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): grant contents:write to the release-drafter caller",
+          "head": {
+            "ref": "fix/release-drafter-permissions"
+          }
+        }
+      },
+      "created_at": "2026-12-19T15:17:30Z"
+    },
+    {
+      "id": "24082791841",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/r-data"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): grant contents:write to the release-drafter caller",
+          "head": {
+            "ref": "fix/release-drafter-permissions"
+          }
+        }
+      },
+      "created_at": "2026-12-19T15:17:19Z"
+    },
+    {
+      "id": "24082782059",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/test-project"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): grant contents:write to the release-drafter caller",
+          "head": {
+            "ref": "fix/release-drafter-permissions"
+          }
+        }
+      },
+      "created_at": "2026-12-19T15:17:08Z"
+    },
+    {
+      "id": "24082760047",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore(workspace): add history snapshots from 2026-12-15 to 2026-12-18",
+          "head": {
+            "ref": "chore/workspace-history-2026-12-18"
+          }
+        }
+      },
+      "created_at": "2026-12-19T15:16:45Z"
+    },
+    {
+      "id": "24082746673",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/remote"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix: tighten git allowlist and add lighthouse permissions",
+          "head": {
+            "ref": "fix/tighten-defaults"
+          }
+        }
+      },
+      "created_at": "2026-12-19T15:16:31Z"
+    },
+    {
+      "id": "24082732218",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/ai-template-repo"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(claude): allow git diff, log and show with arguments",
+          "head": {
+            "ref": "claude/git-allow-args"
+          }
+        }
+      },
+      "created_at": "2026-12-19T15:16:18Z"
+    },
+    {
+      "id": "24082718661",
+      "type": "IssuesEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {},
+      "created_at": "2026-12-19T15:16:06Z"
+    },
+    {
+      "id": "24082718277",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat: rank constellation discoveries on the similar-artists graph",
+          "head": {
+            "ref": "feat/constellation-graph"
+          }
+        }
+      },
+      "created_at": "2026-12-19T15:16:05Z"
+    },
+    {
+      "id": "24045553896",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-19",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-19T03:10:19Z"
+    },
+    {
+      "id": "24045439069",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-19",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-19T03:08:13Z"
+    },
     {
       "id": "30580197554",
       "type": "DeleteEvent",
@@ -2269,320 +2611,6 @@
         "ref_type": "branch"
       },
       "created_at": "2026-12-15T03:31:55Z"
-    },
-    {
-      "id": "30295216549",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/.github"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "b958b183877b255ed856ff1a4c395aa390294500",
-            "message": "chore(deps): pin and3rn3t/.github action to 8a80886 (#26)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:30:46Z"
-    },
-    {
-      "id": "30294931897",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/fastlane"
-      },
-      "payload": {
-        "ref": "renovate/vite-and-vitest",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:35:42Z"
-    },
-    {
-      "id": "30294788815",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/homehub"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "b15604bca2d9ac65e1e26a49832da260eb07c87c",
-            "message": "Merge branch 'main' into renovate/vite-and-vitest"
-          }
-        ],
-        "ref": "refs/heads/renovate/vite-and-vitest"
-      },
-      "created_at": "2026-12-15T03:34:27Z"
-    },
-    {
-      "id": "30294753067",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/weather-app"
-      },
-      "payload": {
-        "ref": "dependabot/gradle/android-app/gradle-wrapper-9.9.4",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:34:09Z"
-    },
-    {
-      "id": "30294550320",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {
-        "ref": "renovate/playwright",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:32:32Z"
-    },
-    {
-      "id": "30294454881",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/apple-shortcuts-doctor"
-      },
-      "payload": {
-        "ref": "dependabot/npm_and_yarn/npm_and_yarn-678b280d76",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:31:43Z"
-    },
-    {
-      "id": "30294407330",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/apple-music-dj"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "a32b961ad0c054b5419e50d335bcf8a922c130bd",
-            "message": "fix(deps): update ruff to v0.17.7 (#178)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:31:20Z"
-    },
-    {
-      "id": "30294368985",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/.github"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "146d39f17b0b431f8bdc3726b5226545cd0ce43e",
-            "message": "chore(deps): update reviewdog/action-actionlint action to v1.85.1 (#29)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:31:02Z"
-    },
-    {
-      "id": "30293229649",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "f9179f606b31eb281ccd71e1cd21f0737908a0e7",
-            "message": "chore: update GitHub data, featured projects, and OG images - 2026-12-15"
-          }
-        ],
-        "ref": "refs/heads/automation/update-github-data"
-      },
-      "created_at": "2026-12-15T03:11:19Z"
-    },
-    {
-      "id": "30292988191",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "0292682473e06ac2e385b0cac1a227e0b32f92d5",
-            "message": "chore(db): regenerate DB types for migrations 0045-0049\n\nThe generated types had fallen behind migrations 0045-0049. db-checks\nonly runs when migrations change, so this surfaced on this PR. Output\ntaken verbatim from the generator's CI run.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/perf/d1-row-reads"
-      },
-      "created_at": "2026-12-15T03:19:03Z"
-    },
-    {
-      "id": "30249231736",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/fastlane"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "ad8d52a2f7c05ded4d40a359eeeb5979d0bfa27c",
-            "message": "chore(deps): update cloudflare (#71)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:32:14Z"
-    },
-    {
-      "id": "30249133201",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/.github"
-      },
-      "payload": {
-        "ref": "renovate/reviewdog-action-actionlint-1.x",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:31:04Z"
-    },
-    {
-      "id": "30248338699",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "4da3db88af2bf9742db8dfb402db193ad7fae444",
-            "message": "Merge pull request #579 from and3rn3t/feat/client-ready-polish\n\nfeat(business): add About me and Facebook link; use business email on /work/"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:22:34Z"
-    },
-    {
-      "id": "30234100076",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "fix/llms-no-employer",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T02:40:45Z"
-    },
-    {
-      "id": "30232069392",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/business-home",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T02:21:21Z"
-    },
-    {
-      "id": "30229024543",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/agent-services",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T01:56:25Z"
-    },
-    {
-      "id": "30224613161",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "95a6b5b0c4a8cdbc42a5fa13daeae62747afde46",
-            "message": "Merge pull request #560 from and3rn3t/renovate/vite-and-vitest\n\nchore(deps): update dependency vite to v8.4.2"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-14T01:15:30Z"
-    },
-    {
-      "id": "30221790624",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "ref": "chore/swim-tracker-github-metadata",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T23:00:50Z"
-    },
-    {
-      "id": "30210475665",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T03:11:58Z"
-    },
-    {
-      "id": "30207172052",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/services-pages",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-13T21:45:26Z"
-    },
-    {
-      "id": "30202462636",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/square-worker",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T01:45:43Z"
-    },
-    {
-      "id": "30201889675",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "ef69f637cc3d0c1a7eef264bd0ad1c75b17ede74",
-            "message": "Merge pull request #572 from and3rn3t/fix/llms-no-employer\n\nfix(llms): keep the employer out of llms.txt"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-14T02:43:16Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2596,47 +2624,8 @@
     "homehub"
   ],
   "contributions": {
-    "total": 6295,
+    "total": 6319,
     "weeks": [
-      {
-        "days": [
-          {
-            "date": "2025-12-14",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-15",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-16",
-            "count": 2,
-            "level": 1
-          },
-          {
-            "date": "2025-12-17",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-18",
-            "count": 20,
-            "level": 1
-          },
-          {
-            "date": "2025-12-19",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-20",
-            "count": 0,
-            "level": 0
-          }
-        ]
-      },
       {
         "days": [
           {
@@ -4416,7 +4405,7 @@
           },
           {
             "date": "2026-11-05",
-            "count": 86,
+            "count": 90,
             "level": 2
           },
           {
@@ -4426,7 +4415,7 @@
           },
           {
             "date": "2026-11-07",
-            "count": 250,
+            "count": 251,
             "level": 4
           }
         ]
@@ -4577,7 +4566,7 @@
           },
           {
             "date": "2026-12-04",
-            "count": 127,
+            "count": 128,
             "level": 3
           },
           {
@@ -4655,13 +4644,22 @@
           },
           {
             "date": "2026-12-18",
-            "count": 88,
+            "count": 91,
             "level": 2
           },
           {
             "date": "2026-12-19",
-            "count": 0,
-            "level": 0
+            "count": 12,
+            "level": 1
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-12-20",
+            "count": 3,
+            "level": 1
           }
         ]
       }
@@ -4672,7 +4670,7 @@
     "HTML": 10069123,
     "Swift": 4473277,
     "JavaScript": 4173602,
-    "Python": 3435069,
+    "Python": 3444824,
     "Shell": 1024319,
     "R": 618546,
     "CSS": 455720,
@@ -4690,6 +4688,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-19T03:06:39Z",
-  "totalRepos": 54
+  "lastUpdated": "2026-12-20T03:07:27Z",
+  "totalRepos": 55
 }
