@@ -50,11 +50,18 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
-### 🖥️ [net-traffic](https://github.com/and3rn3t/net-traffic)
+### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
 
-> Unifying network information on a RPi 5
+> AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.
 >
-> **Tech:** HTML, cloudflare-workers, networking
+> **Tech:** Python, agent-skill, agent-skills
+> 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
+
+### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
+
+> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
+>
+> **Tech:** Python, arm64, docker
 
 ### 🌐 [homehub](https://github.com/and3rn3t/homehub)
 
@@ -63,11 +70,17 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 > **Tech:** TypeScript, arlo, cloudflare-pages
 > 🔗 [Live](https://homehub.andernet.dev)
 
-### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
+### 🖥️ [net-traffic](https://github.com/and3rn3t/net-traffic)
 
-> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
+> Unifying network information on a RPi 5
 >
-> **Tech:** Python, arm64, docker
+> **Tech:** HTML, cloudflare-workers, networking
+
+### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
+
+> A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
+>
+> **Tech:** TypeScript
 
 ### 🌐 [guess](https://github.com/and3rn3t/guess)
 
@@ -75,19 +88,6 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 >
 > **Tech:** TypeScript, akinator, bayesian
 > 🔗 [Live](https://andernator.com)
-
-### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
-
-> AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.
->
-> **Tech:** Python, agent-skill, agent-skills
-> 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
-
-### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
-
-> A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
->
-> **Tech:** TypeScript
 
 ### 🌐 [health](https://github.com/and3rn3t/health)
 

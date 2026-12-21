@@ -9,48 +9,72 @@
   },
   "repositories": [
     {
-      "id": 1104071420,
-      "name": "net-traffic",
-      "full_name": "and3rn3t/net-traffic",
-      "description": "Unifying network information on a RPi 5",
-      "html_url": "https://github.com/and3rn3t/net-traffic",
-      "homepage": "",
-      "language": "HTML",
+      "id": 1166214014,
+      "name": "apple-music-dj",
+      "full_name": "and3rn3t/apple-music-dj",
+      "description": "AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.",
+      "html_url": "https://github.com/and3rn3t/apple-music-dj",
+      "homepage": "https://clawhub.ai/and3rn3t/skills/apple-music-dj",
+      "language": "Python",
       "topics": [
-        "cloudflare-workers",
+        "agent-skill",
+        "agent-skills",
+        "ai-dj",
+        "apple-music",
+        "claude-code",
+        "claude-skill",
+        "clawhub",
+        "cli",
         "featured",
-        "networking",
-        "raspberry-pi",
-        "react",
-        "tailwindcss",
-        "typescript",
-        "vite"
+        "music",
+        "music-discovery",
+        "music-recommendation",
+        "musickit",
+        "openclaw",
+        "playlist",
+        "playlist-generator",
+        "python",
+        "spotify-to-apple-music"
       ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 3,
-      "pushed_at": "2026-12-20T02:16:27Z",
-      "updated_at": "2026-11-07T21:40:41Z",
-      "created_at": "2025-11-25T17:59:56Z",
+      "stargazers_count": 2,
+      "forks_count": 3,
+      "open_issues_count": 39,
+      "pushed_at": "2026-12-21T02:54:29Z",
+      "updated_at": "2026-11-21T15:55:51Z",
+      "created_at": "2026-02-25T01:47:38Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1503728688,
-      "name": "rattle",
-      "full_name": "and3rn3t/rattle",
-      "description": null,
-      "html_url": "https://github.com/and3rn3t/rattle",
+      "id": 1102030320,
+      "name": "minecraft",
+      "full_name": "and3rn3t/minecraft",
+      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
+      "html_url": "https://github.com/and3rn3t/minecraft",
       "homepage": null,
-      "language": "Rust",
-      "topics": [],
-      "stargazers_count": 0,
+      "language": "Python",
+      "topics": [
+        "arm64",
+        "docker",
+        "docker-compose",
+        "featured",
+        "flask",
+        "home-server",
+        "minecraft",
+        "minecraft-server",
+        "python",
+        "raspberry-pi",
+        "rcon",
+        "react",
+        "self-hosted"
+      ],
+      "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 0,
-      "pushed_at": "2026-12-20T01:46:30Z",
-      "updated_at": "2026-12-20T01:15:26Z",
-      "created_at": "2026-12-19T21:51:42Z",
-      "fork": true,
+      "open_issues_count": 3,
+      "pushed_at": "2026-12-21T02:53:30Z",
+      "updated_at": "2026-11-07T21:40:35Z",
+      "created_at": "2025-11-22T17:31:12Z",
+      "fork": false,
       "archived": false
     },
     {
@@ -82,41 +106,152 @@
       "stargazers_count": 2,
       "forks_count": 1,
       "open_issues_count": 47,
-      "pushed_at": "2026-12-20T00:41:18Z",
+      "pushed_at": "2026-12-21T02:48:15Z",
       "updated_at": "2026-11-10T23:01:51Z",
       "created_at": "2025-08-29T22:05:27Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1102030320,
-      "name": "minecraft",
-      "full_name": "and3rn3t/minecraft",
-      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
-      "html_url": "https://github.com/and3rn3t/minecraft",
-      "homepage": null,
-      "language": "Python",
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
       "topics": [
-        "arm64",
-        "docker",
-        "docker-compose",
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 3,
+      "open_issues_count": 26,
+      "pushed_at": "2026-12-21T01:43:20Z",
+      "updated_at": "2026-12-07T02:28:22Z",
+      "created_at": "2021-07-29T15:36:40Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1104071420,
+      "name": "net-traffic",
+      "full_name": "and3rn3t/net-traffic",
+      "description": "Unifying network information on a RPi 5",
+      "html_url": "https://github.com/and3rn3t/net-traffic",
+      "homepage": "",
+      "language": "HTML",
+      "topics": [
+        "cloudflare-workers",
         "featured",
-        "flask",
-        "home-server",
-        "minecraft",
-        "minecraft-server",
-        "python",
+        "networking",
         "raspberry-pi",
-        "rcon",
         "react",
-        "self-hosted"
+        "tailwindcss",
+        "typescript",
+        "vite"
       ],
       "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 3,
-      "pushed_at": "2026-12-19T22:24:06Z",
-      "updated_at": "2026-11-07T21:40:35Z",
-      "created_at": "2025-11-22T17:31:12Z",
+      "open_issues_count": 4,
+      "pushed_at": "2026-12-21T01:20:12Z",
+      "updated_at": "2026-11-07T21:40:41Z",
+      "created_at": "2025-11-25T17:59:56Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1150200899,
+      "name": "weather-app",
+      "full_name": "and3rn3t/weather-app",
+      "description": "Feature-rich SwiftUI weather app for iOS 26 (Liquid Glass) with an Android companion. Open-Meteo forecasts, NWS alerts, RainViewer radar, widgets, SwiftData favorites.",
+      "html_url": "https://github.com/and3rn3t/weather-app",
+      "homepage": null,
+      "language": "Swift",
+      "topics": [
+        "android",
+        "fastlane",
+        "ios",
+        "ios26",
+        "jetpack-compose",
+        "kotlin",
+        "liquid-glass",
+        "open-meteo",
+        "swift",
+        "swift-charts",
+        "swiftdata",
+        "swiftui",
+        "weather",
+        "weather-app",
+        "widgetkit",
+        "xcode"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "open_issues_count": 41,
+      "pushed_at": "2026-12-20T20:36:59Z",
+      "updated_at": "2026-11-08T20:33:19Z",
+      "created_at": "2026-02-05T02:05:57Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1503728688,
+      "name": "rattle",
+      "full_name": "and3rn3t/rattle",
+      "description": "Rattle: a Rust-like, dependently-typed language whose contracts and proofs are written in AnTT, compiled by a verified x86 backend. A copy of anthropics/rattle, plus a demo kit, a playground and the Proof or Bust game.",
+      "html_url": "https://github.com/and3rn3t/rattle",
+      "homepage": "https://rattle.andernet.dev",
+      "language": "Rust",
+      "topics": [
+        "cloudflare-containers",
+        "cloudflare-workers",
+        "compiler",
+        "dependent-types",
+        "formal-verification",
+        "lean4",
+        "leptos",
+        "programming-language",
+        "proof-assistant",
+        "rust",
+        "type-theory",
+        "verified-compilation",
+        "webassembly",
+        "x86-64"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-20T16:55:37Z",
+      "updated_at": "2026-12-20T16:49:05Z",
+      "created_at": "2026-12-19T21:51:42Z",
+      "fork": true,
+      "archived": false
+    },
+    {
+      "id": 1332356750,
+      "name": "fastlane",
+      "full_name": "and3rn3t/fastlane",
+      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
+      "html_url": "https://github.com/and3rn3t/fastlane",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "featured"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-20T10:23:59Z",
+      "updated_at": "2026-11-07T21:34:27Z",
+      "created_at": "2026-08-12T18:59:03Z",
       "fork": false,
       "archived": false
     },
@@ -150,94 +285,9 @@
       "stargazers_count": 1,
       "forks_count": 0,
       "open_issues_count": 2,
-      "pushed_at": "2026-12-19T22:04:36Z",
+      "pushed_at": "2026-12-20T08:35:01Z",
       "updated_at": "2026-11-10T23:01:52Z",
       "created_at": "2026-04-16T22:47:09Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
-      "language": "JavaScript",
-      "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 3,
-      "open_issues_count": 26,
-      "pushed_at": "2026-12-19T21:57:38Z",
-      "updated_at": "2026-12-07T02:28:22Z",
-      "created_at": "2021-07-29T15:36:40Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1166214014,
-      "name": "apple-music-dj",
-      "full_name": "and3rn3t/apple-music-dj",
-      "description": "AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.",
-      "html_url": "https://github.com/and3rn3t/apple-music-dj",
-      "homepage": "https://clawhub.ai/and3rn3t/skills/apple-music-dj",
-      "language": "Python",
-      "topics": [
-        "agent-skill",
-        "agent-skills",
-        "ai-dj",
-        "apple-music",
-        "claude-code",
-        "claude-skill",
-        "clawhub",
-        "cli",
-        "featured",
-        "music",
-        "music-discovery",
-        "music-recommendation",
-        "musickit",
-        "openclaw",
-        "playlist",
-        "playlist-generator",
-        "python",
-        "spotify-to-apple-music"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 3,
-      "open_issues_count": 39,
-      "pushed_at": "2026-12-19T21:39:36Z",
-      "updated_at": "2026-11-21T15:55:51Z",
-      "created_at": "2026-02-25T01:47:38Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1332356750,
-      "name": "fastlane",
-      "full_name": "and3rn3t/fastlane",
-      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
-      "html_url": "https://github.com/and3rn3t/fastlane",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "featured"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-19T21:13:10Z",
-      "updated_at": "2026-11-07T21:34:27Z",
-      "created_at": "2026-08-12T18:59:03Z",
       "fork": false,
       "archived": false
     },
@@ -517,41 +567,6 @@
       "pushed_at": "2026-12-17T07:30:37Z",
       "updated_at": "2026-11-09T06:17:04Z",
       "created_at": "2026-02-13T00:28:34Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1150200899,
-      "name": "weather-app",
-      "full_name": "and3rn3t/weather-app",
-      "description": "Feature-rich SwiftUI weather app for iOS 26 (Liquid Glass) with an Android companion. Open-Meteo forecasts, NWS alerts, RainViewer radar, widgets, SwiftData favorites.",
-      "html_url": "https://github.com/and3rn3t/weather-app",
-      "homepage": null,
-      "language": "Swift",
-      "topics": [
-        "android",
-        "fastlane",
-        "ios",
-        "ios26",
-        "jetpack-compose",
-        "kotlin",
-        "liquid-glass",
-        "open-meteo",
-        "swift",
-        "swift-charts",
-        "swiftdata",
-        "swiftui",
-        "weather",
-        "weather-app",
-        "widgetkit",
-        "xcode"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 0,
-      "open_issues_count": 40,
-      "pushed_at": "2026-12-15T03:36:32Z",
-      "updated_at": "2026-11-08T20:33:19Z",
-      "created_at": "2026-02-05T02:05:57Z",
       "fork": false,
       "archived": false
     },
@@ -1301,6 +1316,727 @@
   ],
   "events": [
     {
+      "id": "24193179825",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/weather-app"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(icons): redesign app icon with light, dark and tinted variants",
+          "head": {
+            "ref": "feat/app-icons"
+          }
+        }
+      },
+      "created_at": "2026-12-20T20:37:15Z"
+    },
+    {
+      "id": "30807123792",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "691a7b12020b7d4c9ac2aa4b8045ef3c960c0ba3",
+            "message": "Merge pull request #9 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T07:48:51Z"
+    },
+    {
+      "id": "30801613480",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/ai-template-repo"
+      },
+      "payload": {
+        "ref": "claude/claude-md-import",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-18T18:31:30Z"
+    },
+    {
+      "id": "30801541854",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "claude/agents-md-path-rules",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-18T18:30:52Z"
+    },
+    {
+      "id": "30795218942",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/ai-template-repo"
+      },
+      "payload": {
+        "ref": "claude/git-allow-args",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-18T18:39:07Z"
+    },
+    {
+      "id": "30794585712",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "38521e7033edb886f41aedfabb911a7912f260b9",
+            "message": "Merge pull request #586 from and3rn3t/claude/agents-md-path-rules\n\ndocs(agents): move area conventions into path-scoped .claude/rules"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-18T18:34:52Z"
+    },
+    {
+      "id": "30793498434",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "ref": "claude/project-thread-nkcgyq",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-18T18:26:33Z"
+    },
+    {
+      "id": "30789852057",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "591b70301042adb4397f38906d9b4aec4671e63c",
+            "message": "Merge pull request #5 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T04:18:52Z"
+    },
+    {
+      "id": "30787627865",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "88608344e278bf7bff2579bc300d65d6ce539421",
+            "message": "Merge pull request #4 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T03:53:15Z"
+    },
+    {
+      "id": "24177188133",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/weather-app"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(icons): redesign app icon with light, dark and tinted variants",
+          "head": {
+            "ref": "feat/app-icons"
+          }
+        }
+      },
+      "created_at": "2026-12-20T20:37:15Z"
+    },
+    {
+      "id": "30785686567",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/cats"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "66c82904510a1a2952985f4763ea9d364a61b6e3",
+            "message": "Merge pull request #5 from and3rn3t/fix/release-drafter-permissions"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-19T15:17:43Z"
+    },
+    {
+      "id": "30785581602",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/ai-template-repo"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "349d8b05f1344f931c67773b4e9c8a406a422061",
+            "message": "Merge pull request #17 from and3rn3t/claude/git-allow-args"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-19T15:16:19Z"
+    },
+    {
+      "id": "30783273962",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "63eff59cd64cb82e0bfd9f2756a271ca473d7848",
+            "message": "Merge pull request #7 from and3rn3t/chore/workspace-history-2026-12-18"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-19T15:16:47Z"
+    },
+    {
+      "id": "30778493291",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/test-project"
+      },
+      "payload": {
+        "ref": "fix/release-drafter-permissions",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-19T15:17:11Z"
+    },
+    {
+      "id": "30776824752",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "8a4e86782a87ad25d8e1dfb747e06d0e656d8643",
+            "message": "Merge pull request #3 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T01:46:32Z"
+    },
+    {
+      "id": "30776362043",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "ref": "chore/workspace-history-2026-12-18",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-19T15:16:49Z"
+    },
+    {
+      "id": "30776334901",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/remote"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "e0a7fe48eea3b07432e9ba2888c7723dd4dc3144",
+            "message": "Merge pull request #14 from and3rn3t/fix/tighten-defaults"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-19T15:16:32Z"
+    },
+    {
+      "id": "24163962368",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Game test: measure the fit once the stamp has landed",
+          "head": {
+            "ref": "fix/game-e2e-stamp-flake"
+          }
+        }
+      },
+      "created_at": "2026-12-20T16:55:43Z"
+    },
+    {
+      "id": "24163898906",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Game test: measure the fit once the stamp has landed",
+          "head": {
+            "ref": "fix/game-e2e-stamp-flake"
+          }
+        }
+      },
+      "created_at": "2026-12-20T16:55:43Z"
+    },
+    {
+      "id": "30766531541",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/remote"
+      },
+      "payload": {
+        "ref": "fix/tighten-defaults",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-19T15:16:33Z"
+    },
+    {
+      "id": "24161196324",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Proof or Bust: fix the minors the arcade review left",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T16:11:42Z"
+    },
+    {
+      "id": "24161190356",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Proof or Bust: fix the minors the arcade review left",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T16:01:01Z"
+    },
+    {
+      "id": "24160533413",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Proof or Bust: fix the minors the arcade review left",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T16:01:01Z"
+    },
+    {
+      "id": "24156385928",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Proof or Bust, arcade edition: the game in Rust and WebAssembly",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T14:53:36Z"
+    },
+    {
+      "id": "24144668626",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Proof or Bust, arcade edition: the game in Rust and WebAssembly",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T11:27:52Z"
+    },
+    {
+      "id": "30743990268",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "ref": "chore/workspace-history-2026-12-18",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-18T20:08:53Z"
+    },
+    {
+      "id": "30732144706",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/ai-template-repo"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "68b1d755e5a0b76594cbc83a10bddc09e7ec0e1d",
+            "message": "Merge pull request #16 from and3rn3t/claude/claude-md-import\n\ndocs(claude): import AGENTS.md instead of asking Claude to read it"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-18T18:34:25Z"
+    },
+    {
+      "id": "30728176691",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-19T03:10:21Z"
+    },
+    {
+      "id": "24133527805",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Design and plan for the arcade edition of Proof or Bust",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T07:48:36Z"
+    },
+    {
+      "id": "24132184200",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Design and plan for the arcade edition of Proof or Bust",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T07:19:06Z"
+    },
+    {
+      "id": "24131347247",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Play Proof or Bust in a browser in CI",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T07:00:57Z"
+    },
+    {
+      "id": "24128658462",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Play Proof or Bust in a browser in CI",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T06:00:57Z"
+    },
+    {
+      "id": "24128298264",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Fix the smaller review findings in Proof or Bust",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T05:52:39Z"
+    },
+    {
+      "id": "24128036371",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Fix the smaller review findings in Proof or Bust",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T05:46:33Z"
+    },
+    {
+      "id": "24127098911",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Add Proof or Bust, a puzzle game refereed by AnTT",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T05:24:58Z"
+    },
+    {
+      "id": "30716728331",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/dbt"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "1e714ee33005f31b85157f0ad14ff18ae05cec63",
+            "message": "Merge pull request #5 from and3rn3t/fix/release-drafter-permissions"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-19T15:17:31Z"
+    },
+    {
+      "id": "30716689795",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/test-project"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "c5d10480f949253a329c577e6ec7e4081d678996",
+            "message": "Merge pull request #5 from and3rn3t/fix/release-drafter-permissions"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-19T15:17:09Z"
+    },
+    {
+      "id": "30716582626",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "ref": "feat/constellation-graph",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-19T15:16:08Z"
+    },
+    {
+      "id": "30715545423",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "4a8f337ea08249fd5bf7dde86f736a537009f96b",
+            "message": "Merge pull request #588 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-19"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-19T03:10:20Z"
+    },
+    {
+      "id": "24125978924",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Add Proof or Bust, a puzzle game refereed by AnTT",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T04:59:37Z"
+    },
+    {
+      "id": "24124193151",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Proof or Bust: design and plan for a puzzle game on the demo website",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T04:18:51Z"
+    },
+    {
+      "id": "24123643379",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Proof or Bust: design and plan for a puzzle game on the demo website",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T04:06:47Z"
+    },
+    {
+      "id": "24123048502",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Add a website for the demo kit, with a live AnTT playground",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T03:53:14Z"
+    },
+    {
+      "id": "30707029332",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "claude/agents-md-path-rules",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-18T18:34:54Z"
+    },
+    {
+      "id": "24121374336",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "Add a website for the demo kit, with a live AnTT playground",
+          "head": {
+            "ref": "claude/peaceful-gauss-c2bpl1"
+          }
+        }
+      },
+      "created_at": "2026-12-20T03:15:41Z"
+    },
+    {
+      "id": "24121171782",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-20",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-20T03:11:19Z"
+    },
+    {
+      "id": "24121051952",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-20",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-20T03:08:41Z"
+    },
+    {
       "id": "24117301626",
       "type": "PullRequestEvent",
       "repo": {
@@ -1945,672 +2681,6 @@
         }
       },
       "created_at": "2026-12-17T03:10:35Z"
-    },
-    {
-      "id": "23776013296",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-17",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-17T03:08:19Z"
-    },
-    {
-      "id": "30351381918",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/.github"
-      },
-      "payload": {
-        "ref": "chore/renovate-automerge-group-patches",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:49:28Z"
-    },
-    {
-      "id": "30349799182",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "ffce8906575cc90c6dfeeea900f2c350906eff1f",
-            "message": "chore(deps): update dependency requests to v2.34.2 (#133)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:33:37Z"
-    },
-    {
-      "id": "30349741310",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/minecraft"
-      },
-      "payload": {
-        "ref": "renovate/vite-and-vitest",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:33:04Z"
-    },
-    {
-      "id": "30349731884",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/minecraft"
-      },
-      "payload": {
-        "ref": "dependabot/npm_and_yarn/web/cross-spawn-7.1.2",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:32:58Z"
-    },
-    {
-      "id": "30349721365",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {
-        "ref": "dependabot/npm_and_yarn/npm_and_yarn-de2f253b46",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:32:52Z"
-    },
-    {
-      "id": "30349652215",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/fastlane"
-      },
-      "payload": {
-        "ref": "renovate/cloudflare",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:32:15Z"
-    },
-    {
-      "id": "30349567779",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/apple-shortcuts-doctor"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "055ce7ef78350c4353a3531563af8facb9d1a282",
-            "message": "chore(deps): update dependency @playwright/test to v1.66.0 (#121)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:31:32Z"
-    },
-    {
-      "id": "30348264786",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "feat/client-ready-polish",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:18:32Z"
-    },
-    {
-      "id": "30347979115",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/fastlane"
-      },
-      "payload": {
-        "ref": "renovate/react",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:35:42Z"
-    },
-    {
-      "id": "30347779476",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "ref": "renovate/tanstack-query-monorepo",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:33:33Z"
-    },
-    {
-      "id": "30347768244",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "63d1bb4df38379d05bc363d1561f3ff182735c55",
-            "message": "chore(deps): update dependency redis to v5.3.1 (#130)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:33:26Z"
-    },
-    {
-      "id": "30347752459",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "ref": "renovate/react-grid-layout-2.x-lockfile",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:33:16Z"
-    },
-    {
-      "id": "30347749274",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "a9b8494d0ae83fa43315e6486a16584c35944893",
-            "message": "chore(deps): update dependency react-grid-layout to v2.3.0 (#127)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:33:14Z"
-    },
-    {
-      "id": "30347607671",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/apple-shortcuts-doctor"
-      },
-      "payload": {
-        "ref": "renovate/playwright",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:31:34Z"
-    },
-    {
-      "id": "30347599676",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/apple-shortcuts-doctor"
-      },
-      "payload": {
-        "ref": "renovate/vite-and-vitest",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:31:28Z"
-    },
-    {
-      "id": "30347598103",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/apple-shortcuts-doctor"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "b5e119377c88cb523474e3312773ce4ebd05f1f2",
-            "message": "chore(deps): update vite & vitest (#93)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:31:26Z"
-    },
-    {
-      "id": "30347561540",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/.github"
-      },
-      "payload": {
-        "ref": "renovate/treosh-lighthouse-ci-action-13.x",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:30:59Z"
-    },
-    {
-      "id": "30339989395",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/fastlane"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "1b456d5fa92c65c07f6d9ce4355a419db90eb99a",
-            "message": "chore(deps): update dependency vite to v7.3.8 (#78)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:35:41Z"
-    },
-    {
-      "id": "30339891953",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/apple-shortcuts-doctor"
-      },
-      "payload": {
-        "ref": "renovate/cloudflare",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:34:40Z"
-    },
-    {
-      "id": "30339621260",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/eslint-config"
-      },
-      "payload": {
-        "ref": "renovate/typescript-eslint",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:32:00Z"
-    },
-    {
-      "id": "30339620158",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/eslint-config"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "10a32af8b2c0c8f5f385517001daaa62c2639f6d",
-            "message": "chore(deps): update dependency typescript-eslint to v8.75.0 (#19)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:31:59Z"
-    },
-    {
-      "id": "30339593107",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/apple-shortcuts-doctor"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "b12646de918ce2296dd384ac0526c879f59ec54b",
-            "message": "chore(deps): bump cross-spawn (#126)\n\nBumps the npm_and_yarn group with 1 update in the / directory: [cross-spawn](https://github.com/moxystudio/node-cross-spawn).\n\n\nUpdates `cross-spawn` from 7.0.6 to 7.1.2\n- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)\n- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)\n\n---\nupdated-dependencies:\n- dependency-name: cross-spawn\n  dependency-version: 7.1.2\n  dependency-type: indirect\n  dependency-group: npm_and_yarn\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:31:41Z"
-    },
-    {
-      "id": "30339404102",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/.github"
-      },
-      "payload": {
-        "ref": "chore/renovate-automerge-group-patches",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:52:50Z"
-    },
-    {
-      "id": "30339398250",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:52:46Z"
-    },
-    {
-      "id": "30339228360",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {
-        "ref": "perf/d1-row-reads",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:27:29Z"
-    },
-    {
-      "id": "30338275273",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {
-        "ref": "perf/d1-row-reads",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:17:09Z"
-    },
-    {
-      "id": "30338046845",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/weather-app"
-      },
-      "payload": {
-        "ref": "dependabot/gradle/android-app/com.android.application-9.5.3",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:36:30Z"
-    },
-    {
-      "id": "30338042886",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/fastlane"
-      },
-      "payload": {
-        "ref": "renovate/typescript-eslint",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:36:26Z"
-    },
-    {
-      "id": "30337910332",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/homehub"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "51636f8da91f28fe56ebd31cadb494cd5699144d",
-            "message": "Merge branch 'main' into renovate/cloudflare"
-          }
-        ],
-        "ref": "refs/heads/renovate/cloudflare"
-      },
-      "created_at": "2026-12-15T03:34:23Z"
-    },
-    {
-      "id": "30337874678",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/weather-app"
-      },
-      "payload": {
-        "ref": "dependabot/gradle/android-app/kotlin-e7e9d26c00",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:33:50Z"
-    },
-    {
-      "id": "30337873018",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/weather-app"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "289e73c386eb55a21d8b6e0ab2f6db9500f84328",
-            "message": "deps(deps): bump the kotlin group in /android-app with 2 updates (#155)\n\nBumps the kotlin group in /android-app with 2 updates: [org.jetbrains.kotlin.android](https://github.com/JetBrains/kotlin) and [org.jetbrains.kotlin.plugin.compose](https://github.com/JetBrains/kotlin).\n\n\nUpdates `org.jetbrains.kotlin.android` from 2.4.10 to 2.4.21\n- [Release notes](https://github.com/JetBrains/kotlin/releases)\n- [Changelog](https://github.com/JetBrains/kotlin/blob/master/ChangeLog.md)\n- [Commits](https://github.com/JetBrains/kotlin/compare/v2.4.10...v2.4.21)\n\nUpdates `org.jetbrains.kotlin.plugin.compose` from 2.4.10 to 2.4.21\n- [Release notes](https://github.com/JetBrains/kotlin/releases)\n- [Changelog](https://github.com/JetBrains/kotlin/blob/master/ChangeLog.md)\n- [Commits](https://github.com/JetBrains/kotlin/compare/v2.4.10...v2.4.21)\n\n---\nupdated-dependencies:\n- dependency-name: org.jetbrains.kotlin.android\n  dependency-version: 2.4.21\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: kotlin\n- dependency-name: org.jetbrains.kotlin.plugin.compose\n  dependency-version: 2.4.21\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: kotlin\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:33:49Z"
-    },
-    {
-      "id": "30337864841",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "a1712d003122566b57ca25f97004c5ff7d897cdc",
-            "message": "chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#136)\n\nBumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.\n- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)\n- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)\n\n---\nupdated-dependencies:\n- dependency-name: cross-spawn\n  dependency-version: 7.1.2\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:33:43Z"
-    },
-    {
-      "id": "30337860131",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "ref": "renovate/requests-2.x",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:33:39Z"
-    },
-    {
-      "id": "30337675376",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "76ec9c15af9c9bcaee8adcb5d71d5e9cda302168",
-            "message": "chore(deps): update dependency @playwright/test to v1.66.0 (#575)\n\nThis PR contains the following updates:\n\n| Package | Change |\n[Age](https://docs.renovatebot.com/merge-confidence/) |\n[Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [@playwright/test](https://playwright.dev)\n([source](https://redirect.github.com/microsoft/playwright)) | [`1.65.2`\n→\n`1.66.0`](https://renovatebot.com/diffs/npm/@playwright%2ftest/1.65.2/1.66.0)\n|\n![age](https://developer.mend.io/api/mc/badges/age/npm/@playwright%2ftest/1.66.0?slim=true)\n|\n![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@playwright%2ftest/1.65.2/1.66.0?slim=true)\n|\n\n---\n\n### Release Notes\n\n<details>\n<summary>microsoft/playwright (@&#8203;playwright/test)</summary>\n\n###\n[`v1.66.0`](https://redirect.github.com/microsoft/playwright/releases/tag/v1.66.0)\n\n[Compare\nSource](https://redirect.github.com/microsoft/playwright/compare/v1.65.2...v1.66.0)\n\n#### 🔁 More control over retries\n\n\n[testConfig.retries](https://playwright.dev/docs/api/class-testconfig#test-config-retries),\n[testProject.retries](https://playwright.dev/docs/api/class-testproject#test-project-retries)\nand the `retries` option of\n[test.describe.configure()](https://playwright.dev/docs/api/class-test#test-describe-configure)\nnow accept a list of rules that set the number of retries based on the\nerror message. The largest matching `count` applies, and the latest\nfailed attempt decides which rules match:\n\n```js\n// playwright.config.ts\nimport { defineConfig } from '@playwright/test';\n\nexport default defineConfig({\n  retries: [\n    { count: 1 },\n    { count: 3, condition: /Target crashed|worker process exited unexpectedly/ },\n  ],\n});\n```\n\nNew `'deferred'` value for\n[testConfig.retryStrategy](https://playwright.dev/docs/api/class-testconfig#test-config-retry-strategy)\nqueues retries after tests that have not yet run. Unlike `'isolated'`,\ndeferred retries can run in parallel, up to the configured worker limit:\n\n```js\n// playwright.config.ts\nimport { defineConfig } from '@playwright/test';\n\nexport default defineConfig({\n  retries: 2,\n  retryStrategy: 'deferred',\n});\n```\n\nLearn more about [conditional\nretries](https://playwright.dev/docs/test-retries#conditional-retries)\nand [retry\nstrategies](https://playwright.dev/docs/test-retries#retry-strategy).\n\n#### 🌐 Project-specific web servers\n\nNew\n[testProject.webServer](https://playwright.dev/docs/api/class-testproject#test-project-web-server)\nstarts a server only when its project, or a project that depends on it,\nis selected. Servers configured at the top level still start for the\nwhole run:\n\n```js\n// playwright.config.ts\nimport { defineConfig } from '@playwright/test';\n\nexport default defineConfig({\n  projects: [\n    {\n      name: 'local',\n      webServer: {\n        command: 'npm run start',\n        url: 'http://localhost:3000',\n        reuseExistingServer: !process.env.CI,\n      },\n      use: { baseURL: 'http://localhost:3000' },\n    },\n    {\n      name: 'production',\n      use: { baseURL: 'https://production.example' },\n    },\n  ],\n});\n```\n\nRunning `npx playwright test --project=production` does not start the\nlocal server. Project servers start after `globalSetup` and stop before\n`globalTeardown`; they are not available in those hooks.\n\n#### 👀 Locate only visible elements\n\nNew\n[testOptions.locateOnlyVisible](https://playwright.dev/docs/api/class-testoptions#test-options-locate-only-visible)\nmakes locators find only\n[visible](https://playwright.dev/docs/actionability#visible) elements.\nIt also makes\n[locator.first()](https://playwright.dev/docs/api/class-locator#locator-first),\n[locator.last()](https://playwright.dev/docs/api/class-locator#locator-last)\nand\n[locator.nth()](https://playwright.dev/docs/api/class-locator#locator-nth)\nselect among visible elements. Explicit visibility filters take\nprecedence.\n\n```js\ntest.use({ locateOnlyVisible: true });\n\ntest('visible items', async ({ page }) => {\n  await page.setContent('<div hidden>One</div><div>Two</div><div>Three</div>');\n  await expect(page.locator('div')).toHaveCount(2);\n  await expect(page.locator('div').first()).toHaveText('Two');\n});\n```\n\nThe option is also available as\n[`locateOnlyVisible`](https://playwright.dev/docs/api/class-browser#browser-new-context-option-locate-only-visible)\nand\n[`locateOnlyVisible`](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-persistent-context-option-locate-only-visible).\nIt defaults to `false`.\n\n#### 🔌 Connect to a browser profile\n\n\n[browserType.connectOverCDP()](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp)\nnow accepts `extension://` URLs to connect through the [Playwright\nExtension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm).\nThe browser opens the extension's connect page, where you select the\ntabs to share:\n\n```js\nconst browser = await chromium.connectOverCDP('extension://chrome', {\n  timeout: 120_000,\n});\nconst context = browser.contexts()[0];\nconsole.log(context.pages().map(page => page.url()));\n```\n\nUse `extension://chrome/Profile 1` to choose another profile. New\n`remote-debugging://` URLs connect to a browser with remote debugging\nenabled, for example `remote-debugging://msedge`. Both forms accept a\nURL-encoded `userDataDir` query parameter for a non-default user data\ndirectory.\n\n#### 🎬 MP4 recordings in Chromium\n\n\n[screencast.start()](https://playwright.dev/docs/api/class-screencast#screencast-start)\nnow records AV1 video in an MP4 file when the path ends in `.mp4`.\nChromium uses its built-in encoder, without an external FFmpeg process:\n\n```js\nawait page.screencast.start({ path: 'video.mp4' });\nawait page.goto('https://example.com');\nawait page.screencast.stop();\n```\n\nMP4 recording is Chromium-only. Use `.webm` for VP9 recording in any\nbrowser. The\n[`quality`](https://playwright.dev/docs/api/class-screencast#screencast-start-option-quality)\noption does not apply to MP4 recordings.\n\n#### New APIs\n\n##### Browser connections\n\n- New\n[`launchOptions`](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-option-launch-options)\npasses browser launch options to a server that launches a browser for\neach connection. The server ignores options that it does not allow.\n- New\n[`allowedHosts`](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-server-option-allowed-hosts)\nsets the `Host` header values that the browser server accepts, for\nexample when connecting through a reverse proxy.\n\n##### Pages and locators\n\n- New\n[`background`](https://playwright.dev/docs/api/class-browsercontext#browser-context-new-page-option-background)\nopens a page without selecting it or bringing it to the front.\n-\n[page.getByLabel()](https://playwright.dev/docs/api/class-page#page-get-by-label),\n[frame.getByLabel()](https://playwright.dev/docs/api/class-frame#frame-get-by-label)\nand\n[locator.getByLabel()](https://playwright.dev/docs/api/class-locator#locator-get-by-label)\nnow support associated labels on form-associated custom elements.\n\n##### Reports and test information\n\n- The HTML report and Trace Viewer now have a **Blink** mode that\nalternates between expected and actual images to help inspect screenshot\nmismatches.\n- The [JUnit\nreporter](https://playwright.dev/docs/test-reporters#junit-reporter) now\nsupports `addFileAttribute` and `fileRoot` options to include test file\npaths in the report.\n- New\n[fullProject.workers](https://playwright.dev/docs/api/class-fullproject#full-project-workers)\nexposes the project's worker limit as a number, with percentages\nresolved.\n- New\n[fullProject.webServer](https://playwright.dev/docs/api/class-fullproject#full-project-web-server)\nexposes the project's web server settings as an array.\n- New\n[testInfo.locks](https://playwright.dev/docs/api/class-testinfo#test-info-locks)\nlists locks declared for a test, including inherited locks. It does not\nindicate whether a lock is currently held.\n\n#### Breaking Changes ⚠️\n\n-\n[locator.waitForFunction()](https://playwright.dev/docs/api/class-locator#locator-wait-for-function)\nnow waits for a promise returned by the predicate before checking its\nvalue. An async predicate that resolves to `false` keeps waiting instead\nof succeeding immediately, and a rejected promise now fails the call.\n- [Aria snapshots](https://playwright.dev/docs/aria-snapshots) now\ninclude `[required]` for controls with native `required` or\n`aria-required=\"true\"`. This can require updates to snapshot\nexpectations. Accessible names of `<option>` and `<optgroup>` elements\nnow use their `label` attribute when present.\n- AI-mode aria snapshots now shorten link URLs relative to the\ndocument's base URI where possible, and include `/baseURI` on iframe\nnodes. Resolve printed links against the corresponding document's\n`document.baseURI`, rather than treating every link as an absolute URL.\n- Cookies added with a `url` now use the RFC 6265 default path, without\nits final slash. For example, `https://example.com/api/login` produces a\ncookie with path `/api` instead of `/api/`. Set `path` and `domain`\nexplicitly if you need a specific scope.\n\n#### Announcements\n\n- [Google\nChrome](https://playwright.dev/docs/browsers#google-chrome--microsoft-edge)\ncan now be installed on Linux arm64 with `npx playwright install\nchrome`.\n\n#### Browser Versions\n\n- Chromium 160.0.8195.19\n- Mozilla Firefox 162.0\n- WebKit 27.2\n\nThis version was also tested against the following stable channels:\n\n- Google Chrome 159\n- Microsoft Edge 159\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (in timezone America/New_York)\n\n- Branch creation\n  - \"before 6am on Monday\"\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you\nare satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the\nrebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update\nagain.\n\n---\n\n- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check\nthis box\n\n---\n\nThis PR was generated by [Mend Renovate](https://mend.io/renovate/).\nView the [repository job\nlog](https://developer.mend.io/github/and3rn3t/and3rn3t).\n\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMC4xIiwibGFiZWxzIjpbXSwidGFyZ2V0QnJhbmNoIjoibWFpbiIsInVwZGF0ZWRJblZlciI6IjQ1LjMwLjEifQ==-->\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:31:08Z"
-    },
-    {
-      "id": "30337661595",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/.github"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "4f90723d9017369483391be17ce929cb7b160839",
-            "message": "chore(deps): update treosh/lighthouse-ci-action action to v13 (#28)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:30:57Z"
-    },
-    {
-      "id": "30334522869",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "ref": "chore/swim-tracker-github-metadata",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T23:01:27Z"
-    },
-    {
-      "id": "30321632763",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "0c6005d548580ae3d31b27b3897b80d357979d32",
-            "message": "Merge pull request #4 from and3rn3t:chore/swim-tracker-github-metadata\n\nchore(workspace): match swim-tracker's GitHub description, homepage and topics"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-14T23:01:26Z"
-    },
-    {
-      "id": "30314183888",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "ref": "chore/workspace-history-dec",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-14T23:03:28Z"
-    },
-    {
-      "id": "30314180939",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "32722d73c488d3fd78120099fed4b804ac9ee06e",
-            "message": "Merge pull request #5 from and3rn3t/chore/workspace-history-dec\n\nchore(workspace): add history snapshots from 2026-11-08 to 2026-12-14"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-14T23:03:26Z"
-    },
-    {
-      "id": "30314127679",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "e51a7f7b735417497f21363ebe8c6215211f910f",
-            "message": "Merge pull request #3 from and3rn3t/chore/swim-tracker-no-protection\n\nchore(workspace): swim-tracker gets no branch protection"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-14T23:02:59Z"
-    },
-    {
-      "id": "23633157800",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-16",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-16T03:10:46Z"
-    },
-    {
-      "id": "23632994424",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-16",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-16T03:08:38Z"
-    },
-    {
-      "id": "30295696436",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/homehub"
-      },
-      "payload": {
-        "ref": "dependabot/npm_and_yarn/npm_and_yarn-9f0afab319",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:35:25Z"
-    },
-    {
-      "id": "30295624848",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/apple-shortcuts-doctor"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "88669289b41a653fa4b4c9d93cfe76d72f5545a5",
-            "message": "chore(deps): update dependency wrangler to v4.173.1 (#122)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:34:39Z"
-    },
-    {
-      "id": "30295410624",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "a10632b4110b563960d5c0a9f8be8528191be9c4",
-            "message": "chore(deps): update dependency @playwright/test to v1.66.0 (#315)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-15T03:32:30Z"
-    },
-    {
-      "id": "30295349715",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/catastrophe"
-      },
-      "payload": {
-        "ref": "dependabot/github_actions/streetsidesoftware/cspell-action-10",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-15T03:31:55Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2624,7 +2694,7 @@
     "homehub"
   ],
   "contributions": {
-    "total": 6319,
+    "total": 6320,
     "weeks": [
       {
         "days": [
@@ -4649,7 +4719,7 @@
           },
           {
             "date": "2026-12-19",
-            "count": 12,
+            "count": 14,
             "level": 1
           }
         ]
@@ -4658,8 +4728,13 @@
         "days": [
           {
             "date": "2026-12-20",
-            "count": 3,
+            "count": 24,
             "level": 1
+          },
+          {
+            "date": "2026-12-21",
+            "count": 0,
+            "level": 0
           }
         ]
       }
@@ -4688,6 +4763,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-20T03:07:27Z",
+  "lastUpdated": "2026-12-21T03:07:50Z",
   "totalRepos": 55
 }
