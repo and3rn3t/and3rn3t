@@ -172,7 +172,7 @@ describe('the panel and /status/ agree', () => {
 
 describe('STATUS_VIEW_HTML', () => {
     it('loads the pinned MCP Apps client, draws with renderStatus, and never uses innerHTML', () => {
-        expect(STATUS_VIEW_HTML).toContain('ext-apps@2.0.4');
+        expect(STATUS_VIEW_HTML).toContain('ext-apps@2.2.0');
         expect(STATUS_VIEW_HTML).toContain('renderStatus(stats, document)');
         expect(STATUS_VIEW_HTML).not.toContain('innerHTML');
     });

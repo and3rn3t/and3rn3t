@@ -7,7 +7,7 @@
  */
 
 export const APP_CLIENT_URL =
-    'https://cdn.jsdelivr.net/npm/@modelcontextprotocol/ext-apps@2.0.4/dist/src/app-with-deps.js';
+    'https://cdn.jsdelivr.net/npm/@modelcontextprotocol/ext-apps@2.2.0/dist/src/app-with-deps.js';
 
 export const PROJECT_VIEW_HTML = `<!doctype html>
 <html lang="en">
