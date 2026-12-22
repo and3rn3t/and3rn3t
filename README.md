@@ -50,18 +50,11 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
-### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
+### 🖥️ [net-traffic](https://github.com/and3rn3t/net-traffic)
 
-> AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.
+> Unifying network information on a RPi 5
 >
-> **Tech:** Python, agent-skill, agent-skills
-> 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
-
-### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
-
-> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
->
-> **Tech:** Python, arm64, docker
+> **Tech:** HTML, cloudflare-workers, networking
 
 ### 🌐 [homehub](https://github.com/and3rn3t/homehub)
 
@@ -70,17 +63,24 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 > **Tech:** TypeScript, arlo, cloudflare-pages
 > 🔗 [Live](https://homehub.andernet.dev)
 
-### 🖥️ [net-traffic](https://github.com/and3rn3t/net-traffic)
+### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
 
-> Unifying network information on a RPi 5
+> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
 >
-> **Tech:** HTML, cloudflare-workers, networking
+> **Tech:** Python, arm64, docker
 
 ### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
 
 > A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
 >
 > **Tech:** TypeScript
+
+### 🌐 [health](https://github.com/and3rn3t/health)
+
+> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
+>
+> **Tech:** TypeScript, ai, caregiver
+> 🔗 [Live](https://health.andernet.dev)
 
 ### 🌐 [guess](https://github.com/and3rn3t/guess)
 
@@ -89,12 +89,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 > **Tech:** TypeScript, akinator, bayesian
 > 🔗 [Live](https://andernator.com)
 
-### 🌐 [health](https://github.com/and3rn3t/health)
+### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
 
-> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
+> AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.
 >
-> **Tech:** TypeScript, ai, caregiver
-> 🔗 [Live](https://health.andernet.dev)
+> **Tech:** Python, agent-skill, agent-skills
+> 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
 
 <!-- FEATURED-PROJECTS:END -->
 

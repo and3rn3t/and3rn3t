@@ -9,6 +9,307 @@
   },
   "repositories": [
     {
+      "id": 1104071420,
+      "name": "net-traffic",
+      "full_name": "and3rn3t/net-traffic",
+      "description": "Unifying network information on a RPi 5",
+      "html_url": "https://github.com/and3rn3t/net-traffic",
+      "homepage": "",
+      "language": "HTML",
+      "topics": [
+        "cloudflare-workers",
+        "featured",
+        "networking",
+        "raspberry-pi",
+        "react",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 5,
+      "pushed_at": "2026-12-22T01:49:03Z",
+      "updated_at": "2026-11-07T21:40:41Z",
+      "created_at": "2025-11-25T17:59:56Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1047182978,
+      "name": "homehub",
+      "full_name": "and3rn3t/homehub",
+      "description": "iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.",
+      "html_url": "https://github.com/and3rn3t/homehub",
+      "homepage": "https://homehub.andernet.dev",
+      "language": "TypeScript",
+      "topics": [
+        "arlo",
+        "cloudflare-pages",
+        "cloudflare-workers",
+        "dashboard",
+        "featured",
+        "home-automation",
+        "iot",
+        "mqtt",
+        "philips-hue",
+        "pwa",
+        "react",
+        "react19",
+        "smart-home",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 1,
+      "open_issues_count": 48,
+      "pushed_at": "2026-12-21T22:34:15Z",
+      "updated_at": "2026-11-10T23:01:51Z",
+      "created_at": "2025-08-29T22:05:27Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 3,
+      "open_issues_count": 27,
+      "pushed_at": "2026-12-21T21:43:17Z",
+      "updated_at": "2026-12-07T02:28:22Z",
+      "created_at": "2021-07-29T15:36:40Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1102030320,
+      "name": "minecraft",
+      "full_name": "and3rn3t/minecraft",
+      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
+      "html_url": "https://github.com/and3rn3t/minecraft",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "arm64",
+        "docker",
+        "docker-compose",
+        "featured",
+        "flask",
+        "home-server",
+        "minecraft",
+        "minecraft-server",
+        "python",
+        "raspberry-pi",
+        "rcon",
+        "react",
+        "self-hosted"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 3,
+      "pushed_at": "2026-12-21T20:43:17Z",
+      "updated_at": "2026-11-07T21:40:35Z",
+      "created_at": "2025-11-22T17:31:12Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1332356750,
+      "name": "fastlane",
+      "full_name": "and3rn3t/fastlane",
+      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
+      "html_url": "https://github.com/and3rn3t/fastlane",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "featured"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-21T18:50:48Z",
+      "updated_at": "2026-11-07T21:34:27Z",
+      "created_at": "2026-08-12T18:59:03Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1150200899,
+      "name": "weather-app",
+      "full_name": "and3rn3t/weather-app",
+      "description": "Feature-rich SwiftUI weather app for iOS 26 (Liquid Glass) with an Android companion. Open-Meteo forecasts, NWS alerts, RainViewer radar, widgets, SwiftData favorites.",
+      "html_url": "https://github.com/and3rn3t/weather-app",
+      "homepage": null,
+      "language": "Swift",
+      "topics": [
+        "android",
+        "fastlane",
+        "ios",
+        "ios26",
+        "jetpack-compose",
+        "kotlin",
+        "liquid-glass",
+        "open-meteo",
+        "swift",
+        "swift-charts",
+        "swiftdata",
+        "swiftui",
+        "weather",
+        "weather-app",
+        "widgetkit",
+        "xcode"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "open_issues_count": 44,
+      "pushed_at": "2026-12-21T09:20:19Z",
+      "updated_at": "2026-11-08T20:33:19Z",
+      "created_at": "2026-02-05T02:05:57Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1156702820,
+      "name": "jonah",
+      "full_name": "and3rn3t/jonah",
+      "description": "Personal portfolio for Jonah (GitHub Spark template).",
+      "html_url": "https://github.com/and3rn3t/jonah",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "cloudflare-workers",
+        "portfolio",
+        "react",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-21T08:11:15Z",
+      "updated_at": "2026-11-09T06:17:04Z",
+      "created_at": "2026-02-13T00:28:34Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1424525098,
+      "name": "apple-shortcuts-doctor",
+      "full_name": "and3rn3t/apple-shortcuts-doctor",
+      "description": "Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.",
+      "html_url": "https://github.com/and3rn3t/apple-shortcuts-doctor",
+      "homepage": "https://www.npmjs.com/package/shortcuts-doctor",
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "apple-shortcuts",
+        "cli",
+        "ios",
+        "macos",
+        "nodejs",
+        "privacy",
+        "security",
+        "shortcuts",
+        "static-analysis",
+        "typescript"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "open_issues_count": 23,
+      "pushed_at": "2026-12-21T06:30:51Z",
+      "updated_at": "2026-12-18T20:35:17Z",
+      "created_at": "2026-10-18T15:34:10Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1047636691,
+      "name": "health",
+      "full_name": "and3rn3t/health",
+      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
+      "html_url": "https://github.com/and3rn3t/health",
+      "homepage": "https://health.andernet.dev",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "caregiver",
+        "cloudflare-workers",
+        "fall-detection",
+        "featured",
+        "gait-analysis",
+        "health",
+        "healthkit",
+        "lidar",
+        "react",
+        "swift",
+        "swiftui",
+        "typescript",
+        "wellness"
+      ],
+      "stargazers_count": 5,
+      "forks_count": 1,
+      "open_issues_count": 8,
+      "pushed_at": "2026-12-21T05:29:49Z",
+      "updated_at": "2026-11-10T23:01:35Z",
+      "created_at": "2025-08-30T21:38:34Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1212957728,
+      "name": "guess",
+      "full_name": "and3rn3t/guess",
+      "description": "Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.",
+      "html_url": "https://github.com/and3rn3t/guess",
+      "homepage": "https://andernator.com",
+      "language": "TypeScript",
+      "topics": [
+        "akinator",
+        "bayesian",
+        "cloudflare-d1",
+        "cloudflare-pages",
+        "cloudflare-workers",
+        "expo",
+        "featured",
+        "game",
+        "guessing-game",
+        "openai",
+        "pnpm-monorepo",
+        "pwa",
+        "react",
+        "react-native",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-21T04:40:40Z",
+      "updated_at": "2026-11-10T23:01:52Z",
+      "created_at": "2026-04-16T22:47:09Z",
+      "fork": false,
+      "archived": false
+    },
+    {
       "id": 1166214014,
       "name": "apple-music-dj",
       "full_name": "and3rn3t/apple-music-dj",
@@ -46,163 +347,6 @@
       "archived": false
     },
     {
-      "id": 1102030320,
-      "name": "minecraft",
-      "full_name": "and3rn3t/minecraft",
-      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
-      "html_url": "https://github.com/and3rn3t/minecraft",
-      "homepage": null,
-      "language": "Python",
-      "topics": [
-        "arm64",
-        "docker",
-        "docker-compose",
-        "featured",
-        "flask",
-        "home-server",
-        "minecraft",
-        "minecraft-server",
-        "python",
-        "raspberry-pi",
-        "rcon",
-        "react",
-        "self-hosted"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 3,
-      "pushed_at": "2026-12-21T02:53:30Z",
-      "updated_at": "2026-11-07T21:40:35Z",
-      "created_at": "2025-11-22T17:31:12Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1047182978,
-      "name": "homehub",
-      "full_name": "and3rn3t/homehub",
-      "description": "iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.",
-      "html_url": "https://github.com/and3rn3t/homehub",
-      "homepage": "https://homehub.andernet.dev",
-      "language": "TypeScript",
-      "topics": [
-        "arlo",
-        "cloudflare-pages",
-        "cloudflare-workers",
-        "dashboard",
-        "featured",
-        "home-automation",
-        "iot",
-        "mqtt",
-        "philips-hue",
-        "pwa",
-        "react",
-        "react19",
-        "smart-home",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 1,
-      "open_issues_count": 47,
-      "pushed_at": "2026-12-21T02:48:15Z",
-      "updated_at": "2026-11-10T23:01:51Z",
-      "created_at": "2025-08-29T22:05:27Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
-      "language": "JavaScript",
-      "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 3,
-      "open_issues_count": 26,
-      "pushed_at": "2026-12-21T01:43:20Z",
-      "updated_at": "2026-12-07T02:28:22Z",
-      "created_at": "2021-07-29T15:36:40Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1104071420,
-      "name": "net-traffic",
-      "full_name": "and3rn3t/net-traffic",
-      "description": "Unifying network information on a RPi 5",
-      "html_url": "https://github.com/and3rn3t/net-traffic",
-      "homepage": "",
-      "language": "HTML",
-      "topics": [
-        "cloudflare-workers",
-        "featured",
-        "networking",
-        "raspberry-pi",
-        "react",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 4,
-      "pushed_at": "2026-12-21T01:20:12Z",
-      "updated_at": "2026-11-07T21:40:41Z",
-      "created_at": "2025-11-25T17:59:56Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1150200899,
-      "name": "weather-app",
-      "full_name": "and3rn3t/weather-app",
-      "description": "Feature-rich SwiftUI weather app for iOS 26 (Liquid Glass) with an Android companion. Open-Meteo forecasts, NWS alerts, RainViewer radar, widgets, SwiftData favorites.",
-      "html_url": "https://github.com/and3rn3t/weather-app",
-      "homepage": null,
-      "language": "Swift",
-      "topics": [
-        "android",
-        "fastlane",
-        "ios",
-        "ios26",
-        "jetpack-compose",
-        "kotlin",
-        "liquid-glass",
-        "open-meteo",
-        "swift",
-        "swift-charts",
-        "swiftdata",
-        "swiftui",
-        "weather",
-        "weather-app",
-        "widgetkit",
-        "xcode"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 0,
-      "open_issues_count": 41,
-      "pushed_at": "2026-12-20T20:36:59Z",
-      "updated_at": "2026-11-08T20:33:19Z",
-      "created_at": "2026-02-05T02:05:57Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1503728688,
       "name": "rattle",
       "full_name": "and3rn3t/rattle",
@@ -233,62 +377,6 @@
       "updated_at": "2026-12-20T16:49:05Z",
       "created_at": "2026-12-19T21:51:42Z",
       "fork": true,
-      "archived": false
-    },
-    {
-      "id": 1332356750,
-      "name": "fastlane",
-      "full_name": "and3rn3t/fastlane",
-      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
-      "html_url": "https://github.com/and3rn3t/fastlane",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "featured"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-20T10:23:59Z",
-      "updated_at": "2026-11-07T21:34:27Z",
-      "created_at": "2026-08-12T18:59:03Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1212957728,
-      "name": "guess",
-      "full_name": "and3rn3t/guess",
-      "description": "Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.",
-      "html_url": "https://github.com/and3rn3t/guess",
-      "homepage": "https://andernator.com",
-      "language": "TypeScript",
-      "topics": [
-        "akinator",
-        "bayesian",
-        "cloudflare-d1",
-        "cloudflare-pages",
-        "cloudflare-workers",
-        "expo",
-        "featured",
-        "game",
-        "guessing-game",
-        "openai",
-        "pnpm-monorepo",
-        "pwa",
-        "react",
-        "react-native",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-20T08:35:01Z",
-      "updated_at": "2026-11-10T23:01:52Z",
-      "created_at": "2026-04-16T22:47:09Z",
-      "fork": false,
       "archived": false
     },
     {
@@ -460,69 +548,6 @@
       "archived": false
     },
     {
-      "id": 1047636691,
-      "name": "health",
-      "full_name": "and3rn3t/health",
-      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
-      "html_url": "https://github.com/and3rn3t/health",
-      "homepage": "https://health.andernet.dev",
-      "language": "TypeScript",
-      "topics": [
-        "ai",
-        "caregiver",
-        "cloudflare-workers",
-        "fall-detection",
-        "featured",
-        "gait-analysis",
-        "health",
-        "healthkit",
-        "lidar",
-        "react",
-        "swift",
-        "swiftui",
-        "typescript",
-        "wellness"
-      ],
-      "stargazers_count": 5,
-      "forks_count": 1,
-      "open_issues_count": 8,
-      "pushed_at": "2026-12-18T20:36:39Z",
-      "updated_at": "2026-11-10T23:01:35Z",
-      "created_at": "2025-08-30T21:38:34Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1424525098,
-      "name": "apple-shortcuts-doctor",
-      "full_name": "and3rn3t/apple-shortcuts-doctor",
-      "description": "Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.",
-      "html_url": "https://github.com/and3rn3t/apple-shortcuts-doctor",
-      "homepage": "https://www.npmjs.com/package/shortcuts-doctor",
-      "language": "TypeScript",
-      "topics": [
-        "agent-skills",
-        "apple-shortcuts",
-        "cli",
-        "ios",
-        "macos",
-        "nodejs",
-        "privacy",
-        "security",
-        "shortcuts",
-        "static-analysis",
-        "typescript"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 0,
-      "open_issues_count": 23,
-      "pushed_at": "2026-12-18T18:58:55Z",
-      "updated_at": "2026-12-18T20:35:17Z",
-      "created_at": "2026-10-18T15:34:10Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1288624692,
       "name": "eslint-config",
       "full_name": "and3rn3t/eslint-config",
@@ -542,31 +567,6 @@
       "pushed_at": "2026-12-17T22:36:11Z",
       "updated_at": "2026-11-07T21:40:19Z",
       "created_at": "2026-07-03T19:42:39Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1156702820,
-      "name": "jonah",
-      "full_name": "and3rn3t/jonah",
-      "description": "Personal portfolio for Jonah (GitHub Spark template).",
-      "html_url": "https://github.com/and3rn3t/jonah",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "cloudflare-workers",
-        "portfolio",
-        "react",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-12-17T07:30:37Z",
-      "updated_at": "2026-11-09T06:17:04Z",
-      "created_at": "2026-02-13T00:28:34Z",
       "fork": false,
       "archived": false
     },
@@ -1315,6 +1315,465 @@
     }
   ],
   "events": [
+    {
+      "id": "30915274583",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "e58506cbb4a6267166800737bbd0246a4a851cf5",
+            "message": "Merge pull request #11 from and3rn3t/claude/peaceful-gauss-c2bpl1\n\nProof or Bust: fix the minors the arcade review left"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T16:20:47Z"
+    },
+    {
+      "id": "30914221148",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "e58506cbb4a6267166800737bbd0246a4a851cf5",
+            "message": "Merge pull request #11 from and3rn3t/claude/peaceful-gauss-c2bpl1\n\nProof or Bust: fix the minors the arcade review left"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T16:11:43Z"
+    },
+    {
+      "id": "30913678698",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "f39a64961d62192737d0591cd98a9665c2084ecb",
+            "message": "Plan for the arcade edition of Proof or Bust, and iPhone behaviour in its design\n\nThe design gains a section, \"On an iPhone\", at the owner's request: what\nApple's Human Interface Guidelines ask of the game in Safari. The plan\nbuilds the approved design in eight tasks.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHqVUjQ292d1sTRn8N"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T07:45:00Z"
+    },
+    {
+      "id": "30910307777",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "c1c5d23d9b4036bce648ad5724eecb0df32e679c",
+            "message": "Merge pull request #8 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T07:00:58Z"
+    },
+    {
+      "id": "30909048264",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "5e3a15246d23b4004cc7c820f0762904831f4b12",
+            "message": "Merge pull request #10 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T15:08:37Z"
+    },
+    {
+      "id": "30898610215",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "5e3a15246d23b4004cc7c820f0762904831f4b12",
+            "message": "Merge pull request #10 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T14:53:37Z"
+    },
+    {
+      "id": "30896100269",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "15b94acf688af47bed426c9f69d55d26075e6506",
+            "message": "Merge pull request #1 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T00:13:35Z"
+    },
+    {
+      "id": "30892526176",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "8497363d6481c0f4b6bd177d57c1f23d1cb1aa3e",
+            "message": "Add a website for the demo kit, deployed to Cloudflare\n\ndemo/site builds a static site from the demo kit's own pages: How it\nworks (with the diagram, whose boxes link to the glossary), the\nexercises with their files and solutions, Reading the output, the\nglossary and the README, plus a home page and a \"Watch it run\" page that\nshows the ledger's files next to the real output of demo/tour.sh.\n\n- build.sh runs the tour and then build.mjs, which renders the Markdown\n  with marked. Links to the site's pages stay on the site; links to\n  other files go to GitHub, and a link to a missing file stops the\n  build.\n- The Mermaid diagram is rendered ahead of time to pipeline.svg by\n  render-diagram.sh. The build refuses an SVG older than the diagram.\n- cloudflare.config.ts makes it the assets-only Worker rattle-demo on\n  rattle.andernet.dev.\n- The Demo workflow builds the site on every run and keeps it as an\n  artifact. On a push to main, it deploys it with `cf deploy` when the\n  repository has a CLOUDFLARE_API_TOKEN secret.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHqVUjQ292d1sTRn8N"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T03:15:28Z"
+    },
+    {
+      "id": "30892231521",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "e0020550505d33df36ebb9961f7d7c06de5f7ace",
+            "message": "Merge pull request #589 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-20"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T03:11:20Z"
+    },
+    {
+      "id": "30884089869",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "9705911cf81673be9d34969d1756281c1dba509c",
+            "message": "Game: fixes from the whole-branch review\n\n- The stage takes the system's text size only on a touch device. Safari on a\n  Mac knows the same font, at 13 px, and would have shrunk the stage.\n- The rule's code and the AnTT file follow the stage's text size.\n- A second miss shakes the fields again.\n- A screen reader is given the score once while it counts up.\n- With scripts off the stage says what the game needs instead of \"Loading\",\n  and the boot script has no top-level await, so an older browser can say\n  that the game could not start.\n- The glowing border is drawn only where its mask works; Safari 15.0 to 15.3\n  would have laid the gradient over the game.\n- README: more to check on a real iPhone, and once in Safari on a Mac.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHqVUjQ292d1sTRn8N"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T11:27:32Z"
+    },
+    {
+      "id": "30881985846",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "255bfbe933246075e91238fac0a04c056488e880",
+            "message": "Add AnTT exercises, a guide to AnTT's output, and CI for the demo\n\ndemo/exercises/ has five short exercises that build up to demo/ledger:\nrefl and unfolding, omega, grind on code with branches, induction on\nlists, and a bug to find from a counterexample. check.sh says which are\nsolved and shows the goals of one; --self-test checks the reference\nsolutions and that each exercise states the same claims as its solution.\n\ndemo/READING_OUTPUT.md explains AnTT's messages with real output: the\nsummary lines, goals of holes, refusals, counterexamples (and when they\nare spurious), and the cache.\n\n.github/workflows/demo.yml builds AnTT, caching its binaries by the\ntree hash of antt/, then runs part 1 of the tour and the self-test.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHqVUjQ292d1sTRn8N"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T00:56:02Z"
+    },
+    {
+      "id": "30864720995",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "c1c5d23d9b4036bce648ad5724eecb0df32e679c",
+            "message": "Merge pull request #8 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T07:06:56Z"
+    },
+    {
+      "id": "30858005391",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "cce2812007536d4394789ad725d055e5771576f9",
+            "message": "Game: fix the minors the arcade review left\n\n- The main buttons' words are near-black: 5 to 1 against the violet end of\n  their gradient (was 4.25).\n- A canvas has about two million dots at most, so a long result on a phone\n  costs about half what it did to draw; a tall stage's grid is less sharp.\n- A game whose compiled code stops says so on the stage, with a link that\n  loads it again.\n- A share that fails after the end screen has been left no longer stops the\n  game.\n- The page listens for touches, so that Safari on an iPhone shows a pressed\n  button.\n- The strip of three steps is a list in Safari too.\n- A stage that changes size draws its grid again at once, not a frame later.\n- A late change of the round's texts no longer restarts the wait after a\n  change of round, so a press after that wait always counts.\n- The build's answer guard reads the compiled game as bytes, and finds an\n  explanation with letters outside ASCII.\n- CI's Rust cache starts from the last build after a lock file change.\n- The browser test pins that nothing is drawn while the stage is out of\n  view or the page is hidden.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHqVUjQ292d1sTRn8N"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T16:01:00Z"
+    },
+    {
+      "id": "30856267333",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "0cc2306db27f37e0944642ccfde1a813f221cf79",
+            "message": "Merge pull request #6 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T05:24:59Z"
+    },
+    {
+      "id": "30855848332",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "5b01f6cd9950cffd419f3bba60ba019a22abcfdd",
+            "message": "Merge pull request #7 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T05:52:40Z"
+    },
+    {
+      "id": "30854451383",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "138474773d0bfdea3c0ab16eefccdd16a792e770",
+            "message": "Play Proof or Bust in a browser in CI\n\ntest/e2e plays whole games in Chromium against the built pages and the real\nchecker container, so every answer in it comes from AnTT: a perfect game, a\ngame of wrong bets, misses and tries, bad fields, a double click, a double\ntap, a reload, a referee that fails or never answers, refused storage, the\nkeyboard alone, and a phone. serve.mjs stands in for the Worker.\n\nThe Demo workflow installs Playwright's Chromium and runs it after the\nchecker's own test.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHqVUjQ292d1sTRn8N"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T06:00:57Z"
+    },
+    {
+      "id": "30854123551",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "83b213f56cc28c1603473c28211bfd105f6a94bc",
+            "message": "Fix what the review of Proof or Bust found\n\n- The second tap of a double tap on Start or Next no longer bets on the round\n  that appears under it: clicks are ignored for 0.4 s after the screen changes.\n- A browser that refuses storage can play: the best score is read and kept\n  inside try/catch.\n- check.sh fails a round if AnTT prints no value for one of its inputs, and the\n  page calls a missing value \"not shown\" instead of \"any number\". AnTT prints\n  at most twelve values, so a missing one says nothing about the input.\n- Remove three compiled Python files and ignore __pycache__ under demo/.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHqVUjQ292d1sTRn8N"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T04:59:21Z"
+    },
+    {
+      "id": "30848414531",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "227782f7c7daa0b35effdf43904b1cf0de002c77",
+            "message": "Add the implementation plan for Proof or Bust\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHqVUjQ292d1sTRn8N"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T04:06:35Z"
+    },
+    {
+      "id": "30845949313",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/ai-template-repo"
+      },
+      "payload": {
+        "ref": "claude/git-allow-args",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-19T15:16:21Z"
+    },
+    {
+      "id": "30845921011",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "d7068d2ffb5ed9f41f5fb888d7d1d9655a38d9bf",
+            "message": "Merge pull request #175 from and3rn3t/feat/constellation-graph"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-19T15:16:06Z"
+    },
+    {
+      "id": "30840874109",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-20T03:11:21Z"
+    },
+    {
+      "id": "30840617531",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "15b94acf688af47bed426c9f69d55d26075e6506",
+            "message": "Merge pull request #1 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T00:27:37Z"
+    },
+    {
+      "id": "30840597209",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-20T03:08:40Z"
+    },
+    {
+      "id": "30836902989",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "286a25f4e928814f9607a9787c19ed5362a10d6f",
+            "message": "Let demo/setup.sh --full download a prebuilt rattle compiler\n\nBootstrapping the compiler takes 4 to 6 hours and 32 GiB of memory, but\nthe result is a static binary that depends only on the sources. So it\nonly has to be built once for each version of rattle/, antt/ and\nx86-model/.\n\n- demo/source-key.sh names those sources by a hash of their git trees.\n- demo/release.sh packages a bootstrapped compiler with its licenses\n  (Rattle, AnTT, third_party, the Rust standard library and the crates\n  it links) into a reproducible archive and SHA256SUMS, and with\n  --publish makes it a GitHub prerelease named rattle-<key>. It refuses\n  a compiler that was downloaded, built from other sources or linked\n  dynamically, and a commit that is not pushed.\n- demo/setup.sh --full first looks for that release in the repository\n  origin names, checks it against SHA256SUMS and installs it; it\n  bootstraps only when none is published. --from-source always\n  bootstraps. rattle/build/rattle.source records which happened.\n- The docs say what a prebuilt compiler needs (16 GiB rather than 32)\n  and what it adds to the trust story: whoever built it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHqVUjQ292d1sTRn8N"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T01:38:04Z"
+    },
+    {
+      "id": "30836202107",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "2a2f7df2604c4ab8e17e5fc1c87413193a7ec81c",
+            "message": "Fix the smaller findings from the review of Proof or Bust\n\nThe page:\n- A result with no numbers to show printed \"null\"; the screen's list is\n  now filtered before it is drawn.\n- After a failed request, focus moves to the message.\n- \"Change my bet\" clears an old \"didn't answer\" message.\n- A request is given up on after 30 s, with the usual retry message.\n- A round can be restarted from the middle of a game, after a question.\n- After three misses, AnTT's numbers come before the player's last try.\n- The note under \"Show the real AnTT\" says what the file is, and that a\n  theorem was added for a guess.\n- The result's squares are given in words to a screen reader.\n- A guess may be typed with commas: 1,000.\n\nThe rest:\n- Round 7's input is called max, so its code no longer reads \"at most most\".\n- The playground's \"too long\" messages name the file again.\n- check.sh refuses an argument it does not know.\n- Comments: the unit tests' command, and two long lines in the workflow.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHqVUjQ292d1sTRn8N"
+          }
+        ],
+        "ref": "refs/heads/claude/peaceful-gauss-c2bpl1"
+      },
+      "created_at": "2026-12-20T05:46:32Z"
+    },
+    {
+      "id": "30831218516",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/rattle"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "7ccb496c5d3faa23b4fadc64406abb2f9b30c59a",
+            "message": "Merge pull request #2 from and3rn3t/claude/peaceful-gauss-c2bpl1"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-20T01:14:59Z"
+    },
+    {
+      "id": "24201057538",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-21",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-21T03:11:05Z"
+    },
+    {
+      "id": "24200884448",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-21",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-21T03:08:34Z"
+    },
     {
       "id": "24193179825",
       "type": "PullRequestEvent",
@@ -2254,433 +2713,6 @@
         }
       },
       "created_at": "2026-12-19T15:17:08Z"
-    },
-    {
-      "id": "24082760047",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(workspace): add history snapshots from 2026-12-15 to 2026-12-18",
-          "head": {
-            "ref": "chore/workspace-history-2026-12-18"
-          }
-        }
-      },
-      "created_at": "2026-12-19T15:16:45Z"
-    },
-    {
-      "id": "24082746673",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/remote"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix: tighten git allowlist and add lighthouse permissions",
-          "head": {
-            "ref": "fix/tighten-defaults"
-          }
-        }
-      },
-      "created_at": "2026-12-19T15:16:31Z"
-    },
-    {
-      "id": "24082732218",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/ai-template-repo"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(claude): allow git diff, log and show with arguments",
-          "head": {
-            "ref": "claude/git-allow-args"
-          }
-        }
-      },
-      "created_at": "2026-12-19T15:16:18Z"
-    },
-    {
-      "id": "24082718661",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/apple-music-dj"
-      },
-      "payload": {},
-      "created_at": "2026-12-19T15:16:06Z"
-    },
-    {
-      "id": "24082718277",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/apple-music-dj"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "feat: rank constellation discoveries on the similar-artists graph",
-          "head": {
-            "ref": "feat/constellation-graph"
-          }
-        }
-      },
-      "created_at": "2026-12-19T15:16:05Z"
-    },
-    {
-      "id": "24045553896",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-19",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-19T03:10:19Z"
-    },
-    {
-      "id": "24045439069",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-19",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-19T03:08:13Z"
-    },
-    {
-      "id": "30580197554",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-18T03:10:18Z"
-    },
-    {
-      "id": "30580196133",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "ffd444232875d836a9759b2602175a635cddde04",
-            "message": "Merge pull request #585 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-18"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-18T03:10:17Z"
-    },
-    {
-      "id": "30580042801",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-18T03:08:07Z"
-    },
-    {
-      "id": "24015121670",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore(workspace): add history snapshots from 2026-12-15 to 2026-12-18",
-          "head": {
-            "ref": "chore/workspace-history-2026-12-18"
-          }
-        }
-      },
-      "created_at": "2026-12-18T20:09:00Z"
-    },
-    {
-      "id": "24006549269",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/ai-template-repo"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(claude): allow git diff, log and show with arguments",
-          "head": {
-            "ref": "claude/git-allow-args"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:39:08Z"
-    },
-    {
-      "id": "24006545000",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/ai-template-repo"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(claude): allow git diff, log and show with arguments",
-          "head": {
-            "ref": "claude/git-allow-args"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:39:08Z"
-    },
-    {
-      "id": "24006120951",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "docs(agents): move area conventions into path-scoped .claude/rules",
-          "head": {
-            "ref": "claude/agents-md-path-rules"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:34:51Z"
-    },
-    {
-      "id": "24006074987",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/ai-template-repo"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "docs(claude): import AGENTS.md instead of asking Claude to read it",
-          "head": {
-            "ref": "claude/claude-md-import"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:34:24Z"
-    },
-    {
-      "id": "24005807435",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/ai-template-repo"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "docs(claude): import AGENTS.md instead of asking Claude to read it",
-          "head": {
-            "ref": "claude/claude-md-import"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:31:43Z"
-    },
-    {
-      "id": "24005804925",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/ai-template-repo"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "docs(claude): import AGENTS.md instead of asking Claude to read it",
-          "head": {
-            "ref": "claude/claude-md-import"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:31:43Z"
-    },
-    {
-      "id": "24005754668",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "docs(agents): move area conventions into path-scoped .claude/rules",
-          "head": {
-            "ref": "claude/agents-md-path-rules"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:31:08Z"
-    },
-    {
-      "id": "24005745996",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "docs(agents): move area conventions into path-scoped .claude/rules",
-          "head": {
-            "ref": "claude/agents-md-path-rules"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:31:08Z"
-    },
-    {
-      "id": "24005278362",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(tools): skip linked git worktrees when listing repos",
-          "head": {
-            "ref": "claude/project-thread-nkcgyq"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:26:31Z"
-    },
-    {
-      "id": "24004977753",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(tools): skip linked git worktrees when listing repos",
-          "head": {
-            "ref": "claude/project-thread-nkcgyq"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:23:29Z"
-    },
-    {
-      "id": "24004968756",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(tools): skip linked git worktrees when listing repos",
-          "head": {
-            "ref": "claude/project-thread-nkcgyq"
-          }
-        }
-      },
-      "created_at": "2026-12-18T18:23:29Z"
-    },
-    {
-      "id": "23919901005",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-18",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-18T03:10:16Z"
-    },
-    {
-      "id": "23919747178",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-18",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-18T03:08:09Z"
-    },
-    {
-      "id": "30450151700",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-17T03:10:38Z"
-    },
-    {
-      "id": "30418120677",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "9f71a80f9943c9e3f6f6b04419756875ce13e98e",
-            "message": "Merge pull request #582 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-17"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-17T03:10:37Z"
-    },
-    {
-      "id": "30396127471",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-17T03:08:18Z"
-    },
-    {
-      "id": "23776210498",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "chore: update GitHub data - 2026-12-17",
-          "head": {
-            "ref": "automation/update-github-data"
-          }
-        }
-      },
-      "created_at": "2026-12-17T03:10:35Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2694,7 +2726,7 @@
     "homehub"
   ],
   "contributions": {
-    "total": 6320,
+    "total": 6366,
     "weeks": [
       {
         "days": [
@@ -4728,11 +4760,16 @@
         "days": [
           {
             "date": "2026-12-20",
-            "count": 24,
+            "count": 26,
             "level": 1
           },
           {
             "date": "2026-12-21",
+            "count": 44,
+            "level": 1
+          },
+          {
+            "date": "2026-12-22",
             "count": 0,
             "level": 0
           }
@@ -4763,6 +4800,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-21T03:07:50Z",
+  "lastUpdated": "2026-12-22T03:07:08Z",
   "totalRepos": 55
 }
