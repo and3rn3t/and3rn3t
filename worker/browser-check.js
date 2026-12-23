@@ -18,6 +18,11 @@
  * The check browser must not count as a visitor: the page's own view count POST is answered in
  * the page (see MEASURE) and never reaches the Worker.
  *
+ * The check names itself (CHECK_AGENT): Browser Run's Chrome is otherwise "HeadlessChrome" from
+ * Cloudflare's network, the same as anyone else's hosted browser. The name is set on the tab, so
+ * it is on everything a page fetches and on nothing a service worker fetches. None of the three
+ * pages registers one (only /work/ loads main.js); a page that does would need more than this.
+ *
  * Workers-compatible: @cloudflare/puppeteer only, imported when the check runs, so a normal
  * request never evaluates it.
  */
@@ -27,6 +32,12 @@ import { log, recordBrowserCheck } from './telemetry.js';
 
 /** The cron in wrangler.toml that runs the check (the other one is the five-minute probe). */
 export const BROWSER_CHECK_CRON = '30 6 * * *';
+
+/**
+ * The product token added after the browser's own user agent, so traffic logs can tell this check
+ * from other hosted browsers. Whatever matches it there changes with it.
+ */
+const CHECK_AGENT = 'andernet-browser-check/1.0 (+https://andernet.dev/status/)';
 
 /** How long a page may take to load before it counts as failed. */
 const LOAD_TIMEOUT_MS = 20_000;
@@ -115,6 +126,8 @@ const readMeasures = page => page.evaluate(() => globalThis.__browserCheck ?? nu
  */
 export async function measurePages(browser, pages) {
     const page = await browser.newPage();
+    // Chrome's own user agent first, so pages render as they did; no name, no visit
+    await page.setUserAgent(`${await browser.userAgent()} ${CHECK_AGENT}`);
     await page.evaluateOnNewDocument(MEASURE);
     let errors = [];
     let elsewhere = [];
