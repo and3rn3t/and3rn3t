@@ -22,9 +22,14 @@ const postsFetch = async () =>
         ],
     });
 
+/** What Browser Run's Chrome calls itself when a page sets nothing. */
+const DEFAULT_AGENT =
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.0.0 Safari/537.36';
+
 /**
  * A stand-in for a puppeteer browser: each address answers with what `measures` says, and going
- * back reports whether the page came from the back/forward cache.
+ * back reports whether the page came from the back/forward cache. `agents` is the user agent each
+ * navigation was sent with: the browser's own until the page sets another.
  */
 function fakePuppeteer({
     measures = {},
@@ -33,18 +38,28 @@ function fakePuppeteer({
     consoleErrors = {},
     failLaunch = false,
 } = {}) {
-    const browser = { close: vi.fn(async () => {}), visited: [] };
+    const browser = {
+        close: vi.fn(async () => {}),
+        userAgent: async () => DEFAULT_AGENT,
+        visited: [],
+        agents: [],
+    };
     let current = '';
+    let agent = DEFAULT_AGENT;
     const handlers = {};
     const cdpHandlers = {};
     browser.newPage = async () => ({
         evaluateOnNewDocument: vi.fn(async () => {}),
+        setUserAgent: async value => {
+            agent = value;
+        },
         on: (event, handler) => {
             handlers[event] = handler;
         },
         goto: async url => {
             current = new URL(url).pathname;
             browser.visited.push(current);
+            browser.agents.push(agent);
             for (let i = 0; i < (consoleErrors[current] ?? 0); i++) {
                 handlers.console({ type: () => 'error' });
             }
@@ -59,6 +74,7 @@ function fakePuppeteer({
         }),
         goBack: async () => {
             browser.visited.push(`back:${current}`);
+            browser.agents.push(agent);
             if (!restored) {
                 cdpHandlers['Page.backForwardCacheNotUsed']?.({
                     notRestoredExplanations: explanations,
@@ -219,6 +235,17 @@ describe('runBrowserCheck', () => {
             { indexes: ['status'], blobs: ['browser', 'ok', 'n/a'], doubles: [0, 2, 812, 0.012] },
         ]);
         expect(puppeteer.browser.close).toHaveBeenCalledTimes(1);
+    });
+
+    it("names itself after the browser's own user agent on every page it opens", async () => {
+        const puppeteer = fakePuppeteer();
+        await run({ BROWSER: {}, METRICS: metrics() }, puppeteer);
+
+        // Traffic logs are sorted by this token: changing it means changing what matches it too
+        const named =
+            'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.0.0 Safari/537.36 andernet-browser-check/1.0 (+https://andernet.dev/status/)';
+        // The home page, the newest post, back to the home page, the status page
+        expect(puppeteer.browser.agents).toEqual([named, named, named, named]);
     });
 
     it('records a home page that did not come back from the cache, and a page that failed', async () => {

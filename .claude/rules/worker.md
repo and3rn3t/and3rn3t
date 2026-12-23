@@ -68,7 +68,10 @@ paths:
     violations, console errors (failed requests to other origins are left out), LCP, layout shift, and for `/` whether going
     back restores it from the back/forward cache (`n/a` when the browser has the cache off, as Puppeteer does by default).
     Details per page go to Workers Logs as `browser_check_page`. The check page answers its own view-count POST so it is
-    never a view. `scripts/check-browser.mjs` (Site Check, daily) opens one issue on a regression or a stopped check; its
+    never a view. It names itself: Chrome's own user agent, then `andernet-browser-check/1.0 (+https://andernet.dev/status/)`,
+    so traffic logs can tell it from other hosted browsers (change whatever matches the token with it). The name is set on
+    the tab, so a service worker's own requests would not carry it; none of the three pages registers one (only `/work/`
+    does). `scripts/check-browser.mjs` (Site Check, daily) opens one issue on a regression or a stopped check; its
     rules must match `browserPageProblems` in `modules/status-page.js` (a unit test compares them).
   - **Signed agents** (`worker/web-bot-auth.js`): a request carrying a Web Bot Auth signature (RFC 9421, tag `web-bot-auth`,
     `Signature-Agent` naming the agent's key directory) is checked after the response is sent and recorded as `blob5` of its
