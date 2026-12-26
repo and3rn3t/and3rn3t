@@ -9,29 +9,6 @@
   },
   "repositories": [
     {
-      "id": 1288624692,
-      "name": "eslint-config",
-      "full_name": "and3rn3t/eslint-config",
-      "description": "Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).",
-      "html_url": "https://github.com/and3rn3t/eslint-config",
-      "homepage": null,
-      "language": "JavaScript",
-      "topics": [
-        "eslint",
-        "react",
-        "shared-config",
-        "typescript"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-25T01:33:57Z",
-      "updated_at": "2026-11-07T21:40:19Z",
-      "created_at": "2026-07-03T19:42:39Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1102030320,
       "name": "minecraft",
       "full_name": "and3rn3t/minecraft",
@@ -56,10 +33,38 @@
       ],
       "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-12-24T23:13:37Z",
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-26T03:04:15Z",
       "updated_at": "2026-11-07T21:40:35Z",
       "created_at": "2025-11-22T17:31:12Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 3,
+      "open_issues_count": 25,
+      "pushed_at": "2026-12-26T02:07:18Z",
+      "updated_at": "2026-12-07T02:28:22Z",
+      "created_at": "2021-07-29T15:36:40Z",
       "fork": false,
       "archived": false
     },
@@ -89,8 +94,8 @@
       ],
       "stargazers_count": 5,
       "forks_count": 1,
-      "open_issues_count": 5,
-      "pushed_at": "2026-12-24T21:30:28Z",
+      "open_issues_count": 4,
+      "pushed_at": "2026-12-26T01:54:01Z",
       "updated_at": "2026-11-10T23:01:35Z",
       "created_at": "2025-08-30T21:38:34Z",
       "fork": false,
@@ -125,33 +130,39 @@
       "stargazers_count": 2,
       "forks_count": 1,
       "open_issues_count": 46,
-      "pushed_at": "2026-12-24T19:40:00Z",
+      "pushed_at": "2026-12-26T01:18:19Z",
       "updated_at": "2026-11-10T23:01:51Z",
       "created_at": "2025-08-29T22:05:27Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1175514361,
-      "name": "remote",
-      "full_name": "and3rn3t/remote",
-      "description": "Building a Denon AVR remote to tinker with Denon API",
-      "html_url": "https://github.com/and3rn3t/remote",
-      "homepage": "",
-      "language": "Swift",
+      "id": 1424525098,
+      "name": "apple-shortcuts-doctor",
+      "full_name": "and3rn3t/apple-shortcuts-doctor",
+      "description": "Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.",
+      "html_url": "https://github.com/and3rn3t/apple-shortcuts-doctor",
+      "homepage": "https://www.npmjs.com/package/shortcuts-doctor",
+      "language": "TypeScript",
       "topics": [
-        "denon",
-        "home-automation",
+        "agent-skills",
+        "apple-shortcuts",
+        "cli",
         "ios",
-        "swift",
-        "xcode"
+        "macos",
+        "nodejs",
+        "privacy",
+        "security",
+        "shortcuts",
+        "static-analysis",
+        "typescript"
       ],
-      "stargazers_count": 0,
+      "stargazers_count": 2,
       "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-12-24T17:29:43Z",
-      "updated_at": "2026-11-07T21:40:46Z",
-      "created_at": "2026-03-07T20:16:37Z",
+      "open_issues_count": 23,
+      "pushed_at": "2026-12-25T12:59:04Z",
+      "updated_at": "2026-12-18T20:35:17Z",
+      "created_at": "2026-10-18T15:34:10Z",
       "fork": false,
       "archived": false
     },
@@ -184,68 +195,57 @@
       ],
       "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 3,
-      "pushed_at": "2026-12-24T17:29:31Z",
+      "open_issues_count": 4,
+      "pushed_at": "2026-12-25T09:10:06Z",
       "updated_at": "2026-11-10T23:01:52Z",
       "created_at": "2026-04-16T22:47:09Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1424525098,
-      "name": "apple-shortcuts-doctor",
-      "full_name": "and3rn3t/apple-shortcuts-doctor",
-      "description": "Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.",
-      "html_url": "https://github.com/and3rn3t/apple-shortcuts-doctor",
-      "homepage": "https://www.npmjs.com/package/shortcuts-doctor",
-      "language": "TypeScript",
+      "id": 1288624692,
+      "name": "eslint-config",
+      "full_name": "and3rn3t/eslint-config",
+      "description": "Shared ESLint 9 flat config for and3rn3t React + TypeScript repos (ESLint 10 pending upstream plugin support).",
+      "html_url": "https://github.com/and3rn3t/eslint-config",
+      "homepage": null,
+      "language": "JavaScript",
       "topics": [
-        "agent-skills",
-        "apple-shortcuts",
-        "cli",
-        "ios",
-        "macos",
-        "nodejs",
-        "privacy",
-        "security",
-        "shortcuts",
-        "static-analysis",
+        "eslint",
+        "react",
+        "shared-config",
         "typescript"
       ],
-      "stargazers_count": 2,
+      "stargazers_count": 0,
       "forks_count": 0,
-      "open_issues_count": 22,
-      "pushed_at": "2026-12-24T13:37:02Z",
-      "updated_at": "2026-12-18T20:35:17Z",
-      "created_at": "2026-10-18T15:34:10Z",
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-25T01:33:57Z",
+      "updated_at": "2026-11-07T21:40:19Z",
+      "created_at": "2026-07-03T19:42:39Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
-      "language": "JavaScript",
+      "id": 1175514361,
+      "name": "remote",
+      "full_name": "and3rn3t/remote",
+      "description": "Building a Denon AVR remote to tinker with Denon API",
+      "html_url": "https://github.com/and3rn3t/remote",
+      "homepage": "",
+      "language": "Swift",
       "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
+        "denon",
+        "home-automation",
+        "ios",
+        "swift",
+        "xcode"
       ],
       "stargazers_count": 0,
-      "forks_count": 3,
-      "open_issues_count": 26,
-      "pushed_at": "2026-12-24T09:53:16Z",
-      "updated_at": "2026-12-07T02:28:22Z",
-      "created_at": "2021-07-29T15:36:40Z",
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-24T17:29:43Z",
+      "updated_at": "2026-11-07T21:40:46Z",
+      "created_at": "2026-03-07T20:16:37Z",
       "fork": false,
       "archived": false
     },
@@ -1316,6 +1316,279 @@
   ],
   "events": [
     {
+      "id": "31308115822",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "dependabot/npm_and_yarn/es-toolkit-1.54.0",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-25T08:29:04Z"
+    },
+    {
+      "id": "31305664515",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/remote"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "aaee06aabcd588b656a03f10fdf79574b8b27790",
+            "message": "Merge pull request #16 from and3rn3t/claude/project-thread-64dpog"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-24T17:29:42Z"
+    },
+    {
+      "id": "31287812823",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "claude/project-thread-dir2oc",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-25T09:10:07Z"
+    },
+    {
+      "id": "31273336162",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/health"
+      },
+      "payload": {
+        "ref": "claude/project-thread-cy9dv5",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-24T17:34:44Z"
+    },
+    {
+      "id": "31260177253",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "ref": "chore/vigil-declared-state",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-24T04:07:19Z"
+    },
+    {
+      "id": "31244139531",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "dependabot/npm_and_yarn/postcss-selector-parser-7.2.1",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-25T08:29:19Z"
+    },
+    {
+      "id": "31244136316",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "f3e4e0820cebcde24d73210178c018ea8f969b9b",
+            "message": "Merge pull request #599 from and3rn3t/dependabot/npm_and_yarn/postcss-selector-parser-7.2.1"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-25T08:29:17Z"
+    },
+    {
+      "id": "31244113112",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "9249aa2fa8120563f74bfdf15720eb623b47df1e",
+            "message": "Merge pull request #597 from and3rn3t/dependabot/npm_and_yarn/es-toolkit-1.54.0"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-25T08:29:03Z"
+    },
+    {
+      "id": "31242600781",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "b98d5df4a2a0e0b8ddfc232f63f40710827c229e",
+            "message": "Merge pull request #603 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-25"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-25T03:11:00Z"
+    },
+    {
+      "id": "24840060420",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): repair preview db sync and adaptive data refresh",
+          "head": {
+            "ref": "claude/project-thread-dir2oc"
+          }
+        }
+      },
+      "created_at": "2026-12-25T09:10:08Z"
+    },
+    {
+      "id": "24840057096",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): repair preview db sync and adaptive data refresh",
+          "head": {
+            "ref": "claude/project-thread-dir2oc"
+          }
+        }
+      },
+      "created_at": "2026-12-25T09:10:08Z"
+    },
+    {
+      "id": "24836650812",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/health"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): repair iOS lint and mutation testing",
+          "head": {
+            "ref": "claude/project-thread-cy9dv5"
+          }
+        }
+      },
+      "created_at": "2026-12-25T08:27:00Z"
+    },
+    {
+      "id": "31236387602",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/health"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "fd8423a42f1982ccc15af9c1d2e3c5b0626a28cb",
+            "message": "test(ios): repair UI tests that had not run in CI\n\nSkip the splash under UI_TESTING, since it swallowed the first tab tap.\nReplace isAccessibilityElement checks, which are always false on\nXCUIElement, and match the current empty state and Settings views.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvJV7u6kKPuL73B1LMB"
+          }
+        ],
+        "ref": "refs/heads/claude/project-thread-cy9dv5"
+      },
+      "created_at": "2026-12-24T20:46:41Z"
+    },
+    {
+      "id": "31234002083",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-25T03:08:35Z"
+    },
+    {
+      "id": "31232152032",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "claude/project-thread-s525i1",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-23T23:11:53Z"
+    },
+    {
+      "id": "31231152820",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "dependabot/npm_and_yarn/cross-spawn-7.1.2",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-23T23:05:17Z"
+    },
+    {
+      "id": "31222149764",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "dependabot/npm_and_yarn/node-forge-1.4.5",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-23T23:05:40Z"
+    },
+    {
+      "id": "24812102520",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-25",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-25T03:10:59Z"
+    },
+    {
+      "id": "24811921086",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-25",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-25T03:08:36Z"
+    },
+    {
       "id": "31212297272",
       "type": "DeleteEvent",
       "repo": {
@@ -2338,279 +2611,6 @@
         "ref": "refs/heads/main"
       },
       "created_at": "2026-12-22T16:16:42Z"
-    },
-    {
-      "id": "31042084494",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "4758f8d48f33739366743a7cdb2aed49e0a208bd",
-            "message": "chore(deps): update dependency wrangler to v4.176.0 (#595)\n\nThis PR contains the following updates:\n\n| Package | Change |\n[Age](https://docs.renovatebot.com/merge-confidence/) |\n[Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [wrangler](https://redirect.github.com/cloudflare/workers-sdk)\n([source](https://redirect.github.com/cloudflare/workers-sdk/tree/HEAD/packages/wrangler))\n| [`4.173.1` →\n`4.176.0`](https://renovatebot.com/diffs/npm/wrangler/4.173.1/4.176.0) |\n![age](https://developer.mend.io/api/mc/badges/age/npm/wrangler/4.176.0?slim=true)\n|\n![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/wrangler/4.173.1/4.176.0?slim=true)\n|\n\n---\n\n### Release Notes\n\n<details>\n<summary>cloudflare/workers-sdk (wrangler)</summary>\n\n###\n[`v4.176.0`](https://redirect.github.com/cloudflare/workers-sdk/blob/HEAD/packages/wrangler/CHANGELOG.md#41760)\n\n[Compare\nSource](https://redirect.github.com/cloudflare/workers-sdk/compare/wrangler@4.175.0...wrangler@4.176.0)\n\n##### Minor Changes\n\n-\n[#&#8203;16843](https://redirect.github.com/cloudflare/workers-sdk/pull/16843)\n[`001bb80`](https://redirect.github.com/cloudflare/workers-sdk/commit/001bb80346cae919ac6925ff865cf93bb2d67ca9)\nThanks [@&#8203;flakey5](https://redirect.github.com/flakey5)! - Push\nContainer images to the registry for `constraints.jurisdiction`\n\nFor Containers using the default scheduling policy, images built from a\nDockerfile are now pushed to the managed registry for the Container's\n`constraints.jurisdiction` in the public compliance region:\n\n  - `eu`: `eu.registry.cloudflare.com`\n  - `fedramp`: `frm.registry.cloudflare.com`\n  - `us`: `us.registry.cloudflare.com`\n\nThis applies to `wrangler deploy` and preview deployments. An existing\nContainer with a jurisdiction gets a new image reference on its next\ndeployment, which starts a rollout even when the image is otherwise\nunchanged.\n\nContainers without a jurisdiction, prebuilt `image` references, and the\nFedRAMP High compliance region keep their current registry.\n\n-\n[#&#8203;16843](https://redirect.github.com/cloudflare/workers-sdk/pull/16843)\n[`001bb80`](https://redirect.github.com/cloudflare/workers-sdk/commit/001bb80346cae919ac6925ff865cf93bb2d67ca9)\nThanks [@&#8203;flakey5](https://redirect.github.com/flakey5)! - Store\nexperimental Durable Object-managed Container images in jurisdictions\n\nImages for Containers using `scheduling_policy: \"durable_object\"` can\nnow set `jurisdictions` to one or more of `\"eu\"`, `\"fedramp\"`,\n`\"retail\"`, and `\"us\"`. Each jurisdiction has its own managed registry,\nwith the same authentication as the default managed registry:\n\n  - `eu`: `eu.registry.cloudflare.com`\n- `fedramp`: the FedRAMP Moderate registry,\n`frm.registry.cloudflare.com`\n  - `retail`: the default managed registry, `registry.cloudflare.com`\n  - `us`: `us.registry.cloudflare.com`\n\n  ```jsonc\n  // wrangler.jsonc\n  {\n  \t\"containers\": [\n  \t\t{\n  \t\t\t\"name\": \"sandbox\",\n  \t\t\t\"class_name\": \"Sandbox\",\n  \t\t\t\"scheduling_policy\": \"durable_object\",\n  \t\t\t\"images\": {\n  \t\t\t\t\"app\": {\n  \t\t\t\t\t\"dockerfile\": \"./container/Dockerfile\",\n  \t\t\t\t\t\"build_context\": \"./container\",\n  \t\t\t\t\t\"jurisdictions\": [\"retail\", \"fedramp\"],\n  \t\t\t\t},\n  \t\t\t},\n  \t\t},\n  \t],\n  }\n  ```\n\nDockerfile images are pushed to, and prepared in, each jurisdiction's\nregistry. Prebuilt `image` entries must be digest-pinned, either in one\nof their jurisdictions' registries or without a registry host, as\n`<account-id>/<repository>@sha256:<digest>`, and must already be in\nevery jurisdiction's registry. Images without `jurisdictions` are still\nbuilt into the default managed registry, and their prebuilt `image` may\nnow be digest-pinned in any of these registries. Listing a jurisdiction\nmore than once is an error.\n\nAn image in one registry runs from its full reference. An image in\nseveral registries runs from its reference without a registry host,\nwhich each Container pulls from the registry of its own jurisdiction,\nwith no fallback to the retail registry, so it runs only in Containers\nwhose jurisdiction's registry stores it. `eu` and `us` Containers can\nalso run an image that is only in the retail registry, such as one\nwithout `jurisdictions`, but take no snapshots while doing so. Local\ndevelopment pulls an image with `jurisdictions` from the registry of its\nfirst jurisdiction.\n\nThe FedRAMP High compliance region has a single registry,\n`registry.fed.cloudflare.com`, so `jurisdictions` isn't supported there.\n\n`@cloudflare/config` adds the same setting to Durable Object-managed\n`defineContainer()` images and keeps it in the Build Output.\n\n##### Patch Changes\n\n-\n[#&#8203;17661](https://redirect.github.com/cloudflare/workers-sdk/pull/17661)\n[`4b4d0a7`](https://redirect.github.com/cloudflare/workers-sdk/commit/4b4d0a7a982c1fc38117d27ec887455faee5a4fb)\nThanks\n[@&#8203;dependabot](https://redirect.github.com/apps/dependabot)! -\nUpdate `DEFAULT_COMPAT_DATE` to 2026-12-14\n\nUse the bundled workerd release's compatibility date by default when\nscaffolding new projects or when no compatibility date is configured.\n\n-\n[#&#8203;17722](https://redirect.github.com/cloudflare/workers-sdk/pull/17722)\n[`11d699e`](https://redirect.github.com/cloudflare/workers-sdk/commit/11d699eaec491c69e668bee768968675916a812f)\nThanks\n[@&#8203;dependabot](https://redirect.github.com/apps/dependabot)! -\nUpdate `DEFAULT_COMPAT_DATE` to 2026-12-16\n\nUse the bundled workerd release's compatibility date by default when\nscaffolding new projects or when no compatibility date is configured.\n\n-\n[#&#8203;17661](https://redirect.github.com/cloudflare/workers-sdk/pull/17661)\n[`4b4d0a7`](https://redirect.github.com/cloudflare/workers-sdk/commit/4b4d0a7a982c1fc38117d27ec887455faee5a4fb)\nThanks\n[@&#8203;dependabot](https://redirect.github.com/apps/dependabot)! -\nUpdate dependencies of \"miniflare\", \"wrangler\"\n\n  The following dependency versions have been updated:\n\n| Dependency | From | To |\n|\n------------------------------------------------------------------------\n| ------------ | ------------ |\n|\n[@&#8203;cloudflare/workers-types](https://redirect.github.com/cloudflare/workers-types)\n| 5.20261210.1 | 5.20261214.1 |\n| workerd | 1.20261210.1 | 1.20261214.1 |\n\n-\n[#&#8203;17722](https://redirect.github.com/cloudflare/workers-sdk/pull/17722)\n[`11d699e`](https://redirect.github.com/cloudflare/workers-sdk/commit/11d699eaec491c69e668bee768968675916a812f)\nThanks\n[@&#8203;dependabot](https://redirect.github.com/apps/dependabot)! -\nUpdate dependencies of \"miniflare\", \"wrangler\"\n\n  The following dependency versions have been updated:\n\n| Dependency | From | To |\n|\n------------------------------------------------------------------------\n| ------------ | ------------ |\n|\n[@&#8203;cloudflare/workers-types](https://redirect.github.com/cloudflare/workers-types)\n| 5.20261214.1 | 5.20261216.1 |\n| workerd | 1.20261214.1 | 1.20261216.1 |\n\n-\n[#&#8203;17605](https://redirect.github.com/cloudflare/workers-sdk/pull/17605)\n[`b6efe36`](https://redirect.github.com/cloudflare/workers-sdk/commit/b6efe36c5e985d476c26efa4d02c39589180e1bb)\nThanks [@&#8203;taylorlee](https://redirect.github.com/taylorlee)! -\nMigrate remaining legacy Workers Service Environments API calls to\nstandard Workers script and service endpoints.\n\n-\n[#&#8203;17335](https://redirect.github.com/cloudflare/workers-sdk/pull/17335)\n[`dd77839`](https://redirect.github.com/cloudflare/workers-sdk/commit/dd7783998bb70dd441e461d7392c9d20fb330fe6)\nThanks [@&#8203;FelixFangX](https://redirect.github.com/FelixFangX)! -\nClose the remote bindings session when `getPlatformProxy` fails to start\n\nIf `getPlatformProxy` threw after starting a remote bindings session,\nfor example because a binding's options were invalid, the session stayed\nopen and kept Node running. It is now closed before the error is\nrethrown.\n\n- Updated dependencies\n\\[[`dd77839`](https://redirect.github.com/cloudflare/workers-sdk/commit/dd7783998bb70dd441e461d7392c9d20fb330fe6),\n[`4b4d0a7`](https://redirect.github.com/cloudflare/workers-sdk/commit/4b4d0a7a982c1fc38117d27ec887455faee5a4fb),\n[`11d699e`](https://redirect.github.com/cloudflare/workers-sdk/commit/11d699eaec491c69e668bee768968675916a812f),\n[`4b4d0a7`](https://redirect.github.com/cloudflare/workers-sdk/commit/4b4d0a7a982c1fc38117d27ec887455faee5a4fb),\n[`11d699e`](https://redirect.github.com/cloudflare/workers-sdk/commit/11d699eaec491c69e668bee768968675916a812f),\n[`001bb80`](https://redirect.github.com/cloudflare/workers-sdk/commit/001bb80346cae919ac6925ff865cf93bb2d67ca9),\n[`f168f9c`](https://redirect.github.com/cloudflare/workers-sdk/commit/f168f9c54498731558f945451ebd1e103cb15609)]:\n  - miniflare\\@&#8203;5.20261216.0\n-\n[@&#8203;cloudflare/workers-utils](https://redirect.github.com/cloudflare/workers-utils)@0.67.0\n\n###\n[`v4.175.0`](https://redirect.github.com/cloudflare/workers-sdk/blob/HEAD/packages/wrangler/CHANGELOG.md#41750)\n\n[Compare\nSource](https://redirect.github.com/cloudflare/workers-sdk/compare/wrangler@4.174.0...wrangler@4.175.0)\n\n##### Minor Changes\n\n-\n[#&#8203;17651](https://redirect.github.com/cloudflare/workers-sdk/pull/17651)\n[`9b19885`](https://redirect.github.com/cloudflare/workers-sdk/commit/9b19885e23f049aebfd2ff70fc4a2d52470d725e)\nThanks [@&#8203;irvinebroque](https://redirect.github.com/irvinebroque)!\n- Enable logs, sampled traces and Issues when autoconfig supplies the\nobservability settings for a new Worker\n\nAssets-only sites and existing Worker configurations keep their\nsettings. Autoconfig also preserves settings written by frameworks. For\nexample, Qwik’s adapter enables only logs.\n\nWhen autoconfig enables tracing, setup explains in the terminal and in\nCI logs, including Workers Builds, that tracing samples 5% of requests\non average. Sampling is not a spending cap; usage charges may apply.\n\n##### Patch Changes\n\n-\n[#&#8203;17668](https://redirect.github.com/cloudflare/workers-sdk/pull/17668)\n[`bcb9edf`](https://redirect.github.com/cloudflare/workers-sdk/commit/bcb9edf8ccef015a644135241bdb081408d8f0b8)\nThanks [@&#8203;edmundhung](https://redirect.github.com/edmundhung)! -\nFix Astro and Qwik setup in pnpm projects that have an `astro` or `qwik`\nscript\n\nSetup ran `pnpm astro add cloudflare`, and pnpm runs a `package.json`\nscript with that name instead of the installed program. A project with a\nscript such as `\"astro\": \"astro dev\"` therefore ran that script instead\nof adding the adapter. Setup now runs the installed `astro` and `qwik`\nprograms directly.\n\n-\n[#&#8203;17697](https://redirect.github.com/cloudflare/workers-sdk/pull/17697)\n[`fceee4c`](https://redirect.github.com/cloudflare/workers-sdk/commit/fceee4cdb9a62e7222e631f5210f338bd2d6e676)\nThanks [@&#8203;hyfdev](https://redirect.github.com/hyfdev)! - Fix\nmissing routes in Waku 1.0 beta and RC projects set up by Wrangler\n\nFrom `1.0.0-beta.0` on, Waku's file router expects page keys under\n`pages/` by default. Setup now writes\n`import.meta.glob('./pages/**/*.{tsx,ts}')` for those versions and keeps\nthe `{ base: './pages' }` glob for older ones.\n\n-\n[#&#8203;17391](https://redirect.github.com/cloudflare/workers-sdk/pull/17391)\n[`8b0d710`](https://redirect.github.com/cloudflare/workers-sdk/commit/8b0d7108a4bf9dd63d1127f31a61c80212642989)\nThanks\n[@&#8203;prempatelcloud](https://redirect.github.com/prempatelcloud)! -\nRead secrets and settings from the dispatch namespace when deploying\nwith `--dispatch-namespace`\n\n`wrangler deploy --dispatch-namespace` read the Worker's secrets and\nsettings from the account-level endpoints instead of the dispatch\nnamespace endpoints. With a namespace-scoped API token, the secrets\nrequest returned 403 and blocked deploys of Workers with vars or\nbindings. The settings request also returned 403, so existing bindings\nwere not inherited.\n\n-\n[#&#8203;17519](https://redirect.github.com/cloudflare/workers-sdk/pull/17519)\n[`74b35d5`](https://redirect.github.com/cloudflare/workers-sdk/commit/74b35d59f41f5bccb09046b4720d2fdefab29b09)\nThanks [@&#8203;hyfdev](https://redirect.github.com/hyfdev)! - Support\nVite+ `lazyPlugins` in Wrangler setup and deploy\n\nVite+ defers plugin creation with a `lazyPlugins` callback. Wrangler\nsetup and deploy now handle the array that callback returns in the\nexported Vite config the same way as a plain `plugins` array.\n\n- Updated dependencies\n\\[[`298cfd5`](https://redirect.github.com/cloudflare/workers-sdk/commit/298cfd5e1d238393a38f61d1cee311608aa3fe89),\n[`bcb9edf`](https://redirect.github.com/cloudflare/workers-sdk/commit/bcb9edf8ccef015a644135241bdb081408d8f0b8)]:\n  - miniflare\\@&#8203;5.20261210.1\n-\n[@&#8203;cloudflare/workers-utils](https://redirect.github.com/cloudflare/workers-utils)@0.66.0\n\n###\n[`v4.174.0`](https://redirect.github.com/cloudflare/workers-sdk/blob/HEAD/packages/wrangler/CHANGELOG.md#41740)\n\n[Compare\nSource](https://redirect.github.com/cloudflare/workers-sdk/compare/wrangler@4.173.1...wrangler@4.174.0)\n\n##### Minor Changes\n\n-\n[#&#8203;16916](https://redirect.github.com/cloudflare/workers-sdk/pull/16916)\n[`d5787f7`](https://redirect.github.com/cloudflare/workers-sdk/commit/d5787f7f25b4a280b25fc124b3bcc4f27f5775d8)\nThanks [@&#8203;sesteves](https://redirect.github.com/sesteves)! - Add\n`--jurisdiction` to `wrangler basin sql query`\n\nQueries for a warehouse whose R2 bucket is in the `fedramp` jurisdiction\nmust go to the FedRAMP Basin SQL endpoint,\n`api.fedramp.sql.cloudflarestorage.com`. You can now send them there\nwith `--jurisdiction` (or `-J`):\n\n`wrangler basin sql query --jurisdiction fedramp <warehouse> \"<query>\"`\n\nWithout the flag, queries still go to `api.sql.cloudflarestorage.com`.\nThe `wrangler r2 sql query` alias accepts the flag too.\n\n-\n[#&#8203;17491](https://redirect.github.com/cloudflare/workers-sdk/pull/17491)\n[`32ed580`](https://redirect.github.com/cloudflare/workers-sdk/commit/32ed5807cbe95f13311b3d40a304e144a13aad51)\nThanks [@&#8203;efalcao](https://redirect.github.com/efalcao)! - Support\n`remote: true` on `federated_credentials` bindings in local development\n\nA `federated_credentials` binding exchanges the Worker's OIDC token, and\nthere's no local signer, so the binding wasn't available in `wrangler\ndev`, and `remote: true` was a configuration error. With `remote: true`,\nthe binding's requests now go to a remote dev session of the deployed\nWorker, which gets real credentials from the provider:\n\n  ```jsonc\n  \"federated_credentials\": [\n  \t{\n  \t\t\"binding\": \"ORDERS_AWS\",\n  \t\t\"provider\": \"aws\",\n  \t\t\"role_arn\": \"arn:aws:iam::123456789012:role/orders-worker-dev\",\n  \t\t\"region\": \"eu-west-1\",\n  \t\t\"remote\": true\n  \t}\n  ]\n  ```\n\nor in `cloudflare.config.ts`, where the Vite and Vitest plugins use it\ntoo:\n\n  ```ts\n  env: {\n  \tORDERS_AWS: bindings.federatedCredential({\n  \t\tprovider: \"aws\",\n  \t\troleArn: \"arn:aws:iam::123456789012:role/orders-worker-dev\",\n  \t\tregion: \"eu-west-1\",\n  \t\tdev: { remote: true },\n  \t}),\n  }\n  ```\n\nMigrating a Wrangler configuration to `cloudflare.config.ts` keeps the\nsetting, and `remote` isn't uploaded on deploy.\n\nThe token that the binding exchanges has the subject `worker:<script\ntag>:dev`, never the deployed Worker's `worker:<script tag>`. A trust\npolicy that matches `worker:<script tag>` exactly refuses it, so use a\nrole, service account or federation rule that trusts the dev subject.\nThe Worker must already be deployed: the session names it by its script\ntag.\n\n-\n[#&#8203;17578](https://redirect.github.com/cloudflare/workers-sdk/pull/17578)\n[`5306ea1`](https://redirect.github.com/cloudflare/workers-sdk/commit/5306ea188effec96cd78ca759d5035cfc2a8b604)\nThanks [@&#8203;edevil](https://redirect.github.com/edevil)! - Print the\ntrust setup for federated credential bindings after deploy\n\n`wrangler deploy` now prints the federated issuer\n(`https://oidc.cloudflare.com/accounts/<ACCOUNT_ID>/federated`) and the\nWorker's subject when the Worker has `federated_credentials` bindings.\nFor each binding, it also prints the values that the provider's trust\nsetup needs: the audience (the provider default unless `audience` is\nset), the AWS role trust policy conditions, the Google Cloud attribute\ncondition, and the Anthropic or OpenAI federation rule match.\n\n-\n[#&#8203;17656](https://redirect.github.com/cloudflare/workers-sdk/pull/17656)\n[`c77abd1`](https://redirect.github.com/cloudflare/workers-sdk/commit/c77abd12ccf15b5f8aab11ac8cae43b95eaeb683)\nThanks [@&#8203;vaibhavshn](https://redirect.github.com/vaibhavshn)! -\nAccept the `has` and `not_has` condition operators in `wrangler\nflagship` rules\n\n`--rule`, `--add-rule`, `--rule-json` and `--add-rule-json` now accept\nthe `has` and `not_has` operators, which check whether an array-valued\ncontext attribute does or does not contain a single value. Previously\nthese were rejected even though Flagship supports them.\n\n  ```sh\nwrangler flagship flags update <APP_ID> new-ui --add-rule \"serve=on;\nwhen=tags has beta AND tags not_has internal\"\n  ```\n\nUnlike `in` and `not_in`, which take a list, these operators take one\nstring, number or boolean value. `null`, lists and objects are rejected,\nand the \"unknown operator\" errors now list the new operators.\n\n-\n[#&#8203;17491](https://redirect.github.com/cloudflare/workers-sdk/pull/17491)\n[`32ed580`](https://redirect.github.com/cloudflare/workers-sdk/commit/32ed5807cbe95f13311b3d40a304e144a13aad51)\nThanks [@&#8203;efalcao](https://redirect.github.com/efalcao)! - Support\n`remote: true` on `oidc_tokens` bindings in local development\n\nThere's no local OIDC token signer, so an `oidc_tokens` binding wasn't\navailable in `wrangler dev`, and `remote: true` was a configuration\nerror. With `remote: true`, `getToken()` now goes to a remote dev\nsession of the deployed Worker, which signs real tokens:\n\n  ```jsonc\n\"oidc_tokens\": [{ \"binding\": \"AWS_TOKEN\", \"audience\":\n\"sts.amazonaws.com\", \"remote\": true }]\n  ```\n\nor in `cloudflare.config.ts`, where the Vite and Vitest plugins use it\ntoo:\n\n  ```ts\n  env: {\n  \tAWS_TOKEN: bindings.oidcToken({\n  \t\taudience: \"sts.amazonaws.com\",\n  \t\tdev: { remote: true },\n  \t}),\n  }\n  ```\n\nMigrating a Wrangler configuration to `cloudflare.config.ts` keeps the\nsetting.\n\nThe tokens' subject is `worker:<script tag>:dev`, never the deployed\nWorker's `worker:<script tag>`. A trust policy that matches\n`worker:<script tag>` exactly refuses them, so add the dev subject to a\nrole you use for development. The Worker must already be deployed: the\nsession names it by its script tag.\n\n-\n[#&#8203;17577](https://redirect.github.com/cloudflare/workers-sdk/pull/17577)\n[`4bdaacb`](https://redirect.github.com/cloudflare/workers-sdk/commit/4bdaacb4b8dd9ed85df1b3b2ff3653758be82178)\nThanks [@&#8203;kvatz](https://redirect.github.com/kvatz)! - Add an\noptional `scope` field to rate limit bindings\n\nRate limit bindings now accept `scope: \"global\"`. By default each\nCloudflare location counts requests on its own. A global binding counts\nrequests across every location, so the limit applies to the namespace as\na whole. Global scope is only available to accounts that have been given\naccess; for other accounts, the deploy fails with an API error.\n\n  In a Cloudflare config (`cloudflare.config.ts`):\n\n  ```ts\n  import { bindings, defineConfig } from \"cf/config\";\n\n  export default defineConfig({\n  \tworker: {\n  \t\t// ...\n  \t\tenv: {\n  \t\t\tMY_RATE_LIMITER: bindings.rateLimit({\n  \t\t\t\tnamespace: \"1001\",\n  \t\t\t\tsimple: { limit: 100, period: 60 },\n  \t\t\t\tscope: \"global\",\n  \t\t\t}),\n  \t\t},\n  \t},\n  });\n  ```\n\n  Or in a Wrangler config (`wrangler.jsonc`):\n\n  ```jsonc\n  {\n  \t\"ratelimits\": [\n  \t\t{\n  \t\t\t\"name\": \"MY_RATE_LIMITER\",\n  \t\t\t\"namespace_id\": \"1001\",\n  \t\t\t\"simple\": { \"limit\": 100, \"period\": 60 },\n  \t\t\t\"scope\": \"global\",\n  \t\t},\n  \t],\n  }\n  ```\n\n`scope` must be `\"global\"` when set. Leaving it out keeps per-location\ncounting and sends nothing to the API, so existing bindings deploy\nunchanged. Worker Previews deployments send the scope in the same way.\nLocal development ignores the field and counts requests in one process.\n\n##### Patch Changes\n\n-\n[#&#8203;17652](https://redirect.github.com/cloudflare/workers-sdk/pull/17652)\n[`4e55a3e`](https://redirect.github.com/cloudflare/workers-sdk/commit/4e55a3ee9a3910f89a6c4adda95de68976cbf59e)\nThanks\n[@&#8203;workers-devprod](https://redirect.github.com/workers-devprod)!\n- Fix framework detection for an application at the root of a workspace\n\nWhen a workspace root is also one of its workspace packages, `wrangler\nsetup`, `wrangler deploy` and `cf build` now only consider the root\napplication's frameworks. Before, frameworks found in the other\nworkspace packages were also considered, which in CI could fail with\n\"multiple frameworks were found\".\n\n-\n[#&#8203;17558](https://redirect.github.com/cloudflare/workers-sdk/pull/17558)\n[`1b0449f`](https://redirect.github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb)\nThanks\n[@&#8203;dependabot](https://redirect.github.com/apps/dependabot)! -\nUpdate `DEFAULT_COMPAT_DATE` to 2026-12-09\n\nUse the bundled workerd release's compatibility date by default when\nscaffolding new projects or when no compatibility date is configured.\n\n-\n[#&#8203;17633](https://redirect.github.com/cloudflare/workers-sdk/pull/17633)\n[`82b7299`](https://redirect.github.com/cloudflare/workers-sdk/commit/82b7299dcbd1f3c7df611b7942919365d010609e)\nThanks\n[@&#8203;dependabot](https://redirect.github.com/apps/dependabot)! -\nUpdate `DEFAULT_COMPAT_DATE` to 2026-12-10\n\nUse the bundled workerd release's compatibility date by default when\nscaffolding new projects or when no compatibility date is configured.\n\n-\n[#&#8203;17558](https://redirect.github.com/cloudflare/workers-sdk/pull/17558)\n[`1b0449f`](https://redirect.github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb)\nThanks\n[@&#8203;dependabot](https://redirect.github.com/apps/dependabot)! -\nUpdate dependencies of \"miniflare\", \"wrangler\"\n\n  The following dependency versions have been updated:\n\n| Dependency | From | To |\n|\n------------------------------------------------------------------------\n| ------------ | ------------ |\n|\n[@&#8203;cloudflare/workers-types](https://redirect.github.com/cloudflare/workers-types)\n| 5.20261208.1 | 5.20261209.1 |\n| workerd | 1.20261208.1 | 1.20261209.1 |\n\n-\n[#&#8203;17633](https://redirect.github.com/cloudflare/workers-sdk/pull/17633)\n[`82b7299`](https://redirect.github.com/cloudflare/workers-sdk/commit/82b7299dcbd1f3c7df611b7942919365d010609e)\nThanks\n[@&#8203;dependabot](https://redirect.github.com/apps/dependabot)! -\nUpdate dependencies of \"miniflare\", \"wrangler\"\n\n  The following dependency versions have been updated:\n\n| Dependency | From | To |\n|\n------------------------------------------------------------------------\n| ------------ | ------------ |\n|\n[@&#8203;cloudflare/workers-types](https://redirect.github.com/cloudflare/workers-types)\n| 5.20261209.1 | 5.20261210.1 |\n| workerd | 1.20261209.1 | 1.20261210.1 |\n\n-\n[#&#8203;17525](https://redirect.github.com/cloudflare/workers-sdk/pull/17525)\n[`454885e`](https://redirect.github.com/cloudflare/workers-sdk/commit/454885e41be9e44a5b98729eec55b57e180326af)\nThanks\n[@&#8203;workers-devprod](https://redirect.github.com/workers-devprod)!\n- Speed up asset uploads for large asset directories\n\nUploads for projects with many thousands of assets now start without a\ndelay that could last minutes.\n\n-\n[#&#8203;17630](https://redirect.github.com/cloudflare/workers-sdk/pull/17630)\n[`4605255`](https://redirect.github.com/cloudflare/workers-sdk/commit/4605255d7b070b250936f9be5ac6af46ef563336)\nThanks [@&#8203;hyfdev](https://redirect.github.com/hyfdev)! - Support\nVite configs exported through a top-level `const`\n\nWhen `export default config` refers to a top-level `const config =\ndefineConfig(...)` that nothing else in the file uses, the Vite config\nrewrite now updates that `defineConfig()` call instead of failing.\n\nThis fixes `wrangler setup` and `cf migrate` for Vite projects written\nthis way.\n\n-\n[#&#8203;17542](https://redirect.github.com/cloudflare/workers-sdk/pull/17542)\n[`4c1b3b5`](https://redirect.github.com/cloudflare/workers-sdk/commit/4c1b3b5787ff2523d995f7dd684d5c1f84fa16ce)\nThanks\n[@&#8203;workers-devprod](https://redirect.github.com/workers-devprod)!\n- Warn when a secret read from stdin is empty\n\nWhen stdin is not a terminal, `wrangler secret put` reads the secret\nvalue from stdin. If nothing was piped in, such as when the command ran\nfrom a script or CI step, or the command piping the value printed\nnothing, Wrangler silently uploaded an empty secret and reported\nsuccess, leaving the Worker to fail later at runtime. Wrangler now warns\nwhen stdin provides no value or only whitespace, so an accidental empty\nsecret is easy to spot. The empty value is still uploaded, so scripts\nthat set an empty secret on purpose keep working.\n\nThis applies to `wrangler secret put`, `wrangler versions secret put`,\n`wrangler pages secret put`, `wrangler preview secret put` and `wrangler\npreview base-config secret put`.\n\n-\n[#&#8203;17538](https://redirect.github.com/cloudflare/workers-sdk/pull/17538)\n[`0e11098`](https://redirect.github.com/cloudflare/workers-sdk/commit/0e11098d460c224dda508ddbef85816e752ef90f)\nThanks\n[@&#8203;workers-devprod](https://redirect.github.com/workers-devprod)!\n- Explain a closed `/dev/fd/<n>` secrets file, and suggest piping the\nsecrets into `/dev/stdin`\n\nPackage-manager launchers such as `npx` and `pnpm dlx` close the\ndescriptor that Bash process substitution passes, so `npx wrangler\ndeploy --secrets-file <(...)` failed on macOS with `EBADF: bad file\ndescriptor`. Wrangler now says the descriptor was closed before it could\nread it, and suggests piping the secrets in and passing `/dev/stdin` as\nthe path, for example `... | npx wrangler deploy --secrets-file\n/dev/stdin`, or using a file.\n\n-\n[#&#8203;17538](https://redirect.github.com/cloudflare/workers-sdk/pull/17538)\n[`0e11098`](https://redirect.github.com/cloudflare/workers-sdk/commit/0e11098d460c224dda508ddbef85816e752ef90f)\nThanks\n[@&#8203;workers-devprod](https://redirect.github.com/workers-devprod)!\n- Pass `/dev/fd/<n>` paths, such as `--secrets-file <(...)`, through to\nWrangler on macOS\n\nWrangler runs its CLI in a child Node.js process, which on macOS only\nreceived standard input, output and error. A `/dev/fd/<n>` path, such as\nthe one Bash process substitution passes, therefore named a closed file\ndescriptor, and reading it failed with `EBADF`. Wrangler now passes on\neach open file descriptor, from 4 up, named by a `/dev/fd/<n>` argument.\nDescriptor 3 is Wrangler's own channel to the CLI process, so it still\ncan't be passed on.\n\nThis applies when the shell that creates the path starts Wrangler\nitself, as with a globally installed `wrangler`,\n`node_modules/.bin/wrangler`, or a `package.json` script that runs `bash\n-c 'wrangler ... <(...)'`. Launchers that start Wrangler from their own\nNode.js process, such as `npx` and `pnpm dlx`, close the descriptor on\nmacOS before Wrangler runs, so they still can't pass it on; Wrangler now\nexplains this when it happens.\n\n-\n[#&#8203;17646](https://redirect.github.com/cloudflare/workers-sdk/pull/17646)\n[`be462b0`](https://redirect.github.com/cloudflare/workers-sdk/commit/be462b04dc60a3e598e1c81161d7e0afe2a1de3d)\nThanks\n[@&#8203;dario-piotrowicz](https://redirect.github.com/dario-piotrowicz)!\n- Fix SvelteKit setup with the latest Cloudflare adapter\n\nGenerate SvelteKit projects with the `cf` CLI and the latest Cloudflare\nadapter in C3, including experimental mode. Use the project's Cloudflare\nconfiguration to select its CLI, matching other frameworks that already\ngenerate `cf` projects.\n\nKeep direct `wrangler setup` compatible with SvelteKit 2 and 3 by using\nthe current Svelte CLI options and installing the appropriate\nWrangler-compatible adapter major.\n\n-\n[#&#8203;17637](https://redirect.github.com/cloudflare/workers-sdk/pull/17637)\n[`f234c54`](https://redirect.github.com/cloudflare/workers-sdk/commit/f234c546b19d846bdede03203fc3a5e91b32a469)\nThanks\n[@&#8203;workers-devprod](https://redirect.github.com/workers-devprod)!\n- Reject invalid `--sampling-rate` values in `wrangler tail` and\n`wrangler pages deployment tail` instead of silently ignoring them\n\nA sampling rate of `0`, or a value that isn't a number, was dropped\nwithout any message, so the tail received every event. These now fail\nwith the same error as other sampling rates outside the range between 0\nand 1.\n\n-\n[#&#8203;17527](https://redirect.github.com/cloudflare/workers-sdk/pull/17527)\n[`04803f8`](https://redirect.github.com/cloudflare/workers-sdk/commit/04803f8075b4d1ea1e1f274c0ec015e69e05bd6e)\nThanks\n[@&#8203;workers-devprod](https://redirect.github.com/workers-devprod)!\n- Only treat a 302 to an `https://<team>.cloudflareaccess.com` URL as a\nCloudflare Access redirect\n\nCloudflare Access detection checked whether the redirect's `Location`\nheader merely contained `cloudflareaccess.com`, so lookalike hosts such\nas `team.cloudflareaccess.com.example.test`, or unrelated URLs\nmentioning the Access domain in their path or query string, were\nmistaken for Access. The `Location` is now parsed and its hostname must\nbe a Cloudflare Access team domain served over HTTPS.\n\n- Updated dependencies\n\\[[`a21ab10`](https://redirect.github.com/cloudflare/workers-sdk/commit/a21ab10a8d3d64c2df48b01b91d052769e0191a2),\n[`1b0449f`](https://redirect.github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb),\n[`82b7299`](https://redirect.github.com/cloudflare/workers-sdk/commit/82b7299dcbd1f3c7df611b7942919365d010609e),\n[`1b0449f`](https://redirect.github.com/cloudflare/workers-sdk/commit/1b0449fc169fd894aa01eebba9543ea26720ffeb),\n[`82b7299`](https://redirect.github.com/cloudflare/workers-sdk/commit/82b7299dcbd1f3c7df611b7942919365d010609e),\n[`34a38a1`](https://redirect.github.com/cloudflare/workers-sdk/commit/34a38a170c889d7bc648210bfd332a4026f4208d),\n[`f0ba42b`](https://redirect.github.com/cloudflare/workers-sdk/commit/f0ba42b0c409f1dd9945e3d96662c9973059b652),\n[`32ed580`](https://redirect.github.com/cloudflare/workers-sdk/commit/32ed5807cbe95f13311b3d40a304e144a13aad51),\n[`ace5dc3`](https://redirect.github.com/cloudflare/workers-sdk/commit/ace5dc390318466bcf08ca82666ac564a7f034c9),\n[`377d49e`](https://redirect.github.com/cloudflare/workers-sdk/commit/377d49e5f847086c32d39e9eaf47349225db12ff),\n[`b259da3`](https://redirect.github.com/cloudflare/workers-sdk/commit/b259da316c1869eadbc88efc5b5fab2c8fb110f8),\n[`32ed580`](https://redirect.github.com/cloudflare/workers-sdk/commit/32ed5807cbe95f13311b3d40a304e144a13aad51),\n[`4bdaacb`](https://redirect.github.com/cloudflare/workers-sdk/commit/4bdaacb4b8dd9ed85df1b3b2ff3653758be82178),\n[`af31bb3`](https://redirect.github.com/cloudflare/workers-sdk/commit/af31bb339e1f9fbe12581160fcde973991ff8f36),\n[`6a72be1`](https://redirect.github.com/cloudflare/workers-sdk/commit/6a72be19f9b32850d88b8243188d0e5379500012)]:\n  - miniflare\\@&#8203;5.20261210.0\n-\n[@&#8203;cloudflare/workers-utils](https://redirect.github.com/cloudflare/workers-utils)@0.65.0\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (in timezone America/New_York)\n\n- Branch creation\n  - \"before 6am on Monday\"\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you\nare satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the\nrebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update\nagain.\n\n---\n\n- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check\nthis box\n\n---\n\nThis PR was generated by [Mend Renovate](https://mend.io/renovate/).\nView the [repository job\nlog](https://developer.mend.io/github/and3rn3t/and3rn3t).\n\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40MS40IiwibGFiZWxzIjpbXSwidGFyZ2V0QnJhbmNoIjoibWFpbiIsInVwZGF0ZWRJblZlciI6IjQ1LjQxLjQifQ==-->\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T16:16:20Z"
-    },
-    {
-      "id": "31041972306",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/.github"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "85dadecc8e609c35c41b9c39cbaff2e50b903c49",
-            "message": "chore(deps): update release-drafter/release-drafter action to v8 (#31)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T16:15:39Z"
-    },
-    {
-      "id": "31040328049",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/eslint-config"
-      },
-      "payload": {
-        "ref": "dependabot/npm_and_yarn/npm_and_yarn-717a00af89",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T22:18:59Z"
-    },
-    {
-      "id": "31039092664",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "b4f77cc2855ee4b09b70e112bad96078b09b9e04",
-            "message": "Merge branch 'main' into dependabot/npm_and_yarn/minimatch-3.1.5"
-          }
-        ],
-        "ref": "refs/heads/dependabot/npm_and_yarn/minimatch-3.1.5"
-      },
-      "created_at": "2026-12-22T17:52:16Z"
-    },
-    {
-      "id": "31036088237",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "d6945be39f6558b575648024398f5e112f84d908",
-            "message": "fix(ci): deploy to Pages with wrangler-action (#52)\n\n* fix(ci): deploy to Pages with wrangler-action\n\ncloudflare/pages-action no longer resolves, so the deploy job failed on main.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* ci: move ci-cd actions off the deprecated Node 20 runtime\n\nactionlint fails any change to ci-cd.yml while these actions are on node20.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* ci: codecov-action v6 takes files, not file\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T17:33:57Z"
-    },
-    {
-      "id": "31035462211",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "f6a2c858f15ead6f233a70d3d91724bb1de190d8",
-            "message": "Merge branch 'main' into dependabot/npm_and_yarn/compression-1.8.2"
-          }
-        ],
-        "ref": "refs/heads/dependabot/npm_and_yarn/compression-1.8.2"
-      },
-      "created_at": "2026-12-22T17:11:41Z"
-    },
-    {
-      "id": "31034631141",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "ref": "fix/error-boundary-unknown-error",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T17:07:29Z"
-    },
-    {
-      "id": "31034061715",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "ref": "claude/project-thread-dhjx03",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-23T00:01:09Z"
-    },
-    {
-      "id": "31033396073",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "ref": "fix/error-boundary-unknown-error",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T17:00:48Z"
-    },
-    {
-      "id": "31033340079",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "ref": "renovate/humanfs-node@-0.16.8-0.x",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T17:17:40Z"
-    },
-    {
-      "id": "31032230496",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "ref": "fix/playwright-ubuntu-26",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T17:11:32Z"
-    },
-    {
-      "id": "31032221397",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/minecraft"
-      },
-      "payload": {
-        "ref": "renovate/playwright",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T17:11:30Z"
-    },
-    {
-      "id": "31031379427",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/minecraft"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "c0c71d714db707874a9dde5f4cf82793cb8042e2",
-            "message": "ci: allow long SHA-pinned uses lines in yamllint\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/renovate/pin-dependencies"
-      },
-      "created_at": "2026-12-22T17:06:27Z"
-    },
-    {
-      "id": "31030672967",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/weather-app"
-      },
-      "payload": {
-        "ref": "deps/hilt-2.61-kotlin-2.5",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T16:45:13Z"
-    },
-    {
-      "id": "31026599095",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/weather-app"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "2a0785ba9ec1a83d62452b26480f112ddb790667",
-            "message": "deps(deps): keep Kotlin at 2.4.21; Hilt 2.61 can't read 2.5.0 metadata\n\nCI on this PR showed hiltJavaCompileDebug still fails with Kotlin 2.5.0\nunder Hilt 2.61 (max supported metadata 2.4.0). This PR now lands only the\nHilt 2.61 trio (#166, #167, #168); the Kotlin 2.5 bump (#176) waits for a\nHilt release that supports it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/deps/hilt-2.61-kotlin-2.5"
-      },
-      "created_at": "2026-12-22T16:37:40Z"
-    },
-    {
-      "id": "31026126957",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/test-project"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "0d98798549523ed3d9ef80858c3cda33be640aae",
-            "message": "Merge pull request #8 from and3rn3t/chore/renovate-active\n\nchore: use the active Renovate preset"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T19:58:48Z"
-    },
-    {
-      "id": "31026096000",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {
-        "ref": "fix/nightly-d1-jobs",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T19:58:35Z"
-    },
-    {
-      "id": "31026082165",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "a60b348a3f12d90cc7efea205d7ac645a2dbe0db",
-            "message": "fix(frontend): add one history entry per tab change (#159)\n\nRadix Tabs reports a click on mousedown and again on focus, so each click\npushed two entries and Back needed two presses.\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T19:58:30Z"
-    },
-    {
-      "id": "31025651336",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "ref": "renovate/cloudflare",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T16:31:50Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2624,7 +2624,7 @@
     "homehub"
   ],
   "contributions": {
-    "total": 7163,
+    "total": 7222,
     "weeks": [
       {
         "days": [
@@ -4673,16 +4673,21 @@
           },
           {
             "date": "2026-12-23",
-            "count": 264,
+            "count": 271,
             "level": 3
           },
           {
             "date": "2026-12-24",
-            "count": 27,
+            "count": 41,
             "level": 1
           },
           {
             "date": "2026-12-25",
+            "count": 38,
+            "level": 1
+          },
+          {
+            "date": "2026-12-26",
             "count": 0,
             "level": 0
           }
@@ -4693,8 +4698,8 @@
   "languageBytes": {
     "TypeScript": 10110766,
     "HTML": 10065173,
-    "Swift": 4472598,
-    "JavaScript": 4175800,
+    "Swift": 4473794,
+    "JavaScript": 4176140,
     "Python": 3444824,
     "Shell": 1024319,
     "R": 618546,
@@ -4704,7 +4709,7 @@
     "PowerShell": 78381,
     "Makefile": 59288,
     "mcfunction": 24740,
-    "Dockerfile": 9262,
+    "Dockerfile": 9263,
     "Ruby": 8277,
     "C#": 5000,
     "Batchfile": 4605,
@@ -4713,6 +4718,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-25T03:07:13Z",
+  "lastUpdated": "2026-12-26T03:06:21Z",
   "totalRepos": 55
 }
