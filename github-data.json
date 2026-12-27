@@ -9,66 +9,6 @@
   },
   "repositories": [
     {
-      "id": 1102030320,
-      "name": "minecraft",
-      "full_name": "and3rn3t/minecraft",
-      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
-      "html_url": "https://github.com/and3rn3t/minecraft",
-      "homepage": null,
-      "language": "Python",
-      "topics": [
-        "arm64",
-        "docker",
-        "docker-compose",
-        "featured",
-        "flask",
-        "home-server",
-        "minecraft",
-        "minecraft-server",
-        "python",
-        "raspberry-pi",
-        "rcon",
-        "react",
-        "self-hosted"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-26T03:04:15Z",
-      "updated_at": "2026-11-07T21:40:35Z",
-      "created_at": "2025-11-22T17:31:12Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
-      "language": "JavaScript",
-      "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 3,
-      "open_issues_count": 25,
-      "pushed_at": "2026-12-26T02:07:18Z",
-      "updated_at": "2026-12-07T02:28:22Z",
-      "created_at": "2021-07-29T15:36:40Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1047636691,
       "name": "health",
       "full_name": "and3rn3t/health",
@@ -95,74 +35,9 @@
       "stargazers_count": 5,
       "forks_count": 1,
       "open_issues_count": 4,
-      "pushed_at": "2026-12-26T01:54:01Z",
+      "pushed_at": "2026-12-26T19:43:45Z",
       "updated_at": "2026-11-10T23:01:35Z",
       "created_at": "2025-08-30T21:38:34Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1047182978,
-      "name": "homehub",
-      "full_name": "and3rn3t/homehub",
-      "description": "iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.",
-      "html_url": "https://github.com/and3rn3t/homehub",
-      "homepage": "https://homehub.andernet.dev",
-      "language": "TypeScript",
-      "topics": [
-        "arlo",
-        "cloudflare-pages",
-        "cloudflare-workers",
-        "dashboard",
-        "featured",
-        "home-automation",
-        "iot",
-        "mqtt",
-        "philips-hue",
-        "pwa",
-        "react",
-        "react19",
-        "smart-home",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 1,
-      "open_issues_count": 46,
-      "pushed_at": "2026-12-26T01:18:19Z",
-      "updated_at": "2026-11-10T23:01:51Z",
-      "created_at": "2025-08-29T22:05:27Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1424525098,
-      "name": "apple-shortcuts-doctor",
-      "full_name": "and3rn3t/apple-shortcuts-doctor",
-      "description": "Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.",
-      "html_url": "https://github.com/and3rn3t/apple-shortcuts-doctor",
-      "homepage": "https://www.npmjs.com/package/shortcuts-doctor",
-      "language": "TypeScript",
-      "topics": [
-        "agent-skills",
-        "apple-shortcuts",
-        "cli",
-        "ios",
-        "macos",
-        "nodejs",
-        "privacy",
-        "security",
-        "shortcuts",
-        "static-analysis",
-        "typescript"
-      ],
-      "stargazers_count": 2,
-      "forks_count": 0,
-      "open_issues_count": 23,
-      "pushed_at": "2026-12-25T12:59:04Z",
-      "updated_at": "2026-12-18T20:35:17Z",
-      "created_at": "2026-10-18T15:34:10Z",
       "fork": false,
       "archived": false
     },
@@ -195,10 +70,135 @@
       ],
       "stargazers_count": 1,
       "forks_count": 0,
-      "open_issues_count": 4,
-      "pushed_at": "2026-12-25T09:10:06Z",
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-26T16:32:10Z",
       "updated_at": "2026-11-10T23:01:52Z",
       "created_at": "2026-04-16T22:47:09Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1047182978,
+      "name": "homehub",
+      "full_name": "and3rn3t/homehub",
+      "description": "iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.",
+      "html_url": "https://github.com/and3rn3t/homehub",
+      "homepage": "https://homehub.andernet.dev",
+      "language": "TypeScript",
+      "topics": [
+        "arlo",
+        "cloudflare-pages",
+        "cloudflare-workers",
+        "dashboard",
+        "featured",
+        "home-automation",
+        "iot",
+        "mqtt",
+        "philips-hue",
+        "pwa",
+        "react",
+        "react19",
+        "smart-home",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 1,
+      "open_issues_count": 46,
+      "pushed_at": "2026-12-26T10:49:50Z",
+      "updated_at": "2026-11-10T23:01:51Z",
+      "created_at": "2025-08-29T22:05:27Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 3,
+      "open_issues_count": 25,
+      "pushed_at": "2026-12-26T05:05:14Z",
+      "updated_at": "2026-12-07T02:28:22Z",
+      "created_at": "2021-07-29T15:36:40Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1102030320,
+      "name": "minecraft",
+      "full_name": "and3rn3t/minecraft",
+      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
+      "html_url": "https://github.com/and3rn3t/minecraft",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "arm64",
+        "docker",
+        "docker-compose",
+        "featured",
+        "flask",
+        "home-server",
+        "minecraft",
+        "minecraft-server",
+        "python",
+        "raspberry-pi",
+        "rcon",
+        "react",
+        "self-hosted"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-26T03:04:15Z",
+      "updated_at": "2026-11-07T21:40:35Z",
+      "created_at": "2025-11-22T17:31:12Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1424525098,
+      "name": "apple-shortcuts-doctor",
+      "full_name": "and3rn3t/apple-shortcuts-doctor",
+      "description": "Static inspector for Apple Shortcuts exports: what a Shortcut does, what data it could expose, and what might break, without running it.",
+      "html_url": "https://github.com/and3rn3t/apple-shortcuts-doctor",
+      "homepage": "https://www.npmjs.com/package/shortcuts-doctor",
+      "language": "TypeScript",
+      "topics": [
+        "agent-skills",
+        "apple-shortcuts",
+        "cli",
+        "ios",
+        "macos",
+        "nodejs",
+        "privacy",
+        "security",
+        "shortcuts",
+        "static-analysis",
+        "typescript"
+      ],
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "open_issues_count": 23,
+      "pushed_at": "2026-12-25T12:59:04Z",
+      "updated_at": "2026-12-18T20:35:17Z",
+      "created_at": "2026-10-18T15:34:10Z",
       "fork": false,
       "archived": false
     },
@@ -1316,6 +1316,112 @@
   ],
   "events": [
     {
+      "id": "31398428416",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/health"
+      },
+      "payload": {
+        "ref": "claude/project-thread-cy9dv5",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-25T08:27:02Z"
+    },
+    {
+      "id": "31398425896",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/health"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "2e8a14de1220d137b3e7d54ef6971e1150340b8f",
+            "message": "fix(ci): repair iOS lint and mutation testing (#390)"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-25T08:27:01Z"
+    },
+    {
+      "id": "31392419629",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-25T03:11:01Z"
+    },
+    {
+      "id": "31386303653",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "6022ffb82ebb38971e9d5a7608b8ae61e2bcff2f",
+            "message": "Merge pull request #605 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-26"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-26T03:10:11Z"
+    },
+    {
+      "id": "24969774065",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): repair the weekly adaptive data refresh",
+          "head": {
+            "ref": "claude/project-thread-dir2oc"
+          }
+        }
+      },
+      "created_at": "2026-12-26T16:32:08Z"
+    },
+    {
+      "id": "24916870721",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-26",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-26T03:10:10Z"
+    },
+    {
+      "id": "24916712004",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-26",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-26T03:07:38Z"
+    },
+    {
       "id": "31308115822",
       "type": "DeleteEvent",
       "repo": {
@@ -1451,7 +1557,7 @@
       },
       "payload": {
         "pull_request": {
-          "title": "fix(ci): repair preview db sync and adaptive data refresh",
+          "title": "fix(ci): repair the weekly adaptive data refresh",
           "head": {
             "ref": "claude/project-thread-dir2oc"
           }
@@ -1467,7 +1573,7 @@
       },
       "payload": {
         "pull_request": {
-          "title": "fix(ci): repair preview db sync and adaptive data refresh",
+          "title": "fix(ci): repair the weekly adaptive data refresh",
           "head": {
             "ref": "claude/project-thread-dir2oc"
           }
@@ -2512,105 +2618,6 @@
         "ref": "refs/heads/dependabot/gradle/android-app/com.google.maps.android-maps-compose-10.0.0"
       },
       "created_at": "2026-12-22T17:08:18Z"
-    },
-    {
-      "id": "31051155753",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "ea1e55550fdc71abc917f2812c02bd856ae40340",
-            "message": "Merge branch 'main' into renovate/fflate-0.8.3-0.x"
-          }
-        ],
-        "ref": "refs/heads/renovate/fflate-0.8.3-0.x"
-      },
-      "created_at": "2026-12-22T17:07:41Z"
-    },
-    {
-      "id": "31049357012",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/apple-music-dj"
-      },
-      "payload": {
-        "ref": "claude/release-3.6.0",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-23T01:51:24Z"
-    },
-    {
-      "id": "31047863602",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "ref": "fix/e2e-playwright-container",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T18:49:06Z"
-    },
-    {
-      "id": "31046846053",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "ref": "dependabot/npm_and_yarn/axios-1.23.0",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T22:18:55Z"
-    },
-    {
-      "id": "31046051913",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "d530dd6650cda536adb9dae649adf853e0f4b142",
-            "message": "ci: let Playwright's webServer start http-server in E2E jobs\n\nIn a container job the server backgrounded in its own step died once that\nstep's shell exited, so tests hit ERR_CONNECTION_REFUSED partway through.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/fix/e2e-playwright-container"
-      },
-      "created_at": "2026-12-22T18:37:15Z"
-    },
-    {
-      "id": "31043819501",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "ref": "dependabot/npm_and_yarn/compression-1.8.2",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T17:59:44Z"
-    },
-    {
-      "id": "31042141754",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/fastlane"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "c75ff4cddbb90369bf01d2d41553c7a2211ceee5",
-            "message": "chore(deps): update cloudflare (#87)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T16:16:42Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2624,47 +2631,8 @@
     "homehub"
   ],
   "contributions": {
-    "total": 7222,
+    "total": 7536,
     "weeks": [
-      {
-        "days": [
-          {
-            "date": "2025-12-21",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-22",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-23",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-24",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-25",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-26",
-            "count": 0,
-            "level": 0
-          },
-          {
-            "date": "2025-12-27",
-            "count": 0,
-            "level": 0
-          }
-        ]
-      },
       {
         "days": [
           {
@@ -4673,21 +4641,30 @@
           },
           {
             "date": "2026-12-23",
-            "count": 271,
+            "count": 273,
             "level": 3
           },
           {
             "date": "2026-12-24",
-            "count": 41,
+            "count": 61,
             "level": 1
           },
           {
             "date": "2026-12-25",
-            "count": 38,
+            "count": 80,
             "level": 1
           },
           {
             "date": "2026-12-26",
+            "count": 250,
+            "level": 3
+          }
+        ]
+      },
+      {
+        "days": [
+          {
+            "date": "2026-12-27",
             "count": 0,
             "level": 0
           }
@@ -4701,7 +4678,7 @@
     "Swift": 4473794,
     "JavaScript": 4176140,
     "Python": 3444824,
-    "Shell": 1024319,
+    "Shell": 1024336,
     "R": 618546,
     "CSS": 452179,
     "Kotlin": 301183,
@@ -4718,6 +4695,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-26T03:06:21Z",
+  "lastUpdated": "2026-12-27T03:07:26Z",
   "totalRepos": 55
 }
