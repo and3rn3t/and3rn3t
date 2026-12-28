@@ -246,7 +246,7 @@ class CommandPalette {
             }));
             this.items = [...this.items, ...projects];
             if (this.isOpen) {
-                this.render();
+                this.refresh();
             }
         } catch (err) {
             debug.warn('[Palette] Could not load projects:', err);
@@ -288,7 +288,7 @@ class CommandPalette {
                     return;
                 }
                 this.search = search;
-                if (this.isOpen && !this.pinned) this.render();
+                if (this.isOpen && !this.pinned) this.refresh();
             })
             .catch(() => (this.searchLoading = null));
     }
@@ -397,6 +397,22 @@ class CommandPalette {
         return qi === q.length ? total : -1;
     }
 
+    /** Draw again because more to search came in: the option the visitor moved to stays chosen. */
+    refresh() {
+        const chosen = this.activeIndex > 0 ? this.filtered[this.activeIndex] : null;
+        this.render();
+        if (!chosen) {
+            return;
+        }
+        const index = this.filtered.findIndex(
+            it => it === chosen || (chosen.id && it.id === chosen.id)
+        );
+        if (index > 0) {
+            this.activeIndex = index;
+            this.highlightActive();
+        }
+    }
+
     render() {
         const query = this.input.value;
         const pool = this.items.filter(
@@ -488,7 +504,7 @@ class CommandPalette {
         if (!lab('ask') || !('LanguageModel' in globalThis)) return;
         try {
             this.ask = await (await import('./ask.js')).attachAsk(this);
-            if (this.ask && this.isOpen) this.render();
+            if (this.ask && this.isOpen) this.refresh();
         } catch (err) {
             debug.warn('[Palette] Ask skipped:', err);
         }
