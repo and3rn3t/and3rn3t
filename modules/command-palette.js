@@ -397,20 +397,12 @@ class CommandPalette {
         return qi === q.length ? total : -1;
     }
 
-    /** Draw again because more to search came in: the option the visitor moved to stays chosen. */
+    /** Draw again with what came in late; the option the visitor moved to stays chosen. */
     refresh() {
-        const chosen = this.activeIndex > 0 ? this.filtered[this.activeIndex] : null;
+        const old = this.activeIndex && this.filtered[this.activeIndex];
         this.render();
-        if (!chosen) {
-            return;
-        }
-        const index = this.filtered.findIndex(
-            it => it === chosen || (chosen.id && it.id === chosen.id)
-        );
-        if (index > 0) {
-            this.activeIndex = index;
-            this.highlightActive();
-        }
+        const index = this.filtered.findIndex(it => it === old || (it.id && it.id === old.id));
+        if (index > 0) this.move(index);
     }
 
     render() {
