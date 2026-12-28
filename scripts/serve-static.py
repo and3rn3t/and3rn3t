@@ -14,6 +14,7 @@ Usage: python3 scripts/serve-static.py [port]  (serves the current folder)
 
 import contextlib
 import socket
+import socketserver
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -27,7 +28,11 @@ class Server(ThreadingHTTPServer):
         # "localhost" works either way
         with contextlib.suppress(Exception):
             self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
-        return super().server_bind()
+        # Not HTTPServer's: it looks up the machine's name, which took 35 s on a
+        # Mac whose DNS didn't answer, and Playwright waits 30
+        socketserver.TCPServer.server_bind(self)
+        self.server_name = "localhost"
+        self.server_port = self.server_address[1]
 
     def handle_error(self, request, client_address):
         # A test that closes its page mid-response leaves a broken pipe:
