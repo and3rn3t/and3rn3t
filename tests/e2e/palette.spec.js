@@ -120,6 +120,11 @@ test('the palette is a named dialog with a combobox wired to a listbox', async (
 
 test('arrow keys move aria-activedescendant and aria-selected together', async ({ page }) => {
     await openPalette(page);
+    // What comes in later may move an option to another place in the list.
+    await page.waitForFunction(() => {
+        const { items, search } = globalThis.appState.managers.palette;
+        return Boolean(search) && items.some(item => item.type === 'project');
+    });
     await page.fill('#global-search-input', 'o');
     const options = page.locator('#search-results-content [role="option"]');
     await expect(options.nth(1)).toBeAttached();
@@ -136,6 +141,44 @@ test('arrow keys move aria-activedescendant and aria-selected together', async (
     // The option the input points at really exists.
     expect(await page.locator('#palette-option-1').count()).toBe(1);
 });
+
+for (const [what, url] of [
+    ['the projects', '**/projects-data.json*'],
+    ['the page search', '**/modules/palette-search.js*'],
+]) {
+    test(`the chosen option stays chosen when ${what} come in late`, async ({ page }) => {
+        let release;
+        const held = new Promise(resolve => (release = resolve));
+        await page.route(url, async route => {
+            await held;
+            await route.continue();
+        });
+        await page.reload();
+        await page.waitForFunction(() => Boolean(globalThis.appState?.managers?.palette));
+        await openPalette(page);
+        const input = page.locator('#global-search-input');
+        await input.fill('data');
+        const options = page.locator('#search-results-content [role="option"]');
+        const chosen = page.locator('#search-results-content [aria-selected="true"]');
+        await input.press('ArrowDown');
+        await expect(input).toHaveAttribute('aria-activedescendant', 'palette-option-1');
+        const title = await chosen.locator('.palette-item-title').textContent();
+        const count = await options.count();
+
+        release();
+        await expect.poll(() => options.count()).toBeGreaterThan(count);
+        await expect(chosen).toHaveCount(1);
+        await expect(chosen.locator('.palette-item-title')).toHaveText(title);
+        await expect(input).toHaveAttribute(
+            'aria-activedescendant',
+            await chosen.getAttribute('id')
+        );
+
+        // Another search starts at the top again.
+        await input.fill('dat');
+        await expect(input).toHaveAttribute('aria-activedescendant', 'palette-option-0');
+    });
+}
 
 test('no results clears the active option and collapses the combobox', async ({ page }) => {
     await openPalette(page);
