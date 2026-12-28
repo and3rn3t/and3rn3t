@@ -9,35 +9,25 @@
   },
   "repositories": [
     {
-      "id": 1047636691,
-      "name": "health",
-      "full_name": "and3rn3t/health",
-      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
-      "html_url": "https://github.com/and3rn3t/health",
-      "homepage": "https://health.andernet.dev",
-      "language": "TypeScript",
+      "id": 1289483809,
+      "name": "workspace-tools",
+      "full_name": "and3rn3t/workspace-tools",
+      "description": "Matt's GitHub workspace index — shared conventions, baseline tooling, and cross-repo consistency scripts for and3rn3t repos.",
+      "html_url": "https://github.com/and3rn3t/workspace-tools",
+      "homepage": null,
+      "language": "JavaScript",
       "topics": [
-        "ai",
-        "caregiver",
-        "cloudflare-workers",
-        "fall-detection",
-        "featured",
-        "gait-analysis",
-        "health",
-        "healthkit",
-        "lidar",
-        "react",
-        "swift",
-        "swiftui",
-        "typescript",
-        "wellness"
+        "github-actions",
+        "meta",
+        "tooling",
+        "workspace"
       ],
-      "stargazers_count": 5,
-      "forks_count": 1,
-      "open_issues_count": 4,
-      "pushed_at": "2026-12-26T19:43:45Z",
-      "updated_at": "2026-11-10T23:01:35Z",
-      "created_at": "2025-08-30T21:38:34Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-28T03:01:13Z",
+      "updated_at": "2026-11-07T21:39:37Z",
+      "created_at": "2026-07-04T20:11:00Z",
       "fork": false,
       "archived": false
     },
@@ -71,9 +61,122 @@
       "stargazers_count": 1,
       "forks_count": 0,
       "open_issues_count": 2,
-      "pushed_at": "2026-12-26T16:32:10Z",
+      "pushed_at": "2026-12-28T02:26:41Z",
       "updated_at": "2026-11-10T23:01:52Z",
       "created_at": "2026-04-16T22:47:09Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1047636691,
+      "name": "health",
+      "full_name": "and3rn3t/health",
+      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
+      "html_url": "https://github.com/and3rn3t/health",
+      "homepage": "https://health.andernet.dev",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "caregiver",
+        "cloudflare-workers",
+        "fall-detection",
+        "featured",
+        "gait-analysis",
+        "health",
+        "healthkit",
+        "lidar",
+        "react",
+        "swift",
+        "swiftui",
+        "typescript",
+        "wellness"
+      ],
+      "stargazers_count": 5,
+      "forks_count": 1,
+      "open_issues_count": 6,
+      "pushed_at": "2026-12-28T02:25:11Z",
+      "updated_at": "2026-11-10T23:01:35Z",
+      "created_at": "2025-08-30T21:38:34Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1102030320,
+      "name": "minecraft",
+      "full_name": "and3rn3t/minecraft",
+      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
+      "html_url": "https://github.com/and3rn3t/minecraft",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "arm64",
+        "docker",
+        "docker-compose",
+        "featured",
+        "flask",
+        "home-server",
+        "minecraft",
+        "minecraft-server",
+        "python",
+        "raspberry-pi",
+        "rcon",
+        "react",
+        "self-hosted"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-28T00:36:09Z",
+      "updated_at": "2026-11-07T21:40:35Z",
+      "created_at": "2025-11-22T17:31:12Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1332356750,
+      "name": "fastlane",
+      "full_name": "and3rn3t/fastlane",
+      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
+      "html_url": "https://github.com/and3rn3t/fastlane",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [
+        "featured"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 2,
+      "pushed_at": "2026-12-27T23:14:24Z",
+      "updated_at": "2026-11-07T21:34:27Z",
+      "created_at": "2026-08-12T18:59:03Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 3,
+      "open_issues_count": 25,
+      "pushed_at": "2026-12-27T21:12:18Z",
+      "updated_at": "2026-12-07T02:28:22Z",
+      "created_at": "2021-07-29T15:36:40Z",
       "fork": false,
       "archived": false
     },
@@ -105,70 +208,10 @@
       ],
       "stargazers_count": 2,
       "forks_count": 1,
-      "open_issues_count": 46,
-      "pushed_at": "2026-12-26T10:49:50Z",
+      "open_issues_count": 47,
+      "pushed_at": "2026-12-27T20:43:01Z",
       "updated_at": "2026-11-10T23:01:51Z",
       "created_at": "2025-08-29T22:05:27Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
-      "language": "JavaScript",
-      "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 3,
-      "open_issues_count": 25,
-      "pushed_at": "2026-12-26T05:05:14Z",
-      "updated_at": "2026-12-07T02:28:22Z",
-      "created_at": "2021-07-29T15:36:40Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1102030320,
-      "name": "minecraft",
-      "full_name": "and3rn3t/minecraft",
-      "description": "Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.",
-      "html_url": "https://github.com/and3rn3t/minecraft",
-      "homepage": null,
-      "language": "Python",
-      "topics": [
-        "arm64",
-        "docker",
-        "docker-compose",
-        "featured",
-        "flask",
-        "home-server",
-        "minecraft",
-        "minecraft-server",
-        "python",
-        "raspberry-pi",
-        "rcon",
-        "react",
-        "self-hosted"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 2,
-      "pushed_at": "2026-12-26T03:04:15Z",
-      "updated_at": "2026-11-07T21:40:35Z",
-      "created_at": "2025-11-22T17:31:12Z",
       "fork": false,
       "archived": false
     },
@@ -196,7 +239,7 @@
       "stargazers_count": 2,
       "forks_count": 0,
       "open_issues_count": 23,
-      "pushed_at": "2026-12-25T12:59:04Z",
+      "pushed_at": "2026-12-27T06:02:51Z",
       "updated_at": "2026-12-18T20:35:17Z",
       "created_at": "2026-10-18T15:34:10Z",
       "fork": false,
@@ -271,29 +314,6 @@
       "pushed_at": "2026-12-24T05:06:58Z",
       "updated_at": "2026-11-09T06:17:04Z",
       "created_at": "2026-02-13T00:28:34Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1289483809,
-      "name": "workspace-tools",
-      "full_name": "and3rn3t/workspace-tools",
-      "description": "Matt's GitHub workspace index — shared conventions, baseline tooling, and cross-repo consistency scripts for and3rn3t repos.",
-      "html_url": "https://github.com/and3rn3t/workspace-tools",
-      "homepage": null,
-      "language": "JavaScript",
-      "topics": [
-        "github-actions",
-        "meta",
-        "tooling",
-        "workspace"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 0,
-      "pushed_at": "2026-12-24T04:07:18Z",
-      "updated_at": "2026-11-07T21:39:37Z",
-      "created_at": "2026-07-04T20:11:00Z",
       "fork": false,
       "archived": false
     },
@@ -457,26 +477,6 @@
       "pushed_at": "2026-12-22T19:58:22Z",
       "updated_at": "2026-11-05T20:10:50Z",
       "created_at": "2025-10-03T21:56:24Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1332356750,
-      "name": "fastlane",
-      "full_name": "and3rn3t/fastlane",
-      "description": "A recreation of the 90s SIERRA game \"Jones in the Fast Lane\" - modernized.",
-      "html_url": "https://github.com/and3rn3t/fastlane",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [
-        "featured"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "pushed_at": "2026-12-22T16:19:32Z",
-      "updated_at": "2026-11-07T21:34:27Z",
-      "created_at": "2026-08-12T18:59:03Z",
       "fork": false,
       "archived": false
     },
@@ -1315,6 +1315,474 @@
     }
   ],
   "events": [
+    {
+      "id": "25113015278",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(e2e): split a repo's browser tests between this Mac and the mini",
+          "head": {
+            "ref": "feat/e2e-split"
+          }
+        }
+      },
+      "created_at": "2026-12-28T03:01:12Z"
+    },
+    {
+      "id": "25112084506",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(e2e): split a repo's browser tests between this Mac and the mini",
+          "head": {
+            "ref": "feat/e2e-split"
+          }
+        }
+      },
+      "created_at": "2026-12-28T02:48:18Z"
+    },
+    {
+      "id": "25110484508",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(a11y): keep character grid labels readable and scan settled pages",
+          "head": {
+            "ref": "fix/a11y-question-fade"
+          }
+        }
+      },
+      "created_at": "2026-12-28T02:26:39Z"
+    },
+    {
+      "id": "25110372484",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/health"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(e2e): make the browser tests pass on macOS and WebKit",
+          "head": {
+            "ref": "fix/e2e-mac-webkit"
+          }
+        }
+      },
+      "created_at": "2026-12-28T02:25:13Z"
+    },
+    {
+      "id": "25109951627",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(a11y): keep character grid labels readable and scan settled pages",
+          "head": {
+            "ref": "fix/a11y-question-fade"
+          }
+        }
+      },
+      "created_at": "2026-12-28T02:18:11Z"
+    },
+    {
+      "id": "25109847097",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(a11y): keep character grid labels readable and scan settled pages",
+          "head": {
+            "ref": "fix/a11y-question-fade"
+          }
+        }
+      },
+      "created_at": "2026-12-28T02:18:11Z"
+    },
+    {
+      "id": "31529510440",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "claude/project-thread-dir2oc",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-27T03:23:28Z"
+    },
+    {
+      "id": "25107832618",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(machine): keep each machine's own Git sign-in lines",
+          "head": {
+            "ref": "fix/gitconfig-copy"
+          }
+        }
+      },
+      "created_at": "2026-12-28T01:51:04Z"
+    },
+    {
+      "id": "25107828044",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(machine): keep each machine's own Git sign-in lines",
+          "head": {
+            "ref": "fix/gitconfig-copy"
+          }
+        }
+      },
+      "created_at": "2026-12-28T01:50:04Z"
+    },
+    {
+      "id": "25107760015",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(machine): keep each machine's own Git sign-in lines",
+          "head": {
+            "ref": "fix/gitconfig-copy"
+          }
+        }
+      },
+      "created_at": "2026-12-28T01:50:04Z"
+    },
+    {
+      "id": "25107471508",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(machine): accept the Tailscale app in place of the formula",
+          "head": {
+            "ref": "fix/tailscale-app"
+          }
+        }
+      },
+      "created_at": "2026-12-28T01:46:03Z"
+    },
+    {
+      "id": "25106994582",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(machine): accept the Tailscale app in place of the formula",
+          "head": {
+            "ref": "fix/tailscale-app"
+          }
+        }
+      },
+      "created_at": "2026-12-28T01:39:25Z"
+    },
+    {
+      "id": "31528165037",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "44ae3d337ff755b136e571b7fdffc00ad5b1406c",
+            "message": "Merge pull request #606 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-27"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-27T03:11:11Z"
+    },
+    {
+      "id": "25105026747",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(machine): set up a Mac mini and run browser tests on it",
+          "head": {
+            "ref": "feat/mac-mini"
+          }
+        }
+      },
+      "created_at": "2026-12-28T01:12:54Z"
+    },
+    {
+      "id": "25104967592",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(machine): set up a Mac mini and run browser tests on it",
+          "head": {
+            "ref": "feat/mac-mini"
+          }
+        }
+      },
+      "created_at": "2026-12-28T01:11:54Z"
+    },
+    {
+      "id": "25104950562",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/workspace-tools"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "feat(machine): set up a Mac mini and run browser tests on it",
+          "head": {
+            "ref": "feat/mac-mini"
+          }
+        }
+      },
+      "created_at": "2026-12-28T01:11:54Z"
+    },
+    {
+      "id": "31503257003",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "claude/project-thread-dir2oc",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-27T05:20:37Z"
+    },
+    {
+      "id": "31448975413",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "bf63ebe30fe8c8cc2cc13670efdc293b6dea9809",
+            "message": "fix(ci): repair the weekly adaptive data refresh (#349)\n\nThe weekly refresh plays practice games and saves what it learns, so the\nlive game can pick better questions. It has never finished.\n\n- Each practice game now uses 2,000 random characters instead of all of\n  them, so the refresh can finish inside its 30-minute limit.\n- The job that saves the results now downloads characters.json (the list of\n  characters), which one of its steps needs.\n- \"Maybe\" answer rates are not saved when they are all zero, because that\n  would replace the game's 15% default.\n- The preview copy script (live data copied into the test database) runs with\n  bash. The monthly job that uses it is unchanged and still does not work.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-26T16:32:09Z"
+    },
+    {
+      "id": "31447580467",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "382760d2df3490700a464dc578b69b6581af826b",
+            "message": "fix(ci): give the weekly refresh its missing character file\n\nThe weekly refresh works out which questions tell similar characters apart.\nThat step reads characters.json (the list of characters), but the job that\nruns it never downloaded the file, so it would stop with an error before\nsaving anything to the live database. The job now downloads it first.\n\nAlso leave the monthly preview copy (live game data copied into the test\ndatabase) as it is on main, so merging this does not restart it. The copy can\nblock the live game while it runs and writes millions of database rows, so it\nneeds its own review.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/claude/project-thread-dir2oc"
+      },
+      "created_at": "2026-12-26T16:01:45Z"
+    },
+    {
+      "id": "31441788350",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "dependabot/npm_and_yarn/terser-5.51.4",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-26T15:38:03Z"
+    },
+    {
+      "id": "31441785844",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "05f5d0b244f06ffa732b9471dcfd9186f4106f60",
+            "message": "chore(deps): bump terser from 5.48.0 to 5.51.4 (#340)\n\nBumps [terser](https://github.com/terser/terser) from 5.48.0 to 5.51.4.\n- [Changelog](https://github.com/terser/terser/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/terser/terser/compare/v5.48.0...v5.51.4)\n\n---\nupdated-dependencies:\n- dependency-name: terser\n  dependency-version: 5.51.4\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-26T15:38:01Z"
+    },
+    {
+      "id": "25022701344",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): count only differing rows toward the preview sync limit",
+          "head": {
+            "ref": "claude/project-thread-dir2oc"
+          }
+        }
+      },
+      "created_at": "2026-12-27T05:34:54Z"
+    },
+    {
+      "id": "25022379971",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): count only differing rows toward the preview sync limit",
+          "head": {
+            "ref": "claude/project-thread-dir2oc"
+          }
+        }
+      },
+      "created_at": "2026-12-27T05:29:23Z"
+    },
+    {
+      "id": "25022378485",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): count only differing rows toward the preview sync limit",
+          "head": {
+            "ref": "claude/project-thread-dir2oc"
+          }
+        }
+      },
+      "created_at": "2026-12-27T05:29:23Z"
+    },
+    {
+      "id": "31438893960",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-26T03:07:37Z"
+    },
+    {
+      "id": "25021870080",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): sync only changed game content to preview",
+          "head": {
+            "ref": "claude/project-thread-dir2oc"
+          }
+        }
+      },
+      "created_at": "2026-12-27T05:20:34Z"
+    },
+    {
+      "id": "25015002282",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): sync only changed game content to preview",
+          "head": {
+            "ref": "claude/project-thread-dir2oc"
+          }
+        }
+      },
+      "created_at": "2026-12-27T03:23:39Z"
+    },
+    {
+      "id": "25015000778",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(ci): sync only changed game content to preview",
+          "head": {
+            "ref": "claude/project-thread-dir2oc"
+          }
+        }
+      },
+      "created_at": "2026-12-27T03:23:39Z"
+    },
+    {
+      "id": "25014246639",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-27",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-27T03:11:10Z"
+    },
+    {
+      "id": "25014103089",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-27",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-27T03:08:48Z"
+    },
     {
       "id": "31398428416",
       "type": "DeleteEvent",
@@ -2178,446 +2646,6 @@
         "ref": "refs/heads/main"
       },
       "created_at": "2026-12-23T23:05:16Z"
-    },
-    {
-      "id": "31110251531",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "64da448d6fb034afa0f1002c7c8b62d6b99f5bd8",
-            "message": "chore(deps): bump qs and express (#43)\n\nBumps [qs](https://github.com/ljharb/qs) and [express](https://github.com/expressjs/express). These dependencies needed to be updated together.\n\nUpdates `qs` from 6.13.0 to 6.16.3\n- [Changelog](https://github.com/ljharb/qs/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/ljharb/qs/compare/v6.13.0...v6.16.3)\n\nUpdates `express` from 4.21.2 to 4.22.3\n- [Release notes](https://github.com/expressjs/express/releases)\n- [Changelog](https://github.com/expressjs/express/blob/v4.22.3/History.md)\n- [Commits](https://github.com/expressjs/express/compare/4.21.2...v4.22.3)\n\n---\nupdated-dependencies:\n- dependency-name: express\n  dependency-version: 4.22.3\n  dependency-type: indirect\n- dependency-name: qs\n  dependency-version: 6.16.3\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-23T23:05:15Z"
-    },
-    {
-      "id": "31098082924",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "60c0034d92e971c8d66d41da6df0041253be80de",
-            "message": "ci: bump Sonar project version to start a new code period (#378)\n\nClaude-Session: https://claude.ai/code/session_01PqtYvHkFTTgQ5Ve7iN96P3\n\nCo-authored-by: Claude <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-23T04:07:39Z"
-    },
-    {
-      "id": "31097469017",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/net-traffic"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "5f0d3c38b7b46b9c840b520d69523ff51e86ddf3",
-            "message": "test: run integration tests with the real API enabled (#160)"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-23T05:37:19Z"
-    },
-    {
-      "id": "24653274504",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(seo): keep the preview hostname out of search results",
-          "head": {
-            "ref": "claude/project-thread-s525i1"
-          }
-        }
-      },
-      "created_at": "2026-12-23T23:11:55Z"
-    },
-    {
-      "id": "24653270083",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(seo): keep the preview hostname out of search results",
-          "head": {
-            "ref": "claude/project-thread-s525i1"
-          }
-        }
-      },
-      "created_at": "2026-12-23T23:11:55Z"
-    },
-    {
-      "id": "31093622776",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "ref": "claude/project-thread-37yhpl",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-23T03:35:49Z"
-    },
-    {
-      "id": "31085351168",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/eslint-config"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "2f5de39d5bc9ac8923fe08a85ba2667cce27b5f0",
-            "message": "chore(deps): bump semver (#33)\n\nBumps the npm_and_yarn group with 1 update in the / directory: [semver](https://github.com/npm/node-semver).\n\n\nUpdates `semver` from 6.3.1 to 6.3.2\n- [Release notes](https://github.com/npm/node-semver/releases)\n- [Changelog](https://github.com/npm/node-semver/blob/v6.3.2/CHANGELOG.md)\n- [Commits](https://github.com/npm/node-semver/compare/v6.3.1...v6.3.2)\n\n---\nupdated-dependencies:\n- dependency-name: semver\n  dependency-version: 6.3.2\n  dependency-type: indirect\n  dependency-group: npm_and_yarn\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T22:18:57Z"
-    },
-    {
-      "id": "31083574722",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/apple-music-dj"
-      },
-      "payload": {
-        "ref": "claude/release-3.6.0",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-23T01:57:46Z"
-    },
-    {
-      "id": "24629459129",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {},
-      "created_at": "2026-12-23T19:40:46Z"
-    },
-    {
-      "id": "24629458599",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {},
-      "created_at": "2026-12-23T19:40:46Z"
-    },
-    {
-      "id": "24629458201",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/guess"
-      },
-      "payload": {},
-      "created_at": "2026-12-23T19:40:46Z"
-    },
-    {
-      "id": "24623372539",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix: serve the icons the page names, and answer 404 for missing static files",
-          "head": {
-            "ref": "fix/missing-icons-and-asset-404"
-          }
-        }
-      },
-      "created_at": "2026-12-23T18:50:56Z"
-    },
-    {
-      "id": "24623157716",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(worker): name the browser check in its user agent",
-          "head": {
-            "ref": "fix/browser-check-user-agent"
-          }
-        }
-      },
-      "created_at": "2026-12-23T18:49:13Z"
-    },
-    {
-      "id": "24621819040",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix: serve the icons the page names, and answer 404 for missing static files",
-          "head": {
-            "ref": "fix/missing-icons-and-asset-404"
-          }
-        }
-      },
-      "created_at": "2026-12-23T18:38:21Z"
-    },
-    {
-      "id": "24620908962",
-      "type": "PullRequestEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "pull_request": {
-          "title": "fix(worker): name the browser check in its user agent",
-          "head": {
-            "ref": "fix/browser-check-user-agent"
-          }
-        }
-      },
-      "created_at": "2026-12-23T18:31:11Z"
-    },
-    {
-      "id": "31073459063",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "b962421f48d5bb6e8b401a16abe9a2a30296f0e4",
-            "message": "ci: set a Sonar project version to reset the new code period\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvHkFTTgQ5Ve7iN96P3"
-          }
-        ],
-        "ref": "refs/heads/claude/project-thread-37yhpl"
-      },
-      "created_at": "2026-12-23T03:28:03Z"
-    },
-    {
-      "id": "31071453617",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "ed6588cb4482a265ddf88e34839bc6e51edebb84",
-            "message": "Merge pull request #598 from and3rn3t/automation/update-github-data\n\nchore: update GitHub data - 2026-12-23"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-23T03:11:21Z"
-    },
-    {
-      "id": "31066684314",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/weather-app"
-      },
-      "payload": {
-        "ref": "claude/kotlin-2.5-hilt-metadata",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-23T00:27:38Z"
-    },
-    {
-      "id": "31062654932",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "d3cd2ddc58b05fd178188b10cba6f9fff19902b1",
-            "message": "chore: use the active Renovate preset (#90)\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T19:58:43Z"
-    },
-    {
-      "id": "31060460739",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {
-        "ref": "automation/update-github-data",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-23T03:11:22Z"
-    },
-    {
-      "id": "31060035374",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "79e1aae8e07e0af0c12f2f9b09819418b9a2d073",
-            "message": "chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#41)\n\nBumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.\n- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)\n- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)\n\n---\nupdated-dependencies:\n- dependency-name: cross-spawn\n  dependency-version: 7.1.2\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: Matthew Anderson <and3rn3t@icloud.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T17:59:56Z"
-    },
-    {
-      "id": "31060013919",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "3bfb907d33ab17dd64c1377a5adb171c686cc8cc",
-            "message": "chore(deps-dev): bump minimatch from 3.1.2 to 3.1.5 (#40)\n\nBumps [minimatch](https://github.com/isaacs/minimatch) from 3.1.2 to 3.1.5.\n- [Release notes](https://github.com/isaacs/minimatch/releases)\n- [Changelog](https://github.com/isaacs/minimatch/blob/main/changelog.md)\n- [Commits](https://github.com/isaacs/minimatch/compare/v3.1.2...v3.1.5)\n\n---\nupdated-dependencies:\n- dependency-name: minimatch\n  dependency-version: 3.1.5\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: Matthew Anderson <and3rn3t@icloud.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T17:59:50Z"
-    },
-    {
-      "id": "31059422395",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "ref": "chore/weekly-workspace-sync",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T19:58:55Z"
-    },
-    {
-      "id": "31056750482",
-      "type": "CreateEvent",
-      "repo": {
-        "name": "and3rn3t/workspace-tools"
-      },
-      "payload": {
-        "ref": "chore/weekly-workspace-sync",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T19:41:12Z"
-    },
-    {
-      "id": "31056260698",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/weather-app"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "34401dd5ddc3a4a2bc4977d0328b74c08e30a387",
-            "message": "fix(android): support Kotlin 2.5.0 in Hilt annotation processing (#182)"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-23T05:37:38Z"
-    },
-    {
-      "id": "31054599759",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/silas"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "40940afa36fdb01070aac4797492a52fc07dad79",
-            "message": "ci: move ci-cd actions off the deprecated Node 20 runtime\n\nactionlint fails any change to ci-cd.yml while these actions are on node20.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-          }
-        ],
-        "ref": "refs/heads/fix/pages-deploy-action"
-      },
-      "created_at": "2026-12-22T17:28:18Z"
-    },
-    {
-      "id": "31054302762",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/weather-app"
-      },
-      "payload": {
-        "ref": "claude/kotlin-2.5-hilt-metadata",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-23T05:37:40Z"
-    },
-    {
-      "id": "31052875449",
-      "type": "DeleteEvent",
-      "repo": {
-        "name": "and3rn3t/apple-music-dj"
-      },
-      "payload": {
-        "ref": "renovate/shellcheck",
-        "ref_type": "branch"
-      },
-      "created_at": "2026-12-22T17:17:51Z"
-    },
-    {
-      "id": "31052813640",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/health"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "67dd505f44f82d288677c6f1cbe96f0ace25dd7f",
-            "message": "chore(deps): update dependency fflate@<0.8.3 to v0.8.4 (#345)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>\nCo-authored-by: Matthew Anderson <and3rn3t@icloud.com>"
-          }
-        ],
-        "ref": "refs/heads/main"
-      },
-      "created_at": "2026-12-22T17:17:31Z"
-    },
-    {
-      "id": "31051267054",
-      "type": "PushEvent",
-      "repo": {
-        "name": "and3rn3t/weather-app"
-      },
-      "payload": {
-        "commits": [
-          {
-            "sha": "dc4e84318e641ce64030499206a8f3276e15e702",
-            "message": "Merge branch 'main' into dependabot/gradle/android-app/com.google.maps.android-maps-compose-10.0.0"
-          }
-        ],
-        "ref": "refs/heads/dependabot/gradle/android-app/com.google.maps.android-maps-compose-10.0.0"
-      },
-      "created_at": "2026-12-22T17:08:18Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2631,7 +2659,7 @@
     "homehub"
   ],
   "contributions": {
-    "total": 7536,
+    "total": 7930,
     "weeks": [
       {
         "days": [
@@ -3701,7 +3729,7 @@
           {
             "date": "2026-07-07",
             "count": 101,
-            "level": 1
+            "level": 2
           },
           {
             "date": "2026-07-08",
@@ -4286,7 +4314,7 @@
           {
             "date": "2026-10-20",
             "count": 112,
-            "level": 1
+            "level": 2
           },
           {
             "date": "2026-10-21",
@@ -4374,7 +4402,7 @@
           {
             "date": "2026-11-05",
             "count": 90,
-            "level": 1
+            "level": 2
           },
           {
             "date": "2026-11-06",
@@ -4393,7 +4421,7 @@
           {
             "date": "2026-11-08",
             "count": 113,
-            "level": 1
+            "level": 2
           },
           {
             "date": "2026-11-09",
@@ -4408,12 +4436,12 @@
           {
             "date": "2026-11-11",
             "count": 189,
-            "level": 2
+            "level": 3
           },
           {
             "date": "2026-11-12",
             "count": 92,
-            "level": 1
+            "level": 2
           },
           {
             "date": "2026-11-13",
@@ -4423,7 +4451,7 @@
           {
             "date": "2026-11-14",
             "count": 106,
-            "level": 1
+            "level": 2
           }
         ]
       },
@@ -4540,7 +4568,7 @@
           {
             "date": "2026-12-05",
             "count": 104,
-            "level": 1
+            "level": 2
           }
         ]
       },
@@ -4549,7 +4577,7 @@
           {
             "date": "2026-12-06",
             "count": 110,
-            "level": 1
+            "level": 2
           },
           {
             "date": "2026-12-07",
@@ -4574,12 +4602,12 @@
           {
             "date": "2026-12-11",
             "count": 198,
-            "level": 2
+            "level": 3
           },
           {
             "date": "2026-12-12",
             "count": 180,
-            "level": 2
+            "level": 3
           }
         ]
       },
@@ -4588,7 +4616,7 @@
           {
             "date": "2026-12-13",
             "count": 204,
-            "level": 2
+            "level": 3
           },
           {
             "date": "2026-12-14",
@@ -4598,22 +4626,22 @@
           {
             "date": "2026-12-15",
             "count": 175,
-            "level": 2
+            "level": 3
           },
           {
             "date": "2026-12-16",
             "count": 88,
-            "level": 1
+            "level": 2
           },
           {
             "date": "2026-12-17",
             "count": 88,
-            "level": 1
+            "level": 2
           },
           {
             "date": "2026-12-18",
             "count": 91,
-            "level": 1
+            "level": 2
           },
           {
             "date": "2026-12-19",
@@ -4632,7 +4660,7 @@
           {
             "date": "2026-12-21",
             "count": 94,
-            "level": 1
+            "level": 2
           },
           {
             "date": "2026-12-22",
@@ -4642,7 +4670,7 @@
           {
             "date": "2026-12-23",
             "count": 273,
-            "level": 3
+            "level": 4
           },
           {
             "date": "2026-12-24",
@@ -4656,8 +4684,8 @@
           },
           {
             "date": "2026-12-26",
-            "count": 250,
-            "level": 3
+            "count": 338,
+            "level": 4
           }
         ]
       },
@@ -4665,6 +4693,11 @@
         "days": [
           {
             "date": "2026-12-27",
+            "count": 306,
+            "level": 4
+          },
+          {
+            "date": "2026-12-28",
             "count": 0,
             "level": 0
           }
@@ -4673,18 +4706,18 @@
     ]
   },
   "languageBytes": {
-    "TypeScript": 10110766,
+    "TypeScript": 10127006,
     "HTML": 10065173,
     "Swift": 4473794,
-    "JavaScript": 4176140,
+    "JavaScript": 4256110,
     "Python": 3444824,
-    "Shell": 1024336,
+    "Shell": 1045641,
     "R": 618546,
     "CSS": 452179,
     "Kotlin": 301183,
     "C++": 202428,
     "PowerShell": 78381,
-    "Makefile": 59288,
+    "Makefile": 61265,
     "mcfunction": 24740,
     "Dockerfile": 9263,
     "Ruby": 8277,
@@ -4695,6 +4728,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-27T03:07:26Z",
+  "lastUpdated": "2026-12-28T03:08:05Z",
   "totalRepos": 55
 }
