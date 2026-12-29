@@ -4,6 +4,7 @@ paths:
   - 'quote/**'
   - 'ai-apps/**'
   - 'agreement/**'
+  - 'card/**'
   - 'services-data.json'
   - 'business-data.json'
   - 'scripts/templates/business-*.mjs'
@@ -12,6 +13,10 @@ paths:
   - 'modules/quote-page.js'
   - 'modules/webmcp-services.js'
   - 'worker/square.js'
+  - 'modules/card-page.js'
+  - 'modules/utils/card.js'
+  - 'styles/card.css'
+  - 'worker/card.js'
 ---
 
 # Business pages, business home, quote form, AI app guide, client agreement
@@ -72,3 +77,20 @@ paths:
     when the text in `business-data.json` changes). A unit test keeps its rate, minimum and notice the same as the
     visit rules in `services-data.json`.
   - A group or a service in `services-data.json` may carry `link: { href, label }` to one of these pages.
+- **The business card's page** (`/card/`, `scripts/templates/card-page.mjs`, copy in `services-data.json`'s `card`): where the
+  QR code on Matt's printed card leads. **The address is on paper, so `/CARD` and `/card/` must work for as long as the cards are
+  around: never move or rename them.**
+  - The printed code holds `HTTPS://ANDERNET.DEV/CARD`, in capitals: a QR code packs capitals into fewer squares, so the longer
+    address keeps the size (25 squares a side) and the damage tolerance (level Q, 25%) the homepage's address had. Lowercase would
+    need a lower level or more, smaller squares. Static Assets matches names exactly, so the Worker answers the capitals
+    (`servePrintedCard`, `worker/card.js`) with the page itself.
+  - Everything needed is plain HTML; `modules/card-page.js` adds the greeting, the card that tilts and turns over, the hidden
+    surprise and the counts. Always dark, `noindex`, and linked from nowhere on purpose: a visit then means the card or a link
+    someone passed on.
+  - `card/matt-anderson.vcf` is the contact "Save my number" opens, generated with the hours. `_headers` sets its type
+    (`text/vcard`), without which an iPhone offers a download.
+  - **Counts** (`worker/card.js`, `CARD_EVENTS` in `modules/utils/card.js`): `scan` is the printed card, `open` any other way in, each
+    `first` or `again`; the rest are taps. Private to Matt: never add them to `/api/stats`, `/status/`, an MCP tool or the weekly
+    digest (a public issue). The last three months, in Analytics Engine (dataset `portfolio_metrics`):
+    `SELECT toDate(timestamp) AS day, index1 AS event, blob2 AS detail, SUM(_sample_interval) AS n FROM portfolio_metrics WHERE blob1 = 'card' GROUP BY day, event, detail ORDER BY day`.
+    Every finished day since the start: the key `card:history` in the `VIEWS_KV` namespace.

@@ -8,7 +8,7 @@ Andernet LLC's business site and Matt's software portfolio, on one domain: the b
 - Cloudflare Worker `and3rn3t-portfolio` (`wrangler.toml`). Diagrams of the routing, the MCP server, the crons and the
   deploy are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
   - **Routes** (`ROUTES` in `worker/index.js`): `/health`, `/edge`, `/stats`, `/activity`, `/presence` (a Durable Object),
-    `/views`, `/csp-report`, `/client-error`, `/webmention` and `/webmentions`, plus `/audio/*` (byte ranges, `worker/ranges.js`).
+    `/views`, `/csp-report`, `/client-error`, `/card-event` (the business card's scans and taps), `/webmention` and `/webmentions`, plus `/audio/*` (byte ranges, `worker/ranges.js`).
     The Worker answers them at `andernet.dev/api/*` (same-origin for the page) and at its `workers.dev` address, where the
     same paths have no `/api` prefix. Only paths in `run_worker_first` reach the Worker; everything else is a static asset.
     `modules/config.js` picks the base by hostname, and `sw.js` never caches `/api/`, `/mcp` or `/.well-known/`.

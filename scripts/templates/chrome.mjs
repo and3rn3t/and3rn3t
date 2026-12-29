@@ -117,6 +117,7 @@ export function renderHeadBlocks() {
  * @param {string} [page.extraMeta] - more <meta> tags (an article's date, author and tags)
  * @param {string[]} [page.stylesheets] - more stylesheets, loaded after article.css
  * @param {string} [page.siteName] - og:site_name; the business pages give the business's name
+ * @param {boolean} [page.alwaysDark] - the page is dark in both themes, so the browser's own bar is too
  * @returns {string} a complete <head> element
  */
 export function renderHead({
@@ -130,6 +131,7 @@ export function renderHead({
   extraMeta = '',
   stylesheets = [],
   siteName = 'Matthew Anderson Portfolio',
+  alwaysDark = false,
 }) {
   // A page with no address of its own (the 404 page) has no canonical or og:url
   const url = path ? `${SITE}${path}` : null;
@@ -140,7 +142,7 @@ export function renderHead({
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <meta name="author" content="${AUTHOR}" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="${alwaysDark ? '#0b0d0b' : '#fbfbf8'}" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0b" />
     <meta name="robots" content="${robots}" />
 ${url ? `    <link rel="canonical" href="${url}" />\n` : ''}    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
