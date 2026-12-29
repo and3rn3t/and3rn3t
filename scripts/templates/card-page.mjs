@@ -29,6 +29,8 @@ const esc = escapeHtml;
 const CARD = { width: 252, height: 144 };
 /** Where the printed card's text sits, which no dot may touch. */
 const TEXT_AREA = { right: 188, bottom: 108 };
+/** The tagline's row, with room after its last word: a dot there reads as a period. */
+const TAGLINE = { right: 204, top: 88, bottom: 108 };
 
 /** Small repeatable random numbers (mulberry32): the same dots every time the site is generated. */
 function randomFrom(seed) {
@@ -62,6 +64,7 @@ export function signalDots() {
       const y = CARD.height + 2 - radius * Math.sin(angle);
       const size = 0.6 + 0.8 * fade * random();
       if (x < TEXT_AREA.right && y < TEXT_AREA.bottom) continue;
+      if (x < TAGLINE.right && y > TAGLINE.top && y < TAGLINE.bottom) continue;
       dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${size.toFixed(2)}"/>`);
     }
     groups.push(`<g class="arc">${dots.join('')}</g>`);

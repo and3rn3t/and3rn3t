@@ -163,6 +163,8 @@ describe('the page', () => {
         ]);
         expect(dots.length).toBeGreaterThan(100);
         expect(dots.filter(([x, y]) => x < 187 && y < 107)).toEqual([]);
+        // Nor right after the tagline, where one would read as a period
+        expect(dots.filter(([x, y]) => x < 203 && y > 89 && y < 107)).toEqual([]);
     });
 
     it('is light: under 12 KB of page, 6 KB of styles and 4 KB of script, compressed', async () => {
