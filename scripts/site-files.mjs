@@ -53,6 +53,8 @@ export const PUBLISHED = [
   '/quote/',
   '/ai-apps/',
   '/agreement/',
+  // Where the printed business card's QR code leads, and the contact it saves
+  '/card/',
   '/audio/',
 ];
 

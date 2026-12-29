@@ -38,6 +38,7 @@ import { BROWSER_CHECK_CRON, runBrowserCheck } from './browser-check.js';
 import { isPreview, previewEnv } from './preview.js';
 import { rollUp } from './status-history.js';
 import { cacheableJson, guardGet, jsonResponse } from './http.js';
+import { handleCardEvent, isPrintedCard, rollUpCard, servePrintedCard } from './card.js';
 import { handleClientError } from './client-error.js';
 import { handleCspReport } from './csp-report.js';
 import { handlePresenceRequest } from './presence.js';
@@ -62,9 +63,9 @@ const ACTIVITY_CACHE_KEY = `https://cache.internal/activity/${GITHUB_USERNAME}`;
 
 // Routes whose requests are not written to portfolio_metrics: a data point would carry the
 // visitor's Cloudflare location and a browser/agent guess. Presence keeps nothing about who joined;
-// a policy report and a script error are recorded on their own, without either (csp-report.js,
-// client-error.js).
-const UNRECORDED_ROUTES = new Set(['/presence', '/csp-report', '/client-error']);
+// a policy report, a script error and a tap on the card's page are recorded on their own, without
+// either (csp-report.js, client-error.js, card.js).
+const UNRECORDED_ROUTES = new Set(['/presence', '/csp-report', '/client-error', '/card-event']);
 
 // The Durable Object class must be exported from the entry point
 export { Presence } from './presence.js';
@@ -93,7 +94,12 @@ export default {
         // A presence handshake is not recorded: "N here now" keeps nothing about who joined, and a
         // data point would carry the visitor's Cloudflare location and a browser/agent guess
         // Nor is a post reading: a player asks for many ranges a play, and none is an API call
-        if (!UNRECORDED_ROUTES.has(routeName) && !isRangedPath(pathname)) {
+        // Nor is a scan of the business card: the page counts itself, without a location (card.js)
+        if (
+            !UNRECORDED_ROUTES.has(routeName) &&
+            !isRangedPath(pathname) &&
+            !isPrintedCard(pathname)
+        ) {
             const point = {
                 route: routeName,
                 method: request.method,
@@ -140,6 +146,8 @@ export default {
         await runProbe(env);
         // One day of status history into D1, if one is due (#418); it never throws
         await rollUp(env);
+        // The business card's counts, once a day (card.js); it never throws either
+        await rollUpCard(env);
         await Promise.allSettled([
             refreshActivity(env),
             refreshStats(env),
@@ -183,6 +191,8 @@ async function route(request, env, ctx) {
     if (handler) return handler(request, env);
     // A post reading, with the byte ranges Static Assets does not serve (ranges.js)
     if (env.ASSETS && isRangedPath(url.pathname)) return serveRanged(request, env.ASSETS);
+    // The address in the printed card's QR code, in capitals (card.js)
+    if (env.ASSETS && isPrintedCard(url.pathname)) return servePrintedCard(request, env.ASSETS);
     // A path the Worker runs first for (run_worker_first in wrangler.toml) that is not one of its
     // own is the site's file, or its 404 page
     if (env.ASSETS) return env.ASSETS.fetch(request);
@@ -198,6 +208,7 @@ const ROUTES = new Map([
     ['/presence', handlePresenceRequest],
     ['/csp-report', handleCspReport],
     ['/client-error', handleClientError],
+    ['/card-event', handleCardEvent],
     ['/views', handleViewsRequest],
     ['/webmention', handleWebmention],
     ['/webmentions', handleWebmentions],

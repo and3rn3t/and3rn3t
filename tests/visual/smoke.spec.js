@@ -16,7 +16,16 @@ const OUT = join(process.env.PREVIEW_OUT ?? 'test-results/preview', 'smoke');
 // eslint-disable-next-line no-control-regex -- the colour codes are what is removed
 const stripAnsi = text => text.replaceAll(/\u001b\[[0-9;]*m/g, '');
 
-const PAGES = ['/', '/posts/how-this-site-works/', '/projects/health/', '/status/', '/lab/'];
+const PAGES = [
+    '/',
+    '/posts/how-this-site-works/',
+    '/projects/health/',
+    '/status/',
+    '/lab/',
+    // The business card's page, and the capital-letter address printed in its QR code
+    '/card/',
+    '/CARD',
+];
 
 test.skip(!PREVIEW, 'PREVIEW_URL is not set');
 
@@ -104,6 +113,12 @@ test('a page without its trailing slash redirects to it', async ({ request }) =>
     });
     expect([301, 307, 308]).toContain(response.status());
     expect(response.headers().location).toMatch(/\/posts\/how-this-site-works\/$/);
+});
+
+test('the business card saves as a contact, not a download of plain text', async ({ request }) => {
+    const response = await request.get(`${PREVIEW}/card/matt-anderson.vcf`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toMatch(/^text\/(x-)?vcard/);
 });
 
 for (const path of ['/api/health', '/api/stats', '/openapi.json']) {

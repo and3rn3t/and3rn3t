@@ -15,6 +15,7 @@
  * Workers-compatible: standard fetch/Web Crypto only.
  */
 
+import { CARD_EVENTS } from '../modules/utils/card.js';
 import { PROMPT_NAMES, SERVER_ICONS, SERVER_VERSION, postUri, projectUri } from './mcp-meta.js';
 import { SITE_ORIGIN } from './site-data.js';
 
@@ -259,6 +260,24 @@ export const openApi = () => ({
                     },
                 },
                 responses: { 204: { description: 'Received (or ignored)' } },
+            },
+        },
+        '/card-event': {
+            post: {
+                operationId: 'countCardEvent',
+                summary: "Where the business card's page (/card/) counts a scan or a tap",
+                description:
+                    "Used by that page only; not for people or agents. Always answers 204 and keeps only the event's name and, for some, one word from a fixed list. The counts are not published.",
+                parameters: [
+                    {
+                        name: 'event',
+                        in: 'query',
+                        required: true,
+                        schema: { type: 'string', enum: [...CARD_EVENTS] },
+                    },
+                    { name: 'detail', in: 'query', schema: { type: 'string' } },
+                ],
+                responses: { 204: { description: 'Counted (or ignored)' } },
             },
         },
         '/webmention': {

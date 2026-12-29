@@ -72,6 +72,7 @@ test.describe('the report-only policy', () => {
                 '/quote/',
                 '/ai-apps/',
                 '/agreement/',
+                '/card/',
                 `/posts/${POST}/`,
                 '/404.html',
             ]) {

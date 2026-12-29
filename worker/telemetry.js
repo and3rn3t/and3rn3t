@@ -19,6 +19,8 @@
  *   browser: index1 "home" | "post" | "status"; blob1 "browser", blob2 "ok" | "fail", blob3 back/forward
  *            cache "yes" | "no" | "n/a"; double1 policy violations, double2 console errors, double3 LCP ms,
  *            double4 layout shift total (browser-check.js, once a day)
+ *   card:    index1 event; blob1 "card",    blob2 a word from a fixed list, or "";    double1 1
+ *            (scans and taps on /card/, card.js; private, so nothing published reads these)
  *
  * Workers-compatible: no Node built-ins.
  */
@@ -35,6 +37,7 @@ const ROUTES = new Set([
     '/presence',
     '/csp-report',
     '/client-error',
+    '/card-event',
     '/webmention',
     '/webmentions',
     '/services',
@@ -175,6 +178,19 @@ export function recordClientError(env, { name, kind, file, line, page }) {
             blobs: ['client-error', kind, file, page],
             doubles: [1, line],
         });
+    } catch {
+        // Telemetry must never break a response.
+    }
+}
+
+/**
+ * One scan of the business card, or one tap on its page (card.js). Both words come from fixed lists.
+ * @param {{ METRICS?: { writeDataPoint: (point: object) => void } }} env
+ * @param {{ event: string, detail: string }} point
+ */
+export function recordCardEvent(env, { event, detail }) {
+    try {
+        env.METRICS?.writeDataPoint({ indexes: [event], blobs: ['card', detail], doubles: [1] });
     } catch {
         // Telemetry must never break a response.
     }

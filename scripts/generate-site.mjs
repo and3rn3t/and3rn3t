@@ -61,6 +61,8 @@ import {
   renderQuotePage,
 } from './templates/business-pages.mjs';
 import { servicesView } from '../modules/utils/services.js';
+import { CONTACT_PATH } from '../modules/utils/card.js';
+import { renderCardPage, renderContact } from './templates/card-page.mjs';
 import { renderBusinessHome } from './templates/business-home.mjs';
 import { reviewYears, yearCardPath, yearPath } from './templates/years.mjs';
 import { relatedLinks } from './templates/related.mjs';
@@ -206,6 +208,13 @@ const businessView = servicesView(readRoot('data/services.json'), readRoot('serv
   write('ai-apps', renderAiAppsPage(view, pages.aiApps));
   write('agreement', renderAgreementPage(view, pages.agreement));
   console.log('  wrote quote/, ai-apps/ and agreement/');
+
+  // The business card's page, and the contact its "Save my number" button hands to the phone
+  const { card } = read('services-data.json');
+  write('card', renderCardPage(view, card, read('data/services.json').location.hours));
+  const photo = readFileSync(join(ROOT, 'icons', 'icon-192x192.png')).toString('base64');
+  writeFileSync(join(ROOT, CONTACT_PATH), renderContact(view, card, photo));
+  console.log('  wrote card/');
 
   // The business home, at the root (#565 step 5). The portfolio's old anchors are sent on to
   // /work/: its sections, what its own links point at (/#projects and the like), and the contact

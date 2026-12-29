@@ -27,6 +27,72 @@
       ]
     }
   },
+  "card": {
+    "title": "I'm Matt. Nice to meet you!",
+    "description": "Matt Anderson's card: save my number, call, text or book a visit. Friendly tech help in the Iowa and Illinois Quad Cities.",
+    "lede": "I help Quad Cities folks with phones, computers, AI apps and custom software. No jargon, no rush.",
+    "hoursFallback": "Call, text or email me, whichever is easiest for you.",
+    "tagline": "Tech help, AI setup & custom software",
+    "saveHint": "Your phone should show my card now. Tap Save or Create New Contact to keep it. If nothing opened, look in your downloads.",
+    "friend": "Show a friend! They can point their phone's camera here.",
+    "share": {
+      "title": "Matt Anderson, Andernet",
+      "text": "Here's Matt's card. Friendly tech help in the Quad Cities."
+    },
+    "signal": ["Weak signal. Tap the dots again...", "Getting stronger! One more..."],
+    "secret": {
+      "title": "You're connected!",
+      "text": "You found my secret. Back in college I set up my campus's very first wireless network, and I named it Andernet. The dots on my card are its signal, and you just joined it. Thanks for poking around!"
+    },
+    "topicsTitle": "What's bugging you?",
+    "topicsIntro": "Tap one and I'll tell you how I'd help.",
+    "topics": [
+      {
+        "id": "passwords",
+        "question": "I can't keep track of my passwords",
+        "answer": "Let's set up a password manager, which is a safe for your logins. You remember one password, and it remembers the rest.",
+        "service": "ZLQI25D2NNM2TFZTJRNZ7Z2H"
+      },
+      {
+        "id": "scams",
+        "question": "Is this call or text a scam?",
+        "answer": "I'll show you the tricks scammers use. Then we'll turn on two-step sign-in, a second lock that sends you a code, for your most important accounts.",
+        "service": "QTHLCLGICKC7YQ3XGAGL4CSE"
+      },
+      {
+        "id": "phone",
+        "question": "My phone is hard to read and use",
+        "answer": "Bigger text, a simpler home screen, a louder ringer and family on speed dial. We'll set up your iPhone to suit you.",
+        "service": "EJOUANBCK2RQ7LTCJGT3IEI7"
+      },
+      {
+        "id": "new-phone",
+        "question": "I got a new phone. Now what?",
+        "answer": "We'll move your contacts, photos, texts and apps over together, then set it up the way you like it.",
+        "service": "BCRFTTSK2ZBUT24XBMKKQFF4"
+      },
+      {
+        "id": "ai",
+        "question": "What's all the AI buzz about?",
+        "answer": "We'll pick an AI assistant, an app you can talk or type to, and try it on real things from your life. You'll leave knowing how to ask it for help.",
+        "service": "HWSQIE6Y5M7UJ52NCRQP5RZL"
+      },
+      {
+        "id": "build",
+        "question": "I need a website or an app",
+        "answer": "I build those too! We'll talk it through first, for free, and then I'll give you a written quote.",
+        "service": "YU2JHRXD3PLP5IJJ534UOO2R",
+        "link": { "href": "/quote/", "label": "See a ballpark price now" }
+      },
+      {
+        "id": "other",
+        "question": "It's something else",
+        "answer": "Printer acting up? Email confusing? Bring your list and we'll work through it together. No question is too small.",
+        "service": "4EWNSQX5BSDHNL4LSBXMSAX7"
+      }
+    ],
+    "privacy": "This page counts scans and button taps so I know my card is working. It never knows who you are, and it uses no cookies. Your phone remembers you've been here, just so I can say welcome back."
+  },
   "visits": [
     {
       "lead": "$60 an hour,",

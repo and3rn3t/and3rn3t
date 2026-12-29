@@ -92,6 +92,7 @@ export async function mockWorker(target) {
             });
         }
         if (pathname === '/stats') return json(route, STATS_FIXTURE);
+        if (pathname === '/card-event') return route.fulfill({ status: 204 });
         if (pathname === '/views') return json(route, { page: 'home', views: 1234 });
         if (pathname === '/activity') {
             return json(route, {

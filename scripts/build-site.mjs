@@ -23,6 +23,7 @@ import {
 } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CONTACT_PATH } from '../modules/utils/card.js';
 import { PUBLISHED } from './site-files.mjs';
 import {
   buildCsp,
@@ -118,6 +119,8 @@ export function headersFile(hashes) {
   // Enforced beside it: only the directives that cannot break a page (#478)
   lines.push(`  content-security-policy: ${ENFORCED_CSP}`);
   for (const page of PAGES) lines.push('', page, `  link: ${LINK_HEADER}`);
+  // iPhones open "add contact" for this type; with another, or none, they offer a download
+  lines.push('', CONTACT_PATH, '  content-type: text/vcard; charset=utf-8');
   lines.push('', `${WORKERS_DEV}/*`, '  x-robots-tag: noindex');
   const tooLong = lines.find(line => line.length > MAX_HEADERS_LINE);
   if (tooLong) {

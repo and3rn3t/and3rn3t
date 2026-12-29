@@ -49,6 +49,10 @@ run_worker_first = [
   # The post readings (#456): Static Assets answers a Range request with the whole file, and
   # Safari plays no audio without ranges, so the Worker serves them (worker/ranges.js)
   "/audio/*",
+  # The address in the printed business card's QR code, in capitals (worker/card.js); /card/ itself is a
+  # file and needs no Worker
+  "/CARD",
+  "/CARD/",
 ]
 
 # Settings. CSP_REPORTING_SINCE is the day (YYYY-MM-DD) `pnpm zone --only headers --apply` added

@@ -51,7 +51,7 @@ paths:
   five minutes (`worker/probe.js`, the cron in `wrangler.toml`), and has traces and Issues on. `/api/stats`
   (`worker/stats.js`, cached five minutes, fixed queries, any section `null` when it cannot be read) feeds `/status/` and
   the MCP tool `get_site_stats`. Nothing published counts visitors over time or says where they are, with one
-  exception below.
+  exception below. (The business card's scans are counted for Matt only and never published: `worker/card.js`.)
   - **AI answer-engine referrals** (`answerEngines`, #543; Matt reversed the no-visit-counts rule for this one figure on
     2026-12-07): page views from real visitors in the last 30 days whose referrer is one of the hosts in `ANSWER_ENGINES`
     (ChatGPT, Perplexity, Claude, Gemini, Copilot), from `events.rumPageloadEvents` weighted by `sampleInterval`. Every

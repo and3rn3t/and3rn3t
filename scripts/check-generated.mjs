@@ -23,6 +23,7 @@ export const GENERATED_PATHS = [
   'quote',
   'ai-apps',
   'agreement',
+  'card',
   'feed.xml',
   'sitemap.xml',
   'llms.txt',

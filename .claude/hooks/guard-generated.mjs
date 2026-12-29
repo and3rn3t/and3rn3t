@@ -57,6 +57,11 @@ export const GENERATED = [
       "`business-data.json` (the quote form's options and rates, the AI app guide, the agreement's text) or `scripts/templates/business-pages.mjs`",
   },
   {
+    test: p => p.startsWith('card/'),
+    source:
+      "`services-data.json` (its `card` copy) or `scripts/templates/card-page.mjs` (the business card's page and contact)",
+  },
+  {
     test: p => p === 'data/radar.json',
     source:
       '`scripts/update-radar.mjs` (the daily data workflow runs it); hand edits go in `data/radar-overrides.json`',
