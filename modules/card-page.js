@@ -62,6 +62,8 @@ function countVisit() {
 function greet(returning) {
     const now = new Date();
     $('[data-greeting]').textContent = greeting(now, { returning });
+    // Nobody says "nice to meet you" twice
+    if (returning) $('[data-title]').textContent = data.titleAgain;
     $('[data-hours]').textContent = hoursLine(data.hours, now, BUSINESS_TIMEZONE);
 }
 

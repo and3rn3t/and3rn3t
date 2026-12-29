@@ -43,6 +43,7 @@ test('a scan is counted once, as a scan, and leaves the ordinary address behind'
     await expect.poll(() => counted).toEqual(['scan:first']);
     await page.reload();
     await expect(page.locator('[data-greeting]')).toHaveText(/Welcome back|Happy/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Good to see you!');
     await page.waitForTimeout(300);
     expect(counted).toEqual(['scan:first']);
 });
@@ -140,7 +141,8 @@ test.describe('with motion allowed', () => {
     test('the rings spread once and are gone, and the card comes to rest', async ({ page }) => {
         await page.goto('/card/');
         const dots = page.getByRole('button', { name: 'Tap the signal dots' });
-        // The card is still arriving; the taps land once it has
+        // The card is still arriving; the taps land once it has. Each tap leans the card, and the next
+        // must still reach the dots on the side that sank
         await settled(page);
         for (let tap = 0; tap < 3; tap++) await dots.click();
         await expect(page.locator('.card-burst')).toHaveCount(1);

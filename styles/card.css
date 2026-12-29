@@ -89,9 +89,12 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Only the two faces take taps. These layers share one 3D space with them, so when the card leans,
+     half of it sinks behind the flat ones, which would then catch the tap meant for the dots */
   .bizcard,
   .bizcard__lean,
   .bizcard__turn {
+    pointer-events: none;
     transform-style: preserve-3d;
   }
 
@@ -119,8 +122,6 @@
     border-radius: 3.6cqw;
     background: var(--accent);
     content: '';
-    /* Between the faces, and never in the way of a tap on one */
-    pointer-events: none;
     transform: translateZ(0.4px);
   }
 
@@ -134,6 +135,7 @@
     overflow: hidden;
     border-radius: 3.6cqw;
     backface-visibility: hidden;
+    pointer-events: auto;
   }
 
   .bizcard__face--front {
@@ -357,6 +359,10 @@
   }
 
   /* --- Ways to reach Matt: big enough for any thumb ---------------------------- */
+  .card-page .link {
+    font-size: inherit;
+  }
+
   .card-page .button {
     min-height: 3rem;
     font-size: var(--font-size-base);

@@ -215,6 +215,7 @@ export function renderCardPage(view, card, hours) {
   const { business } = view;
   const data = {
     hours: hoursData(hours),
+    titleAgain: card.titleAgain,
     signalHint: card.signalHint,
     signal: card.signal,
     saveHint: card.saveHint,
@@ -237,7 +238,7 @@ export function renderCardPage(view, card, hours) {
     <main id="main" class="card-main">
       <header class="hello">
         <p class="hello__greeting" data-greeting>Hello, neighbor!</p>
-        <h1 class="hello__title">${esc(card.title)}</h1>
+        <h1 class="hello__title" data-title>${esc(card.title)}</h1>
         <p class="hello__lede">${esc(card.lede)}</p>
       </header>
 
