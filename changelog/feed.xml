@@ -5,8 +5,22 @@
   <link href="https://andernet.dev/changelog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://andernet.dev/changelog/" rel="alternate" type="text/html"/>
   <id>https://andernet.dev/changelog/</id>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <author><name>Matthew Anderson</name><uri>https://andernet.dev</uri></author>
+  <entry>
+    <title>Fixed: The command palette keeps your selection when more results load</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/613"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/613</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Fixed: Start the test server without looking up the machine's name</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/612"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/612</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
   <entry>
     <title>Added: Add About me and Facebook link; use business email on /work/</title>
     <link href="https://github.com/and3rn3t/and3rn3t/pull/579"/>
@@ -340,20 +354,6 @@
     <title>Added: A &quot;2026 in code&quot; year-in-review page</title>
     <link href="https://github.com/and3rn3t/and3rn3t/pull/459"/>
     <id>https://github.com/and3rn3t/and3rn3t/pull/459</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Three write-ups from Phase 13 to 15</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/447"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/447</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: Daily real-browser check from the edge, shown on /status/</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/445"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/445</id>
     <updated>2026-12-06T00:00:00Z</updated>
     <category term="added"/>
   </entry>
