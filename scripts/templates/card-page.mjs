@@ -215,6 +215,7 @@ export function renderCardPage(view, card, hours) {
   const { business } = view;
   const data = {
     hours: hoursData(hours),
+    signalHint: card.signalHint,
     signal: card.signal,
     saveHint: card.saveHint,
     share: { ...card.share, url: `${SITE}${CARD_PATH}` },

@@ -44,6 +44,11 @@
     margin: 0;
   }
 
+  /* What needs the script stays away without it: .button sets a display, which beats `hidden` */
+  .card-page [hidden] {
+    display: none;
+  }
+
   /* --- Hello ------------------------------------------------------------------- */
   .hello {
     display: grid;
@@ -114,6 +119,8 @@
     border-radius: 3.6cqw;
     background: var(--accent);
     content: '';
+    /* Between the faces, and never in the way of a tap on one */
+    pointer-events: none;
     transform: translateZ(0.4px);
   }
 
@@ -295,7 +302,7 @@
 
   .bizcard__label {
     color: var(--accent);
-    font-size: 2.6cqw;
+    font-size: 3cqw;
     text-transform: uppercase;
   }
 
@@ -307,7 +314,7 @@
 
   .bizcard__pitch {
     color: var(--muted);
-    font-size: 4.2cqw;
+    font-size: 4.5cqw;
   }
 
   .bizcard__qr {
@@ -340,10 +347,6 @@
     border: var(--border-width) solid var(--accent);
     border-radius: var(--radius-lg);
     background: var(--accent-wash);
-  }
-
-  .secret[hidden] {
-    display: none;
   }
 
   .secret__title {
@@ -388,6 +391,10 @@
     min-height: 3.5rem;
     padding-inline: var(--space-2);
     font-size: var(--font-size-lg);
+  }
+
+  .reach__hours {
+    text-wrap: balance;
   }
 
   .reach__details {
@@ -532,13 +539,13 @@
     }
 
     .bizcard__cursor {
-      animation: cursor-blink 1.1s steps(1) 6;
+      animation: cursor-blink 1.1s steps(1) 3;
     }
 
     /* The signal goes out twice when the page opens: an arc at a time from the corner. Twice, not
        for ever, because an endless animation keeps a phone's screen busy */
     .arc {
-      animation: signal-out 1.8s ease-out 2;
+      animation: signal-out 1.2s ease-out 2;
     }
 
     .arc:nth-child(1) {

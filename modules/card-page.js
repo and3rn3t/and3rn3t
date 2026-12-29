@@ -175,6 +175,7 @@ function setUpSignal() {
     const secret = $('[data-secret]');
     let signal = 0;
     button.hidden = false;
+    line.textContent = data.signalHint;
     button.addEventListener('click', () => {
         signal = Math.min(signal + 1, 3);
         card.dataset.signal = signal;

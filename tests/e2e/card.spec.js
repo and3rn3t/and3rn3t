@@ -73,6 +73,7 @@ test('three taps on the dots find the surprise', async ({ page }) => {
     await page.goto('/card/');
     const dots = page.getByRole('button', { name: 'Tap the signal dots' });
     const secret = page.locator('[data-secret]');
+    await expect(page.locator('[data-signal-line]')).toContainText('try tapping the dots');
     await dots.click();
     await expect(page.locator('[data-signal-line]')).toContainText('Weak signal');
     await dots.click();
@@ -156,7 +157,8 @@ test.describe('JavaScript disabled', () => {
         await expect(page.locator('[data-greeting]')).toHaveText('Hello, neighbor!');
         await expect(page.getByRole('link', { name: 'Save my number' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Call', exact: true })).toBeVisible();
-        await expect(page.getByRole('button', { name: 'Turn it over' })).toHaveCount(0);
+        // No button that would do nothing
+        await expect(page.getByRole('button')).toHaveCount(0);
         await page.getByText("It's something else").click();
         await expect(page.locator('[data-topic="other"] .topic__price')).toBeVisible();
     });
