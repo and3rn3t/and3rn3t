@@ -50,38 +50,18 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
-### 🌐 [guess](https://github.com/and3rn3t/guess)
-
-> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
->
-> **Tech:** TypeScript, akinator, bayesian
-> 🔗 [Live](https://andernator.com)
-
-### 🌐 [health](https://github.com/and3rn3t/health)
-
-> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
->
-> **Tech:** TypeScript, ai, caregiver
-> 🔗 [Live](https://health.andernet.dev)
-
-### 🐍 [minecraft](https://github.com/and3rn3t/minecraft)
-
-> Self-hosted Minecraft server manager for Raspberry Pi 5 (ARM64) — Docker deployment, automated backups, plugin/mod management, multi-world support, RCON, a Flask REST API, and a React admin panel.
->
-> **Tech:** Python, arm64, docker
-
 ### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
 
 > A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
 >
 > **Tech:** TypeScript
 
-### 🌐 [homehub](https://github.com/and3rn3t/homehub)
+### 🌐 [guess](https://github.com/and3rn3t/guess)
 
-> iOS-inspired smart home dashboard — device control, scenes, automations, live Arlo camera streaming. React 19 PWA on Cloudflare Pages + Workers.
+> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
 >
-> **Tech:** TypeScript, arlo, cloudflare-pages
-> 🔗 [Live](https://homehub.andernet.dev)
+> **Tech:** TypeScript, akinator, bayesian
+> 🔗 [Live](https://andernator.com)
 
 ### 🖥️ [net-traffic](https://github.com/and3rn3t/net-traffic)
 
@@ -95,6 +75,13 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 >
 > **Tech:** Python, agent-skill, agent-skills
 > 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
+
+### 🌐 [health](https://github.com/and3rn3t/health)
+
+> VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
+>
+> **Tech:** TypeScript, ai, caregiver
+> 🔗 [Live](https://health.andernet.dev)
 
 <!-- FEATURED-PROJECTS:END -->
 
