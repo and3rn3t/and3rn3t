@@ -71,7 +71,9 @@ test('every page in the sitemap is published and answers 200', async ({ request 
 });
 
 for (const path of PAGES) {
-    test(`${path} loads with no failed request and no script error`, async ({ page }) => {
+    // Results are saved under the title in lowercase, where /CARD and /card/ would be one file
+    const name = path === '/CARD' ? `${path} (the printed address)` : path;
+    test(`${name} loads with no failed request and no script error`, async ({ page }) => {
         const failed = [];
         const errors = [];
         page.on('response', response => {
