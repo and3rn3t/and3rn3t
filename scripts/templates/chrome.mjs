@@ -88,7 +88,17 @@ const THEME_SCRIPT = `
       })();
     `;
 
-const STATUS_CRITICAL_STYLES = await renderCriticalStyles(['core', 'article', 'status']);
+/*
+ * The first screen is more than the header: the Uptime section starts inside it on every screen
+ * size. A rule missing here lets that section paint unstyled, then jump when its stylesheet
+ * arrives (#634).
+ */
+const STATUS_CRITICAL_STYLES = await renderCriticalStyles([
+  'core',
+  'article',
+  'status',
+  'status-year',
+]);
 
 /**
  * The shared blocks, as they sit in a <head> indented by four spaces (the first line's indent is
