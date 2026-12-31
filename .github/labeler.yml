@@ -20,7 +20,7 @@ frontend:
 
 backend:
   - changed-files:
-      - any-glob-to-any-file: ['worker/**', 'wrangler.toml']
+      - any-glob-to-any-file: ['worker/**']
 
 tests:
   - changed-files:

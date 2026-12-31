@@ -4,8 +4,8 @@
  * `_headers` file. That file carries the headers the zone's Transform Rules sent on GitHub Pages
  * (scripts/zone-headers.mjs), so the CSP hashes ship in the same deploy as the pages they cover.
  *
- * Run by deploy-site.yml before `wrangler deploy`, which uploads dist-site/ ([assets] in
- * wrangler.toml).
+ * Run by deploy-site.yml before `cf deploy`, which uploads dist-site/ with the Worker
+ * (worker/vite.config.js).
  *
  * Usage: pnpm build:site
  */

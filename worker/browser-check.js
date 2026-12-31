@@ -30,7 +30,7 @@
 import { SITE_ORIGIN, loadPosts } from './site-data.js';
 import { log, recordBrowserCheck } from './telemetry.js';
 
-/** The cron in wrangler.toml that runs the check (the other one is the five-minute probe). */
+/** The cron in cloudflare.config.ts that runs the check (the other one is the five-minute probe). */
 export const BROWSER_CHECK_CRON = '30 6 * * *';
 
 /**

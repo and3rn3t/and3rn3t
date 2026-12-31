@@ -9,6 +9,7 @@ import {
     pageResult,
     runBrowserCheck,
 } from '../../worker/browser-check.js';
+import { workerConfig } from './worker-config.js';
 
 const metrics = () => ({ writeDataPoint: vi.fn() });
 const points = METRICS => METRICS.writeDataPoint.mock.calls.map(([point]) => point);
@@ -284,10 +285,10 @@ describe('the cron', () => {
         expect(env.METRICS.writeDataPoint).not.toHaveBeenCalled();
     });
 
-    it('is one of the crons in wrangler.toml, next to the five-minute one', async () => {
-        const { readFileSync } = await import('node:fs');
-        const toml = readFileSync(new URL('../../wrangler.toml', import.meta.url), 'utf8');
-        expect(toml).toContain(`crons = ["*/5 * * * *", "${BROWSER_CHECK_CRON}", `);
-        expect(toml).toMatch(/\[browser\]\nbinding = "BROWSER"/);
+    it('is one of the crons in cloudflare.config.ts, next to the five-minute one', async () => {
+        const { triggers, env } = await workerConfig();
+        const crons = triggers.filter(t => t.type === 'scheduled').map(t => t.schedule);
+        expect(crons.slice(0, 2)).toEqual(['*/5 * * * *', BROWSER_CHECK_CRON]);
+        expect(env.BROWSER).toEqual({ type: 'browser' });
     });
 });

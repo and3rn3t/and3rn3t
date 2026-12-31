@@ -24,6 +24,7 @@ import {
     processMentions,
     validateMention,
 } from '../../worker/webmention.js';
+import { workerConfig } from './worker-config.js';
 
 const POST = 'https://andernet.dev/posts/how-this-site-works/';
 const SOURCE = 'https://blog.example/notes/1';
@@ -460,10 +461,9 @@ describe('removing one by hand (scripts/webmention-remove.mjs)', () => {
 });
 
 describe('the cron', () => {
-    it('has its own trigger in wrangler.toml, and runs nothing else', async () => {
-        const toml = readFileSync('wrangler.toml', 'utf8');
-        const crons = JSON.parse(/^crons = (\[.*\])$/m.exec(toml)[1]);
-        expect(crons).toContain(WEBMENTION_CRON);
+    it('has its own trigger in cloudflare.config.ts, and runs nothing else', async () => {
+        const { triggers } = await workerConfig();
+        expect(triggers).toContainEqual({ type: 'scheduled', schedule: WEBMENTION_CRON });
         const { default: worker } = await import('../../worker/index.js');
         const fetchSpy = vi.fn(async () => new Response('ok'));
         vi.stubGlobal('fetch', fetchSpy);

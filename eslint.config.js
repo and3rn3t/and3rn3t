@@ -27,7 +27,7 @@ export default [
     {
         ignores: [
             'dist/**',
-            'dist-worker/**',
+            '**/.cloudflare/**',
             'dist-site/**',
             'node_modules/**',
             'coverage/**',
@@ -84,6 +84,7 @@ export default [
         files: [
             '*.config.js',
             '*.config.mjs',
+            'worker/vite.config.js',
             '.lighthouserc.cjs',
             '.lighthouserc.mobile.cjs',
             'scripts/**/*.{js,mjs}',

@@ -9,7 +9,7 @@ paths:
   - 'index.html'
   - 'tests/e2e/**'
   - 'scripts/templates/shared.mjs'
-  - 'wrangler.toml'
+  - 'worker/cloudflare.config.ts'
   - 'worker/**'
   - 'tests/unit/agent-content.test.js'
   - 'tests/unit/shared-head.test.js'
@@ -76,7 +76,7 @@ paths:
     `worker/csp-report.js`, which keeps only a directive, a blocked host or keyword and a page path (no query,
     address or user agent; reports about other sites are ignored; always a 204). `/status/` shows the count for the
     last 7 days; a steady zero over a couple of weeks is the evidence for enforcing the policy (a separate decision).
-    `CSP_REPORTING_SINCE` (`wrangler.toml` `[vars]`) is the day reporting started (2026-11-13). If the CSP or its
+    `CSP_REPORTING_SINCE` (`worker/cloudflare.config.ts`) is the day reporting started (2026-11-13). If the CSP or its
     `report-uri` is ever taken out, empty it: `/status/` then shows a dash and "reporting is not switched on yet"
     instead of a zero, because a zero from before anything could report looks like assurance. Check first: `curl -sI https://andernet.dev/ | grep -i report-only` must show `report-uri /api/csp-report`.
     `tests/e2e/csp-report.spec.js` puts the real policy on the local pages, so a page that breaks it fails there.

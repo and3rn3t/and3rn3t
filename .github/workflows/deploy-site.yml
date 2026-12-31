@@ -2,7 +2,7 @@ name: Deploy site and Worker
 
 # The site and the Worker are one Workers deploy (#414): the pages as static assets, built by
 # `pnpm build:site` from scripts/site-files.mjs, and the Worker's code. One version, one rollback
-# (`wrangler rollback <id>`), and the CSP hashes in _headers ship with the pages they cover.
+# (.claude/skills/ship-worker), and the CSP hashes in _headers ship with the pages they cover.
 #
 # Runs on a push to main that changes what the site publishes or what the Worker runs, and on the
 # daily data refresh (its merge is a push). pages.yml is kept, dispatch-only, as the rollback to
@@ -56,7 +56,6 @@ on:
       - 'card/**'
       - 'audio/**'
       - 'worker/**'
-      - 'wrangler.toml'
       - 'scripts/build-site.mjs'
       - 'scripts/site-files.mjs'
       - 'scripts/zone-headers.mjs'

@@ -1,7 +1,6 @@
 ---
 paths:
   - 'worker/**'
-  - 'wrangler.toml'
   - 'migrations/**'
   - '.github/workflows/**'
   - 'modules/status-page.js'
@@ -20,19 +19,20 @@ paths:
   day in the last 89 with no row. That one rule did the first backfill, adds each day and fills a missed one. A day with
   no data is stored with `probes = 0` and never shown. `/api/stats` → `history` (up to 365 days) feeds the "Past year"
   calendar on `/status/` (`styles/status-year.css`); the MCP tools get only a summary (`statsForAgents`), since a year
-  of days is about 20 KB. Apply a new migration with `wrangler d1 migrations apply andernet-status --remote` first.
-- **Previews** (#421; `.github/workflows/preview.yml`, the `previews` block in `wrangler.toml`, `worker/preview.js`): every
-  same-repo pull request gets a Worker Preview named `pr-<n>` (`wrangler preview`, not a deploy), using the deploy token from the
+  of days is about 20 KB. Apply a new migration with `pnpm db:migrate:status` first.
+- **Previews** (#421; `.github/workflows/preview.yml`, `preview` in `worker/cloudflare.config.ts`, `worker/preview.js`): every
+  same-repo pull request gets a Worker Preview named `pr-<n>` (`cf previews deploy`, not a deploy), using the deploy token from the
   `preview` environment, and closing the pull request deletes it. `tests/visual/preview.spec.js` (`playwright.preview.config.js`)
   compares five pages with andernet.dev in both themes at 375, 768 and 1280 px, blocking POSTs, presence and the analytics beacon
   on both sides; `tests/visual/smoke.spec.js` checks on the preview what e2e cannot see (every sitemap page published, pages
   loading cleanly, the 404, the slash redirect, the Worker's read routes) and fails the job when one fails; one sticky comment
-  (`scripts/preview-comment.mjs`) links the preview and lists what changed. **A Preview inherits no binding**: each is declared
-  again in `previews`. Its Durable Objects are its own (made for it), and it has its own analytics dataset and rate limits, but it
+  (`scripts/preview-comment.mjs`) links the preview and lists what changed. **A Preview has the
+  site's bindings except where `cloudflare.config.ts` says `preview ? … : …`.** Its Durable Objects are its own (made for it, and
+  reached through `ctx.exports`: never add a binding for them, which would be the site's), and it has its own analytics dataset and rate limits, but it
   reads the site's D1 databases and view KV, so `previewEnv()` (switched on by `IS_PREVIEW`) still gives it inert writers. A new
-  binding goes in both places, and one that writes must be made inert there too (`tests/worker/preview.test.js`); one written
+  binding that writes needs a preview value or an inert writer (`tests/worker/preview.test.js`); one written
   only by a cron, like `STATUS_DB`, needs nothing, since crons never run on a Preview. Preview URLs are the dashboard's Domains >
-  Worker URL > Preview (`preview_urls = true`); it stays set when #484 turns `workers_dev` off.
+  Worker URL > Preview (`previewUrls: true`); it stays set when #484 turns `workersDev` off.
 - **Webmentions** (#457; `worker/webmention.js`, D1 `andernet-webmentions`): `POST /api/webmention` queues a mention, its own cron
   (`WEBMENTION_CRON`, separate from the probe's) checks a few at a time, `GET /api/webmentions` lists the verified and approved ones, and `awaiting`, how many wait. A source is a stranger's
   page, so everything is bounded (#475–#477): the parser (`worker/webmention-parse.js`) is one linear pass with no regular expression over the
@@ -42,13 +42,13 @@ paths:
   (`--list` shows what waits; the weekly digest gives the count); after that the site's later mentions are approved as they are verified.
   **Take one down:** `pnpm webmention:remove <source URL>` (it stays down when sent again). **Stop a site:** add its host to
   `worker/webmention-blocklist.json` and deploy (its mentions leave the list at once and are taken down at the next run). **Switch it all off:**
-  `WEBMENTIONS_RECEIVE` in `wrangler.toml`. **A new migration** in `migrations/` is applied by hand before the Worker that needs it is deployed:
-  `pnpm exec wrangler d1 migrations apply andernet-webmentions --remote` (the deploy does not run it; make migrations additive so the live Worker
+  `WEBMENTIONS_RECEIVE` in `worker/cloudflare.config.ts`. **A new migration** in `migrations/` is applied by hand before the Worker that needs it is deployed:
+  `pnpm db:migrate:webmentions` (the deploy does not run it; make migrations additive so the live Worker
   keeps working until the new one is up).
 - **Observability and alerts** (Phase 12). The Worker writes one Analytics Engine point per API request and MCP tool
   call to `portfolio_metrics` (layout in `worker/telemetry.js`: a fixed route, status, time and a browser/agent
   guess; no address, no user agent, and presence and CSP-report requests are not recorded), probes the home page every
-  five minutes (`worker/probe.js`, the cron in `wrangler.toml`), and has traces and Issues on. `/api/stats`
+  five minutes (`worker/probe.js`, the cron in `worker/cloudflare.config.ts`), and has traces and Issues on. `/api/stats`
   (`worker/stats.js`, cached five minutes, fixed queries, any section `null` when it cannot be read) feeds `/status/` and
   the MCP tool `get_site_stats`. Nothing published counts visitors over time or says where they are, with one
   exception below. (The business card's scans are counted for Matt only and never published: `worker/card.js`.)

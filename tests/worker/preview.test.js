@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import worker from '../../worker/index.js';
 import { isPreview, isPreviewHost, previewEnv } from '../../worker/preview.js';
+import { workerConfig } from './worker-config.js';
 
 const PREVIEW = 'https://pr-421-and3rn3t-portfolio.andernet.workers.dev';
 const SITE = 'https://andernet.dev';
@@ -103,6 +104,51 @@ describe('a request to a preview host', () => {
         await kv.put('x', '1');
         await kv.delete('x');
         expect(await kv.get('x')).toBe('3');
+    });
+});
+
+describe('the Durable Objects', () => {
+    it('come from what the Worker exports, so a Preview has its own', async () => {
+        const { PRESENCE, COUNTER, counter, ...rest } = bindings();
+        const ctx = { waitUntil: () => {}, exports: { Presence: PRESENCE, Counter: COUNTER } };
+        const request = new Request(`${SITE}/api/views?page=home`, {
+            method: 'POST',
+            headers: { Origin: SITE },
+        });
+        expect((await worker.fetch(request, rest, ctx)).status).toBe(200);
+        expect(counter.increment).toHaveBeenCalledWith('home');
+    });
+
+    // A binding names the live Worker, so a Preview with one would use the site's own objects
+    it('are exported, and never bound', async () => {
+        for (const isPreview of [false, true]) {
+            const { env: settings, exports } = await workerConfig({ isPreview });
+            expect(Object.keys(exports)).toEqual(['Presence', 'Counter']);
+            expect(Object.values(settings).map(b => b.type)).not.toContain('durable-object');
+        }
+    });
+});
+
+describe("a Preview's settings", () => {
+    it('are the site’s, but for its own analytics and rate limits, and no Webmentions', async () => {
+        const { env: site, ...siteRest } = await workerConfig();
+        const { env: preview, ...previewRest } = await workerConfig({ isPreview: true });
+        expect(JSON.stringify(previewRest)).toBe(JSON.stringify(siteRest));
+        const different = Object.keys(preview).filter(
+            key => JSON.stringify(preview[key]) !== JSON.stringify(site[key])
+        );
+        expect(different.sort()).toEqual([
+            'CSP_LIMITER',
+            'IS_PREVIEW',
+            'MCP_LIMITER',
+            'METRICS',
+            'PRESENCE_LIMITER',
+            'VIEWS_LIMITER',
+            'WEBMENTIONS_RECEIVE',
+            'WEBMENTION_LIMITER',
+        ]);
+        expect(preview.IS_PREVIEW.value).toBe('true');
+        expect(preview.WEBMENTIONS_RECEIVE.value).toBe('off');
     });
 });
 

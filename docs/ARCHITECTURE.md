@@ -14,8 +14,8 @@ this page is the map. Each diagram names the files to open next.
 ## System overview
 
 One Cloudflare Worker (`and3rn3t-portfolio`) serves everything. The pages are static assets, copied from
-the repo with no bundler; the Worker's own code answers only the paths listed in `run_worker_first`
-(`wrangler.toml`).
+the repo with no bundler; the Worker's own code answers only the paths listed in `runWorkerFirst`
+(`worker/cloudflare.config.ts`).
 
 ```mermaid
 flowchart LR
@@ -58,11 +58,11 @@ flowchart LR
 ## Request routing
 
 The Worker answers both `andernet.dev/api/<path>` and `<path>` on its `workers.dev` address
-(`routePath()` strips the prefix). Anything not in `run_worker_first` never runs the Worker.
+(`routePath()` strips the prefix). Anything not in `runWorkerFirst` never runs the Worker.
 
 ```mermaid
 flowchart TD
-    req[Request to andernet.dev] --> rwf{"Path in<br/>run_worker_first?"}
+    req[Request to andernet.dev] --> rwf{"Path in<br/>runWorkerFirst?"}
     rwf -->|no| static["Static asset<br/>or 404.html"]
     rwf -->|yes| disc{"Discovery document?<br/>worker/discovery.js"}
     disc -->|yes| discResp["api-catalog, server card,<br/>agent skills, ai-catalog, OpenAPI"]
@@ -182,7 +182,7 @@ for `/status/`.
 
 ## Scheduled work
 
-Three Worker crons (`[triggers]` in `wrangler.toml`), each in its own invocation so a slow one cannot hold up the
+Three Worker crons (`CRONS` in `worker/cloudflare.config.ts`), each in its own invocation so a slow one cannot hold up the
 others, plus the GitHub Actions schedules.
 
 ```mermaid
@@ -219,7 +219,7 @@ flowchart LR
 
     quality & e2e --> merge{{merge to main}}
     merge --> verify["deploy-site.yml: verify"]
-    verify --> deploy["pnpm deploy:worker<br/>build:site + wrangler deploy --tag sha"]
+    verify --> deploy["pnpm deploy:worker<br/>build:site + cf deploy --tag sha"]
     deploy --> live([andernet.dev])
     deploy --> lhci["Lighthouse<br/>desktop + mobile"]
 ```

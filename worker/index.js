@@ -22,7 +22,7 @@
  *     "cached":    true
  *   }
  *
- * Secrets / env vars (set via `wrangler secret put`):
+ * Secrets / env vars (set via `cf workers secrets update`):
  *   GH_TOKEN — a fine-grained PAT (public repositories, read-only, no extra permissions) that
  *   boosts the GitHub rate limit to 5000/h
  *   SQUARE_APP_ID, SQUARE_APP_SECRET, SQUARE_REFRESH_TOKEN — Andernet's read-only Square grant,
@@ -71,12 +71,25 @@ const UNRECORDED_ROUTES = new Set(['/presence', '/csp-report', '/client-error', 
 export { Presence } from './presence.js';
 export { Counter } from './counter.js';
 
+/**
+ * The env the handlers get: the bindings, and the two Durable Objects under the names a binding
+ * would have. The objects come from `ctx.exports` (what this Worker exports), not from a binding in
+ * cloudflare.config.ts, so that a Preview gets its own copies and never the site's.
+ * @param {object} env
+ * @param {{ exports?: { Presence?: DurableObjectNamespace, Counter?: DurableObjectNamespace } }} ctx
+ */
+function withObjects(env, ctx) {
+    if (!ctx?.exports) return env;
+    return { ...env, PRESENCE: ctx.exports.Presence, COUNTER: ctx.exports.Counter };
+}
+
 export default {
-    async fetch(request, productionEnv, ctx) {
+    async fetch(request, bindings, ctx) {
         const started = Date.now();
         const { hostname, pathname } = new URL(request.url);
-        // A pull request's preview version shares the production bindings: it gets inert writers
-        const env = isPreview(hostname, productionEnv) ? previewEnv(productionEnv) : productionEnv;
+        const fullEnv = withObjects(bindings, ctx);
+        // A pull request's preview version shares some production bindings: it gets inert writers
+        const env = isPreview(hostname, fullEnv) ? previewEnv(fullEnv) : fullEnv;
         const routeName = routeLabel(pathname);
         nameRootSpan(ctx, request.method, routeName);
 
@@ -128,7 +141,7 @@ export default {
         return timed;
     },
 
-    // The cron triggers in wrangler.toml. Every five minutes: the uptime probe (probe.js), then
+    // The cron triggers in cloudflare.config.ts. Every five minutes: the uptime probe (probe.js), then
     // the snapshots of the two slow routes (snapshot.js). Each step has its own try, so one that
     // fails does not stop the others, and a failed refresh leaves the last good snapshot in place.
     async scheduled(controller, env, _ctx) {
@@ -193,7 +206,7 @@ async function route(request, env, ctx) {
     if (env.ASSETS && isRangedPath(url.pathname)) return serveRanged(request, env.ASSETS);
     // The address in the printed card's QR code, in capitals (card.js)
     if (env.ASSETS && isPrintedCard(url.pathname)) return servePrintedCard(request, env.ASSETS);
-    // A path the Worker runs first for (run_worker_first in wrangler.toml) that is not one of its
+    // A path the Worker runs first for (RUN_WORKER_FIRST in cloudflare.config.ts) that is not one of its
     // own is the site's file, or its 404 page
     if (env.ASSETS) return env.ASSETS.fetch(request);
     return new Response('Not found', { status: 404 });
@@ -371,7 +384,7 @@ async function cacheFailure(cache, cacheKey, error, status) {
  * GitHub's events API no longer includes commit lists in PushEvent payloads or
  * titles in PullRequestEvent payloads. Fill them back in with one API call when
  * absent. Mutates `event`; failures leave it untouched (buildActivity falls back)
- * and are logged, so a message that stays null can be traced with `wrangler tail`.
+ * and are logged, so a message that stays null can be traced with `cf observability tail`.
  */
 export async function hydrateEvent(event, headers) {
     const payload = event.payload;

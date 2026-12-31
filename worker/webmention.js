@@ -34,7 +34,7 @@ import { parseSource } from './webmention-parse.js';
 import BLOCKLIST from './webmention-blocklist.json';
 
 export const WEBMENTION_ENDPOINT = `${SITE_ORIGIN}/api/webmention`;
-/** Its own cron (wrangler.toml), so a slow check can never hold up the probe or the snapshots. */
+/** Its own cron (cloudflare.config.ts), so a slow check can never hold up the probe or the snapshots. */
 export const WEBMENTION_CRON = '2-57/5 * * * *';
 const MAX_BODY_BYTES = 4096;
 export const MAX_SOURCE_BYTES = 512 * 1024;

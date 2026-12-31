@@ -59,7 +59,8 @@ describe('deploy trigger (deploy-site.yml)', () => {
         const triggers = pushPaths(DEPLOY);
         for (const file of [
             'worker/mcp.js',
-            'wrangler.toml',
+            'worker/cloudflare.config.ts',
+            'worker/package.json',
             'scripts/build-site.mjs',
             'scripts/site-files.mjs',
             'scripts/zone-headers.mjs',
@@ -77,7 +78,9 @@ describe('deploy trigger (deploy-site.yml)', () => {
     it('deploys with the script that builds the site first and tags the version', () => {
         expect(read(DEPLOY)).toContain('run: pnpm deploy:worker');
         const scripts = JSON.parse(read('package.json')).scripts;
-        expect(scripts['deploy:worker']).toMatch(/^pnpm build:site && wrangler deploy --tag /);
+        expect(scripts['deploy:worker']).toMatch(
+            /^pnpm build:site && pnpm --dir worker exec cf deploy --tag /
+        );
     });
 });
 

@@ -1,13 +1,13 @@
 /**
  * Previews (#421): every pull request is a Worker Preview, `pr-<n>-and3rn3t-portfolio.<account>.
  * workers.dev` (preview.yml). A Preview has its own Durable Objects, analytics dataset and rate
- * limits (the `previews` block in wrangler.toml), but reads the site's D1 databases and view KV so
+ * limits (`preview` in cloudflare.config.ts), but reads the site's D1 databases and view KV so
  * its pages show real data. So a Preview's env still gets inert writers here, as a second guard:
  * a preview visit changes no production data, whatever a handler added later does. Doing it here,
  * once, covers every handler.
  *
- * A Preview is known by IS_PREVIEW (its `previews.vars`), and, for a Version URL from
- * `wrangler versions upload`, which shares every production binding, by its hostname. Crons run
+ * A Preview is known by IS_PREVIEW (set in cloudflare.config.ts), and, for a Version URL from
+ * `cf workers versions create`, which shares every production binding, by its hostname. Crons run
  * only on production, so the cron-only bindings are left alone.
  */
 
