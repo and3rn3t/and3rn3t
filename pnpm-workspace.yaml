@@ -1,3 +1,7 @@
+# worker/ is its own package, so `cf` builds the Worker there and leaves the site's Vite set-up alone
+packages:
+  - worker
+
 allowBuilds:
   '@fortawesome/fontawesome-free': false
   # Reached through agents > mimetext; its postinstall only prints a donation message

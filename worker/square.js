@@ -17,7 +17,7 @@
  * What is published is an allowlist: the location's street address and coordinates, team member
  * ids and anything else Square returns never leave this file (toLocation, toService, toStarts).
  *
- * Secrets (`wrangler secret put`, never in GitHub): SQUARE_APP_ID, SQUARE_APP_SECRET and
+ * Secrets (`cf workers secrets update`, never in GitHub): SQUARE_APP_ID, SQUARE_APP_SECRET and
  * SQUARE_REFRESH_TOKEN, from `node scripts/square-auth.mjs`. Without them (local dev, tests, a
  * Preview) every function here does nothing and the routes answer 503.
  *

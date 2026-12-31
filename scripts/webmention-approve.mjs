@@ -14,7 +14,8 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const DATABASE = 'andernet-webmentions';
+/** The id of the D1 database andernet-webmentions (worker/cloudflare.config.ts). */
+const DATABASE = 'e342dd40-973f-490e-9b82-8d655db6bbff';
 
 const quote = value => `'${String(value).replaceAll("'", "''")}'`;
 
@@ -51,7 +52,7 @@ function main() {
   }
   const result = spawnSync(
     'pnpm',
-    ['exec', 'wrangler', 'd1', 'execute', DATABASE, '--remote', '--command', sql],
+    ['--dir', 'worker', 'exec', 'cf', 'd1', 'query', DATABASE, '--sql', sql],
     { stdio: 'inherit' }
   );
   process.exitCode = result.status ?? 1;

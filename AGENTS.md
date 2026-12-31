@@ -5,12 +5,12 @@ Andernet LLC's business site and Matt's software portfolio, on one domain: the b
 ## Stack
 
 - Vanilla JS modules (not React); Vite is only the local dev server (`pnpm dev`); **pnpm** (`pnpm@11`, Node `^24.15.0 || >=26` (jsdom 30 / Vitest 5), `.nvmrc` pinned)
-- Cloudflare Worker `and3rn3t-portfolio` (`wrangler.toml`). Diagrams of the routing, the MCP server, the crons and the
+- Cloudflare Worker `and3rn3t-portfolio` (`worker/cloudflare.config.ts`, deployed with `cf`; `worker/` is its own package so `cf` builds the Worker apart from the site's Vite dev server). Diagrams of the routing, the MCP server, the crons and the
   deploy are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
   - **Routes** (`ROUTES` in `worker/index.js`): `/health`, `/edge`, `/stats`, `/activity`, `/presence` (a Durable Object),
     `/views`, `/csp-report`, `/client-error`, `/card-event` (the business card's scans and taps), `/webmention` and `/webmentions`, plus `/audio/*` (byte ranges, `worker/ranges.js`).
     The Worker answers them at `andernet.dev/api/*` (same-origin for the page) and at its `workers.dev` address, where the
-    same paths have no `/api` prefix. Only paths in `run_worker_first` reach the Worker; everything else is a static asset.
+    same paths have no `/api` prefix. Only paths in `runWorkerFirst` reach the Worker; everything else is a static asset.
     `modules/config.js` picks the base by hostname, and `sw.js` never caches `/api/`, `/mcp` or `/.well-known/`.
   - **MCP server** at `andernet.dev/mcp`, read-only and stateless (`agents` + `@modelcontextprotocol/server`). `worker/mcp.js`
     builds it; `worker/mcp/` holds one file per tool group (profile, projects, posts, site-health, site-changes,
@@ -47,7 +47,7 @@ Andernet LLC's business site and Matt's software portfolio, on one domain: the b
       now. `tests/worker/startup-imports.test.js` fails if a static import from `index.js` reaches zod, the SDK, `agents`
       or puppeteer.
   - **Agent-discovery documents** (`worker/discovery.js`): `/.well-known/api-catalog`, `mcp/server-card.json`,
-    `agent-skills/`, `ai-catalog.json` and `/api/openapi.json`. Each needs its own entry in `run_worker_first`;
+    `agent-skills/`, `ai-catalog.json` and `/api/openapi.json`. Each needs its own entry in `runWorkerFirst`;
     `tests/worker/discovery.test.js` fails when a document or `/mcp` is not routed.
   - **Page views**: the `Counter` Durable Object (`worker/counter.js`, binding `COUNTER`, migration `v2`), one atomic SQLite
     row per slug, so overlapping visits cannot lose a count (the KV counter did, #211). The first read seeds the row from
@@ -101,9 +101,9 @@ pnpm build:wasm        # modules/wasm/hero-core.wasm from assembly/hero-sim.ts
 pnpm capture:screenshots [name]  # project screenshots; look before committing
 
 # Worker
-pnpm worker:dev        # build:site, then wrangler dev
+pnpm worker:dev        # build:site, then cf dev on port 8787
 pnpm build:site        # dist-site/: the static assets, with _headers
-pnpm build:worker      # build:site, then wrangler deploy --dry-run
+pnpm build:worker      # build:site, then cf deploy --dry-run
 pnpm deploy:worker     # deploy-site.yml runs it on merge; by hand only when asked. Tags the version with the short SHA (/api/edge reports it)
 pnpm webmention:approve --list | <source URL>  # what waits for approval / approve a site's first mention
 pnpm webmention:remove <source URL>  # take one webmention down

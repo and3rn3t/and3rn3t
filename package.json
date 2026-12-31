@@ -17,9 +17,11 @@
     "build:wasm": "asc assembly/hero-sim.ts --config asconfig.json --target release && node -e \"const { rmSync } = require('node:fs'); rmSync('modules/wasm/hero-core.js', { force: true }); rmSync('modules/wasm/hero-core.d.ts', { force: true });\"",
     "build:wasm:debug": "asc assembly/hero-sim.ts --config asconfig.json --target debug",
     "build:site": "node scripts/build-site.mjs",
-    "build:worker": "pnpm build:site && wrangler deploy --dry-run --outdir dist-worker",
-    "deploy:worker": "pnpm build:site && wrangler deploy --tag \"$(git rev-parse --short=7 HEAD)\" --message \"$(git log -1 --format=%s)\"",
-    "worker:dev": "pnpm build:site && wrangler dev worker/index.js",
+    "build:worker": "pnpm build:site && pnpm --dir worker exec cf deploy --dry-run",
+    "deploy:worker": "pnpm build:site && pnpm --dir worker exec cf deploy --tag \"$(git rev-parse --short=7 HEAD)\" --message \"$(git log -1 --format=%s)\"",
+    "worker:dev": "pnpm build:site && pnpm --dir worker exec cf dev --port 8787",
+    "db:migrate:webmentions": "pnpm --dir worker exec cf d1 migrations apply e342dd40-973f-490e-9b82-8d655db6bbff --dir ../migrations",
+    "db:migrate:status": "pnpm --dir worker exec cf d1 migrations apply b542a7ca-e6c1-4564-9544-2fb6dada1e3d --dir ../migrations/status",
     "generate:og": "node scripts/generate-og.mjs",
     "build:icons": "node scripts/build-icons.mjs",
     "build:brand": "node scripts/build-brand.mjs",
@@ -76,8 +78,7 @@
     "sharp": "0.35.6",
     "stylelint": "^17.16.0",
     "vite": "^8.0.0",
-    "vitest": "5.1.2",
-    "wrangler": "^4.147.0"
+    "vitest": "5.1.2"
   },
   "keywords": [
     "portfolio",

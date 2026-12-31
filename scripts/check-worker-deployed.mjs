@@ -6,7 +6,7 @@
  * failed or skipped run leaves main undeployed with nothing to show for it. `pnpm deploy:worker`
  * tags each version with the short SHA it was deployed from, /api/edge reports that tag, and this
  * compares it with the history: the deploy is current when its commit contains the newest commit
- * that touched worker/ or wrangler.toml. Report only (a `::warning::`), because "merged, not yet
+ * that touched worker/. Report only (a `::warning::`), because "merged, not yet
  * deployed" is a normal state while the deploy runs.
  *
  * Needs the full git history (a shallow clone cannot place the tag).
@@ -17,7 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 const DEFAULT_URL = 'https://andernet.dev';
-const WORKER_PATHS = ['worker', 'wrangler.toml'];
+const WORKER_PATHS = ['worker'];
 const DEADLINE_MS = 30_000;
 
 /**
@@ -59,7 +59,7 @@ export function localGit() {
  */
 export function evaluateDeploy(version, git) {
   const newest = git.lastWorkerCommit();
-  if (!newest) return { status: 'unknown', message: 'no commit touches worker/ or wrangler.toml' };
+  if (!newest) return { status: 'unknown', message: 'no commit touches worker/' };
   if (!version) return { status: 'unknown', message: '/api/edge reports no Worker version' };
   const deployedFrom = git.resolve(version);
   // An untagged version id (a deploy that did not go through pnpm deploy:worker) is not a commit

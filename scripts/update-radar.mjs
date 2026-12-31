@@ -59,7 +59,10 @@ const FAMILIES = [
   ['Capacitor', name => name.startsWith('@capacitor/')],
   ['commitlint', name => name.startsWith('@commitlint/')],
   ['Playwright', name => name === 'playwright' || name === '@playwright/test'],
-  ['Cloudflare Workers', name => name === 'wrangler' || name.startsWith('@cloudflare/')],
+  [
+    'Cloudflare Workers',
+    name => name === 'cf' || name === 'wrangler' || name.startsWith('@cloudflare/'),
+  ],
   ['pytest', name => name === 'pytest' || name.startsWith('pytest-')],
   ['Jupyter', name => name === 'jupyter' || name === 'ipykernel' || name.startsWith('jupyterlab')],
   ['Flask', name => name === 'flask' || name.startsWith('flask-')],

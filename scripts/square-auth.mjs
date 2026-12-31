@@ -5,7 +5,7 @@
  *
  * Usage:
  *   node scripts/square-auth.mjs            production: save SQUARE_REFRESH_TOKEN in .dev.vars
- *   node scripts/square-auth.mjs --put      the same, then `wrangler secret put` all three
+ *   node scripts/square-auth.mjs --put      the same, then sets all three on the Worker
  *   node scripts/square-auth.mjs --reuse --put
  *                                           no new authorization: check the refresh token already
  *                                           in .dev.vars, then set the three Worker secrets
@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DEV_VARS = join(ROOT, '.dev.vars');
+const WORKER = 'and3rn3t-portfolio';
 
 export const REDIRECT_URL = 'https://andernet.dev/square-connected';
 /** Read only: what worker/square.js needs, and nothing that could change Square. */
@@ -51,7 +52,7 @@ function readDevVars() {
   }
 }
 
-/** KEY=value lines, as wrangler reads .dev.vars (quotes taken off). */
+/** KEY=value lines, as cf reads .dev.vars (quotes taken off). */
 export function parseVars(text) {
   const vars = {};
   for (const line of text.split('\n')) {
@@ -160,12 +161,14 @@ async function main() {
   };
   for (const [name, value] of Object.entries(secrets)) {
     // The value goes in on stdin, never on the command line where `ps` could see it
-    const result = spawnSync('pnpm', ['exec', 'wrangler', 'secret', 'put', name], {
+    const command = ['workers', 'secrets', 'update', name, '--worker', WORKER];
+    const args = ['--dir', 'worker', 'exec', 'cf', ...command, '--type', 'secret_text'];
+    const result = spawnSync('pnpm', args, {
       cwd: ROOT,
       input: value,
       stdio: ['pipe', 'inherit', 'inherit'],
     });
-    if (result.status !== 0) throw new Error(`wrangler secret put ${name} failed`);
+    if (result.status !== 0) throw new Error(`Setting the Worker secret ${name} failed`);
   }
   console.log('The Worker has the three Square secrets. The next five-minute cron reads Square.');
 }

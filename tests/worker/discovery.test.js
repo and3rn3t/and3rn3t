@@ -16,6 +16,7 @@ import {
     skillsIndex,
 } from '../../worker/discovery.js';
 import { handleMcp } from '../../worker/mcp.js';
+import { workerConfig } from './worker-config.js';
 
 const read = file => readFileSync(join(import.meta.dirname, '..', '..', file), 'utf8');
 const get = path => discoveryResponse(path, 'GET');
@@ -270,19 +271,21 @@ describe('ARD manifest', () => {
     });
 });
 
-describe("the Worker's paths (run_worker_first in wrangler.toml)", () => {
-    const toml = read('wrangler.toml');
-    const first = [
-        ...(toml.match(/run_worker_first = \[([\s\S]*?)\]/)?.[1] ?? '').matchAll(/"([^"]+)"/g),
-    ].map(m => m[1]);
+describe("the Worker's paths (runWorkerFirst in cloudflare.config.ts)", async () => {
+    const { assets, env, triggers } = await workerConfig();
+    const first = assets.runWorkerFirst;
     const covered = path =>
         first.some(route =>
             route.endsWith('*') ? path.startsWith(route.slice(0, -1)) : path === route
         );
 
     it('the whole site is routed to the Worker, which serves the pages as static assets', () => {
-        expect(toml).toContain('pattern = "andernet.dev/*"');
-        expect(toml).toMatch(/\[assets\][\s\S]*binding = "ASSETS"/);
+        expect(triggers).toContainEqual({
+            type: 'fetch',
+            pattern: 'andernet.dev/*',
+            zone: 'andernet.dev',
+        });
+        expect(env.ASSETS).toEqual({ type: 'assets' });
     });
 
     // A document the Worker serves but does not run first for would be answered by the 404 page

@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages (rollback)
 # ROLLBACK ONLY (#414). The site is served by Workers Static Assets and deployed by
 # deploy-site.yml. This workflow is kept, dispatch-only, for two weeks after the cut-over: to go
 # back to GitHub Pages, run it, then point the Worker's route back at /api/* etc. (git history of
-# wrangler.toml). Delete it, and the Pages site, once the two weeks are up.
+# wrangler.toml, which worker/cloudflare.config.ts replaced). Delete it, and the Pages site, once the two weeks are up.
 on:
   workflow_dispatch:
 

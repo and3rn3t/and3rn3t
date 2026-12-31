@@ -38,7 +38,7 @@ describe('publishedFiles', () => {
     it('never has the Worker, the tests, the scripts or config', () => {
         for (const file of files) {
             expect(file).not.toMatch(/^(worker|tests|scripts|node_modules)\//);
-            expect(file).not.toMatch(/(^|\/)package\.json$|wrangler\.toml$|\.config\./);
+            expect(file).not.toMatch(/(^|\/)package\.json$|\.config\./);
         }
     });
 

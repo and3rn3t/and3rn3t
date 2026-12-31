@@ -18,7 +18,7 @@ const message =
 export default {
   ignoreFiles: [
     'dist/**',
-    'dist-worker/**',
+    '**/.cloudflare/**',
     'dist-site/**',
     'node_modules/**',
     'coverage/**',

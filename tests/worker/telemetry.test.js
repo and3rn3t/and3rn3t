@@ -3,8 +3,7 @@
  * response or store anything personal.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { workerConfig } from './worker-config.js';
 
 vi.mock('../../worker/engagement.js', () => ({
     handleViewsRequest: vi.fn().mockResolvedValue(new Response('{}', { status: 200 })),
@@ -225,14 +224,15 @@ describe('the Worker', () => {
     });
 });
 
-describe('wrangler.toml', () => {
-    const toml = readFileSync(join(import.meta.dirname, '../../wrangler.toml'), 'utf8');
-
-    it('declares the bindings the code reads', () => {
-        expect(toml).toMatch(/binding = "METRICS"/);
-        expect(toml).toMatch(/dataset = "portfolio_metrics"/);
-        expect(toml).toMatch(/binding = "CF_VERSION"/);
-        expect(toml).toMatch(/\[observability\.traces\]\s+enabled = true/);
+describe('cloudflare.config.ts', () => {
+    it('declares the bindings the code reads', async () => {
+        const { env, observability } = await workerConfig();
+        expect(env.METRICS).toEqual({
+            type: 'analytics-engine-dataset',
+            name: 'portfolio_metrics',
+        });
+        expect(env.CF_VERSION).toEqual({ type: 'version-metadata' });
+        expect(observability.traces.enabled).toBe(true);
     });
 });
 

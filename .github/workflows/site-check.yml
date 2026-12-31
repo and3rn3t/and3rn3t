@@ -30,7 +30,7 @@ jobs:
 
   # A gate, unlike the report above: it fails, and so alerts, when the uptime probe has stopped or its
   # last check failed. Cloudflare Monitors cannot do this, because a query that returns no rows gives
-  # them nothing to evaluate. The probe is the cron trigger in wrangler.toml (worker/probe.js).
+  # them nothing to evaluate. The probe is the cron trigger in worker/cloudflare.config.ts (worker/probe.js).
   uptime-probe:
     runs-on: ubuntu-latest
     timeout-minutes: 5

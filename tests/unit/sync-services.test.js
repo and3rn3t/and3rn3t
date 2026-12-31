@@ -94,7 +94,7 @@ describe('the authorization helper', () => {
         ).toThrow(/Square said: No/);
     });
 
-    it('reads and writes .dev.vars lines the way wrangler reads them', () => {
+    it('reads and writes .dev.vars lines the way cf reads them', () => {
         const text = 'A=1\nSQUARE_REFRESH_TOKEN="old"\n';
         expect(parseVars(text)).toEqual({ A: '1', SQUARE_REFRESH_TOKEN: 'old' });
         expect(setVar(text, 'SQUARE_REFRESH_TOKEN', 'new')).toBe(

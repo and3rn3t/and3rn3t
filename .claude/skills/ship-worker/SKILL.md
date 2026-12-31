@@ -9,7 +9,7 @@ Deploys change production for andernet.dev: the Worker and every page (Workers S
 1. Confirm the tree: `git status` is clean and you are on `main` at the merged commit (`git log -1`).
 2. `pnpm build:worker` (builds `dist-site/`, then a dry run). Stop on any error.
 3. `pnpm test:unit` (includes `tests/worker`). Stop on any failure.
-4. Note the current version for rollback: `pnpm exec wrangler deployments list` and copy the newest id.
+4. Note the current version for rollback: `pnpm --dir worker exec cf workers deployments list --worker and3rn3t-portfolio` and copy the newest deployment's `version_id`.
 5. `pnpm deploy:worker` (builds the site, then tags the version with the short SHA of `HEAD`, so `/api/edge` reports it). Copy the new version id from the output.
 6. Verify live, with the final status code only (`curl -s -o /dev/null -w '%{http_code}' <url>`; Early Hints can print a `103` first):
    - `https://andernet.dev/`, `/status/`, a post and `/api/health` are 200, `/nope` is 404
@@ -17,7 +17,7 @@ Deploys change production for andernet.dev: the Worker and every page (Workers S
    - `https://andernet.dev/mcp` answers `tools/list` (POST JSON-RPC with `Accept: application/json, text/event-stream`; the reply is SSE `data:` lines)
    - `https://andernet.dev/.well-known/api-catalog` is 200
    - `pnpm check:probe` passes after a few minutes
-7. Report: new version id, rollback id (`pnpm exec wrangler rollback <id>`), and each check's result. If a check fails, say so and offer the rollback; do not roll back without being asked.
+7. Report: new version id, rollback id (`pnpm --dir worker exec cf workers deployments create --worker and3rn3t-portfolio --strategy percentage --versions '[{"version_id":"<id>","percentage":100}]'`), and each check's result. If a check fails, say so and offer the rollback; do not roll back without being asked.
 8. Record the version and rollback ids in the current phase's memory file.
 
-If the change adds or removes a route in `wrangler.toml`, say so first: routes are created on the zone.
+If the change adds or removes a route in `worker/cloudflare.config.ts`, say so first: routes are created on the zone.

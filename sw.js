@@ -167,7 +167,7 @@ function wantsMarkdown(request) {
     return (request.headers?.get('accept') ?? '').includes('text/markdown');
 }
 
-// Paths the Cloudflare Worker serves on andernet.dev (see the routes in wrangler.toml)
+// Paths the Cloudflare Worker serves on andernet.dev (see the routes in worker/cloudflare.config.ts)
 function isWorkerPath(url) {
     return (
         url.pathname.startsWith('/api/') ||

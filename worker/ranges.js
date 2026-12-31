@@ -1,7 +1,7 @@
 /**
  * Byte ranges for the post readings (#456). Workers Static Assets answers a `Range` request with
  * the whole file as 200 and no Accept-Ranges, and Safari will not play audio from a server that
- * does not serve ranges. So /audio/* runs the Worker first (run_worker_first in wrangler.toml),
+ * does not serve ranges. So /audio/* runs the Worker first (RUN_WORKER_FIRST in cloudflare.config.ts),
  * which fetches the file from ASSETS and answers a single range itself as 206.
  *
  * One range only (`bytes=a-b`, `bytes=a-`, `bytes=-n`): that is what media players send. Several

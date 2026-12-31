@@ -15,7 +15,7 @@
  * (`token=<value>`). It needs, for this zone: Zone Read, Zone Settings Edit, Bot Management
  * Edit, Transform Rules Edit, Config Rules Edit, Cache Rules Edit and, for the compression group,
  * the permission that reads and writes Compression Rules, and for the waf and ratelimit groups
- * Zone WAF Edit (the token got "request is not authorized" on those three phases on 2026-12-08). Not `.dev.vars`: wrangler loads that file into the local Worker's
+ * Zone WAF Edit (the token got "request is not authorized" on those three phases on 2026-12-08). Not `.dev.vars`: cf loads that file into the local Worker's
  * environment.
  *
  * SSL mode is zone-wide: it applies to every proxied hostname on andernet.dev, not only this
