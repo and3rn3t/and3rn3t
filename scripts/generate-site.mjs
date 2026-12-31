@@ -44,6 +44,7 @@ import {
   renderYearLink,
 } from './templates/chrome.mjs';
 import { format } from 'prettier';
+import { renderCriticalStyles } from './templates/critical-css.mjs';
 import { renderCover } from './templates/cover.mjs';
 import { postCardPath } from './og-pages.mjs';
 import { renderLlmsTxt } from './templates/llms.mjs';
@@ -499,7 +500,8 @@ index = fillBlock(
 index = fillBlock(
   index,
   'deferred-styles',
-  renderDeferredStyles(['/styles/contact.css', '/styles/dialogs.css'])
+  `${await renderCriticalStyles(['core', 'home'])}
+    ${renderDeferredStyles(['/styles/core.css', '/styles/home.css', '/styles/contact.css', '/styles/dialogs.css'], 2)}`
 );
 index = fillBlock(index, 'lead', lead);
 index = fillBlock(index, 'projects', cards);

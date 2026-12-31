@@ -6,6 +6,7 @@
 /* The layer order is declared first in index.html's <head> and at the top of core.css. */
 @layer scale, reset, tokens, base, components, sections, utilities;
 
+/* critical:begin */
 /* ==========================================================================
    The home page's base
    What the retired styles.css supplied to every element, and which the sections and components
@@ -117,7 +118,9 @@
   }
 }
 
+/* critical:end */
 @layer sections {
+  /* critical:begin sections */
   /* ==========================================================================
      Intro
      Left-aligned and typographic. The flow field is the only decoration: it fills the
@@ -337,6 +340,7 @@
     list-style: none;
   }
 
+  /* critical:end */
   /* ==========================================================================
      Lead project card
      The first featured project, large, with a screenshot of the running thing.
@@ -567,6 +571,7 @@
   /* ==========================================================================
      About: a statement on the left, facts and tools on the right
      ========================================================================== */
+  /* critical:begin sections */
   .about__grid {
     display: grid;
     gap: var(--space-10);
@@ -600,6 +605,7 @@
     }
   }
 
+  /* critical:end */
   /* ==========================================================================
      The GitHub band: two honest numbers and a chart, both live
      ========================================================================== */

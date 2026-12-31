@@ -21,6 +21,10 @@ paths:
   - The shared scale (`--space-*`, `--font-size-*`) is in the `scale` layer so a page can adjust it:
     `home.css` makes it a step tighter on phones (a test pins the values), and a page without that
     (project, post, 404) keeps the desktop scale. Don't redefine a scale token in `tokens`; use a new name.
+  - The `critical:begin` / `critical:end` comments in core, article, status and home styles mark
+    the first-paint rules inlined into `/status/` and `/work/` by `pnpm generate:site`.
+    Keep the markers around the rules needed before their external stylesheets arrive; the full
+    stylesheets remain the source of truth and load in their original cascade order.
   - **Tokens, never raw values.** This is the one list; `CLAUDE.md` and `.github/copilot-instructions.md` link here.
     Desktop values (on phones `home.css` tightens the scale):
     - Spacing (`padding`, `margin`, `gap`): `--space-0`, `-1` (4px), `-2` (8px), `-3` (12px), `-4` (16px), `-5`

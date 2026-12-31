@@ -6,6 +6,7 @@
  */
 
 @layer sections {
+  /* critical:begin sections */
   .status-head {
     max-width: 46rem;
     margin-bottom: var(--space-8);
@@ -84,6 +85,7 @@
     font-size: var(--font-size-sm);
   }
 
+  /* critical:end */
   /* --- Sections --- */
   .status-section {
     margin-top: var(--space-12);
