@@ -71,6 +71,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           PR: ${{ github.event.pull_request.number }}
         run: |
+          # Without this, `| tee` hides a failed upload
+          set -o pipefail
           pnpm build:site
           # cf prints its progress on stderr and the result, as JSON, on stdout
           pnpm --silent --dir worker exec cf previews deploy --preview-name "pr-$PR" \

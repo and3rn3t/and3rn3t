@@ -96,10 +96,13 @@ export default defineConfig(ctx => {
         htmlHandling: 'auto-trailing-slash',
         runWorkerFirst: RUN_WORKER_FIRST,
       },
-      triggers: [
-        triggers.fetch({ pattern: 'andernet.dev/*', zone: 'andernet.dev' }),
-        ...CRONS.map(schedule => triggers.scheduled({ schedule })),
-      ],
+      // The address and the crons are the site's alone: cf refuses a Preview that has any
+      ...(!preview && {
+        triggers: [
+          triggers.fetch({ pattern: 'andernet.dev/*', zone: 'andernet.dev' }),
+          ...CRONS.map(schedule => triggers.scheduled({ schedule })),
+        ],
+      }),
       env: {
         ASSETS: bindings.assets(),
         CSP_REPORTING_SINCE: bindings.text(CSP_REPORTING_SINCE),

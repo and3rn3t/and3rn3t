@@ -130,9 +130,10 @@ describe('the Durable Objects', () => {
 });
 
 describe("a Preview's settings", () => {
-    it('are the site’s, but for its own analytics and rate limits, and no Webmentions', async () => {
-        const { env: site, ...siteRest } = await workerConfig();
+    it('are the site’s, without its address and crons, and with analytics and rate limits of its own', async () => {
+        const { env: site, triggers, ...siteRest } = await workerConfig();
         const { env: preview, ...previewRest } = await workerConfig({ isPreview: true });
+        expect(triggers.length).toBeGreaterThan(0);
         expect(JSON.stringify(previewRest)).toBe(JSON.stringify(siteRest));
         const different = Object.keys(preview).filter(
             key => JSON.stringify(preview[key]) !== JSON.stringify(site[key])
