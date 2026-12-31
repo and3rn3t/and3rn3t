@@ -299,6 +299,16 @@ test.describe('card-to-page transition names', () => {
         await expect.poll(() => currentNames(page)).toEqual([]);
     });
 
+    test('name the card when arriving from its project page', async ({ page }) => {
+        await page.goto('/projects/health/');
+        await page.locator('.site-nav__logo').click();
+        await page.waitForURL('**/work/');
+        await expect
+            .poll(async () => (await recorded(page)).at(-1))
+            .toEqual(['project-media', 'project-title']);
+        await expect.poll(() => currentNames(page)).toEqual([]);
+    });
+
     test('never leave two cards sharing a name after going back and opening another', async ({
         page,
     }) => {

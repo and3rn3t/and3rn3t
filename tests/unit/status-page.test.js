@@ -678,11 +678,13 @@ describe('the page', () => {
     const html = renderStatusPage();
 
     // Parsed, not pattern-matched: it is the browser's own view of the page that matters
-    it('has no inline script of its own (the CSP lists inline scripts by hash)', () => {
+    it('includes the deferred stylesheet loader alongside the shared head scripts', () => {
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const inline = doc.querySelectorAll('script:not([src]):not([type="application/ld+json"])');
-        // The theme script and the speculation rules in the shared head, as on every generated page
-        expect([...inline].map(script => script.type).sort()).toEqual(['', 'speculationrules']);
+        expect([...inline].map(script => script.type).sort()).toEqual(['', '', 'speculationrules']);
+        expect([...inline].some(script => script.textContent.includes('data-deferred-style'))).toBe(
+            true
+        );
     });
 
     it('is indexable, has its own canonical address, and loads its stylesheet and module', () => {

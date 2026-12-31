@@ -10,7 +10,7 @@
  * of the page. Elements opt in with data-vt="media" or data-vt="title"; cards also carry
  * data-page="<slug>", which is how a card is matched to the page being left or entered.
  *
- * A CLASSIC script, loaded from <head> without defer or type="module": pagereveal fires before
+ * A CLASSIC script in <head>, inline on /work/ and external elsewhere: pagereveal fires before
  * the first render, which a deferred script can miss. It uses no import or export. Browsers
  * without view transitions never fire these events, so it does nothing there.
  */
