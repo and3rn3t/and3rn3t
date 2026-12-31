@@ -50,19 +50,6 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
-### 🌐 [guess](https://github.com/and3rn3t/guess)
-
-> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
->
-> **Tech:** TypeScript, akinator, bayesian
-> 🔗 [Live](https://andernator.com)
-
-### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
-
-> A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
->
-> **Tech:** TypeScript
-
 ### 🖥️ [net-traffic](https://github.com/and3rn3t/net-traffic)
 
 > Unifying network information on a RPi 5
@@ -75,6 +62,19 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 >
 > **Tech:** TypeScript, ai, caregiver
 > 🔗 [Live](https://health.andernet.dev)
+
+### 🌐 [guess](https://github.com/and3rn3t/guess)
+
+> Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.
+>
+> **Tech:** TypeScript, akinator, bayesian
+> 🔗 [Live](https://andernator.com)
+
+### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
+
+> A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
+>
+> **Tech:** TypeScript
 
 ### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
 

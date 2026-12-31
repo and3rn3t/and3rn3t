@@ -5,8 +5,22 @@
   <link href="https://andernet.dev/changelog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://andernet.dev/changelog/" rel="alternate" type="text/html"/>
   <id>https://andernet.dev/changelog/</id>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Matthew Anderson</name><uri>https://andernet.dev</uri></author>
+  <entry>
+    <title>Faster: Inline critical first-paint CSS</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/632"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/632</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <category term="faster"/>
+  </entry>
+  <entry>
+    <title>Faster: Reduce render-blocking resources</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/631"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/631</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <category term="faster"/>
+  </entry>
   <entry>
     <title>Fixed: The command palette keeps your selection when more results load</title>
     <link href="https://github.com/and3rn3t/and3rn3t/pull/613"/>
@@ -342,19 +356,5 @@
     <id>https://github.com/and3rn3t/and3rn3t/pull/462</id>
     <updated>2026-12-06T00:00:00Z</updated>
     <category term="fixed"/>
-  </entry>
-  <entry>
-    <title>Added: CI, release and last-push health on project cards and pages</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/461"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/461</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: A &quot;2026 in code&quot; year-in-review page</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/459"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/459</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="added"/>
   </entry>
 </feed>

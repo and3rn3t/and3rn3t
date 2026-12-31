@@ -9,6 +9,34 @@
   },
   "repositories": [
     {
+      "id": 390771666,
+      "name": "and3rn3t",
+      "full_name": "and3rn3t/and3rn3t",
+      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
+      "html_url": "https://github.com/and3rn3t/and3rn3t",
+      "homepage": "https://andernet.dev",
+      "language": "JavaScript",
+      "topics": [
+        "cloudflare-workers",
+        "config",
+        "github-config",
+        "github-pages",
+        "llms-txt",
+        "mcp",
+        "portfolio",
+        "pwa",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 3,
+      "open_issues_count": 33,
+      "pushed_at": "2026-12-31T02:47:59Z",
+      "updated_at": "2026-12-07T02:28:22Z",
+      "created_at": "2021-07-29T15:36:40Z",
+      "fork": false,
+      "archived": false
+    },
+    {
       "id": 1156702820,
       "name": "jonah",
       "full_name": "and3rn3t/jonah",
@@ -26,10 +54,124 @@
       ],
       "stargazers_count": 0,
       "forks_count": 0,
-      "open_issues_count": 25,
-      "pushed_at": "2026-12-30T02:13:06Z",
+      "open_issues_count": 24,
+      "pushed_at": "2026-12-30T22:54:24Z",
       "updated_at": "2026-11-09T06:17:04Z",
       "created_at": "2026-02-13T00:28:34Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1104071420,
+      "name": "net-traffic",
+      "full_name": "and3rn3t/net-traffic",
+      "description": "Unifying network information on a RPi 5",
+      "html_url": "https://github.com/and3rn3t/net-traffic",
+      "homepage": "",
+      "language": "HTML",
+      "topics": [
+        "cloudflare-workers",
+        "featured",
+        "networking",
+        "raspberry-pi",
+        "react",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 26,
+      "pushed_at": "2026-12-30T22:23:22Z",
+      "updated_at": "2026-11-07T21:40:41Z",
+      "created_at": "2025-11-25T17:59:56Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1047636691,
+      "name": "health",
+      "full_name": "and3rn3t/health",
+      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
+      "html_url": "https://github.com/and3rn3t/health",
+      "homepage": "https://health.andernet.dev",
+      "language": "TypeScript",
+      "topics": [
+        "ai",
+        "caregiver",
+        "cloudflare-workers",
+        "fall-detection",
+        "featured",
+        "gait-analysis",
+        "health",
+        "healthkit",
+        "lidar",
+        "react",
+        "swift",
+        "swiftui",
+        "typescript",
+        "wellness"
+      ],
+      "stargazers_count": 5,
+      "forks_count": 1,
+      "open_issues_count": 26,
+      "pushed_at": "2026-12-30T21:10:39Z",
+      "updated_at": "2026-11-10T23:01:35Z",
+      "created_at": "2025-08-30T21:38:34Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1287619779,
+      "name": ".github",
+      "full_name": "and3rn3t/.github",
+      "description": null,
+      "html_url": "https://github.com/and3rn3t/.github",
+      "homepage": null,
+      "language": null,
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "pushed_at": "2026-12-30T20:01:11Z",
+      "updated_at": "2026-11-11T16:23:16Z",
+      "created_at": "2026-07-02T21:26:10Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1212957728,
+      "name": "guess",
+      "full_name": "and3rn3t/guess",
+      "description": "Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.",
+      "html_url": "https://github.com/and3rn3t/guess",
+      "homepage": "https://andernator.com",
+      "language": "TypeScript",
+      "topics": [
+        "akinator",
+        "bayesian",
+        "cloudflare-d1",
+        "cloudflare-pages",
+        "cloudflare-workers",
+        "expo",
+        "featured",
+        "game",
+        "guessing-game",
+        "openai",
+        "pnpm-monorepo",
+        "pwa",
+        "react",
+        "react-native",
+        "tailwindcss",
+        "typescript",
+        "vite"
+      ],
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "open_issues_count": 28,
+      "pushed_at": "2026-12-30T04:52:17Z",
+      "updated_at": "2026-11-10T23:01:52Z",
+      "created_at": "2026-04-16T22:47:09Z",
       "fork": false,
       "archived": false
     },
@@ -78,42 +220,6 @@
       "archived": false
     },
     {
-      "id": 1212957728,
-      "name": "guess",
-      "full_name": "and3rn3t/guess",
-      "description": "Andernator: an Akinator-style guessing game that shows its Bayesian reasoning. React + Cloudflare Pages/D1, 53K+ characters, Expo mobile app.",
-      "html_url": "https://github.com/and3rn3t/guess",
-      "homepage": "https://andernator.com",
-      "language": "TypeScript",
-      "topics": [
-        "akinator",
-        "bayesian",
-        "cloudflare-d1",
-        "cloudflare-pages",
-        "cloudflare-workers",
-        "expo",
-        "featured",
-        "game",
-        "guessing-game",
-        "openai",
-        "pnpm-monorepo",
-        "pwa",
-        "react",
-        "react-native",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 28,
-      "pushed_at": "2026-12-29T21:52:40Z",
-      "updated_at": "2026-11-10T23:01:52Z",
-      "created_at": "2026-04-16T22:47:09Z",
-      "fork": false,
-      "archived": false
-    },
-    {
       "id": 1332356750,
       "name": "fastlane",
       "full_name": "and3rn3t/fastlane",
@@ -130,33 +236,6 @@
       "pushed_at": "2026-12-29T21:43:49Z",
       "updated_at": "2026-11-07T21:34:27Z",
       "created_at": "2026-08-12T18:59:03Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1104071420,
-      "name": "net-traffic",
-      "full_name": "and3rn3t/net-traffic",
-      "description": "Unifying network information on a RPi 5",
-      "html_url": "https://github.com/and3rn3t/net-traffic",
-      "homepage": "",
-      "language": "HTML",
-      "topics": [
-        "cloudflare-workers",
-        "featured",
-        "networking",
-        "raspberry-pi",
-        "react",
-        "tailwindcss",
-        "typescript",
-        "vite"
-      ],
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "open_issues_count": 26,
-      "pushed_at": "2026-12-29T21:43:33Z",
-      "updated_at": "2026-11-07T21:40:41Z",
-      "created_at": "2025-11-25T17:59:56Z",
       "fork": false,
       "archived": false
     },
@@ -200,67 +279,6 @@
       "pushed_at": "2026-12-29T14:45:42Z",
       "updated_at": "2026-11-07T21:40:19Z",
       "created_at": "2026-07-03T19:42:39Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 390771666,
-      "name": "and3rn3t",
-      "full_name": "and3rn3t/and3rn3t",
-      "description": "Portfolio site for andernet.dev: static, agent-readable (MCP, llms.txt), served from Cloudflare. Also my GitHub profile repo.",
-      "html_url": "https://github.com/and3rn3t/and3rn3t",
-      "homepage": "https://andernet.dev",
-      "language": "JavaScript",
-      "topics": [
-        "cloudflare-workers",
-        "config",
-        "github-config",
-        "github-pages",
-        "llms-txt",
-        "mcp",
-        "portfolio",
-        "pwa",
-        "vanilla-js"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 3,
-      "open_issues_count": 33,
-      "pushed_at": "2026-12-29T11:50:08Z",
-      "updated_at": "2026-12-07T02:28:22Z",
-      "created_at": "2021-07-29T15:36:40Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1047636691,
-      "name": "health",
-      "full_name": "and3rn3t/health",
-      "description": "VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).",
-      "html_url": "https://github.com/and3rn3t/health",
-      "homepage": "https://health.andernet.dev",
-      "language": "TypeScript",
-      "topics": [
-        "ai",
-        "caregiver",
-        "cloudflare-workers",
-        "fall-detection",
-        "featured",
-        "gait-analysis",
-        "health",
-        "healthkit",
-        "lidar",
-        "react",
-        "swift",
-        "swiftui",
-        "typescript",
-        "wellness"
-      ],
-      "stargazers_count": 5,
-      "forks_count": 1,
-      "open_issues_count": 26,
-      "pushed_at": "2026-12-29T11:43:33Z",
-      "updated_at": "2026-11-10T23:01:35Z",
-      "created_at": "2025-08-30T21:38:34Z",
       "fork": false,
       "archived": false
     },
@@ -492,24 +510,6 @@
       "updated_at": "2026-11-07T21:40:14Z",
       "created_at": "2026-09-19T01:50:31Z",
       "fork": true,
-      "archived": false
-    },
-    {
-      "id": 1287619779,
-      "name": ".github",
-      "full_name": "and3rn3t/.github",
-      "description": null,
-      "html_url": "https://github.com/and3rn3t/.github",
-      "homepage": null,
-      "language": null,
-      "topics": [],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 3,
-      "pushed_at": "2026-12-29T00:20:47Z",
-      "updated_at": "2026-11-11T16:23:16Z",
-      "created_at": "2026-07-02T21:26:10Z",
-      "fork": false,
       "archived": false
     },
     {
@@ -1185,6 +1185,659 @@
   ],
   "events": [
     {
+      "id": "25526795630",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "perf(site): inline critical first-paint CSS",
+          "head": {
+            "ref": "perf/critical-render-css"
+          }
+        }
+      },
+      "created_at": "2026-12-31T02:47:58Z"
+    },
+    {
+      "id": "25526597995",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "perf(site): inline critical first-paint CSS",
+          "head": {
+            "ref": "perf/critical-render-css"
+          }
+        }
+      },
+      "created_at": "2026-12-31T02:44:25Z"
+    },
+    {
+      "id": "25526535773",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "perf(site): inline critical first-paint CSS",
+          "head": {
+            "ref": "perf/critical-render-css"
+          }
+        }
+      },
+      "created_at": "2026-12-31T02:44:25Z"
+    },
+    {
+      "id": "31873029046",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "eb2622a76816e7623f38abbb7f71d103e84cf9ec",
+            "message": "fix(deps): update cross-spawn, brace-expansion and minimatch (#98)\n\nClaude-Session: https://claude.ai/code/session_01PqtYvHunvzrNqb2FZq2png\n\nCo-authored-by: Claude <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-29T21:43:49Z"
+    },
+    {
+      "id": "25524004788",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "perf(site): reduce render-blocking resources",
+          "head": {
+            "ref": "perf/lcp-render-path"
+          }
+        }
+      },
+      "created_at": "2026-12-31T02:10:06Z"
+    },
+    {
+      "id": "25523723810",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "perf(site): reduce render-blocking resources",
+          "head": {
+            "ref": "perf/lcp-render-path"
+          }
+        }
+      },
+      "created_at": "2026-12-31T02:06:24Z"
+    },
+    {
+      "id": "25508110009",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/jonah"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(admin): keep the page up when the admin panel fails",
+          "head": {
+            "ref": "fix/admin-crashes"
+          }
+        }
+      },
+      "created_at": "2026-12-30T22:54:22Z"
+    },
+    {
+      "id": "25495308137",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/jonah"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(admin): keep the page up when the admin panel fails",
+          "head": {
+            "ref": "fix/admin-crashes"
+          }
+        }
+      },
+      "created_at": "2026-12-30T20:37:59Z"
+    },
+    {
+      "id": "25494168247",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/jonah"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(content): show the right dates and hide links and goals that aren't real",
+          "head": {
+            "ref": "fix/dates-and-social-links"
+          }
+        }
+      },
+      "created_at": "2026-12-30T20:26:32Z"
+    },
+    {
+      "id": "25492928280",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/jonah"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(styles): use the site's own colors again",
+          "head": {
+            "ref": "fix/theme-colors"
+          }
+        }
+      },
+      "created_at": "2026-12-30T20:14:02Z"
+    },
+    {
+      "id": "25491669212",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/jonah"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "fix(content): show the right dates and hide links and goals that aren't real",
+          "head": {
+            "ref": "fix/dates-and-social-links"
+          }
+        }
+      },
+      "created_at": "2026-12-30T20:01:34Z"
+    },
+    {
+      "id": "31839291468",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/cats"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "806b1f375676e4834255da388bfffd689c0be196",
+            "message": "Merge pull request #12 from and3rn3t/claude/project-thread-prtbz7\n\nfix: count each environment's own cats on its card"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-29T17:50:56Z"
+    },
+    {
+      "id": "31838323203",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "claude/project-thread-e696oa",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T21:52:41Z"
+    },
+    {
+      "id": "31832314948",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/cats"
+      },
+      "payload": {
+        "ref": "claude/project-thread-prtbz7",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T17:45:21Z"
+    },
+    {
+      "id": "31829276552",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "night/2026-12-29-103512-1",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T17:01:49Z"
+    },
+    {
+      "id": "31825359450",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "7060cd54b6ea210dce194d75ca54a8b7ffaa0f32",
+            "message": "Add unit tests for parseTrivia (#365)\n\nI added `functions/api/v2/game/_start_helpers.test.ts`, which covers `parseTrivia`, a pure function that had no unit tests of its own. The tests cover valid input, missing values, invalid JSON, non-array JSON, trimming and filtering, the three-item cap, and the case where nothing usable is left. No other file changed.\n\nMade at night by Claude, and read by nobody yet.\n\nCo-authored-by: Claude <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-29T17:01:47Z"
+    },
+    {
+      "id": "31811215140",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "automation/update-github-data",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-30T03:08:13Z"
+    },
+    {
+      "id": "31805230500",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/jonah"
+      },
+      "payload": {
+        "ref": "fix/theme-colors",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-30T02:13:06Z"
+    },
+    {
+      "id": "31805227447",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/remote"
+      },
+      "payload": {
+        "ref": "claude/project-thread-prtbz7",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T23:19:55Z"
+    },
+    {
+      "id": "31800380662",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/remote"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "5b84db5a111154b42429ba99f28b2829548e1450",
+            "message": "ci: fail when a test fails, and run only the unit tests (#19)\n\n* ci: fail when a test fails, and run only the unit tests\n\nThe exit code of xcodebuild was lost in the pipe to xcpretty, so the check\nwas green although tests failed.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvJ4HA98mdgb9odk1r7\n\n* docs: say that CI runs only the unit tests\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvJ4HA98mdgb9odk1r7\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-30T00:20:24Z"
+    },
+    {
+      "id": "31797469586",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/remote"
+      },
+      "payload": {
+        "ref": "claude/project-thread-prtbz7",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T23:59:27Z"
+    },
+    {
+      "id": "31793101347",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "b87ae194917bf3154878b47dc76aec65c824ac1f",
+            "message": "fix(deps): update ws, js-yaml, nanoid and metro for security alerts (#366)\n\nClaude-Session: https://claude.ai/code/session_01PqtYvHunvzrNqb2FZq2png\n\nCo-authored-by: Claude <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-29T21:52:40Z"
+    },
+    {
+      "id": "31790553651",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/remote"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "a9de2f7afca2a04c2ab3bb303590f64f1a5c91d7",
+            "message": "docs: say that CI runs only the unit tests\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01PqtYvJ4HA98mdgb9odk1r7"
+          }
+        ],
+        "ref": "refs/heads/claude/project-thread-prtbz7"
+      },
+      "created_at": "2026-12-29T23:59:41Z"
+    },
+    {
+      "id": "31789997936",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "ref": "renovate/and3rn3t-.github-digest",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T21:29:22Z"
+    },
+    {
+      "id": "31789418190",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/birds"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "884c7698d387c29fb6de8475ee45ae2bf04c7eec",
+            "message": "chore: release v0.23.0 (#10)\n\nCo-authored-by: semantic-release <semantic-release>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-29T00:19:15Z"
+    },
+    {
+      "id": "31785655310",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/birds"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "be9a35fa178e51393c8aa8f7395cb55f5937459b",
+            "message": "chore(ci): fix the release PR step and update old actions (#9)\n\n* chore(ci): let semantic-release run without pushing\n\n* chore(ci): use supported action versions"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-28T23:50:21Z"
+    },
+    {
+      "id": "31785609174",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/remote"
+      },
+      "payload": {
+        "ref": "claude/project-thread-prtbz7",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-30T00:20:25Z"
+    },
+    {
+      "id": "31781094194",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "ref": "feat/card-page",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T11:50:09Z"
+    },
+    {
+      "id": "31776643385",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "ref": "claude/project-thread-e696oa",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T21:43:50Z"
+    },
+    {
+      "id": "31776385734",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "ref": "chore/release-drafter-template",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-28T22:40:01Z"
+    },
+    {
+      "id": "31775370906",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/jonah"
+      },
+      "payload": {
+        "ref": "renovate/vite-and-vitest",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-28T22:32:56Z"
+    },
+    {
+      "id": "31775269266",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/apple-photos-cleaner"
+      },
+      "payload": {
+        "ref": "fix/mypy-2.5-types",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-28T22:32:18Z"
+    },
+    {
+      "id": "31774474340",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/test-project"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "1af08f64559e53c677541490b65a7fcb349bbc57",
+            "message": "chore(ci): move release-drafter config off deprecated label fields (#12)\n\nSynced from ai-template-repo (and3rn3t/ai-template-repo#18).\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-28T22:27:00Z"
+    },
+    {
+      "id": "31774471600",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/apple-music-dj"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "2c7f7a2b0a44c5b3a55449e54d8c78bbf38b5f94",
+            "message": "Merge pull request #182 from and3rn3t/chore/release-drafter-syntax\n\nchore(ci): move release-drafter config off deprecated label fields"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-28T22:26:59Z"
+    },
+    {
+      "id": "31774377365",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "ref": "renovate/cloudflare",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-28T22:26:14Z"
+    },
+    {
+      "id": "31773968410",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/net-traffic"
+      },
+      "payload": {
+        "ref": "claude/project-thread-e696oa",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T21:43:35Z"
+    },
+    {
+      "id": "31773665570",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/guess"
+      },
+      "payload": {
+        "ref": "claude/project-thread-e696oa",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T21:41:40Z"
+    },
+    {
+      "id": "31772806181",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/ai-template-repo"
+      },
+      "payload": {
+        "ref": "fix/release-drafter-syntax",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-28T22:16:02Z"
+    },
+    {
+      "id": "31771875413",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "69a35e108cc6c119e4106968ef7353d603591e7e",
+            "message": "chore(deps): update and3rn3t/.github digest to 2448362 (#97)\n\nCo-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-29T21:29:20Z"
+    },
+    {
+      "id": "31771735447",
+      "type": "DeleteEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "ref": "chore/baseline-files",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-28T22:08:21Z"
+    },
+    {
+      "id": "31771730045",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/fastlane"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "2484c919f8c1fd7aa4e08217982ae78e3499fcdb",
+            "message": "chore: add the missing baseline files (#94)\n\nGitleaks and Consistency workflows, the shared Claude settings and the\nformat hook they call, as created by make sync-apply from ai-template-repo.\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/main"
+      },
+      "created_at": "2026-12-28T22:08:19Z"
+    },
+    {
+      "id": "31770705949",
+      "type": "PushEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "commits": [
+          {
+            "sha": "691f2b5e15859915eacf00a2cc0be977f5c99ea0",
+            "message": "fix(card): clear the dots beside the tagline\n\nOne green dot sat right after \"software\" on the on-screen card and read as a\nstray period. The space after the tagline is now kept clear, matching the\ncorrected printed card.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+          }
+        ],
+        "ref": "refs/heads/feat/card-page"
+      },
+      "created_at": "2026-12-29T11:46:26Z"
+    },
+    {
+      "id": "31763941046",
+      "type": "CreateEvent",
+      "repo": {
+        "name": "and3rn3t/net-traffic"
+      },
+      "payload": {
+        "ref": "claude/project-thread-e696oa",
+        "ref_type": "branch"
+      },
+      "created_at": "2026-12-29T21:34:35Z"
+    },
+    {
+      "id": "25392940913",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-30",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-30T03:10:26Z"
+    },
+    {
+      "id": "25392762401",
+      "type": "PullRequestEvent",
+      "repo": {
+        "name": "and3rn3t/and3rn3t"
+      },
+      "payload": {
+        "pull_request": {
+          "title": "chore: update GitHub data - 2026-12-30",
+          "head": {
+            "ref": "automation/update-github-data"
+          }
+        }
+      },
+      "created_at": "2026-12-30T03:08:15Z"
+    },
+    {
       "id": "25388332093",
       "type": "PullRequestEvent",
       "repo": {
@@ -1595,411 +2248,6 @@
       },
       "payload": {},
       "created_at": "2026-12-30T02:12:37Z"
-    },
-    {
-      "id": "25388292623",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:37Z"
-    },
-    {
-      "id": "25388292414",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:37Z"
-    },
-    {
-      "id": "25388290587",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:35Z"
-    },
-    {
-      "id": "25388290364",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:35Z"
-    },
-    {
-      "id": "25388290144",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:35Z"
-    },
-    {
-      "id": "25388289992",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:35Z"
-    },
-    {
-      "id": "25388285363",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:32Z"
-    },
-    {
-      "id": "25388285087",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:31Z"
-    },
-    {
-      "id": "25388284828",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:31Z"
-    },
-    {
-      "id": "25388284565",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:31Z"
-    },
-    {
-      "id": "25388282729",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:30Z"
-    },
-    {
-      "id": "25388282497",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:30Z"
-    },
-    {
-      "id": "25388282261",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:29Z"
-    },
-    {
-      "id": "25388282195",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:29Z"
-    },
-    {
-      "id": "25388279427",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:27Z"
-    },
-    {
-      "id": "25388279074",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:27Z"
-    },
-    {
-      "id": "25388278768",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:27Z"
-    },
-    {
-      "id": "25388278482",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:27Z"
-    },
-    {
-      "id": "25388275786",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:25Z"
-    },
-    {
-      "id": "25388275541",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:25Z"
-    },
-    {
-      "id": "25388275287",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:24Z"
-    },
-    {
-      "id": "25388275058",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:24Z"
-    },
-    {
-      "id": "25388272488",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:22Z"
-    },
-    {
-      "id": "25388272186",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:22Z"
-    },
-    {
-      "id": "25388271967",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:22Z"
-    },
-    {
-      "id": "25388271734",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:22Z"
-    },
-    {
-      "id": "25388268989",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:20Z"
-    },
-    {
-      "id": "25388268769",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:20Z"
-    },
-    {
-      "id": "25388265312",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:17Z"
-    },
-    {
-      "id": "25388265075",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:17Z"
-    },
-    {
-      "id": "25388262932",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:15Z"
-    },
-    {
-      "id": "25388262726",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:15Z"
-    },
-    {
-      "id": "25388259303",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:13Z"
-    },
-    {
-      "id": "25388259062",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:13Z"
-    },
-    {
-      "id": "25388255032",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:10Z"
-    },
-    {
-      "id": "25388254846",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:10Z"
-    },
-    {
-      "id": "25388252624",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:08Z"
-    },
-    {
-      "id": "25388252343",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/jonah"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:12:08Z"
-    },
-    {
-      "id": "25387680105",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:05:12Z"
-    },
-    {
-      "id": "25387672820",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:05:08Z"
-    },
-    {
-      "id": "25387672463",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:05:06Z"
-    },
-    {
-      "id": "25387662371",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:05:00Z"
-    },
-    {
-      "id": "25387662199",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:05:00Z"
-    },
-    {
-      "id": "25387661875",
-      "type": "IssuesEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:05:00Z"
-    },
-    {
-      "id": "25387658408",
-      "type": "IssueCommentEvent",
-      "repo": {
-        "name": "and3rn3t/and3rn3t"
-      },
-      "payload": {},
-      "created_at": "2026-12-30T02:04:57Z"
     }
   ],
   "selfStarredRepoNames": [
@@ -2011,7 +2259,7 @@
     "weather-app"
   ],
   "contributions": {
-    "total": 8980,
+    "total": 8999,
     "weeks": [
       {
         "days": [
@@ -4055,12 +4303,17 @@
           },
           {
             "date": "2026-12-29",
-            "count": 668,
+            "count": 670,
             "level": 4
           },
           {
             "date": "2026-12-30",
-            "count": 3,
+            "count": 18,
+            "level": 1
+          },
+          {
+            "date": "2026-12-31",
+            "count": 2,
             "level": 1
           }
         ]
@@ -4069,12 +4322,12 @@
   },
   "languageBytes": {
     "HTML": 10083409,
-    "TypeScript": 8393724,
+    "TypeScript": 8406923,
     "Swift": 4473938,
     "JavaScript": 3243688,
     "Python": 2478194,
     "R": 618546,
-    "CSS": 424639,
+    "CSS": 423472,
     "Shell": 380866,
     "Kotlin": 301183,
     "C++": 202428,
@@ -4088,6 +4341,6 @@
     "C": 155,
     "Procfile": 95
   },
-  "lastUpdated": "2026-12-30T03:07:01Z",
+  "lastUpdated": "2026-12-31T03:07:23Z",
   "totalRepos": 50
 }
