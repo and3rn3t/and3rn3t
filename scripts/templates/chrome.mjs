@@ -6,6 +6,7 @@
 import { escapeHtml as esc } from '../../modules/utils/html.js';
 import { icon } from '../../modules/utils/icon.js';
 import { reviewYears, yearPath } from './years.mjs';
+import { renderCriticalStyles } from './critical-css.mjs';
 
 export const SITE = 'https://andernet.dev';
 /** The portfolio's home: /work/ since the business home took the site's root (#565). */
@@ -87,6 +88,8 @@ const THEME_SCRIPT = `
       })();
     `;
 
+const STATUS_CRITICAL_STYLES = await renderCriticalStyles(['core', 'article', 'status']);
+
 /**
  * The shared blocks, as they sit in a <head> indented by four spaces (the first line's indent is
  * the caller's). index.html's gen:head region and renderHead() both use this.
@@ -105,17 +108,34 @@ export function renderHeadBlocks() {
     <script>${THEME_SCRIPT}</script>`;
 }
 
-/** Load below-the-fold styles without holding the first paint, including without JavaScript. */
-export function renderDeferredStyles(stylesheets) {
+/** Load styles without holding the first paint, including without JavaScript. */
+export function renderDeferredStyles(stylesheets, criticalCount = 0) {
   return `${stylesheets
-    .map(href => `<link rel="stylesheet" href="${href}" media="print" data-deferred-style />`)
+    .map(
+      (href, index) =>
+        `<link rel="stylesheet" href="${href}" media="print" data-deferred-style${index < criticalCount ? ' data-critical-style' : ''} />`
+    )
     .join('\n    ')}
     <script>
-      document.querySelectorAll('link[data-deferred-style]').forEach(link => {
-        const apply = () => { link.media = 'all'; };
-        if (link.sheet) apply();
-        else link.addEventListener('load', apply, { once: true });
-      });
+      {
+        const links = [...document.querySelectorAll('link[data-deferred-style]')];
+        const critical = links.filter(link => link.hasAttribute('data-critical-style'));
+        let pending = critical.length;
+        links.forEach(link => {
+          const apply = () => {
+            if (!link.hasAttribute('data-critical-style')) link.media = 'all';
+            else if (--pending === 0) critical.forEach(sheet => { sheet.media = 'all'; });
+          };
+          if (link.sheet) apply();
+          else {
+            link.addEventListener('load', apply, { once: true });
+            link.addEventListener('error', () => {
+              console.error('Stylesheet failed to load:', link.href);
+              apply();
+            }, { once: true });
+          }
+        });
+      }
     </script>
     <noscript>
       ${stylesheets.map(href => `<link rel="stylesheet" href="${href}" />`).join('\n      ')}
@@ -135,6 +155,7 @@ export function renderDeferredStyles(stylesheets) {
  * @param {string[]} [page.stylesheets] - more stylesheets, loaded after article.css
  * @param {string[]} [page.deferredStylesheets] - styles not needed for the initial viewport
  * @param {boolean} [page.transitionScript] - register project card transition names
+ * @param {boolean} [page.statusCritical] - inline the status page's first-paint styles
  * @param {string} [page.siteName] - og:site_name; the business pages give the business's name
  * @param {boolean} [page.alwaysDark] - the page is dark in both themes, so the browser's own bar is too
  * @returns {string} a complete <head> element
@@ -151,6 +172,7 @@ export function renderHead({
   stylesheets = [],
   deferredStylesheets = [],
   transitionScript = true,
+  statusCritical = false,
   siteName = 'Matthew Anderson Portfolio',
   alwaysDark = false,
 }) {
@@ -198,12 +220,16 @@ ${
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="/styles/core.css" />
+    ${
+      statusCritical
+        ? `${STATUS_CRITICAL_STYLES}\n    ${renderDeferredStyles(['/styles/core.css', '/styles/article.css', ...stylesheets, ...deferredStylesheets], 2 + stylesheets.length)}`
+        : `<link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />${stylesheets
       .map(href => `\n    <link rel="stylesheet" href="${href}" />`)
       .join(
         ''
-      )}${deferredStylesheets.length ? `\n    ${renderDeferredStyles(deferredStylesheets)}` : ''}
+      )}${deferredStylesheets.length ? `\n    ${renderDeferredStyles(deferredStylesheets)}` : ''}`
+    }
 ${structuredData
   .map(
     data => `    <script type="application/ld+json">

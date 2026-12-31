@@ -1,15 +1,13 @@
 /*
  * Design system core: layers, tokens, and the chrome and primitives every page shares.
  *
- * Direction: "technical editorial". Neutral paper and ink; one green accent; Inter for
- * reading and display, JetBrains Mono for metadata (dates, tags, status, section numbers).
- *
  * Cascade layers, lowest to highest priority. `scale` holds the shared token scale (see "Shared
  * scale" below), so a page can adjust it (the home page's phone scale) without out-shouting it.
  * The order is also declared inline in each page's <head>, which must come before any style.
  */
 @layer scale, reset, tokens, base, components, sections, utilities;
 
+/* critical:begin */
 /* ==========================================================================
    Fonts
    Inter (variable, 300-700) for text and display; JetBrains Mono 500 for metadata.
@@ -32,9 +30,7 @@
     src: url('../fonts/jetbrains-mono-500.woff2') format('woff2');
   }
 
-  /* Metric-matched stand-ins, so the text barely moves when a web font swaps in. The
-     overrides make a local font occupy the same space as the real one (values from the
-     fonts' own metrics), which is what keeps the layout shift at zero. */
+  /* Metric-matched stand-ins limit layout shift when the web fonts load. */
   @font-face {
     font-family: 'Inter Fallback';
     src: local('Arial');
@@ -233,10 +229,12 @@
   }
 }
 
+/* critical:end */
 /* ==========================================================================
    Components
    ========================================================================== */
 @layer components {
+  /* critical:begin components */
   /* Page-width column with a responsive gutter */
   .wrap {
     width: min(100% - 2 * var(--gutter), var(--page-max));
@@ -341,6 +339,7 @@
     inset-block-start: 0;
   }
 
+  /* critical:end */
   /* --- Footer ------------------------------------------------------------------------- */
   .site-footer {
     padding-block: var(--space-8);
@@ -385,6 +384,7 @@
   }
 
   /* --- Key/value facts (About, project pages) -------------------------------------------- */
+  /* critical:begin components */
   .facts {
     margin: 0;
     border-top: var(--border-width) solid var(--border);
@@ -414,6 +414,8 @@
     text-align: right;
   }
 
+  /* critical:end */
+  /* critical:begin components */
   /* One screenshot per theme. The visitor's explicit choice (data-theme) wins; otherwise
      the OS preference decides, which also covers a page with no script. */
   .shot {
@@ -452,7 +454,9 @@
     }
   }
 
+  /* critical:end */
   /* --- Sections: a hairline above, generous air, and a heading that sits left ------- */
+  /* critical:begin components */
   .section {
     padding-block: var(--space-16);
     border-top: var(--border-width) solid var(--border);
@@ -497,7 +501,9 @@
     text-wrap: pretty;
   }
 
+  /* critical:end */
   /* --- Text link with an arrow ------------------------------------------------ */
+  /* critical:begin components */
   .link {
     padding: 0;
     border: 0;
@@ -524,6 +530,7 @@
     text-decoration-color: currentcolor;
   }
 
+  /* critical:end */
   /* --- Tags: mono, neutral. Colour is reserved for what is live or actionable. -- */
   .tag-list {
     display: flex;
@@ -699,6 +706,7 @@
   }
 
   /* --- Icon-only button (theme, menu, search) --------------------------------- */
+  /* critical:begin components */
   .icon-button {
     display: inline-flex;
     align-items: center;
@@ -735,8 +743,7 @@
     border-bottom: var(--border-width) solid transparent;
   }
 
-  /* The frosted background is a layer of its own: backdrop-filter on the bar itself would
-     make the bar the containing block of the fixed sheet below, shrinking it to 4rem tall. */
+  /* A separate layer prevents the backdrop filter from containing the fixed menu sheet. */
   .site-nav::before {
     content: '';
     position: absolute;
@@ -878,10 +885,7 @@
     display: none;
   }
 
-  /* The shortcut hint is generated content from data-shortcut (set for the platform by
-     command-palette.js), not text in the page: the button's visible text is just "Search",
-     which its accessible name ("Search the site") contains. A hint written as text would be
-     visible text the name does not include (WCAG 2.5.3, label in name). */
+  /* A generated hint keeps the accessible name consistent with the visible label. */
   .site-nav__search::after {
     content: attr(data-shortcut);
     padding: 0 var(--space-1);
@@ -982,6 +986,7 @@
       display: inline;
     }
   }
+  /* critical:end */
 }
 
 /* ==========================================================================

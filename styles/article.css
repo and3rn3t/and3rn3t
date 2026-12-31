@@ -4,6 +4,7 @@
  */
 
 @layer sections {
+  /* critical:begin sections */
   body {
     background: var(--surface);
   }
@@ -22,6 +23,7 @@
     margin-right: var(--space-2);
   }
 
+  /* critical:end */
   .breadcrumb {
     display: flex;
     flex-wrap: wrap;

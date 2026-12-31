@@ -23,6 +23,7 @@ export function renderStatusPage() {
     path: '/status/',
     stylesheets: ['/styles/status.css'],
     deferredStylesheets: ['/styles/status-year.css'],
+    statusCritical: true,
     // This page has no project cards or named transition elements.
     transitionScript: false,
   })}
