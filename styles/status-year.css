@@ -5,6 +5,7 @@
  */
 
 @layer sections {
+  /* critical:begin sections */
   .year__title {
     margin: var(--space-8) 0 var(--space-3);
     font-size: var(--font-size-base);
@@ -23,6 +24,7 @@
     cursor: default;
   }
 
+  /* critical:end */
   .year:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;

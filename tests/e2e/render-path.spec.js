@@ -112,6 +112,57 @@ for (const { path, selector, styles, elements } of [
     }
 }
 
+// The daily real-browser check (worker/browser-check.js) opens the page at Chrome's default 800x600
+for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 800, height: 600 },
+    { width: 1440, height: 900 },
+]) {
+    test(`/status/ does not move at ${viewport.width}px when its stylesheets arrive late`, async ({
+        page,
+    }) => {
+        await page.setViewportSize(viewport);
+        await page.addInitScript(() => {
+            globalThis.__cls = 0;
+            new PerformanceObserver(list => {
+                for (const entry of list.getEntries()) {
+                    if (!entry.hadRecentInput) globalThis.__cls += entry.value;
+                }
+            }).observe({ type: 'layout-shift', buffered: true });
+        });
+        let release;
+        const gate = new Promise(resolve => {
+            release = resolve;
+        });
+        await page.route('**/styles/*.css', async route => {
+            await gate;
+            await route.continue();
+        });
+        // Never answered, so the numbers cannot move anything: what is measured is the styles alone
+        await page.route(/\/stats$/, () => {});
+
+        let before;
+        try {
+            await page.goto('/status/', { waitUntil: 'commit' });
+            await expect
+                .poll(() =>
+                    page.evaluate(
+                        () => performance.getEntriesByName('first-contentful-paint').length
+                    )
+                )
+                .toBeGreaterThan(0);
+            await page.evaluate(() => document.fonts.ready);
+            before = await page.evaluate(() => globalThis.__cls);
+        } finally {
+            release();
+        }
+        await expect(page.locator('link[data-deferred-style]:not([media="all"])')).toHaveCount(0);
+        await page.waitForTimeout(500); // a shift is reported after the frame that caused it
+        const moved = (await page.evaluate(() => globalThis.__cls)) - before;
+        expect(moved).toBeLessThanOrEqual(0.01);
+    });
+}
+
 for (const { path, pageStyle } of [
     { path: '/status/', pageStyle: 'status.css' },
     { path: '/work/', pageStyle: 'home.css' },

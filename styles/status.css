@@ -85,7 +85,6 @@
     font-size: var(--font-size-sm);
   }
 
-  /* critical:end */
   /* --- Sections --- */
   .status-section {
     margin-top: var(--space-12);
@@ -242,6 +241,7 @@
     cursor: pointer;
   }
 
+  /* critical:end */
   .status-table__grid {
     inline-size: 100%;
     max-inline-size: 36rem;
