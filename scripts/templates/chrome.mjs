@@ -105,6 +105,23 @@ export function renderHeadBlocks() {
     <script>${THEME_SCRIPT}</script>`;
 }
 
+/** Load below-the-fold styles without holding the first paint, including without JavaScript. */
+export function renderDeferredStyles(stylesheets) {
+  return `${stylesheets
+    .map(href => `<link rel="stylesheet" href="${href}" media="print" data-deferred-style />`)
+    .join('\n    ')}
+    <script>
+      document.querySelectorAll('link[data-deferred-style]').forEach(link => {
+        const apply = () => { link.media = 'all'; };
+        if (link.sheet) apply();
+        else link.addEventListener('load', apply, { once: true });
+      });
+    </script>
+    <noscript>
+      ${stylesheets.map(href => `<link rel="stylesheet" href="${href}" />`).join('\n      ')}
+    </noscript>`;
+}
+
 /**
  * @param {object} page
  * @param {string} page.title - the full <title>
@@ -116,6 +133,8 @@ export function renderHeadBlocks() {
  * @param {string} [page.robots] - the robots meta content
  * @param {string} [page.extraMeta] - more <meta> tags (an article's date, author and tags)
  * @param {string[]} [page.stylesheets] - more stylesheets, loaded after article.css
+ * @param {string[]} [page.deferredStylesheets] - styles not needed for the initial viewport
+ * @param {boolean} [page.transitionScript] - register project card transition names
  * @param {string} [page.siteName] - og:site_name; the business pages give the business's name
  * @param {boolean} [page.alwaysDark] - the page is dark in both themes, so the browser's own bar is too
  * @returns {string} a complete <head> element
@@ -130,6 +149,8 @@ export function renderHead({
   robots = 'index, follow, max-image-preview:large',
   extraMeta = '',
   stylesheets = [],
+  deferredStylesheets = [],
+  transitionScript = true,
   siteName = 'Matthew Anderson Portfolio',
   alwaysDark = false,
 }) {
@@ -162,9 +183,13 @@ ${url ? `    <meta property="og:url" content="${url}" />\n` : ''}    <meta prope
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image" content="${image}" />
 ${extraMeta ? `${extraMeta}\n` : ''}
-    <!-- Names a project's image and title for the transition between its card and its page.
+${
+  transitionScript
+    ? `    <!-- Names a project's image and title for the transition between its card and its page.
          A classic script in the head: it must listen before the page first renders. -->
-    <script src="/modules/page-transitions.js"></script>
+    <script src="/modules/page-transitions.js"></script>\n`
+    : ''
+}\
     <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link
       rel="preload"
@@ -176,7 +201,9 @@ ${extraMeta ? `${extraMeta}\n` : ''}
     <link rel="stylesheet" href="/styles/core.css" />
     <link rel="stylesheet" href="/styles/article.css" />${stylesheets
       .map(href => `\n    <link rel="stylesheet" href="${href}" />`)
-      .join('')}
+      .join(
+        ''
+      )}${deferredStylesheets.length ? `\n    ${renderDeferredStyles(deferredStylesheets)}` : ''}
 ${structuredData
   .map(
     data => `    <script type="application/ld+json">

@@ -21,7 +21,10 @@ export function renderStatusPage() {
     description:
       'Live numbers for andernet.dev: uptime, API speed and errors, how fast it feels to real visitors, and how much of the traffic is crawlers and AI agents.',
     path: '/status/',
-    stylesheets: ['/styles/status.css', '/styles/status-year.css'],
+    stylesheets: ['/styles/status.css'],
+    deferredStylesheets: ['/styles/status-year.css'],
+    // This page has no project cards or named transition elements.
+    transitionScript: false,
   })}
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>

@@ -35,7 +35,15 @@ import { fileURLToPath } from 'node:url';
 import { escapeHtml } from '../modules/utils/html.js';
 import { projectPages, projectView, selectProjects } from '../modules/utils/projects.js';
 import { renderEducation, renderFacts, renderJobs } from './templates/experience.mjs';
-import { AUTHOR, PORTFOLIO, SITE, renderHeadBlocks, renderYearLink } from './templates/chrome.mjs';
+import {
+  AUTHOR,
+  PORTFOLIO,
+  SITE,
+  renderDeferredStyles,
+  renderHeadBlocks,
+  renderYearLink,
+} from './templates/chrome.mjs';
+import { format } from 'prettier';
 import { renderCover } from './templates/cover.mjs';
 import { postCardPath } from './og-pages.mjs';
 import { renderLlmsTxt } from './templates/llms.mjs';
@@ -471,6 +479,28 @@ console.log('  wrote llms.txt');
 const indexPath = join(ROOT, 'work', 'index.html');
 let index = readFileSync(indexPath, 'utf8');
 index = fillBlock(index, 'head', renderHeadBlocks());
+const transitionSource = readFileSync(join(ROOT, 'modules/page-transitions.js'), 'utf8');
+if (/<\/script/i.test(transitionSource)) {
+  throw new Error('page-transitions.js cannot contain a closing script tag when inlined');
+}
+const transitionScript = await format(transitionSource, {
+  parser: 'babel',
+  singleQuote: true,
+  tabWidth: 2,
+  printWidth: 94,
+  trailingComma: 'es5',
+  arrowParens: 'avoid',
+});
+index = fillBlock(
+  index,
+  'transitions',
+  `<script>\n${transitionScript.trimEnd().replaceAll(/^(?=.)/gm, '      ')}\n    </script>`
+);
+index = fillBlock(
+  index,
+  'deferred-styles',
+  renderDeferredStyles(['/styles/contact.css', '/styles/dialogs.css'])
+);
 index = fillBlock(index, 'lead', lead);
 index = fillBlock(index, 'projects', cards);
 index = fillBlock(index, 'more', more);
