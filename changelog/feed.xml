@@ -8,6 +8,20 @@
   <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Matthew Anderson</name><uri>https://andernet.dev</uri></author>
   <entry>
+    <title>Fixed: Ws 8.23.4 under Cloudflare's local tools, by an override</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/639"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/639</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Fixed: The status page no longer jumps while it loads</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/635"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/635</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
     <title>Faster: Inline critical first-paint CSS</title>
     <link href="https://github.com/and3rn3t/and3rn3t/pull/632"/>
     <id>https://github.com/and3rn3t/and3rn3t/pull/632</id>
@@ -342,19 +356,5 @@
     <id>https://github.com/and3rn3t/and3rn3t/pull/465</id>
     <updated>2026-12-06T00:00:00Z</updated>
     <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: A sticky &quot;site diff&quot; comment on every PR</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/464"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/464</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Fixed: MCP tools read the Worker's own assets, not the old Pages copy</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/462"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/462</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="fixed"/>
   </entry>
 </feed>

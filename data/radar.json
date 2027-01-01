@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "repositories": 46,
   "blips": [
     {
@@ -323,6 +323,26 @@
       "activeRepos": 9
     },
     {
+      "name": "Cloudflare Workers",
+      "quadrant": "Web tooling",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "and3rn3t",
+        "cats",
+        "couple-connect",
+        "fastlane",
+        "guess",
+        "health",
+        "jonah",
+        "net-traffic",
+        "silas",
+        "simulation",
+        "telescope"
+      ],
+      "activeRepos": 8
+    },
+    {
       "name": "prettier",
       "quadrant": "Web tooling",
       "ring": "adopt",
@@ -362,25 +382,6 @@
         "jonah",
         "net-traffic",
         "simulation"
-      ],
-      "activeRepos": 7
-    },
-    {
-      "name": "Cloudflare Workers",
-      "quadrant": "Web tooling",
-      "ring": "adopt",
-      "pinned": false,
-      "repos": [
-        "and3rn3t",
-        "cats",
-        "couple-connect",
-        "fastlane",
-        "guess",
-        "health",
-        "jonah",
-        "net-traffic",
-        "simulation",
-        "telescope"
       ],
       "activeRepos": 7
     },
