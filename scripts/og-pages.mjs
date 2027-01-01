@@ -23,6 +23,17 @@ export function cardDate(iso) {
   return `${day} ${MONTHS[month - 1]} ${year}`;
 }
 
+/**
+ * A year's totals in one sentence, for its page's description and its share card. The
+ * contributions come last, on their own: they can include private repositories, the rest cannot.
+ * @param {{ contributions: number, commits: number, pullRequests: number, repositories: number }} totals
+ */
+export function yearSummary(totals) {
+  const n = (value, one, many = `${one}s`) =>
+    `${value.toLocaleString('en-US')} ${value === 1 ? one : many}`;
+  return `${n(totals.commits, 'commit')} and ${n(totals.pullRequests, 'pull request')} across ${n(totals.repositories, 'public repository', 'public repositories')}, and ${n(totals.contributions, 'contribution')} in all.`;
+}
+
 /** Where a post's card lives, as a site path. */
 export const postCardPath = slug => `/og/posts/${slug}.png`;
 /** The business pages' card, as a site path: every business page shares it. */
@@ -68,15 +79,13 @@ export function pageCards(root) {
   // One per year-in-review page (#448)
   for (const year of reviewYears(root)) {
     const review = read(`data/years/${year}.json`);
-    const { totals } = review;
-    const n = value => value.toLocaleString('en-US');
     cards.push({
       path: yearCardPath(year),
       kicker: review.final
         ? 'YEAR IN REVIEW'
         : `YEAR IN REVIEW · TO ${cardDate(review.asOf).toUpperCase()}`,
       title: `${year} in code`,
-      description: `${n(totals.contributions)} contributions, ${n(totals.commits)} commits and ${n(totals.pullRequests)} pull requests across ${n(totals.repositories)} public repositories.`,
+      description: yearSummary(review.totals),
       address: `andernet.dev/year/${year}/`,
     });
   }
