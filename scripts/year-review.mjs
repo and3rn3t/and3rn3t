@@ -3,8 +3,9 @@
  * data/years/<yyyy>.json. scripts/generate-site.mjs renders the page from that file, so the page
  * only changes when this script is run again.
  *
- * Sources: GitHub's contributions for the year (GraphQL `contributionsCollection`, public
- * repositories only: a private repository's name never reaches the file), the merged pull
+ * Sources: GitHub's contributions for the year (GraphQL `contributionsCollection`; a private
+ * repository's name never reaches the file, but the contribution totals and calendar count work in
+ * private repositories when the profile shows it, so the file says how many those are), the merged pull
  * requests on this site's own repository, and the posts in posts-data.json dated in that year.
  *
  * A year that has ended is final: once a file says `final: true`, running again leaves it alone
@@ -24,18 +25,19 @@ const SITE_REPO = 'and3rn3t/and3rn3t';
 
 export const yearFile = year => join(ROOT, 'data', 'years', `${year}.json`);
 
-const QUERY = `query ($login: String!, $from: DateTime!, $to: DateTime!, $siteQuery: String!) {
+export const QUERY = `query ($login: String!, $from: DateTime!, $to: DateTime!, $siteQuery: String!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
       totalPullRequestContributions
       totalIssueContributions
       totalPullRequestReviewContributions
+      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount } }
       }
-      commitContributionsByRepository(maxRepositories: 25) {
+      commitContributionsByRepository(maxRepositories: 100) {
         repository { name isPrivate isFork url primaryLanguage { name } }
         contributions { totalCount }
       }
@@ -152,6 +154,8 @@ export function buildYear({ year, data, posts, now }) {
     asOf: final ? `${year}-12-31` : now.toISOString().slice(0, 10),
     totals: {
       contributions: count(collection.contributionCalendar.totalContributions),
+      // The part of `contributions` in private repositories: a number, never a name
+      privateContributions: count(collection.restrictedContributionsCount),
       commits: count(collection.totalCommitContributions),
       pullRequests: count(collection.totalPullRequestContributions),
       reviews: count(collection.totalPullRequestReviewContributions),

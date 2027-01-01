@@ -8,7 +8,7 @@
  */
 
 import { escapeHtml } from '../../modules/utils/html.js';
-import { cardDate } from '../og-pages.mjs';
+import { cardDate, yearSummary } from '../og-pages.mjs';
 import {
   AUTHOR,
   PAGE_SCRIPTS,
@@ -84,6 +84,7 @@ function renderCalendar(review) {
 
 /**
  * One row of a bar list: a name, a bar as wide as its share of the largest, and the figure.
+ * The bar is a div, as on /status/: a span is inline, and an inline box ignores its width.
  * @param {{ name: string, href?: string, value: number, max: number, figure: string, hint?: string }} row
  */
 function renderMeter({ name, href, value, max, figure, hint }) {
@@ -93,7 +94,7 @@ function renderMeter({ name, href, value, max, figure, hint }) {
               <span class="meter__label">
                 <span class="meter__name">${label}</span>${hint ? `\n                <span class="meter__hint">${esc(hint)}</span>` : ''}
               </span>
-              <span class="meter__track" aria-hidden="true"><span class="meter__fill" style="--w: ${width}%"></span></span>
+              <div class="meter__track" aria-hidden="true"><div class="meter__fill" style="--w: ${width}%"></div></div>
               <span class="meter__figure"><span class="meter__value">${esc(figure)}</span></span>
             </li>`;
 }
@@ -125,7 +126,8 @@ export function renderYearPage({ review, projectPages, years, image }) {
   const { year, totals, calendar } = review;
   const repoHref = repo => projectPages.get(repo.name.toLowerCase()) ?? repo.url;
   const title = `${year} in code`;
-  const description = `${AUTHOR}’s ${year} on GitHub: ${plural(totals.contributions, 'contribution')}, ${plural(totals.commits, 'commit')} and ${plural(totals.pullRequests, 'pull request')} across ${plural(totals.repositories, 'public repository', 'public repositories')}.`;
+  const description = `${AUTHOR}’s ${year} on GitHub: ${yearSummary(totals)}`;
+  const privateCount = totals.privateContributions ?? 0;
 
   const newer = years.find(y => y === year + 1);
   const older = years.find(y => y === year - 1);
@@ -191,7 +193,7 @@ export function renderYearPage({ review, projectPages, years, image }) {
         </header>
 
         <dl class="stat-grid">
-          ${tile('Contributions', number(totals.contributions))}
+          ${tile('Contributions', number(totals.contributions), privateCount ? `${number(privateCount)} in private repositories` : '')}
           ${tile('Commits', number(totals.commits))}
           ${tile('Pull requests', number(totals.pullRequests), `${plural(totals.reviews, 'review')} given`)}
           ${tile('Repositories', number(totals.repositories), 'public, committed to')}
@@ -300,7 +302,11 @@ ${
         )}
 
         <p class="status-note year-source">
-          Public repositories only. The numbers come from GitHub’s contribution data, collected by a
+          ${
+            privateCount
+              ? 'The contribution totals, the calendar and the highlights count private repositories too, as numbers only. Everything else is public repositories only.'
+              : 'Public repositories only.'
+          } The numbers come from GitHub’s contribution data, collected by a
           <a class="link" href="https://github.com/and3rn3t/and3rn3t/blob/main/.github/workflows/year-review.yml">scheduled workflow</a>${
             review.final ? ' and frozen once the year ended' : ''
           }.

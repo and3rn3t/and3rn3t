@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { buildYear, summarizeCalendar, topLanguages } from '../../scripts/year-review.mjs';
+import { QUERY, buildYear, summarizeCalendar, topLanguages } from '../../scripts/year-review.mjs';
 import { dayLevels, renderYearPage } from '../../scripts/templates/year-page.mjs';
 import { renderYearLink } from '../../scripts/templates/chrome.mjs';
 
@@ -28,6 +28,7 @@ const graphql = () => ({
             totalPullRequestContributions: 4,
             totalIssueContributions: 2,
             totalPullRequestReviewContributions: 1,
+            restrictedContributionsCount: 7,
             contributionCalendar: {
                 totalContributions: 37,
                 weeks: [
@@ -142,6 +143,15 @@ describe('buildYear', () => {
         expect(review.site.pullRequestsMerged).toBe(12);
     });
 
+    it('says how many contributions were in private repositories', () => {
+        expect(review.totals.contributions).toBe(37);
+        expect(review.totals.privateContributions).toBe(7);
+    });
+
+    it('asks GitHub for as many repositories as it allows, so the count is not cut short', () => {
+        expect(QUERY).toContain('commitContributionsByRepository(maxRepositories: 100)');
+    });
+
     it('is not final until the year is over', () => {
         expect(review.final).toBe(false);
         expect(review.asOf).toBe('2026-12-06');
@@ -191,6 +201,21 @@ describe('renderYearPage', () => {
     it('links a repository to its project page when it has one, else to GitHub', () => {
         expect(html).toContain('href="/projects/app/"');
         expect(html).toContain('href="https://github.com/and3rn3t/site"');
+    });
+
+    it('says that the totals include private repositories, and only when they do', () => {
+        expect(html).toContain('7 in private repositories');
+        expect(html).toContain('count private repositories too');
+        const publicOnly = structuredClone(review);
+        publicOnly.totals.privateContributions = 0;
+        const page = renderYearPage({ review: publicOnly, projectPages: new Map(), years: [2026] });
+        expect(page).toContain('Public repositories only.');
+        expect(page).not.toContain('in private repositories');
+    });
+
+    it('draws each bar as a block, so its width applies', () => {
+        expect(html).toContain('<div class="meter__fill" style="--w: 100%">');
+        expect(html).not.toContain('<span class="meter__fill"');
     });
 
     it('escapes what came from GitHub', () => {
