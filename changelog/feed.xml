@@ -5,8 +5,22 @@
   <link href="https://andernet.dev/changelog/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://andernet.dev/changelog/" rel="alternate" type="text/html"/>
   <id>https://andernet.dev/changelog/</id>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Matthew Anderson</name><uri>https://andernet.dev</uri></author>
+  <entry>
+    <title>Fixed: The year in review page shows its bars and counts every public repository</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/644"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/644</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="fixed"/>
+  </entry>
+  <entry>
+    <title>Added: 2026 in review</title>
+    <link href="https://github.com/and3rn3t/and3rn3t/pull/641"/>
+    <id>https://github.com/and3rn3t/and3rn3t/pull/641</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <category term="added"/>
+  </entry>
   <entry>
     <title>Fixed: Ws 8.23.4 under Cloudflare's local tools, by an override</title>
     <link href="https://github.com/and3rn3t/and3rn3t/pull/639"/>
@@ -340,20 +354,6 @@
     <title>Added: Lighthouse score trend on /status/</title>
     <link href="https://github.com/and3rn3t/and3rn3t/pull/468"/>
     <id>https://github.com/and3rn3t/and3rn3t/pull/468</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: A weekly &quot;week in review&quot; issue</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/466"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/466</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="added"/>
-  </entry>
-  <entry>
-    <title>Added: A public /changelog/ page and Atom feed from merged PRs</title>
-    <link href="https://github.com/and3rn3t/and3rn3t/pull/465"/>
-    <id>https://github.com/and3rn3t/and3rn3t/pull/465</id>
     <updated>2026-12-06T00:00:00Z</updated>
     <category term="added"/>
   </entry>

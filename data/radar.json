@@ -1,5 +1,5 @@
 {
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "repositories": 46,
   "blips": [
     {
@@ -323,6 +323,29 @@
       "activeRepos": 9
     },
     {
+      "name": "prettier",
+      "quadrant": "Web tooling",
+      "ring": "adopt",
+      "pinned": false,
+      "repos": [
+        "and3rn3t",
+        "apple-shortcuts-doctor",
+        "couple-connect",
+        "eslint-config",
+        "family",
+        "fastlane",
+        "flipper",
+        "health",
+        "huggingface",
+        "jonah",
+        "net-traffic",
+        "silas",
+        "simulation",
+        "telescope"
+      ],
+      "activeRepos": 8
+    },
+    {
       "name": "Cloudflare Workers",
       "quadrant": "Web tooling",
       "ring": "adopt",
@@ -343,23 +366,27 @@
       "activeRepos": 8
     },
     {
-      "name": "prettier",
+      "name": "typescript",
       "quadrant": "Web tooling",
       "ring": "adopt",
       "pinned": false,
       "repos": [
-        "and3rn3t",
         "apple-shortcuts-doctor",
         "couple-connect",
+        "docker-playground",
+        "eslint-config",
         "family",
         "fastlane",
         "flipper",
+        "guess",
         "health",
         "huggingface",
         "jonah",
+        "kids-comic-creator",
         "net-traffic",
-        "silas",
+        "posture",
         "simulation",
+        "sky",
         "telescope"
       ],
       "activeRepos": 7
@@ -386,29 +413,23 @@
       "activeRepos": 7
     },
     {
-      "name": "typescript",
+      "name": "Playwright",
       "quadrant": "Web tooling",
       "ring": "adopt",
       "pinned": false,
       "repos": [
-        "apple-shortcuts-doctor",
+        ".github",
+        "and3rn3t",
         "couple-connect",
-        "docker-playground",
-        "family",
         "fastlane",
-        "flipper",
         "guess",
         "health",
         "huggingface",
-        "jonah",
-        "kids-comic-creator",
         "net-traffic",
-        "posture",
-        "simulation",
-        "sky",
-        "telescope"
+        "silas",
+        "simulation"
       ],
-      "activeRepos": 6
+      "activeRepos": 7
     },
     {
       "name": "Vite",
@@ -436,24 +457,6 @@
       "activeRepos": 6
     },
     {
-      "name": "Playwright",
-      "quadrant": "Web tooling",
-      "ring": "adopt",
-      "pinned": false,
-      "repos": [
-        "and3rn3t",
-        "couple-connect",
-        "fastlane",
-        "guess",
-        "health",
-        "huggingface",
-        "net-traffic",
-        "silas",
-        "simulation"
-      ],
-      "activeRepos": 6
-    },
-    {
       "name": "Testing Library",
       "quadrant": "Web tooling",
       "ring": "adopt",
@@ -472,20 +475,6 @@
         "project3"
       ],
       "activeRepos": 5
-    },
-    {
-      "name": "prettier-plugin-tailwindcss",
-      "quadrant": "Web tooling",
-      "ring": "trial",
-      "pinned": false,
-      "repos": [
-        "family",
-        "health",
-        "huggingface",
-        "jonah",
-        "kids-comic-creator"
-      ],
-      "activeRepos": 2
     },
     {
       "name": "rollup-plugin-visualizer",
@@ -521,6 +510,17 @@
         "fastlane",
         "guess",
         "huggingface"
+      ],
+      "activeRepos": 2
+    },
+    {
+      "name": "esbuild",
+      "quadrant": "Web tooling",
+      "ring": "trial",
+      "pinned": false,
+      "repos": [
+        "apple-shortcuts-doctor",
+        "health"
       ],
       "activeRepos": 2
     },

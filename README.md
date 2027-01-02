@@ -50,6 +50,12 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 
 <!-- FEATURED-PROJECTS:START -->
 
+### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
+
+> A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
+>
+> **Tech:** TypeScript
+
 ### 🌐 [health](https://github.com/and3rn3t/health)
 
 > VitalSense — Apple Health insights, fall risk detection, emergency alerts, and caregiver dashboards. React + Cloudflare Workers + native iOS (HealthKit).
@@ -64,24 +70,18 @@ A workflow refreshes this list from my repos every day. The full write-ups are o
 > **Tech:** TypeScript, akinator, bayesian
 > 🔗 [Live](https://andernator.com)
 
-### 🖥️ [net-traffic](https://github.com/and3rn3t/net-traffic)
-
-> Unifying network information on a RPi 5
->
-> **Tech:** HTML, cloudflare-workers, networking
-
-### 🌐 [fastlane](https://github.com/and3rn3t/fastlane)
-
-> A recreation of the 90s SIERRA game "Jones in the Fast Lane" - modernized.
->
-> **Tech:** TypeScript
-
 ### 🐍 [apple-music-dj](https://github.com/and3rn3t/apple-music-dj)
 
 > AI Apple Music curator: playlists from your real listening history. Agent Skill for Claude Code and OpenClaw. Try the demo with no account.
 >
 > **Tech:** Python, agent-skill, agent-skills
 > 🔗 [Live](https://clawhub.ai/and3rn3t/skills/apple-music-dj)
+
+### 🖥️ [net-traffic](https://github.com/and3rn3t/net-traffic)
+
+> Unifying network information on a RPi 5
+>
+> **Tech:** HTML, cloudflare-workers, networking
 
 <!-- FEATURED-PROJECTS:END -->
 
